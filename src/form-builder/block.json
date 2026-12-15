@@ -1,0 +1,757 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "b-blocks/form-builder",
+	"version": "1.0.0",
+	"title": "Form",
+	"category": "bBlocks",
+	"description": "Create Beautiful and Professional Login, Register or any other custom Forms easily with a few clicks.",
+	"keywords": [
+		"form",
+		"register",
+		"login",
+		"sign in",
+		"sign up"
+	],
+	"textdomain": "b-blocks",
+	"attributes": {
+		"formId": {
+			"type": "string",
+			"default": ""
+		},
+		"postId": {
+			"type": "number",
+			"default": ""
+		},
+		"clientId": {
+			"type": "string",
+			"default": ""
+		},
+		"form": {
+			"type": "object",
+			"default": {
+				"formType": ""
+			}
+		},
+		"align": {
+			"type": "string",
+			"default": ""
+		},
+		"button": {
+			"type": "object",
+			"default": {
+				"button": {
+					"text": "Submit"
+				},
+				"navigation": {
+					"isNavigation": true,
+					"first": {
+						"text": "Already have an account?"
+					},
+					"second": {
+						"text": "Sign In",
+						"url": ""
+					}
+				},
+				"signin": {
+					"text": {
+						"first": "",
+						"second": "Sign In",
+						"link": ""
+					},
+					"desktop": {
+						"margin": {},
+						"padding": {},
+						"displayAs": "row",
+						"justify": "start",
+						"alignment": "baseline",
+						"containerWidth": "",
+						"width": "",
+						"height": ""
+					},
+					"tablet": {
+						"margin": {},
+						"padding": {},
+						"displayAs": "row",
+						"justify": "start",
+						"alignment": "baseline",
+						"containerWidth": "",
+						"width": "",
+						"height": ""
+					},
+					"mobile": {
+						"margin": {},
+						"padding": {},
+						"displayAs": "row",
+						"justify": "start",
+						"alignment": "baseline",
+						"containerWidth": "",
+						"width": "",
+						"height": ""
+					},
+					"typography": {
+						"fontSize": {
+							"desktop": "16px"
+						}
+					},
+					"normal": {
+						"color": "",
+						"bg": {},
+						"border": {},
+						"radius": {}
+					},
+					"hover": {
+						"color": "",
+						"bg": {},
+						"border": {},
+						"radius": {}
+					}
+				},
+				"signout": {
+					"text": {
+						"first": "You are already logged in.",
+						"second": "Logout"
+					}
+				}
+			}
+		},
+		"formOptions": {
+			"type": "object",
+			"default": {
+				"isRedirect": true,
+				"customUrl": "",
+				"redirectPrevious": false,
+				"userRole": "subscriber"
+			}
+		},
+		"emailOptions": {
+			"type": "object",
+			"default": {
+				"user": {
+					"type": "default",
+					"messageType": "HTML",
+					"mail": {
+						"subject": "Thank you for registering",
+						"message": "<p>Thank you for registering on [site_name]!</p>\n<p>Username: [username]</p>\n<p>You can log in to your account here:</p>\n<p><a href=\"[login_url]\">[login_url]</a></p>"
+					}
+				},
+				"admin": {
+					"type": "default",
+					"messageType": "HTML",
+					"email": "",
+					"mail": {
+						"subject": "New User Registration",
+						"message": "<p>New user registration on your site [site_name]</p>\n<p>Username: [username]</p>\n<p>Email: [email]</p>"
+					}
+				}
+			}
+		},
+		"termsConditions": {
+			"type": "object",
+			"default": {
+				"show": false,
+				"label": {
+					"first": "I Accept",
+					"second": "the Terms and Conditions."
+				},
+				"url": "",
+				"margin": {
+					"desktop": {},
+					"tablet": {},
+					"mobile": {}
+				},
+				"padding": {
+					"desktop": {},
+					"tablet": {},
+					"mobile": {}
+				},
+				"checkboxMargin": {
+					"desktop": {},
+					"tablet": {},
+					"mobile": {}
+				},
+				"color": {
+					"text": "",
+					"link": "",
+					"bg": "",
+					"checkbox": ""
+				},
+				"typography": {
+					"fontSize": {
+						"desktop": "15px"
+					}
+				}
+			}
+		},
+		"message": {
+			"type": "object",
+			"default": {
+				"isShowDemoSuccess": false,
+				"isShowDemoError": false,
+				"success": {
+					"successFulRegistration": "Registration completed successfully!"
+				},
+				"error": {
+					"default": "Something went wrong!"
+				}
+			}
+		},
+		"styles": {
+			"type": "object",
+			"default": {
+				"form": {
+					"bg": {},
+					"width": {
+						"type": "full",
+						"desktop": "100%",
+						"tablet": "",
+						"mobile": ""
+					},
+					"align": "center",
+					"border": {},
+					"shadow": [],
+					"desktop": {
+						"margin": {},
+						"padding": {},
+						"radius": {},
+						"fieldGap": 10
+					},
+					"tablet": {
+						"margin": {},
+						"padding": {},
+						"radius": {},
+						"fieldGap": ""
+					},
+					"mobile": {
+						"margin": {},
+						"padding": {},
+						"radius": {},
+						"fieldGap": ""
+					}
+				},
+				"buttonStyle": {
+					"container": {
+						"desktop": {
+							"display": "row",
+							"margin": {},
+							"padding": {},
+							"justify": "space-between",
+							"align": "flex-start",
+							"gap": "10px"
+						},
+						"tablet": {
+							"display": "row",
+							"margin": {},
+							"padding": {},
+							"justify": "",
+							"align": "",
+							"gap": ""
+						},
+						"mobile": {
+							"display": "row",
+							"margin": {},
+							"padding": {},
+							"justify": "",
+							"align": "",
+							"gap": ""
+						}
+					},
+					"button": {
+						"typography": {
+							"fontSize": {
+								"desktop": "15px"
+							}
+						},
+						"desktop": {
+							"position": "",
+							"margin": {},
+							"padding": {}
+						},
+						"tablet": {
+							"position": "",
+							"margin": {},
+							"padding": {}
+						},
+						"mobile": {
+							"position": "",
+							"margin": {},
+							"padding": {}
+						},
+						"normal": {
+							"color": "",
+							"bg": {},
+							"desktop": {
+								"border": {},
+								"shadow": [],
+								"radius": {}
+							},
+							"tablet": {
+								"border": {},
+								"shadow": [],
+								"radius": {}
+							},
+							"mobile": {
+								"border": {},
+								"shadow": [],
+								"radius": {}
+							}
+						},
+						"hover": {
+							"animation": "",
+							"transition": "",
+							"color": "",
+							"bg": {},
+							"desktop": {
+								"border": {},
+								"shadow": [],
+								"radius": {}
+							},
+							"tablet": {
+								"border": {},
+								"shadow": [],
+								"radius": {}
+							},
+							"mobile": {
+								"border": {},
+								"shadow": [],
+								"radius": {}
+							}
+						}
+					},
+					"spinner": {
+						"isDemo": false,
+						"margin": {
+							"left": "10px",
+							"right": "",
+							"top": "",
+							"bottom": ""
+						},
+						"color": "#fff",
+						"size": "16px"
+					},
+					"navigation": {
+						"first": {
+							"typography": { "fontSize": { "desktop": "", "tablet": "", "mobile": "" } },
+							"color": "",
+							"desktop": {
+								"margin": {}
+							},
+							"tablet": {
+								"margin": {}
+							},
+							"mobile": {
+								"margin": {}
+							}
+						},
+						"second": {
+							"typography": { "fontSize": { "desktop": "", "tablet": "", "mobile": "" } },
+							"color": "",
+							"desktop": {
+								"margin": {}
+							},
+							"tablet": {
+								"margin": {}
+							},
+							"mobile": {
+								"margin": {}
+							}
+						}
+					}
+				},
+				"message": {
+					"success": {
+						"typo": {
+							"fontSize": {
+								"desktop": "14px"
+							}
+						},
+						"color": {
+							"text": "",
+							"bg": {}
+						},
+						"margin": {},
+						"padding": {},
+						"border": {
+							"left": {
+								"color": "#00F",
+								"style": "solid",
+								"width": "2px"
+							}
+						},
+						"radius": {}
+					},
+					"error": {
+						"typo": {
+							"fontSize": {
+								"desktop": "14px"
+							}
+						},
+						"color": {
+							"text": "",
+							"bg": {}
+						},
+						"margin": {},
+						"padding": {},
+						"border": {
+							"left": {
+								"color": "#ff2c2c",
+								"style": "solid",
+								"width": "2px"
+							}
+						},
+						"radius": {}
+					}
+				}
+			}
+		},
+		"advanced": {
+			"type": "object",
+			"default": {
+				"dimension": {
+					"padding": {
+						"desktop": {
+							"top": "60px",
+							"right": "60px",
+							"bottom": "60px",
+							"left": "60px"
+						},
+						"tablet": {
+							"top": "50px",
+							"right": "50px",
+							"bottom": "50px",
+							"left": "50px"
+						},
+						"mobile": {
+							"top": "40px",
+							"right": "40px",
+							"bottom": "40px",
+							"left": "40px"
+						}
+					}
+				},
+				"borderShadow": {
+					"normal": {
+						"radius": {
+							"top": "0px",
+							"right": "0px",
+							"bottom": "0px",
+							"left": "0px"
+						},
+						"shadow": [
+							{
+								"hOffset": "0px",
+								"vOffset": "0px",
+								"blur": "0px",
+								"spreed": "0px",
+								"color": "#7090b0",
+								"isInset": false
+							}
+						]
+					}
+				},
+				"background": {
+					"normal": {
+						"type": "color",
+						"color": "rgba(255, 255, 255, 1)",
+						"gradient": {
+							"type": "radial",
+							"radialType": "ellipse",
+							"colors": [
+								{
+									"color": "rgba(58, 66, 222, 1)",
+									"position": "0"
+								},
+								{
+									"color": "rgba(176, 195, 235, 1)",
+									"position": "80"
+								}
+							],
+							"centerPositions": {
+								"x": 50,
+								"y": 50
+							},
+							"angel": 90
+						},
+						"img": {
+							"url": "",
+							"desktop": {
+								"position": "center center",
+								"xPosition": 0,
+								"yPosition": 0,
+								"attachment": "",
+								"repeat": "no-repeat",
+								"size": "",
+								"customSize": "0px"
+							},
+							"tablet": {
+								"position": "center center",
+								"xPosition": 0,
+								"yPosition": 0,
+								"attachment": "",
+								"repeat": "no-repeat",
+								"size": "",
+								"customSize": "0px"
+							},
+							"mobile": {
+								"position": "center center",
+								"xPosition": 0,
+								"yPosition": 0,
+								"attachment": "",
+								"repeat": "no-repeat",
+								"size": "",
+								"customSize": "0px"
+							}
+						},
+						"video": {
+							"url": "",
+							"loop": false
+						},
+						"transition": 0.3
+					}
+				},
+				"transform": {
+					"normal": {
+						"rotate": {
+							"desktop": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"tablet": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"mobile": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"threeDRotate": false
+						},
+						"offset": {
+							"desktop": {
+								"x": "",
+								"y": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": ""
+							}
+						},
+						"scale": {
+							"isProportion": true,
+							"desktop": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							}
+						},
+						"skew": {
+							"desktop": {
+								"x": "",
+								"y": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": ""
+							}
+						},
+						"flipX": false,
+						"flipY": false
+					},
+					"hover": {
+						"rotate": {
+							"desktop": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"tablet": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"mobile": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"threeDRotate": false
+						},
+						"offset": {
+							"desktop": {
+								"x": "",
+								"y": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": ""
+							}
+						},
+						"scale": {
+							"isProportion": true,
+							"desktop": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							}
+						},
+						"skew": {
+							"desktop": {
+								"x": "",
+								"y": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": ""
+							}
+						},
+						"flipX": false,
+						"flipY": false
+					},
+					"transition": 200
+				}
+			}
+		},
+		"formName": {
+			"type": "string",
+			"default": ""
+		},
+		"formActions": {
+			"type": "object",
+			"default": {
+				"email": {
+					"enabled": true,
+					"to": "",
+					"cc": "",
+					"bcc": "",
+					"subject": "New message from [form_title]",
+					"body": "[all_fields]"
+				},
+				"redirect": {
+					"enabled": false,
+					"url": ""
+				},
+				"saveEntry": true,
+				"list": {
+					"provider": "",
+					"listId": "",
+					"doubleOptIn": true,
+					"onlyIfConsent": true
+				}
+			}
+		},
+		"formSpam": {
+			"type": "object",
+			"default": {
+				"captcha": "none"
+			}
+		},
+		"authSecurity": {
+			"type": "object",
+			"default": {
+				"honeypot": false,
+				"timeCheck": false,
+				"rateLimit": false,
+				"lockout": {
+					"enabled": false,
+					"attempts": 5,
+					"minutes": 15
+				},
+				"registerLimit": {
+					"enabled": false,
+					"perHour": 3
+				},
+				"emailDomains": {
+					"allowed": "",
+					"blocked": "",
+					"disposable": false
+				}
+			}
+		},
+		"loginOptions": {
+			"type": "object",
+			"default": {
+				"forgotPassword": {
+					"show": false,
+					"text": "",
+					"color": ""
+				}
+			}
+		},
+		"registerOptions": {
+			"type": "object",
+			"default": {
+				"autoLogin": false,
+				"verifyEmail": false,
+				"approval": false
+			}
+		},
+		"formSuccess": {
+			"type": "object",
+			"default": {
+				"message": "Thank you! Your message has been sent."
+			}
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false
+	},
+	"usesContext": [
+		"b-blocks/inputClientId"
+	],
+	"providesContext": {
+		"b-blocks/form": "form"
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:../index.js",
+	"render": "file:./render.php",
+	"style": "file:./view.css",
+	"viewScript": [
+		"file:./view.js",
+		"wp-util"
+	]
+}

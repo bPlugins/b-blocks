@@ -1,0 +1,401 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "b-blocks/interactive-checklist",
+	"title": "Interactive Checklist",
+	"category": "bBlocks",
+	"description": "A titled checklist of tickable items that visitors can check off, with their progress remembered in the browser via localStorage, an optional live completion indicator, and a reset button. Works without JavaScript using native checkbox inputs.",
+	"keywords": [
+		"checklist",
+		"todo",
+		"to-do",
+		"task list",
+		"tick list",
+		"interactive checklist",
+		"progress checklist",
+		"setup checklist",
+		"steps",
+		"tasks"
+	],
+	"textdomain": "b-blocks",
+	"attributes": {
+		"heading": {
+			"type": "object",
+			"default": {
+				"text": "Your Checklist",
+				"tag": "h3",
+				"color": "#1a1a1a",
+				"typography": {
+					"fontSize": {
+						"desktop": "20px",
+						"tablet": "",
+						"mobile": ""
+					},
+					"fontWeight": 700
+				},
+				"bg": {
+					"type": "solid",
+					"color": ""
+				},
+				"border": {},
+				"borderRadius": {
+					"top": "",
+					"right": "",
+					"bottom": "",
+					"left": ""
+				},
+				"padding": {
+					"top": "",
+					"right": "",
+					"bottom": "",
+					"left": ""
+				}
+			}
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{
+					"id": "item-1",
+					"label": "First item",
+					"checked": false
+				},
+				{
+					"id": "item-2",
+					"label": "Second item",
+					"checked": false
+				},
+				{
+					"id": "item-3",
+					"label": "Third item",
+					"checked": false
+				}
+			]
+		},
+		"checkbox": {
+			"type": "object",
+			"default": {
+				"style": "square",
+				"size": "20px",
+				"accent": "#4f46e5",
+				"checkColor": "#ffffff"
+			}
+		},
+		"item": {
+			"type": "object",
+			"default": {
+				"color": "#1a1a1a",
+				"typography": {
+					"fontSize": {
+						"desktop": "16px",
+						"tablet": "",
+						"mobile": ""
+					},
+					"fontWeight": 400
+				},
+				"gap": "12px",
+				"strike": false
+			}
+		},
+		"progress": {
+			"type": "object",
+			"default": {
+				"show": true,
+				"typography": {
+					"fontSize": {
+						"desktop": "12px",
+						"tablet": "",
+						"mobile": ""
+					},
+					"fontWeight": 600
+				},
+				"height": "6px",
+				"trackBg": {
+					"type": "solid",
+					"color": ""
+				},
+				"fillBg": {
+					"type": "solid",
+					"color": ""
+				}
+			}
+		},
+		"reset": {
+			"type": "object",
+			"default": {
+				"show": true
+			}
+		},
+		"persistKey": {
+			"type": "string",
+			"default": ""
+		},
+		"advanced": {
+			"type": "object",
+			"default": {
+				"dimension": {
+					"padding": {
+						"desktop": {
+							"top": "24px",
+							"right": "28px",
+							"bottom": "24px",
+							"left": "28px"
+						},
+						"tablet": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						},
+						"mobile": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						}
+					}
+				},
+				"transform": {
+					"normal": {
+						"rotate": {
+							"desktop": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"tablet": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"mobile": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"threeDRotate": false
+						},
+						"offset": {
+							"desktop": {
+								"x": "",
+								"y": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": ""
+							}
+						},
+						"scale": {
+							"isProportion": true,
+							"desktop": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							}
+						},
+						"skew": {
+							"desktop": {
+								"x": "",
+								"y": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": ""
+							}
+						},
+						"flipX": false,
+						"flipY": false
+					},
+					"hover": {
+						"rotate": {
+							"desktop": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"tablet": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"mobile": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"threeDRotate": false
+						},
+						"offset": {
+							"desktop": {
+								"x": "",
+								"y": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": ""
+							}
+						},
+						"scale": {
+							"isProportion": true,
+							"desktop": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							}
+						},
+						"skew": {
+							"desktop": {
+								"x": "",
+								"y": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": ""
+							}
+						},
+						"flipX": false,
+						"flipY": false
+					},
+					"transition": 200
+				},
+				"borderShadow": {
+					"normal": {
+						"radius": {
+							"top": "12px",
+							"right": "12px",
+							"bottom": "12px",
+							"left": "12px"
+						},
+						"shadow": [
+							{
+								"hOffset": "",
+								"vOffset": "",
+								"blur": "",
+								"spreed": "",
+								"color": "",
+								"isInset": false
+							}
+						],
+						"border": {
+							"color": "#e5e7eb",
+							"style": "solid",
+							"width": "1px"
+						}
+					}
+				},
+				"background": {
+					"normal": {
+						"type": "color",
+						"color": "",
+						"gradient": {
+							"type": "radial",
+							"radialType": "ellipse",
+							"colors": [
+								{
+									"color": "rgba(58, 66, 222, 1)",
+									"position": "0"
+								},
+								{
+									"color": "rgba(176, 195, 235, 1)",
+									"position": "80"
+								}
+							],
+							"centerPositions": {
+								"x": 50,
+								"y": 50
+							},
+							"angel": 90
+						},
+						"img": {
+							"url": "",
+							"desktop": {
+								"position": "center center",
+								"xPosition": 0,
+								"yPosition": 0,
+								"attachment": "",
+								"repeat": "no-repeat",
+								"size": "",
+								"customSize": "0px"
+							},
+							"tablet": {
+								"position": "center center",
+								"xPosition": 0,
+								"yPosition": 0,
+								"attachment": "",
+								"repeat": "no-repeat",
+								"size": "",
+								"customSize": "0px"
+							},
+							"mobile": {
+								"position": "center center",
+								"xPosition": 0,
+								"yPosition": 0,
+								"attachment": "",
+								"repeat": "no-repeat",
+								"size": "",
+								"customSize": "0px"
+							}
+						},
+						"video": {
+							"url": "",
+							"loop": false
+						},
+						"transition": 0.3
+					}
+				}
+			}
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false
+	},
+	"example": {
+		"attributes": {
+			"preview": true
+		}
+	},
+	"editorScript": "file:../index.js",
+	"style": "file:./view.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

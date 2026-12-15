@@ -1,0 +1,33 @@
+// Editor-only adjustments for the Interactive Checklist block.
+// Frontend styles ship via style.scss → view.css. The sidebar items UI is the
+// shared bpl-tools ItemsPanel, which brings its own styling.
+@import './style.scss';
+
+.wp-block-b-blocks-interactive-checklist {
+	.bBlocks-interactive-checklist-empty {
+		font-size: 13px;
+	}
+
+	// Keep RichText placeholders subtle in the editor canvas.
+	[data-rich-text-placeholder]::after {
+		opacity: 0.55;
+	}
+
+	.bBlocks-interactive-checklist-heading {
+		display: block;
+	}
+
+	// Per-item editor action toolbar (move up/down/remove) on the canvas.
+	.bBlocks-interactive-checklist-editor-item-actions {
+		display: flex;
+		justify-content: flex-start;
+		gap: 4px;
+		flex: 0 0 auto;
+		margin-left: auto;
+	}
+
+	// The checkbox is clickable in the editor to preview the checked state.
+	.bBlocks-interactive-checklist-checkbox {
+		cursor: pointer;
+	}
+}

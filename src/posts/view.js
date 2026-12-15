@@ -1,0 +1,23 @@
+import { createRoot } from 'react-dom/client';
+import 'swiper/css/bundle';
+
+import './style.scss';
+import Posts from './Components/Frontend/Posts';
+import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
+
+// Fonts load from Google Fonts only after an administrator turned on Settings → Privacy → Load Google Fonts (includes/RegisterBlocks.php prints the flag).
+setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
+
+document.addEventListener('DOMContentLoaded', () => {
+	const postsEls = document.querySelectorAll('.wp-block-b-blocks-posts');
+	postsEls.forEach(postsEl => {
+		const attributes = JSON.parse(postsEl.dataset.attributes);
+
+		const firstPostsText = postsEl.querySelector('pre#firstPosts').innerText;
+		const firstPosts = firstPostsText ? JSON.parse(firstPostsText?.replace(/\n/g, ' ')?.replace(/\s+/g, ' ')?.trim()) : [];
+
+		createRoot(postsEl).render(<Posts firstPosts={firstPosts} attributes={attributes} id={postsEl.id} />);
+
+		postsEl?.removeAttribute('data-attributes');
+	});
+});

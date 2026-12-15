@@ -1,0 +1,258 @@
+/* Reset and base styles */
+/* App styles */
+
+.wp-block-b-blocks-image-comparison {
+	* {
+		box-sizing: border-box;
+	}
+
+	.b-blocks-ImageCompare {
+		display: inline-block;
+
+		&:hover {
+			.b-blocks-comparison-wrapper.b-blocks-label-hover {
+				.b-blocks-image-wrapper {
+					.b-blocks-label {
+						visibility: visible;
+						opacity: 1;
+					}
+				}
+			}
+		}
+
+		.b-blocks-comparison-wrapper {
+			// aspect-ratio: 16/16;
+			position: relative;
+			width: 100%;
+			user-select: none;
+			overflow: hidden;
+			cursor: pointer;
+
+			&.b-blocks-label-hover {
+				.b-blocks-image-wrapper {
+					.b-blocks-label {
+						visibility: hidden;
+						opacity: 0;
+						transition: all 0.2s ease;
+					}
+				}
+			}
+
+			.b-blocks-image-wrapper {
+				position: absolute;
+				inset: 0;
+
+				// height: 100%;
+				&>img {
+					width: 100%;
+					object-fit: cover;
+				}
+
+				.b-blocks-label {
+					position: absolute;
+					background-color: rgba(0, 0, 0, 0.5);
+					color: white;
+					width: 250px;
+					padding: 10px;
+
+					&.b-blocks-after-label {
+						&.b-blocks-horizontal {
+							right: 1rem;
+							text-align: right;
+
+							&.bottom {
+								bottom: 15px;
+								top: auto;
+							}
+
+							&.top {
+								top: 15px;
+								bottom: auto;
+							}
+
+							&.middle {
+								top: 50%;
+								bottom: auto;
+								transform: translateY(-50%);
+							}
+						}
+
+						&.b-blocks-vertical {
+							text-align: center;
+							bottom: 10px;
+							right: auto;
+
+							&.left {
+								left: 15px;
+							}
+
+							&.center {
+								left: 50%;
+								transform: translateX(-50%);
+							}
+
+							&.right {
+								right: 15px;
+								left: auto;
+							}
+						}
+					}
+
+					&.b-blocks-before-label {
+						text-align: left;
+
+						&.b-blocks-horizontal {
+							left: 1rem;
+
+							&.bottom {
+								bottom: 15px;
+								top: auto;
+							}
+
+							&.top {
+								top: 15px;
+								bottom: auto;
+							}
+
+							&.middle {
+								top: 50%;
+								bottom: auto;
+								transform: translateY(-50%);
+							}
+						}
+
+						&.b-blocks-vertical {
+							text-align: center;
+							top: 10px;
+
+							&.left {
+								left: 15px;
+								right: auto;
+							}
+
+							&.center {
+								left: 50%;
+								transform: translateX(-50%);
+							}
+
+							&.right {
+								right: 15px;
+								left: auto;
+							}
+						}
+					}
+				}
+			}
+
+			// .b-blocks-comparison-slider {
+			// 	position: absolute;
+			// 	background-color: white;
+
+			// 	&.b-blocks-slider-horizontal {
+			// 		height: 100%;
+			// 		width: 2px;
+			// 		cursor: ew-resize;
+			// 	}
+
+			// 	&.b-blocks-slider-vertical {
+			// 		width: 100%;
+			// 		height: 2px;
+			// 		cursor: ns-resize;
+			// 	}
+
+			// 	.b-blocks-comparison-slider-handle {
+			// 		position: absolute;
+			// 		background-color: white;
+			// 		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+			// 		padding: 0.5rem;
+			// 		width: 20px;
+			// 		height: 20px;
+			// 		transform: translate(-46%, -46%) rotateZ(45deg);
+
+			// 		&.b-blocks-horizontal {
+			// 			top: 50%;
+			// 		}
+
+			// 		&.b-blocks-vertical {
+			// 			left: 50%;
+			// 		}
+			// 	}
+			// }
+			.b-blocks-comparison-slider-handle {
+				position: absolute;
+
+				&.b-blocks-slider-horizontal {
+					transform: translateX(-50%) translateY(-50%);
+					top: 50%;
+					cursor: ew-resize;
+				}
+
+				&.b-blocks-slider-vertical {
+					transform: translateX(-50%) translateY(-50%) rotateZ(90deg);
+					left: 50%;
+					cursor: ns-resize;
+				}
+
+				&::after {
+					content: "";
+					overflow: hidden;
+					height: 9999px;
+					position: inherit;
+					width: 3px;
+					background-color: #fff;
+					transform: translateX(-50%);
+					left: 50%;
+					top: 50%;
+				}
+
+				&::before {
+					content: "";
+					height: 9999px;
+					position: inherit;
+					width: 3px;
+					background-color: #fff;
+					transform: translateX(-50%);
+					bottom: 50%;
+					left: 50%;
+				}
+
+				&.default {
+					&::after {
+						margin-top: 10px;
+					}
+
+					&::before {
+						margin-bottom: 10px;
+					}
+				}
+
+				@mixin icon-style($height,
+					$width,
+					$bWidth,
+					$bColor,
+					$rotate,
+					$bg,
+					$isOverflow: true) {
+					height: $height;
+					width: $width;
+					box-sizing: border-box;
+					border: $bWidth solid $bColor;
+					transform: rotateZ($rotate);
+					overflow: if($isOverflow, hidden, visible);
+					background: $bg;
+					position: relative;
+					z-index: 999;
+				}
+
+				.b-blocks-default-icon {
+					@include icon-style(20px, 20px, 3px, #fff, 45deg, #fff);
+				}
+			}
+		}
+
+		.b-blocks-caption {
+			position: relative;
+			width: 100%;
+		}
+	}
+}

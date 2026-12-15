@@ -1,0 +1,175 @@
+$primaryColor: #146EF5;
+$primaryColor100: #e7f0fe;
+$primaryColor200: #b6d2fc;
+$primaryColor300: #85b4fa;
+$primaryColor400: #5495f8;
+$primaryColor500: #2377f6;
+$primaryColor600: #095edc;
+$primaryColor700: #0749ab;
+$primaryColor800: #05347a;
+$primaryColor900: #031f49;
+$primaryColor1000: #010a18;
+$secondaryColor: #FF7A00;
+$titleColor: #070127;
+$contentColor: #485781;
+
+$gradient: linear-gradient(135deg, #0040E3, #18D4FD);
+
+// For Modal
+.interface-navigable-region.interface-interface-skeleton__sidebar,
+.interface-navigable-region.interface-interface-skeleton__secondary-sidebar {
+	z-index: auto;
+}
+
+// Block inserter style
+.bBlocksRow,
+.bBlocksContainerContent,
+.bBlocksOffCanvasInnerBlocksContent {
+
+	.block-list-appender,
+	.block-editor-inserter {
+		button {
+			background-color: transparent !important;
+			box-shadow: none;
+
+			&.block-editor-button-block-appender {
+				border: 1px solid $primaryColor;
+			}
+
+			svg {
+				fill: $primaryColor;
+				width: 20px !important;
+				height: 20px;
+				background-color: transparent !important;
+				border: 2px solid $primaryColor;
+				border-radius: 50% !important;
+			}
+		}
+	}
+}
+
+// Loading
+.bBlocksLoading {
+	color: $primaryColor !important;
+	font-size: 21px !important;
+	font-weight: bold !important;
+	display: flex;
+	align-items: center;
+
+	.components-spinner {
+		margin-top: 0;
+		color: $primaryColor;
+	}
+}
+
+.addItemFirst {
+	text-align: center;
+	margin: 0;
+}
+
+// Toolbar inline style icon
+.bBlocksInlineIcon {
+	padding: 2.5px;
+}
+
+
+// Older Components
+// Size Type
+.bBlocksSizeType {
+	margin: 0;
+	text-align: right;
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 5px;
+}
+
+.bBlocksSizeType button {
+	box-shadow: none !important;
+	outline: 0;
+}
+
+// Font Size Picker
+.components-font-size-picker__controls {
+	display: grid;
+	grid-template-columns: 1.7fr 1fr 1fr;
+	margin-bottom: 0;
+
+	.components-font-size-picker__number-container {
+		margin-right: 8px;
+
+		.components-font-size-picker__number {
+			margin: 0;
+		}
+	}
+}
+
+
+// Older Codes
+// Modal
+.modal-backdrop {
+	z-index: -1 !important;
+}
+
+.b_blocks_close_modal_btn {
+	color: $primaryColor !important;
+
+	svg {
+		width: 26px;
+		height: 26px;
+	}
+}
+
+.b_blocks_btn_text_control {
+	position: absolute;
+	bottom: -33px;
+	z-index: 100;
+
+	input {
+		width: 350px !important;
+		padding: 8px 15px !important;
+		border-radius: 3px !important;
+		color: #000 !important;
+	}
+}
+
+// Media Button
+.b_blocks_media_upload {
+	position: absolute;
+	text-align: center;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	border-radius: 5px;
+	width: fit-content;
+	z-index: 100;
+}
+
+.b_blocks_media_control {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: rgba(256, 256, 256, .8);
+	padding: 0 10px;
+	border-radius: 3px;
+	width: max-content;
+
+	button {
+		color: $primaryColor;
+		font-weight: bold;
+	}
+}
+
+// Add Item
+.b_blocks_add_item {
+	position: absolute;
+	bottom: -25px;
+	z-index: 100;
+
+	button {
+		font-size: 18px !important;
+		color: #fff !important;
+		background-color: $primaryColor !important;
+		padding: 20px !important;
+		border-radius: 5px;
+	}
+}

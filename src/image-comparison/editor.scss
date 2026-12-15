@@ -1,0 +1,10 @@
+.wp-block-b-blocks-image-comparison {
+	.imgPlaceholder {
+		display: flex;
+		justify-content: center;
+
+		>div {
+			width: 400px;
+		}
+	}
+}

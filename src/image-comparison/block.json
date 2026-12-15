@@ -1,0 +1,326 @@
+{
+	"apiVersion": 3,
+	"name": "b-blocks/image-comparison",
+	"title": "Image Comparison",
+	"description": "Compare between two images.",
+	"category": "bBlocks",
+	"keywords": [
+		"image comparison",
+		"image compare",
+		"image filter",
+		"visual comparison",
+		"before and after image",
+		"beaf",
+		"before after",
+		"before after image"
+	],
+	"textdomain": "b-blocks",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": ""
+		},
+		"alignment": {
+			"type": "string",
+			"default": "center"
+		},
+		"theme": {
+			"type": "string",
+			"default": "default"
+		},
+		"width": {
+			"type": "string",
+			"default": "100%"
+		},
+		"border": {
+			"type": "object",
+			"default": {}
+		},
+		"beforeImg": {
+			"type": "object",
+			"default": {
+				"id": null,
+				"url": "",
+				"alt": "",
+				"title": ""
+			}
+		},
+		"afterImg": {
+			"type": "object",
+			"default": {
+				"id": null,
+				"url": "",
+				"alt": "",
+				"title": ""
+			}
+		},
+		"orientation": {
+			"type": "string",
+			"default": "horizontal"
+		},
+		"isSwap": {
+			"type": "boolean",
+			"default": false
+		},
+		"isLabel": {
+			"type": "boolean",
+			"default": true
+		},
+		"label": {
+			"type": "object",
+			"default": {
+				"hAlign": "bottom",
+				"vAlign": "center",
+				"isShowHover": false
+			}
+		},
+		"beforeLabel": {
+			"type": "string",
+			"selector": ".beforeLabel",
+			"default": ""
+		},
+		"afterLabel": {
+			"type": "string",
+			"selector": ".afterLabel",
+			"default": ""
+		},
+		"labelTypo": {
+			"type": "object",
+			"default": {
+				"fontSize": {
+					"desktop": "15px"
+				}
+			}
+		},
+		"labelColors": {
+			"type": "object",
+			"default": {
+				"color": "#fff",
+				"bg": "#00000080"
+			}
+		},
+		"labelPadding": {
+			"type": "object",
+			"default": {
+				"vertical": "10px",
+				"horizontal": "15px"
+			}
+		},
+		"isCap": {
+			"type": "boolean",
+			"default": true
+		},
+		"cap": {
+			"type": "string",
+			"selector": ".caption",
+			"default": ""
+		},
+		"capAlign": {
+			"type": "string",
+			"default": "center"
+		},
+		"capTypo": {
+			"type": "object",
+			"default": {
+				"fontSize": {
+					"desktop": "14px"
+				}
+			}
+		},
+		"capColors": {
+			"type": "object",
+			"default": {
+				"color": "#333",
+				"bg": "#f4f4f4"
+			}
+		},
+		"capPadding": {
+			"type": "object",
+			"default": {
+				"vertical": "10px",
+				"horizontal": "15px"
+			}
+		},
+		"dragg": {
+			"type": "object",
+			"default": {
+				"handleType": "default",
+				"shapeType": "default"
+			}
+		},
+		"styles": {
+			"type": "object",
+			"default": {
+				"container": {
+					"height": {
+						"desktop": "",
+						"tablet": "",
+						"mobile": ""
+					}
+				},
+				"dragg": {
+					"line": {
+						"bg": {
+							"color": "#fff"
+						},
+						"size": 2
+					},
+					"icon": {
+						"color": ""
+					},
+					"handler": {
+						"color": ""
+					}
+				}
+			}
+		},
+		"options": {
+			"type": "object",
+			"default": {
+				"defaultOffset": 0.5,
+				"moveMouseOver": false,
+				"isMoveClick": false,
+				"autoSlide": {
+					"isAutoSlide": false,
+					"speed": 5,
+					"isHoverStop": true
+				}
+			}
+		},
+		"sliderOptions": {
+			"type": "object",
+			"default": {
+				"arrowType": "style1",
+				"height": {
+					"desktop": "400px",
+					"tablet": "400px",
+					"mobile": "400px"
+				},
+				"autoplay": true,
+				"dots": false,
+				"speed": 500,
+				"autoplaySpeed": 2500,
+				"pauseOnHover": true,
+				"infinite": true,
+				"arrows": true,
+				"slidesView": {
+					"desktop": 1,
+					"tablet": 1,
+					"mobile": 1
+				}
+			}
+		},
+		"sliderStyle": {
+			"type": "object",
+			"default": {
+				"pagination": {
+					"active": "#146EF5"
+				},
+				"navigation": {
+					"icon": {
+						"normal": {
+							"color": "#000",
+							"size": "22px"
+						},
+						"hover": {
+							"color": "",
+							"size": "22px"
+						}
+					},
+					"container": {
+						"height": "",
+						"width": "",
+						"normal": {
+							"bg": {
+								"color": "#fff"
+							},
+							"border": {},
+							"radius": {
+								"left": "30px",
+								"right": "30px",
+								"top": "30px",
+								"bottom": "30px"
+							}
+						},
+						"hover": {
+							"bg": {
+								"color": "#fff"
+							},
+							"border": {},
+							"radius": {}
+						}
+					}
+				}
+			}
+		},
+		"slider": {
+			"type": "array",
+			"default": [
+				{
+					"beforeImg": {
+						"img": {
+							"url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' viewBox='0 0 1000 1000'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234a7fd4'/%3E%3Cstop offset='1' stop-color='%23ffc98b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1000' height='780' fill='url(%23s)'/%3E%3Ccircle cx='690' cy='400' r='88' fill='%23ffe29a'/%3E%3Cpath d='M0 560 180 350 320 490 470 290 650 510 800 370 1000 560v220H0z' fill='%235d71a8'/%3E%3Cpath d='M0 650 220 470 380 600 560 440 760 620 900 520 1000 600v180H0z' fill='%232f6262'/%3E%3Cpath d='M0 760q250-100 500-20t500-20v280H0z' fill='%234e9a5a'/%3E%3Cellipse cx='560' cy='875' rx='300' ry='58' fill='%235aaad8'/%3E%3Cpath d='M120 800l42-120 42 120zm90 10l32-90 32 90zm620-20l40-112 40 112z' fill='%23245c33'/%3E%3C/svg%3E"
+						},
+						"beforeLabel": "Before Label"
+					},
+					"afterImg": {
+						"img": {
+							"url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' viewBox='0 0 1000 1000'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234a7fd4'/%3E%3Cstop offset='1' stop-color='%23ffc98b'/%3E%3C/linearGradient%3E%3Cfilter id='g'%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)'%3E%3Crect width='1000' height='780' fill='url(%23s)'/%3E%3Ccircle cx='690' cy='400' r='88' fill='%23ffe29a'/%3E%3Cpath d='M0 560 180 350 320 490 470 290 650 510 800 370 1000 560v220H0z' fill='%235d71a8'/%3E%3Cpath d='M0 650 220 470 380 600 560 440 760 620 900 520 1000 600v180H0z' fill='%232f6262'/%3E%3Cpath d='M0 760q250-100 500-20t500-20v280H0z' fill='%234e9a5a'/%3E%3Cellipse cx='560' cy='875' rx='300' ry='58' fill='%235aaad8'/%3E%3Cpath d='M120 800l42-120 42 120zm90 10l32-90 32 90zm620-20l40-112 40 112z' fill='%23245c33'/%3E%3C/g%3E%3C/svg%3E"
+						},
+						"afterLabel": "After Label"
+					},
+					"caption": "Before After Image Caption"
+				},
+				{
+					"beforeImg": {
+						"img": {
+							"url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' viewBox='0 0 1000 1000'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234a7fd4'/%3E%3Cstop offset='1' stop-color='%23ffc98b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1000' height='780' fill='url(%23s)'/%3E%3Ccircle cx='690' cy='400' r='88' fill='%23ffe29a'/%3E%3Cpath d='M0 560 180 350 320 490 470 290 650 510 800 370 1000 560v220H0z' fill='%235d71a8'/%3E%3Cpath d='M0 650 220 470 380 600 560 440 760 620 900 520 1000 600v180H0z' fill='%232f6262'/%3E%3Cpath d='M0 760q250-100 500-20t500-20v280H0z' fill='%234e9a5a'/%3E%3Cellipse cx='560' cy='875' rx='300' ry='58' fill='%235aaad8'/%3E%3Cpath d='M120 800l42-120 42 120zm90 10l32-90 32 90zm620-20l40-112 40 112z' fill='%23245c33'/%3E%3C/svg%3E"
+						},
+						"beforeLabel": "Before Label"
+					},
+					"afterImg": {
+						"img": {
+							"url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' viewBox='0 0 1000 1000'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234a7fd4'/%3E%3Cstop offset='1' stop-color='%23ffc98b'/%3E%3C/linearGradient%3E%3Cfilter id='g'%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)'%3E%3Crect width='1000' height='780' fill='url(%23s)'/%3E%3Ccircle cx='690' cy='400' r='88' fill='%23ffe29a'/%3E%3Cpath d='M0 560 180 350 320 490 470 290 650 510 800 370 1000 560v220H0z' fill='%235d71a8'/%3E%3Cpath d='M0 650 220 470 380 600 560 440 760 620 900 520 1000 600v180H0z' fill='%232f6262'/%3E%3Cpath d='M0 760q250-100 500-20t500-20v280H0z' fill='%234e9a5a'/%3E%3Cellipse cx='560' cy='875' rx='300' ry='58' fill='%235aaad8'/%3E%3Cpath d='M120 800l42-120 42 120zm90 10l32-90 32 90zm620-20l40-112 40 112z' fill='%23245c33'/%3E%3C/g%3E%3C/svg%3E"
+						},
+						"afterLabel": "After Label"
+					},
+					"caption": "Before After Image Caption"
+				},
+				{
+					"beforeImg": {
+						"img": {
+							"url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' viewBox='0 0 1000 1000'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234a7fd4'/%3E%3Cstop offset='1' stop-color='%23ffc98b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1000' height='780' fill='url(%23s)'/%3E%3Ccircle cx='690' cy='400' r='88' fill='%23ffe29a'/%3E%3Cpath d='M0 560 180 350 320 490 470 290 650 510 800 370 1000 560v220H0z' fill='%235d71a8'/%3E%3Cpath d='M0 650 220 470 380 600 560 440 760 620 900 520 1000 600v180H0z' fill='%232f6262'/%3E%3Cpath d='M0 760q250-100 500-20t500-20v280H0z' fill='%234e9a5a'/%3E%3Cellipse cx='560' cy='875' rx='300' ry='58' fill='%235aaad8'/%3E%3Cpath d='M120 800l42-120 42 120zm90 10l32-90 32 90zm620-20l40-112 40 112z' fill='%23245c33'/%3E%3C/svg%3E"
+						},
+						"beforeLabel": "Before Label"
+					},
+					"afterImg": {
+						"img": {
+							"url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' viewBox='0 0 1000 1000'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234a7fd4'/%3E%3Cstop offset='1' stop-color='%23ffc98b'/%3E%3C/linearGradient%3E%3Cfilter id='g'%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)'%3E%3Crect width='1000' height='780' fill='url(%23s)'/%3E%3Ccircle cx='690' cy='400' r='88' fill='%23ffe29a'/%3E%3Cpath d='M0 560 180 350 320 490 470 290 650 510 800 370 1000 560v220H0z' fill='%235d71a8'/%3E%3Cpath d='M0 650 220 470 380 600 560 440 760 620 900 520 1000 600v180H0z' fill='%232f6262'/%3E%3Cpath d='M0 760q250-100 500-20t500-20v280H0z' fill='%234e9a5a'/%3E%3Cellipse cx='560' cy='875' rx='300' ry='58' fill='%235aaad8'/%3E%3Cpath d='M120 800l42-120 42 120zm90 10l32-90 32 90zm620-20l40-112 40 112z' fill='%23245c33'/%3E%3C/g%3E%3C/svg%3E"
+						},
+						"afterLabel": "After Label"
+					},
+					"caption": "Before After Image Caption"
+				}
+			]
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false
+	},
+	"example": {
+		"attributes": {
+			"preview": true
+		}
+	},
+	"editorScript":[ "file:../index.js","aos"],
+	"style": "file:./view.css",
+	"render": "file:./render.php",
+	"viewScript": [
+		"file:./view.js",
+		"jquery"
+	]
+}

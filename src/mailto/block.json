@@ -1,0 +1,110 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "b-blocks/mailto",
+	"version": "1.0.0",
+	"title": "Mail To",
+	"category": "bBlocks",
+	"description": "Mail with a single click.",
+	"keywords": [
+		"Send mail",
+		"Mail us",
+		"Email sending"
+	],
+	"textdomain": "b-blocks",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": ""
+		},
+		"mailtoAlign": {
+			"type": "string",
+			"default": "center"
+		},
+		"receiverMail": {
+			"type": "string",
+			"default": ""
+		},
+		"style": {
+			"type": "string",
+			"default": "default"
+		},
+		"btn": {
+			"type": "string",
+			"selector": "a.mailtoButton span",
+			"default": "Send E-mail"
+		},
+		"btnTypo": {
+			"type": "object",
+			"default": {
+				"fontSize": {
+					"desktop": "22px",
+					"tablet": "20px",
+					"mobile": "18px"
+				},
+				"fontWeight": 600
+			}
+		},
+		"btnColors": {
+			"type": "object",
+			"default": {
+				"color": "#fff",
+				"bg": "#146EF5"
+			}
+		},
+		"btnHovColors": {
+			"type": "object",
+			"default": {
+				"color": "#fff",
+				"bg": "#FF7A00"
+			}
+		},
+		"btnPadding": {
+			"type": "object",
+			"default": {
+				"vertical": "18px",
+				"horizontal": "45px"
+			}
+		},
+		"btnBorder": {
+			"type": "object",
+			"default": {
+				"radius": "50px"
+			}
+		},
+		"icon": {
+			"type": "object",
+			"default": {
+				"class": "fa fa-paper-plane"
+			}
+		},
+		"iconPosition": {
+			"type": "string",
+			"default": "left"
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false
+	},
+	"example": {
+		"attributes": {
+			"preview": true
+		}
+	},
+	"editorScript": [
+		"file:../index.js"
+	],
+	"style": [
+		"file:./view.css",
+		"fontAwesome"
+	],
+	"render": "file:./render.php",
+	"viewScript": [
+		"file:./view.js",
+		"mailtoui"
+	]
+}

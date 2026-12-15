@@ -1,0 +1,43 @@
+// Nested in .bPlDashboard to win over its `* { padding: 0; margin: 0 }` reset.
+.bPlDashboard {
+	.bBlocksFormsSettings {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		max-width: 720px;
+		padding: 24px;
+		background: #fff;
+		border: 1px solid #e8e6f2;
+		border-radius: 8px;
+
+		.components-button {
+			height: auto;
+			min-height: 36px;
+			padding: 6px 16px;
+			border-radius: 4px;
+		}
+
+		.bBlocksFormsSettings__title {
+			margin: 0;
+			font-size: 18px;
+		}
+
+		.bBlocksFormsSettings__intro {
+			margin: -10px 0 0;
+			color: rgba(var(--bpl-dashboard-content-color-rgb, 27, 46, 75), 0.65);
+		}
+
+		.bBlocksFormsSettings__group {
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+			padding-top: 16px;
+			border-top: 1px solid #e8e6f2;
+
+			h4 {
+				margin: 0;
+				font-size: 14px;
+			}
+		}
+	}
+}

@@ -1,0 +1,8 @@
+.env
+build
+node_modules
+b-blocks.zip
+b-blocks-pro.zip
+.kiro
+*.zip
+docs

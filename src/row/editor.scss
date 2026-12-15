@@ -1,0 +1,79 @@
+$primaryColor: #146EF5;
+$primaryColor200: #b6d2fc;
+$primaryColor300: #85b4fa;
+
+.wp-block-b-blocks-row {
+	.columnLayoutContainer {
+		text-align: center;
+		background-color: $primaryColor200;
+		padding: 20px;
+
+		h3 {
+			font-size: 20px;
+			display: inline-flex;
+			align-items: center;
+			gap: 15px;
+			margin: 20px 0;
+
+			.dashicons {
+				width: 24px;
+				height: 22px;
+				font-size: 24px;
+				color: $primaryColor;
+			}
+		}
+	}
+
+	.columnLayouts {
+		max-width: 800px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 25px;
+		padding: 7.5px;
+		margin: 0 auto;
+
+		button {
+			width: 110px;
+			height: 62px;
+			background-color: transparent;
+			display: flex;
+			align-items: center;
+			gap: 5px;
+			padding: 5px;
+			border: none;
+			border-radius: 2px;
+			outline: 0;
+			cursor: pointer;
+
+			i {
+				height: 100%;
+				background-color: $primaryColor300;
+				display: inline-block;
+				border-radius: 2px;
+				transition: all 0.3s ease;
+			}
+
+			span {
+				display: none;
+			}
+
+			&:hover {
+				i {
+					background-color: $primaryColor200;
+					box-shadow: 0 0 2px 0 $primaryColor;
+				}
+			}
+		}
+	}
+
+	.bBlocksRow {
+		display: block;
+		position: relative;
+
+		>.block-editor-inner-blocks>.block-editor-block-list__layout {
+			display: flex;
+			flex-wrap: wrap;
+			position: inherit;
+		}
+	}
+}

@@ -1,0 +1,306 @@
+$primaryColor: #4527a4;
+$red: #f5222d;
+$orange: #fa8c16;
+$yellow: #fadb14;
+$green: #7cb305;
+.wp-block-b-blocks-input-field {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.b-blocks-input-field-container{
+		display: flex;
+		width: 100%;
+		&.label-position-top{
+			flex-direction: column;
+		}
+		&.label-position-bottom{
+			flex-direction: column-reverse;
+		}
+		&.label-position-left{
+			flex-direction: row;
+			align-items: center;
+		}
+		&.label-position-right{
+			flex-direction: row-reverse;
+			align-items: center;
+		}
+		.b-blocks-input-field-label{
+			white-space: nowrap;
+			.b-blocks-input-field-required{
+				color: #ff2b2b;
+			}
+		}
+		.b-blocks-input-field{
+			position: relative;
+			display: flex;
+			width: 100%;
+			.b-blocks-input-field-icon{
+				position: absolute;
+				display: flex;
+				transform: translateY(-50%);
+				top: 50%;
+				left:10px;
+				&>svg{
+					height: 20px;
+				}
+			}
+			input{
+				width: 100%;
+				padding: 10px 10px;
+				min-height: unset;
+				line-height: normal;
+				border-radius:3px;
+				border: 1px solid #ccc;
+				font-family: unset;
+			}
+			.b-blocks-input-field-passVisibilityIcon{
+				position: absolute;
+				display: flex;
+				transform: translateY(-50%);
+				top: 50%;
+				right:10px;
+				height: 20px;
+				pointer-events: all;
+				cursor: pointer;
+			}
+		}
+		.b-blocks-input-field-error-message{
+			display: none;
+			color: $red;
+		}
+
+		.b-blocks-input-field-passStrengthMeter-container{
+			display: flex;
+			gap: 5px;
+			margin: 10px 0;
+			.b-blocks-input-field-passStrengthMeter{
+				height: 5px;
+				width: 100%;
+				background-color: #e3e3e3;
+				transition: all 0.2s ease-in-out;
+				&.veryWeakPass{
+					background-color: $red;
+				}
+				&.weakPass{
+					background-color: $orange;
+				}
+				&.mediumPass{
+					background-color: $yellow;
+				}
+				&.strongPass{
+					background-color: $green;
+				}
+			}
+		}
+
+	}
+
+	.b-blocks-input-field-error-container{
+		.b-blocks-input-field{
+			&>input{
+				border-color: $red;
+			}
+		}
+		.b-blocks-input-field-error-message{
+			display: block !important;
+		}
+	}
+
+}
+// ---- Newer field types (Contact & Lead forms). Every rule targets classes only those types use. ----
+.wp-block-b-blocks-input-field {
+	fieldset.b-blocks-input-field-group {
+		border: 0;
+		margin: 0;
+		padding: 0;
+		min-width: 0;
+
+		legend {
+			padding: 0;
+			margin-bottom: 6px;
+		}
+	}
+
+	.b-blocks-input-field-body,
+	.b-blocks-input-field-group-body {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		gap: 4px;
+	}
+
+	.b-blocks-input-field {
+		select,
+		textarea {
+			width: 100%;
+			padding: 10px 10px;
+			line-height: normal;
+			border-radius: 3px;
+			border: 1px solid #ccc;
+			font-family: unset;
+			font-size: inherit;
+			background-color: #fff;
+		}
+
+		select[multiple] {
+			min-height: 110px;
+		}
+
+		textarea {
+			resize: vertical;
+			min-height: 0;
+		}
+
+		&.b-blocks-input-field-has-affix {
+			align-items: stretch;
+
+			.b-blocks-input-field-affix {
+				display: flex;
+				align-items: center;
+				padding: 0 10px;
+				background: #f3f3f3;
+				border: 1px solid #ccc;
+				white-space: nowrap;
+			}
+
+			.b-blocks-input-field-prefix {
+				border-right: 0;
+				border-radius: 3px 0 0 3px;
+			}
+
+			.b-blocks-input-field-suffix {
+				border-left: 0;
+				border-radius: 0 3px 3px 0;
+			}
+		}
+
+		&.b-blocks-input-field-range {
+			flex-direction: column;
+			position: relative;
+
+			input {
+				padding: 0;
+				border: 0;
+				background: none;
+				min-height: 24px;
+			}
+
+			.b-blocks-input-field-range-value {
+				font-weight: 600;
+				margin-bottom: 4px;
+			}
+
+			.b-blocks-input-field-range-bubble {
+				position: relative;
+				transform: translateX(-50%);
+				width: max-content;
+				margin-top: 4px;
+				padding: 2px 8px;
+				border-radius: 4px;
+				background: #333;
+				color: #fff;
+				font-size: 12px;
+			}
+		}
+	}
+
+	.b-blocks-input-field-counter {
+		align-self: flex-end;
+		font-size: 12px;
+		color: #777;
+		margin-top: 4px;
+	}
+
+	.b-blocks-input-field-help {
+		font-size: 13px;
+		color: #666;
+	}
+
+	.b-blocks-input-field-choices {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+
+		&.is-button-style {
+			flex-direction: row;
+			flex-wrap: wrap;
+
+			.b-blocks-input-field-choice {
+				padding: 8px 14px;
+				border: 1px solid #ccc;
+				border-radius: 4px;
+				cursor: pointer;
+
+				input {
+					position: absolute;
+					opacity: 0;
+					width: 1px;
+					height: 1px;
+				}
+
+				&.is-checked {
+					background: #146ef5;
+					border-color: #146ef5;
+					color: #fff;
+				}
+
+				&:focus-within {
+					outline: 2px solid #146ef5;
+					outline-offset: 2px;
+				}
+			}
+		}
+	}
+
+	.b-blocks-input-field-choice {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		cursor: pointer;
+		position: relative;
+		font-size: 16px;
+		line-height: 1.4;
+
+		input {
+			margin: 0;
+			width: 16px;
+			height: 16px;
+			flex: none;
+		}
+	}
+
+	.b-blocks-input-field-consent {
+		align-items: flex-start;
+
+		input {
+			margin-top: 3px;
+		}
+	}
+
+	.b-blocks-input-field-hidden-chip {
+		display: inline-block;
+		padding: 4px 10px;
+		border: 1px dashed #999;
+		border-radius: 4px;
+		font-size: 12px;
+		color: #555;
+	}
+
+	.b-blocks-input-field-error-container {
+		.b-blocks-input-field {
+			& > select,
+			& > textarea {
+				border-color: $red;
+			}
+		}
+	}
+}
+
+// A hidden field takes no room on the page (the editor still shows its chip).
+.wp-block-b-blocks-input-field:not(.block-editor-block-list__block):has(> .b-blocks-input-field-hidden) {
+	display: none;
+}
+

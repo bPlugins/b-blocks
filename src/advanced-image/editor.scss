@@ -1,0 +1,50 @@
+$primaryColor: #146EF5;
+
+.wp-block-b-blocks-advanced-image {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.bblocks-advanced-image{
+		display: flex;
+		width:100%;
+	}
+
+	.sourceSelector {
+		padding: 40px 0;
+
+		h4 {
+			font-weight: 600;
+			text-align: center;
+			color: $primaryColor;
+			margin: 0 0 20px 0;
+		}
+
+		.sourceOptions {
+			text-align: center;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			gap: 50px;
+
+			div {
+				color: #aaa;
+
+				svg {
+					transition: all 0.5s;
+				}
+
+				&:hover {
+					color: $primaryColor;
+
+					svg {
+						transform: scale(1.1);
+						cursor: pointer;
+					}
+				}
+			}
+		}
+	}
+}

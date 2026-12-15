@@ -1,0 +1,102 @@
+import { __ } from '@wordpress/i18n';
+import { InspectorControls, AlignmentToolbar, BlockControls } from '@wordpress/block-editor';
+import { TabPanel, PanelBody, TextControl, ToggleControl, SelectControl, __experimentalUnitControl as UnitControl, Notice } from '@wordpress/components';
+
+import { Label, ColorControl, HelpPanel, InlineMediaUpload } from '../../../../../../bpl-tools/Components';
+
+import { pxUnit, perUnit, emUnit } from '../../../../../../bpl-tools/utils/options';
+import { tabController } from '../../../../../../bpl-tools/utils/functions';
+import { primaryColor, secondaryColor } from '../../../../../../bpl-tools/utils/data';
+
+import { pluginSlug } from '../../../../utils/data';
+import { generalStyleTabs } from '../../../../utils/options';
+
+const Settings = ({ attributes, setAttributes, animationIds = [] }) => {
+	const { playerAlign, file, isControls, isAutoplay, isLoop, link, width, background, controlsHeight, controlsBG, controlsIconColor, controlsIconHoverColor, controlsIconActiveColor, controlsTrackColor, controlsThumbColor, activeAnimationId = '', isSeeker = true } = attributes;
+
+	const panelBodyIF = {
+		className: 'bPlPanelBody',
+		initialOpen: false
+	}
+
+	return <>
+		<InspectorControls>
+			<HelpPanel slug={pluginSlug} docsLink='https://bplugins.com/docs/lottie-player' />
+			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <>
+				{'general' == tab.name && <>
+
+					<PanelBody className='bPlPanelBody' title={__('Player', 'b-blocks')}>
+						<Label className='mb5'>{__('Lottie file url:', 'b-blocks')}</Label>
+
+						<InlineMediaUpload value={file} types={['application/json']} onChange={val => setAttributes({ file: val, activeAnimationId: '' })} placeholder={__('Enter lottie file url', 'b-blocks')} />
+						<small>{__('Support only .json or .lottie file!', 'b-blocks')}</small>
+
+						<ToggleControl className='mt20' label={__('Show Controls', 'b-blocks')} checked={isControls} onChange={val => setAttributes({ isControls: val })} />
+
+						{isControls && <ToggleControl className='mt10' label={__('Show Seek Bar', 'b-blocks')} checked={isSeeker} onChange={val => setAttributes({ isSeeker: val })} />}
+
+						<ToggleControl className='mt10' label={__('Enable Autoplay', 'b-blocks')} checked={isAutoplay} onChange={val => setAttributes({ isAutoplay: val })} />
+
+						<ToggleControl className='mt10' label={__('Enable Loop', 'b-blocks')} checked={isLoop} onChange={val => setAttributes({ isLoop: val })} />
+
+						{1 < animationIds.length && <SelectControl className='mt20' label={__('Animation:', 'b-blocks')} value={activeAnimationId} onChange={val => setAttributes({ activeAnimationId: val })} options={[{ label: __('First', 'b-blocks'), value: '' }, ...animationIds.map(animationId => ({ label: animationId, value: animationId }))]} help={__('This .lottie file holds several animations. Choose the one to play.', 'b-blocks')} />}
+
+						<Label>{__('Link the player:', 'b-blocks')}</Label>
+						<TextControl value={link} onChange={val => setAttributes({ link: val })} />
+						<small>{__('If you want to link the player, enter the link here. Otherwise, leave as blank.', 'b-blocks')}</small>
+
+						<Notice className='mt20' status='info' isDismissible={false}>
+							{__('Enable Hover, Mode, Direction, Count, Speed, Interval, Renderer and Open link in a new tab are Pro options.', 'b-blocks')}
+						</Notice>
+					</PanelBody>
+
+					<PanelBody title={__('Interactivity', 'b-blocks')} {...panelBodyIF}>
+						<Notice className='mt20' status='info' isDismissible={false}>
+							{__('Interactivity (Sync with scroll, Scroll relative to container, Scroll with offset, Sync animation with cursor position, Sync animation with cursor horizontal movement, Play animation on click and Play animation when visible), Container Selector and Offset (%) are Pro options.', 'b-blocks')}
+						</Notice>
+					</PanelBody>
+
+					<PanelBody title={__('Caption', 'b-blocks')} {...panelBodyIF}>
+						<Notice className='mt20' status='info' isDismissible={false}>
+							{__('Show Caption and Text are Pro options.', 'b-blocks')}
+						</Notice>
+					</PanelBody>
+				</>}
+
+				{'style' == tab.name && <>
+					<PanelBody className='bPlPanelBody' title={__('Player', 'b-blocks')}>
+						<UnitControl label={__('Width:', 'b-blocks')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+
+						<ColorControl label={__('Background Color:', 'b-blocks')} value={background} onChange={val => setAttributes({ background: val })} defaultColor='#0000' />
+					</PanelBody>
+
+					{isControls && <PanelBody title={__('Controls', 'b-blocks')}{...panelBodyIF}>
+						<UnitControl label={__('Height:', 'b-blocks')} labelPosition='left' value={controlsHeight} onChange={val => setAttributes({ controlsHeight: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+
+						<ColorControl label={__('Background Color:', 'b-blocks')} value={controlsBG} onChange={val => setAttributes({ controlsBG: val })} defaultColor='#0000' />
+
+						<ColorControl label={__('Icons Color:', 'b-blocks')} value={controlsIconColor} onChange={val => setAttributes({ controlsIconColor: val })} defaultColor={primaryColor} />
+
+						<ColorControl label={__('Icons Hover Color:', 'b-blocks')} value={controlsIconHoverColor} onChange={val => setAttributes({ controlsIconHoverColor: val })} defaultColor={secondaryColor} />
+
+						<ColorControl label={__('Icons Active Color:', 'b-blocks')} value={controlsIconActiveColor} onChange={val => setAttributes({ controlsIconActiveColor: val })} defaultColor={secondaryColor} />
+
+						<ColorControl label={__('Track Color:', 'b-blocks')} value={controlsTrackColor} onChange={val => setAttributes({ controlsTrackColor: val })} defaultColor={secondaryColor} />
+
+						<ColorControl label={__('Thumb Color:', 'b-blocks')} value={controlsThumbColor} onChange={val => setAttributes({ controlsThumbColor: val })} defaultColor={primaryColor} />
+					</PanelBody>}
+
+				</>}
+			</>}</TabPanel>
+		</InspectorControls>
+
+		<BlockControls>
+			<AlignmentToolbar value={playerAlign} onChange={val => setAttributes({ playerAlign: val })} describedBy={__('Player Alignment', 'b-blocks')} alignmentControls={[
+				{ title: __('Player in left', 'b-blocks'), align: 'left', icon: 'align-left' },
+				{ title: __('Player in center', 'b-blocks'), align: 'center', icon: 'align-center' },
+				{ title: __('Player in right', 'b-blocks'), align: 'right', icon: 'align-right' }
+			]} />
+		</BlockControls>
+	</>;
+};
+export default Settings;

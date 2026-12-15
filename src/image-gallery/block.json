@@ -1,0 +1,722 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "b-blocks/image-gallery",
+	"version": "1.0.0",
+	"title": "Image Gallery",
+	"category": "bBlocks",
+	"description": "Display Multiple Images as Gallery.",
+	"keywords": [
+		"images",
+		"photos",
+		"gallery"
+	],
+	"textdomain": "b-blocks",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": ""
+		},
+		"images": {
+			"type": "array",
+			"default": []
+		},
+		"columns": {
+			"type": "object",
+			"default": {
+				"desktop": 3,
+				"tablet": 2,
+				"mobile": 1
+			}
+		},
+		"imgPadding": {
+			"type": "object",
+			"default": {}
+		},
+		"imgBorder": {
+			"type": "object",
+			"default": {}
+		},
+		"imgShadow": {
+			"type": "object",
+			"default": {}
+		},
+		"isPreview": {
+			"type": "boolean",
+			"default": true
+		},
+		"isCap": {
+			"type": "boolean",
+			"default": true
+		},
+		"capAlign": {
+			"type": "string",
+			"default": "left"
+		},
+		"capColor": {
+			"type": "string",
+			"default": "#333"
+		},
+		"capTitleTypo": {
+			"type": "object",
+			"default": {
+				"fontSize": {
+					"desktop": "18px",
+					"tablet": "17px",
+					"mobile": "16px"
+				}
+			}
+		},
+		"capDescTypo": {
+			"type": "object",
+			"default": {
+				"fontSize": {
+					"desktop": "15px"
+				}
+			}
+		},
+		"layout": {
+			"type": "string",
+			"default": ""
+		},
+		"gap": {
+			"type": "object",
+			"default": {
+				"desktop": "",
+				"tablet": "",
+				"mobile": ""
+			}
+		},
+		"imageSize": {
+			"type": "string",
+			"default": ""
+		},
+		"rowHeight": {
+			"type": "object",
+			"default": {
+				"desktop": "",
+				"tablet": "",
+				"mobile": ""
+			}
+		},
+		"isFilter": {
+			"type": "boolean",
+			"default": false
+		},
+		"galleryCategories": {
+			"type": "array",
+			"default": []
+		},
+		"filterOptions": {
+			"type": "object",
+			"default": {
+				"isAll": true,
+				"allLabel": "",
+				"defaultCat": ""
+			}
+		},
+		"pagination": {
+			"type": "object",
+			"default": {
+				"type": "",
+				"perPage": "",
+				"btnText": ""
+			}
+		},
+		"linkTo": {
+			"type": "string",
+			"default": ""
+		},
+		"lightbox": {
+			"type": "object",
+			"default": {
+				"isCaption": true,
+				"isDownload": false,
+				"isZoom": true,
+				"isSlideshow": true,
+				"isFullscreen": true,
+				"isThumbs": true
+			}
+		},
+		"captionSource": {
+			"type": "string",
+			"default": ""
+		},
+		"hoverEffect": {
+			"type": "string",
+			"default": ""
+		},
+		"carousel": {
+			"type": "object",
+			"default": {
+				"isAutoplay": false,
+				"delay": 3000,
+				"isPauseOnHover": true,
+				"isLoop": false,
+				"speed": 500,
+				"isArrows": true
+			}
+		},
+		"hexagon": {
+			"type": "object",
+			"default": {
+				"rowStyle": ""
+			}
+		},
+		"mosaic": {
+			"type": "object",
+			"default": {
+				"pattern": "",
+				"isDense": false
+			}
+		},
+		"imgStyle": {
+			"type": "object",
+			"default": {
+				"radius": {
+					"top": "",
+					"right": "",
+					"bottom": "",
+					"left": ""
+				},
+				"hover": {
+					"opacity": "",
+					"border": {
+						"color": "",
+						"style": "",
+						"width": ""
+					},
+					"shadow": []
+				},
+				"transition": ""
+			}
+		},
+		"overlayStyle": {
+			"type": "object",
+			"default": {
+				"bg": {
+					"type": "solid",
+					"color": ""
+				}
+			}
+		},
+		"filterStyle": {
+			"type": "object",
+			"default": {
+				"desktop": {
+					"align": "",
+					"padding": {
+						"top": "",
+						"right": "",
+						"bottom": "",
+						"left": ""
+					},
+					"gap": ""
+				},
+				"tablet": {
+					"align": "",
+					"padding": {
+						"top": "",
+						"right": "",
+						"bottom": "",
+						"left": ""
+					},
+					"gap": ""
+				},
+				"mobile": {
+					"align": "",
+					"padding": {
+						"top": "",
+						"right": "",
+						"bottom": "",
+						"left": ""
+					},
+					"gap": ""
+				},
+				"gap": "",
+				"typo": {},
+				"radius": {
+					"top": "",
+					"right": "",
+					"bottom": "",
+					"left": ""
+				},
+				"normal": {
+					"color": "",
+					"bg": {
+						"type": "solid",
+						"color": ""
+					},
+					"border": {
+						"color": "",
+						"style": "",
+						"width": ""
+					},
+					"radius": {
+						"desktop": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						},
+						"tablet": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						},
+						"mobile": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						}
+					}
+				},
+				"hover": {
+					"color": "",
+					"bg": {
+						"type": "solid",
+						"color": ""
+					},
+					"border": {
+						"color": "",
+						"style": "",
+						"width": ""
+					},
+					"radius": {
+						"desktop": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						},
+						"tablet": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						},
+						"mobile": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						}
+					}
+				},
+				"active": {
+					"color": "",
+					"bg": {
+						"type": "solid",
+						"color": ""
+					},
+					"border": {
+						"color": "",
+						"style": "",
+						"width": ""
+					},
+					"radius": {
+						"desktop": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						},
+						"tablet": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						},
+						"mobile": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						}
+					}
+				}
+			}
+		},
+		"loadMoreStyle": {
+			"type": "object",
+			"default": {
+				"desktop": {
+					"align": "",
+					"padding": {
+						"top": "",
+						"right": "",
+						"bottom": "",
+						"left": ""
+					}
+				},
+				"tablet": {
+					"align": "",
+					"padding": {
+						"top": "",
+						"right": "",
+						"bottom": "",
+						"left": ""
+					}
+				},
+				"mobile": {
+					"align": "",
+					"padding": {
+						"top": "",
+						"right": "",
+						"bottom": "",
+						"left": ""
+					}
+				},
+				"typo": {},
+				"radius": {
+					"top": "",
+					"right": "",
+					"bottom": "",
+					"left": ""
+				},
+				"normal": {
+					"color": "",
+					"bg": {
+						"type": "solid",
+						"color": ""
+					},
+					"border": {
+						"color": "",
+						"style": "",
+						"width": ""
+					},
+					"radius": {
+						"desktop": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						},
+						"tablet": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						},
+						"mobile": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						}
+					}
+				},
+				"hover": {
+					"color": "",
+					"bg": {
+						"type": "solid",
+						"color": ""
+					},
+					"border": {
+						"color": "",
+						"style": "",
+						"width": ""
+					},
+					"radius": {
+						"desktop": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						},
+						"tablet": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						},
+						"mobile": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						}
+					}
+				}
+			}
+		},
+		"carouselStyle": {
+			"type": "object",
+			"default": {
+				"arrowSize": "",
+				"arrowColor": "",
+				"arrowBg": "",
+				"arrowHoverColor": "",
+				"arrowHoverBg": "",
+				"dotSize": "",
+				"dotColor": "",
+				"dotActiveColor": "",
+				"thumbColor": ""
+			}
+		},
+		"lightboxStyle": {
+			"type": "object",
+			"default": {
+				"bg": "",
+				"color": "",
+				"btnBg": ""
+			}
+		},
+		"advanced": {
+			"type": "object",
+			"default": {
+				"dimension": {
+					"padding": {
+						"desktop": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						}
+					}
+				},
+				"borderShadow": {
+					"normal": {
+						"border": {
+							"width": "",
+							"style": "",
+							"color": ""
+						},
+						"radius": {
+							"top": "",
+							"right": "",
+							"bottom": "",
+							"left": ""
+						},
+						"shadow": []
+					}
+				},
+				"transform": {
+					"normal": {
+						"rotate": {
+							"desktop": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"tablet": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"mobile": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"threeDRotate": false
+						},
+						"offset": {
+							"desktop": {
+								"x": "",
+								"y": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": ""
+							}
+						},
+						"scale": {
+							"isProportion": true,
+							"desktop": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							}
+						},
+						"skew": {
+							"desktop": {
+								"x": "",
+								"y": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": ""
+							}
+						},
+						"flipX": false,
+						"flipY": false
+					},
+					"hover": {
+						"rotate": {
+							"desktop": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"tablet": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"mobile": {
+								"z": "",
+								"y": "",
+								"x": ""
+							},
+							"threeDRotate": false
+						},
+						"offset": {
+							"desktop": {
+								"x": "",
+								"y": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": ""
+							}
+						},
+						"scale": {
+							"isProportion": true,
+							"desktop": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": "",
+								"scale": ""
+							}
+						},
+						"skew": {
+							"desktop": {
+								"x": "",
+								"y": ""
+							},
+							"tablet": {
+								"x": "",
+								"y": ""
+							},
+							"mobile": {
+								"x": "",
+								"y": ""
+							}
+						},
+						"flipX": false,
+						"flipY": false
+					},
+					"transition": 200
+				},
+				"background": {
+					"normal": {
+						"type": "color",
+						"color": "",
+						"gradient": {
+							"type": "radial",
+							"radialType": "ellipse",
+							"colors": [
+								{
+									"color": "",
+									"position": "0"
+								},
+								{
+									"color": "",
+									"position": "80"
+								}
+							],
+							"centerPositions": {
+								"x": 50,
+								"y": 50
+							},
+							"angel": 90
+						},
+						"img": {
+							"url": "",
+							"desktop": {
+								"position": "center center",
+								"xPosition": 0,
+								"yPosition": 0,
+								"attachment": "",
+								"repeat": "no-repeat",
+								"size": "",
+								"customSize": ""
+							},
+							"tablet": {
+								"position": "center center",
+								"xPosition": 0,
+								"yPosition": 0,
+								"attachment": "",
+								"repeat": "no-repeat",
+								"size": "",
+								"customSize": ""
+							},
+							"mobile": {
+								"position": "center center",
+								"xPosition": 0,
+								"yPosition": 0,
+								"attachment": "",
+								"repeat": "no-repeat",
+								"size": "",
+								"customSize": ""
+							}
+						},
+						"video": {
+							"url": "",
+							"loop": false
+						},
+						"transition": 0.3
+					}
+				}
+			}
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false
+	},
+	"example": {
+		"attributes": {
+			"preview": true
+		}
+	},
+	"editorScript": [
+		"file:../index.js"
+	],
+	"style": [
+		"file:./view.css",
+		"peekbox"
+	],
+	"render": "file:./render.php",
+	"viewScript": [
+		"file:./view.js",
+		"peekbox"
+	]
+}

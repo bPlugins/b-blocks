@@ -1,0 +1,67 @@
+@import './style.scss';
+
+.wp-block-b-blocks-comparison-table {
+	.b-blocks-comparison-table-empty {
+		font-size: 13px;
+	}
+
+	.b-blocks-comparison-table-editor-caption {
+		display: block;
+		margin: 0 0 6px;
+		font-size: 12px;
+		font-weight: 600;
+		color: #6c757d;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	[data-rich-text-placeholder]::after {
+		opacity: 0.55;
+	}
+}
+
+.b-blocks-comparison-table-repeater__row {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px;
+	margin-bottom: 12px;
+	background: #f6f7f7;
+	border-radius: 4px;
+}
+
+.b-blocks-comparison-table-repeater__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+
+.b-blocks-comparison-table-repeater__actions {
+	display: flex;
+	gap: 4px;
+}
+
+.b-blocks-comparison-table-cell-editor {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px;
+	background: #ffffff;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	margin-bottom: 6px;
+
+	&__head {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 8px;
+		font-size: 12px;
+		font-weight: 600;
+	}
+}
+
+.b-blocks-comparison-table-repeater__add {
+	margin-top: 8px;
+}

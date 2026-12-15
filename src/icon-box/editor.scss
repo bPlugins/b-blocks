@@ -1,0 +1,45 @@
+// .wp-block-b-blocks-icon-box {
+// 	.bBlocksIconBox {
+// 		box-sizing: border-box;
+
+// 		.icon-box-container {
+// 			box-sizing: border-box;
+// 		}
+// 	}
+// }
+
+// .panel-icon-library {
+// 	display: flex;
+// 	align-items: center;
+// 	justify-content: space-between;
+
+// 	.panel-icon {
+// 		border: 1px solid #ccc;
+// 		border-radius: 3px;
+// 		padding: 3px;
+// 		display: grid;
+// 		place-items: center;
+
+// 		svg {
+// 			height: 22px;
+// 		}
+// 	}
+// }
+
+// .bPl-iconBoxPanel {
+// 	.components-h-stack {
+// 		.components-base-control.components-input-control.components-number-control {
+// 			margin-bottom: 8px;
+// 		}
+
+// 		.components-base-control.components-range-control {
+// 			margin-bottom: 8px !important;
+// 		}
+// 	}
+// }
+
+.wp-block-b-blocks-icon-box{
+    >div{
+        display: flex;
+    }
+}

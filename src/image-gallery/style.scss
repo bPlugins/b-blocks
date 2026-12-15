@@ -1,0 +1,151 @@
+$primaryColor: #146EF5;
+$secondaryColor: #FF7A00;
+
+.wp-block-b-blocks-image-gallery {
+	* {
+		box-sizing: border-box;
+	}
+
+	// Swiper's CSS loads after this file on the page (with the Carousel / Slider chunk) and sets the track to content-box;
+	// the gallery's track stays border-box, as when Swiper's CSS came first.
+	.swiper-wrapper {
+		box-sizing: border-box;
+	}
+
+	// No outline on the filter buttons (the keyboard focus ring in gallery.scss, :focus-visible, still shows).
+	.bBlockImageGalleryFilterBtn {
+		outline: none;
+	}
+
+	.bBlockImageGalleryWrapper {
+		display: flex;
+		flex-wrap: wrap;
+		align-content: flex-start;
+		justify-content: space-between;
+
+		a.bBlockImageGalleryImgLink {
+			flex-grow: 1;
+			max-width: 100%;
+			padding: 5px;
+			position: relative;
+
+			img.bBlockImageGalleryImg {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+
+			.bBlockImageGalleryImgCaption {
+				position: absolute;
+				transition: all .3s ease;
+				width: calc(100% - 10px);
+				height: calc(100% - 10px);
+				top: 5px;
+				left: 5px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				overflow: hidden;
+
+				&::before {
+					content: '';
+					position: absolute;
+					width: 100%;
+					height: 100%;
+					top: 0;
+					left: 0;
+					background: rgba(256, 256, 256, .5);
+					backdrop-filter: blur(20px);
+					transform: scaleX(0);
+					transform-origin: right;
+					transition: transform .3s ease-in-out;
+					transition-delay: .3s;
+				}
+
+				.bBlockImageGalleryCaptionContent {
+					position: relative;
+					padding: 20px;
+					width: 100%;
+					z-index: 1;
+					transform: translateX(-100%);
+					transition: transform .3s ease-in-out;
+					transition-delay: 0s;
+
+					h4 {
+						color: inherit;
+						font-weight: bold;
+						margin: 0 0 15px 0 !important;
+					}
+
+					p {
+						color: inherit;
+						margin: 0 !important;
+					}
+				}
+
+				.bBlockImageGalleryPreviewBtn {
+					display: inline-block;
+					color: #fff;
+					background-color: $primaryColor;
+					padding: 8px 15px;
+					margin-top: 15px;
+					border: none;
+					border-radius: 3px;
+					cursor: pointer;
+					transition: all .3s ease;
+
+					&:hover {
+						background-color: $secondaryColor;
+					}
+
+					i {
+						margin-right: 10px;
+					}
+				}
+			}
+
+			&:hover {
+				.bBlockImageGalleryImgCaption {
+					&::before {
+						transform: scaleX(1);
+						transform-origin: left;
+						transition-delay: 0s;
+					}
+
+					.bBlockImageGalleryCaptionContent {
+						transform: translateX(0);
+						transition-delay: .3s;
+					}
+				}
+			}
+		}
+
+		@for $i from 1 through 9 {
+			&.bBlockImageGalleryColumns-#{$i} {
+				a.bBlockImageGalleryImgLink {
+					flex-basis: calc(100% / #{$i});
+				}
+			}
+		}
+
+		@media only screen and (max-width: 1024px) {
+			@for $i from 1 through 9 {
+				&.bBlockImageGalleryColumnsTablet-#{$i} {
+					a.bBlockImageGalleryImgLink {
+						flex-basis: calc(100% / #{$i});
+					}
+				}
+			}
+		}
+
+		@media only screen and (max-width: 640px) {
+			@for $i from 1 through 9 {
+				&.bBlockImageGalleryColumnsMobile-#{$i} {
+					a.bBlockImageGalleryImgLink {
+						flex-basis: calc(100% / #{$i});
+					}
+				}
+			}
+		}
+	}
+}

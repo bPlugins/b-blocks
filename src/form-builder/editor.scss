@@ -1,0 +1,175 @@
+$primaryColor: #4527a4;
+
+.wp-block-b-blocks-form-builder {
+  .b-blocks-b-form-preselectFormSkeleton-wrapper {
+    background-color: #ffffff;
+    width: 100%;
+    margin-top:18px;
+    margin-bottom:18px;
+
+    .b-blocks-b-form-skeleton-wrapper {
+      background-color: #ffffff;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+
+      &>div {
+        cursor: pointer;
+      }
+
+      .b-blocks-b-form-skeleton {
+        box-sizing: border-box;
+        width: 140px;
+        height: 88px;
+        display: grid;
+        align-content: start;
+        gap: 7px;
+        border: 1px solid #ddd;
+        padding: 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: border-color 0.15s, box-shadow 0.15s;
+
+        .b-blocks-b-form-skeleton-field {
+          height: 10px;
+          width: 100%;
+          border-radius: 38px;
+          background-color: #e7e7e7;
+          animation: fieldColor 5s linear infinite;
+        }
+
+        .b-blocks-b-form-skeleton-button-wrapper {
+          display: flex;
+          justify-content: space-between;
+
+          &>:first-child {
+            height: 10px;
+            width: 26px;
+            border-radius: 3px;
+            background-color: #e7e7e7;
+            animation: fieldColor 5s linear infinite;
+          }
+
+          &>:nth-child(2) {
+            height: 10px;
+            width: 52px;
+            border-radius: 38px;
+            background-color: #e7e7e7;
+            justify-content: space-between;
+            animation: fieldColor 5s linear infinite;
+          }
+        }
+
+        @keyframes fieldColor {
+          0% {
+            background-color: #dddddd;
+          }
+
+          50% {
+            background-color: #e7e7e7;
+          }
+
+          100% {
+            background-color: #dddddd;
+          }
+        }
+      }
+
+      &>div:hover .b-blocks-b-form-skeleton {
+        border-color: var(--wp-admin-theme-color, #3858e9);
+        box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+      }
+
+      .b-blocks-b-form-skeleton-form-title {
+        font-size: 13px;
+        line-height: 1.4;
+        margin: 6px 0 0;
+        text-align: center;
+      }
+    }
+  }
+
+  .b-blocks-b-form-container {
+    .b-blocks-b-form-child-field-wrapper {
+      .block-editor-inner-blocks {
+        .block-editor-block-list__layout{
+          .block-list-appender{
+            position:unset;
+            .block-editor-default-block-appender{
+              left:0;
+              right:unset;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+// Contact form card of the type picker.
+.wp-block-b-blocks-form-builder .b-blocks-b-form-preselectFormSkeleton-wrapper .b-blocks-b-form-skeleton {
+  .b-blocks-b-form-skeleton-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .b-blocks-b-form-skeleton-field.b-blocks-b-form-skeleton-textarea {
+    height: 22px;
+    border-radius: 5px;
+  }
+}
+
+// Five type cards: wrap onto a second row on narrow canvases.
+.wp-block-b-blocks-form-builder .b-blocks-b-form-preselectFormSkeleton-wrapper {
+  .b-blocks-b-form-skeleton-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .b-blocks-b-form-skeleton {
+    .b-blocks-b-form-skeleton-check {
+      width: 70%;
+      height: 7px;
+      border-radius: 38px;
+      background-color: #e7e7e7;
+    }
+
+    .b-blocks-b-form-skeleton-add {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 14px;
+      border: 1px dashed #c2c2c2;
+      border-radius: 38px;
+      color: #9a9a9a;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    // Custom card: the "+" box fills the card above the button, so the "+" sits in the middle.
+    &.is-custom {
+      grid-template-rows: 1fr auto;
+      align-content: stretch;
+
+      .b-blocks-b-form-skeleton-add {
+        height: auto;
+        border-radius: 5px;
+        font-size: 18px;
+      }
+    }
+  }
+
+  // A Pro card on a free site.
+  .b-blocks-b-form-skeleton-wrapper > .is-locked {
+    cursor: not-allowed;
+    opacity: 0.6;
+
+    .b-blocks-b-form-skeleton {
+      cursor: not-allowed;
+    }
+
+    &:hover .b-blocks-b-form-skeleton {
+      border-color: #ddd;
+      box-shadow: none;
+    }
+  }
+}

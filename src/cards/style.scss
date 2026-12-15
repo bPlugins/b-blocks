@@ -1,0 +1,124 @@
+$prefix:'bBlocksCards';
+
+.wp-block-b-blocks-cards .bBlocksCards {
+	display: grid;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.cardLink {
+		text-decoration: none;
+	}
+
+	&.vertical {
+		margin-bottom: 30px;
+
+		.#{$prefix}-card {
+			flex-direction: column;
+
+			&.topImg {
+				margin-top: 30px;
+
+				.#{$prefix}-cardImage {
+					margin-top: -30px;
+					margin-bottom: 0;
+				}
+			}
+
+			&.bottomImg {
+				margin-bottom: 30px;
+
+				.#{$prefix}-cardImage {
+					margin-top: auto;
+					margin-bottom: -30px;
+				}
+			}
+		}
+	}
+
+	&.horizontal {
+		.#{$prefix}-card {
+			flex-direction: row;
+			align-items: center;
+
+			.cardDetails {
+				width: 50%;
+			}
+
+			.#{$prefix}-cardImage {
+				height: calc(100% - 30px);
+				width: 50%;
+
+				img {
+					min-height: 100%;
+				}
+			}
+
+			&.topImg {
+				margin-left: 30px;
+
+				.#{$prefix}-cardImage {
+					margin-left: -30px;
+				}
+			}
+
+			&.bottomImg {
+				margin-right: 30px;
+
+				.#{$prefix}-cardImage {
+					margin-left: auto;
+					margin-right: -30px;
+				}
+			}
+		}
+	}
+
+	.#{$prefix}-card {
+		height: 100%;
+		display: flex;
+		position: relative;
+		border-radius: 5px;
+		color: rgba(0, 0, 0, 0.87);
+		box-shadow: 0 2px 2px 0 rgba(0, 0, 0, .14), 0 3px 1px -2px rgba(0, 0, 0, .2), 0 1px 5px 0 rgba(0, 0, 0, .12);
+
+		.#{$prefix}-cardImage {
+			position: relative;
+			overflow: hidden;
+			// margin: 0;
+			margin: 15px;
+			max-width: 100%;
+			max-height: 100%;
+			box-shadow: 0 16px 38px -12px rgba(0, 0, 0, .56), 0 4px 25px 0px rgba(0, 0, 0, .12), 0 8px 10px -5px rgba(0, 0, 0, .2);
+
+			img {
+				width: 100%;
+				height: 100%;
+				max-width: 100%;
+				max-height: 100%;
+				object-fit: cover;
+			}
+
+			.#{$prefix}-cardTitle {
+				position: absolute;
+				left: 20px;
+				bottom: 15px;
+				text-shadow: 0 2px 5px rgba(33, 33, 33, .5);
+				margin-bottom: 0 !important;
+			}
+		}
+
+		.cardDetails * {
+			margin: 0 0 10px 0;
+		}
+
+		.#{$prefix}-cardTitle {
+			font-weight: 600;
+			margin: 0;
+		}
+
+		.#{$prefix}-cardDescription {
+			margin: 0;
+		}
+	}
+}

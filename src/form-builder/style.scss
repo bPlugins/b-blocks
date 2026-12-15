@@ -1,0 +1,242 @@
+$primaryColor: #4527a4;
+$red: #f5222d;
+$orange: #fa8c16;
+$yellow: #fadb14;
+$green: #7cb305;
+
+.wp-block-b-blocks-form-builder {
+	width: 100%;
+	display: flex;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.b-blocks-b-form-wrapper {
+		box-sizing: border-box;
+		width: 100%;
+		padding: 10px 10px 10px 10px;
+
+		// display: flex;
+		.b-blocks-b-form-container {
+			// display: grid;
+			// gap:10px;
+
+			.b-blocks-b-form-termsConditionWrapper {
+				display: flex;
+				align-items: center;
+				gap: 4px;
+
+				.b-blocks-b-form-checkbox-container {
+					display: block;
+					position: relative;
+					cursor: pointer;
+					-webkit-user-select: none;
+					-moz-user-select: none;
+					user-select: none;
+					height: 17px;
+					width: 17px;
+				}
+
+				.b-blocks-b-form-checkbox-container input {
+					position: absolute;
+					opacity: 0;
+					cursor: pointer;
+					height: 0;
+					width: 0;
+				}
+
+				.b-blocks-b-form-checkmark {
+					position: absolute;
+					top: 0;
+					left: 0;
+					height: 17px;
+					width: 17px;
+					border-radius: 5px;
+					border: 1px solid #818181;
+					background: white;
+				}
+
+				.b-blocks-b-form-checkbox-container>input:checked~.b-blocks-b-form-checkmark {
+					background-color: #00f;
+					color: #2196f3;
+				}
+
+				.b-blocks-b-form-checkmark:after {
+					content: "";
+					position: absolute;
+					display: none;
+				}
+
+				.b-blocks-b-form-checkbox-container>input:checked~.b-blocks-b-form-checkmark:after {
+					display: block;
+				}
+
+				.b-blocks-b-form-checkbox-container .b-blocks-b-form-checkmark:after {
+					left: 5px;
+					top: 2px;
+					width: 4px;
+					height: 7px;
+					border: solid white;
+					border-width: 0 2px 2px 0;
+					transform: rotate(45deg);
+				}
+			}
+		}
+
+		.b-blocks-form-button-wrapper {
+			display: flex;
+			margin-top: 15px;
+
+			.b-blocks-form-submitBtn {
+				width: fit-content;
+				transition: all 0.2s ease-in-out;
+				display: flex;
+				align-items: center;
+			}
+
+			.b-blocks-form-button-navigation-wrapper {
+				display: flex;
+				flex-wrap: nowrap;
+				gap: 3px;
+				font-size: 15px;
+
+				>* {
+					margin: 0;
+				}
+
+				.b-blocks-form-button-navigation-text {}
+				.b-blocks-form-button-navigation-link{
+					color:#002CF0;
+				}
+			}
+		}
+
+		.b-blocks-form-submitBtn {
+			background-color: #ff7a00;
+			color: white;
+			border: none;
+			font-size: 15px;
+			border-radius: 4px;
+			transition: all 0.3s;
+			padding: 10px 30px;
+			cursor: pointer;
+		}
+
+		.b-blocks-b-form-error-message{
+			padding:5px;
+			margin-top: 15px;
+		}
+		.b-blocks-b-form-success-message{
+			padding:5px;
+			margin-top: 15px;
+			// Line breaks of the saved success message are kept.
+			white-space: pre-line;
+		}
+
+	}
+}
+// Contact & Lead forms: the spam-trap field stays out of sight and out of the tab order.
+.wp-block-b-blocks-form-builder .b-blocks-b-form-lead {
+	// Clipped to nothing where it stands: an element pushed far to one side made right-to-left pages scroll sideways.
+	.b-blocks-b-form-hp {
+		position: absolute !important;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.b-blocks-form-submitBtn[disabled] {
+		opacity: 0.7;
+		cursor: wait;
+	}
+}
+
+// Turnstile widget (and its editor placeholder) above the submit button.
+.wp-block-b-blocks-form-builder .b-blocks-b-form-lead .b-blocks-b-form-captcha {
+	margin-top: 15px;
+	min-height: 65px;
+
+	&.is-placeholder {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		max-width: 300px;
+		border: 1px dashed #c2c2c2;
+		border-radius: 4px;
+		color: #777;
+		font-size: 13px;
+	}
+}
+
+// reCAPTCHA v2 checkbox (LeadForm.js, AuthFields.js): Google's widget sets its own size (304px wide, or the 164px
+// compact one in forms narrower than that), so the box gets no height or scrolling of its own.
+.wp-block-b-blocks-form-builder .b-blocks-b-form-captcha.is-recaptcha-v2 {
+	max-width: 100%;
+}
+
+.wp-block-b-blocks-form-builder .b-blocks-b-form-lead .b-blocks-b-form-captcha.is-placeholder.is-compact {
+	max-width: 164px;
+	min-height: 144px;
+	text-align: center;
+}
+
+// Editor only (CaptchaPreview.js): the real widget is a preview, it cannot be ticked or focused. Never on the page.
+.wp-block-b-blocks-form-builder .b-blocks-b-form-captcha.b-blocks-b-form-captcha-preview {
+	min-height: 0;
+	pointer-events: none;
+}
+
+.wp-block-b-blocks-form-builder .b-blocks-b-form-captcha-failed {
+	display: block;
+	margin-top: 4px;
+	font-size: 11px;
+	opacity: 0.8;
+}
+
+// reCAPTCHA v3 note (LeadForm.js, AuthFields.js): Google has no visible check, so a small line says the form is protected.
+.wp-block-b-blocks-form-builder .b-blocks-b-form-captcha-note {
+	margin: 12px 0;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #6b7280;
+
+	a {
+		color: inherit;
+		text-decoration: underline;
+	}
+}
+
+// Login & Register Security panel (AuthFields.js): this wrapper exists only when an option is on.
+.wp-block-b-blocks-form-builder .b-blocks-b-form-auth {
+	// Clipped to nothing where it stands: an element pushed far to one side made right-to-left pages scroll sideways.
+	.b-blocks-b-form-hp {
+		position: absolute !important;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.b-blocks-b-form-captcha {
+		margin: 10px 0;
+		min-height: 65px;
+	}
+
+	.b-blocks-b-form-forgot {
+		display: inline-block;
+		margin: 2px 0 10px;
+		font-size: 14px;
+	}
+}

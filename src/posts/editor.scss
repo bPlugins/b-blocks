@@ -1,0 +1,14 @@
+$prefix: 'bBlocksPosts';
+
+.#{$prefix}NotFound {
+	color: red;
+	font-size: 20px;
+	text-align: center;
+}
+
+// Posts
+.wp-block-b-blocks-posts.#{$prefix} {
+	>.#{$prefix}LayoutTicker {
+		display: none;
+	}
+}

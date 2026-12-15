@@ -1,0 +1,86 @@
+$primaryColor: #146EF5;
+$secondaryColor: #FF7A00;
+
+.wp-block-b-blocks-mailto .bBlocksMailto {
+	* {
+		box-sizing: border-box;
+	}
+
+	a.mailtoButton {
+		display: inline-block;
+
+		&:hover {
+			text-decoration: none;
+		}
+
+		i {
+			font-size: inherit;
+			font-style: inherit;
+			color: inherit;
+		}
+
+		>*:first-child {
+			margin-right: 12px;
+		}
+	}
+}
+
+.mailtoui-modal {
+	a {
+		text-decoration: none !important;
+	}
+
+	.mailtoui-modal-head {
+		.mailtoui-modal-title {
+			color: $primaryColor;
+		}
+
+		.mailtoui-modal-close {
+			color: $secondaryColor;
+
+			&:focus,
+			&:hover {
+				color: $primaryColor;
+			}
+		}
+	}
+
+	.mailtoui-modal-body {
+		background-color: #f1f1f1;
+
+		.mailtoui-button:focus .mailtoui-button-content {
+			color: #fff;
+			background-color: $primaryColor;
+		}
+
+		.mailtoui-button-content,
+		.mailtoui-button-copy {
+			color: #fff;
+			background-color: $secondaryColor;
+
+			&:hover,
+			&:focus {
+				color: #fff;
+				background-color: $primaryColor;
+			}
+
+			.mailtoui-button-icon,
+			.mailtoui-button-text {
+				top: 0;
+			}
+		}
+
+		.mailtoui-email-address {
+			color: $primaryColor;
+			background-color: #fff;
+			font-weight: bold;
+		}
+
+		.mailtoui-button-copy-clicked,
+		.mailtoui-button-copy-clicked:hover,
+		.mailtoui-button-copy-clicked:focus {
+			background-color: #1F9D55;
+			color: #fff;
+		}
+	}
+}

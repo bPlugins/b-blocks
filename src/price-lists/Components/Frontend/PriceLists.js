@@ -1,0 +1,27 @@
+import { sanitizeURL } from '../../../../../bpl-tools/utils/common';
+import { prefix } from '../../utils/data';
+
+const PriceLists = ({ attributes }) => {
+	const { products = [], columns, layout, isDesc, isSep } = attributes;
+
+	return <div className={`${prefix} ${layout || 'vertical'} columns-${columns?.desktop} columns-tablet-${columns?.tablet} columns-mobile-${columns?.mobile}`}>
+		{products.map((item, index) => {
+			const { img, name, desc, price } = item;
+
+			return <div key={index} className='priceItem' id={`priceItem-${index}`}>
+				{img?.url && <img className='productImage' src={sanitizeURL(img?.url)} alt={img?.alt} />}
+
+				<div className='productDetails'>
+					<h4 className='productName' dangerouslySetInnerHTML={{ __html: name }} />
+
+					{isDesc && <p className='productDescription' dangerouslySetInnerHTML={{ __html: desc }} />}
+
+					<span className='productPrice' dangerouslySetInnerHTML={{ __html: price }} />
+				</div>
+
+				{isSep && <span className='productSeparator'></span>}
+			</div>;
+		})}
+	</div>;
+}
+export default PriceLists;

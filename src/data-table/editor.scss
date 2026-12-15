@@ -1,0 +1,67 @@
+$primaryColor: #4527a4;
+
+.wp-block-b-blocks-table {
+  position: relative;
+
+  // &::before{
+  //   content:"";
+  //   position:absolute;
+  //   top:0;
+  //   left:0;
+  //   width:100%;
+  //   height:100%;
+  //   z-index:1;
+  //   background:transparent;
+  // }
+  .b-blocks-table-input-form-wrapper {
+    width: 100%;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+
+    .b-blocks-table-input-form-title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      &>svg {
+        width: auto;
+        height: 27px;
+      }
+
+      &>h2 {
+        margin: 0px;
+        font-size: 24px;
+        color: #585858;
+      }
+
+    }
+
+    .b-blocks-table-input-form-description {
+      margin: 0px;
+      font-size: 16px;
+      color: #292929;
+      padding: 10px 0;
+    }
+
+    .b-blocks-table-input-field-wrapper {
+      display: flex;
+      gap: 15px;
+
+      .b-blocks-table-row-column-field {
+        width: 60px;
+
+        &>span {
+          font-size: 15px;
+          color: #222222;
+        }
+      }
+    }
+
+    .b-blocks-table-input-field-checkbox-wrapper {
+      display: flex;
+      gap: 15px;
+      margin: 15px 0;
+    }
+  }
+}

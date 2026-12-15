@@ -1,0 +1,101 @@
+$primaryColor: #146ef5;
+
+.bblocks-tbcn-iconPicker-main-wrapper {
+  position: relative;
+
+  .bblocks-tbcn-iconPicker-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .bblocks-tbcn-iconPicker {
+      display: flex;
+      height: 27px;
+      width: 57px;
+      border: 1px solid #ccc;
+
+      .single-icon-admin-panel {
+        &.selectIcon {
+          background: $primaryColor;
+
+          svg {
+            fill: #fff;
+            height: 15px;
+          }
+        }
+      }
+    }
+  }
+
+  .bblocks-tbcn-iconPicker-popover-icons {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border: 1px solid #ccc;
+    padding: 4px;
+    border-radius: 3px;
+    margin-top: 5px;
+    width: auto;
+    background: #fff;
+    z-index: 9999;
+    right: 0px;
+
+    .bblocks-tbcn-single-icon-picker-admin {
+      display: flex;
+      align-self: center;
+      border: 1px solid #ccc;
+      padding: 4px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease-in-out;
+
+      & > svg {
+        height: 15px;
+      }
+
+      .bblocks-tbcn-icon-picker-tooltip-container {
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: none;
+        transition: display 0.3s ease-in-out;
+
+        .bblocks-tbcn-icon-picker-tooltip {
+          position: relative;
+          background: #0c0d0e;
+          border-radius: 4px;
+          margin: 0;
+
+          span {
+            color: #e6e8ea;
+            font-size: x-small;
+            text-wrap: nowrap;
+            margin: 0 6px;
+          }
+
+          svg {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -7px;
+          }
+        }
+      }
+
+      &:hover {
+        .bblocks-tbcn-icon-picker-tooltip-container {
+          display: block;
+        }
+      }
+    }
+
+    .selectIcon {
+      background: $primaryColor;
+      fill: #fff;
+    }
+  }
+}

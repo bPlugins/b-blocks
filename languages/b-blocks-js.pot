@@ -1,0 +1,4371 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"X-Generator: babel-plugin-makepot\n"
+
+#: src/accordion-block/Components/Backend/Edit.js:100
+msgid ""
+"Create your free account in seconds. Just enter your email address and "
+"choose a secure password to get started."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:104
+msgid "Step 2: Configure Settings"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:105
+msgid ""
+"Customize your preferences and connect your existing tools. Our setup "
+"wizard will guide you through the process."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:109
+msgid "Step 3: Add Content"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:11
+msgid "FAQ"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:110
+msgid ""
+"Start adding your content using our intuitive editor. Import existing data "
+"or create new content from scratch."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:114
+msgid "Step 4: Publish & Share"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:115
+msgid ""
+"When you're ready, publish your work and share it with your audience. Track "
+"performance with built-in analytics."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:14
+msgid "What is your return policy?"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:15
+msgid ""
+"We offer a 30-day money-back guarantee. If you're not satisfied with your "
+"purchase, contact our support team for a full refund."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:159
+msgid "New Accordion Item"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:160
+msgid "Add your content here."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:19
+msgid "How long does shipping take?"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:20
+msgid ""
+"Standard shipping takes 5-7 business days. Express shipping options are "
+"available at checkout for faster delivery."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:222
+msgid "Accordion Items"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:232
+msgid "Theme Settings"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:234
+msgid "Theme"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:237
+msgid "Modern"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:238
+msgid "Classic"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:239
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:31
+msgid "Minimal"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:24
+msgid "Do you offer customer support?"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:240
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:23
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:15
+#: src/posts/utils/options.js:76
+msgid "Custom"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:246
+msgid "Templates"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:248
+msgid "Apply Template"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:25
+msgid ""
+"Yes! Our customer support team is available 24/7 via email, phone, and live "
+"chat to assist you with any questions."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:255
+msgid "Select a pre-built template to get started quickly"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:261
+msgid "Header Styles"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:290
+msgid "Content Styles"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:291
+#: src/testimonials/Components/Backend/Settings/Settings.js:166
+msgid "Background Color"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:297
+#: src/star-rating/Components/Backend/Settings/Settings.js:71
+msgid "Text Color"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:304
+msgid "Font Size"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:31
+msgid "Product Features"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:311
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:62
+#: src/form-builder/Components/Backend/Settings/Style/MessageStyles.js:15
+#: src/testimonials/Components/Backend/Settings/Settings.js:168
+msgid "Padding"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:319
+msgid "Border & Spacing"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:320
+msgid "Border Color"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:327
+msgid "Border Width"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:334
+#: src/data-table/Components/Backend/Settings/Style/TableStyleOptions.js:45
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:81
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:77
+#: src/form-builder/Components/Backend/Settings/Style/MessageStyles.js:27
+#: src/image-gallery/Components/Backend/Settings/Settings.js:129
+msgid "Border Radius"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:34
+msgid "Easy to Use"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:342
+msgid "Icon & Animation"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:343
+#: src/star-rating/Components/Backend/Settings/Settings.js:61
+msgid "Icon Color"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:35
+msgid ""
+"Our intuitive interface makes it simple to get started. No technical "
+"knowledge required - just install and start creating."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:350
+msgid "Animation Speed (ms)"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:376
+msgid "Accordion title..."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:389
+msgid "Remove Item"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:39
+msgid "Fully Customizable"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:398
+msgid "Accordion content..."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:40
+msgid ""
+"Customize every aspect of your accordion with our powerful theme editor. "
+"Colors, spacing, fonts - it's all under your control."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:408
+msgid "No accordion items yet. Click \"Add Item\" to get started."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:410
+msgid "Add Item"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:44
+msgid "Mobile Responsive"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:45
+msgid ""
+"Works perfectly on all devices. Your accordions will look great whether "
+"viewed on desktop, tablet, or mobile."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:51
+msgid "Timeline"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:54
+msgid "2020 - Foundation"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:55
+msgid ""
+"Our company was founded with a vision to create innovative solutions that "
+"make a difference in people's lives."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:59
+msgid "2021 - Growth"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:60
+msgid ""
+"Expanded our team and launched three major products that received excellent "
+"feedback from customers worldwide."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:64
+msgid "2022 - Innovation"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:65
+msgid ""
+"Introduced cutting-edge features and won multiple industry awards for "
+"innovation and customer satisfaction."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:69
+msgid "2023 - Global Expansion"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:70
+msgid ""
+"Opened offices in 5 new countries and reached 1 million satisfied customers "
+"across the globe."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:76
+msgid "Pricing Details"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:79
+msgid "Basic Plan - $9/month"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:80
+msgid ""
+"Perfect for individuals and small projects. Includes 10 GB storage, basic "
+"support, and access to core features."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:84
+msgid "Pro Plan - $29/month"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:85
+msgid ""
+"Ideal for professionals and growing businesses. Includes 100 GB storage, "
+"priority support, and all premium features."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:89
+msgid "Enterprise Plan - Custom"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:9
+#: src/admin/Dashboard/Pages/CursorEffect/utils/options.js:22
+#: src/button/utils/options.js:21
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:17
+#: src/image-gallery/Components/Backend/Settings/Settings.js:100
+#: src/infographic/utils/options.js:199
+msgid "None"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:90
+msgid ""
+"For large organizations with specific needs. Unlimited storage, dedicated "
+"support team, custom integrations, and SLA guarantees."
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:96
+msgid "Steps Guide"
+msgstr ""
+
+#: src/accordion-block/Components/Backend/Edit.js:99
+msgid "Step 1: Sign Up"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/Settings/ClickEffect/ClickEffectStyles.js:36
+msgid "Easing"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/Settings/General/ShapeType.js:13
+msgid "Select Shape Type"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/Settings/General/ShapeType.js:26
+msgid "Blob Type"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/Settings/General/ShapeType.js:26
+#: src/chart/Components/Backend/Settings/Settings.js:22
+#: src/infographic/utils/options.js:45
+#: src/timeline/utils/options.js:54
+msgid "Circle"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/Settings/General/ShapeType.js:26
+#: src/infographic/utils/options.js:46
+#: src/timeline/utils/options.js:56
+msgid "Square"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/Settings/General/ShapeType.js:36
+msgid "Cursor Duration"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/Settings/General/ShapeType.js:38
+msgid "Inner Cursor Duration"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/Settings/Style/ShapeStyle.js:18
+msgid "Follow Cursor"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/Settings/Style/ShapeStyle.js:19
+msgid "Inner Cursor"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/Settings/Style/ShapeStyle.js:47
+msgid "Blob Size"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/Settings/Style/ShapeStyle.js:49
+msgid "Blob Color"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/utils/options.js:10
+msgid "Shape Style"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/utils/options.js:14
+#: src/infographic/utils/options.js:26
+#: src/posts/utils/options.js:14
+#: src/services/utils/options.js:4
+#: src/testimonials/utils/options.js:12
+msgid "Default"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/utils/options.js:15
+msgid "Follow"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/utils/options.js:16
+msgid "Blob"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/utils/options.js:17
+msgid "Dot"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/utils/options.js:18
+#: src/infographic/utils/options.js:72
+msgid "Elastic"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/utils/options.js:23
+msgid "Spark"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/utils/options.js:24
+msgid "Spark Simple"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/utils/options.js:25
+msgid "Starburst"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/utils/options.js:4
+msgid "Cursor"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/utils/options.js:5
+msgid "Click Effect"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/CursorEffect/utils/options.js:9
+msgid "Shape"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:18
+msgid "Could not load this entry."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:26
+msgid "This entry could not be updated."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:34
+msgid "Delete this entry? This cannot be undone."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:38
+msgid "This entry could not be deleted."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:48
+msgid "Yes"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:48
+msgid "No"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:53
+msgid "All entries"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:69
+msgid "Reply by email"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:70
+msgid "Mark as unread"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:71
+msgid "Delete"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:75
+msgid ""
+"The notification email for this entry could not be sent. Check the email "
+"settings of your site (an SMTP plugin is recommended)."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:84
+msgid "IP address"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:85
+msgid "Browser"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:86
+msgid "Email list"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:86
+msgid "Subscribed"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:86
+msgid "Waiting for confirmation (double opt-in)"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:86
+msgid "Unsubscribed earlier, not added again"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Entries/EntryView.js:86
+msgid "Already a contact: added to the list"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:107
+msgid "Rebuild pages after saving"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:108
+msgid ""
+"After a page is edited, rebuild its cached copy in the background so the "
+"next visitor does not pay for the render."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:117
+msgid "Store compressed copies"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:118
+msgid ""
+"Write a gzipped copy alongside each cached page and send it to browsers "
+"that accept gzip, so the page is not compressed again on every visit. Costs "
+"a little disk."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:12
+msgid "pages cached"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:12
+msgid "on disk"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:12
+msgid "consolidated stylesheets"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:127
+msgid "Separate mobile cache"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:128
+msgid ""
+"Keep a second copy of every page for mobile visitors, for themes and blocks "
+"that send phones different HTML. It doubles the copies to build and store; "
+"a site whose pages differ only through responsive CSS can turn it off."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:137
+msgid "Cache pages in the background"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:138
+msgid ""
+"Every hour, quietly build cached copies of pages nobody has visited yet, a "
+"few at a time. Without this a page is only cached once someone waits for "
+"it. Pages that can never be cached, like cart and account pages, are "
+"dropped after a few tries rather than retried forever."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:145
+msgid "Pages per hour"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:15
+msgid "Purging…"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:15
+msgid "Purge Cache"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:155
+msgid "Also preload these URLs"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:156
+msgid ""
+"Addresses of this site to cache first in every preload (the hourly one, "
+"\"Preload all pages now\" and WP-CLI), within the same \"Pages per hour\". "
+"Posts, pages and the busiest categories are preloaded already — add landing "
+"pages and the like. An address with a query parameter is cached only if "
+"that parameter is in \"Allowed query parameters\"."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:159
+msgid "e.g. /landing/, /offers/"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:165
+msgid "Move inline CSS into cached files"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:166
+msgid ""
+"Block themes print tens of kilobytes of CSS into every page, which the "
+"browser cannot reuse between pages. This moves it into files it can cache "
+"once and share across your whole site — measured at 110KB down to 69KB per "
+"page on Twenty Twenty-Four."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:173
+msgid "Keep CSS inline below (bytes)"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:183
+msgid "Cache header and footer"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:184
+msgid ""
+"Reuse the rendered header and footer instead of rebuilding them on every "
+"request. Unlike the page cache this also helps logged-in visitors and "
+"first-time views. Only logged-out output is shared."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:189
+msgid ""
+"Inactive: this needs WordPress 6.9 or newer. Older versions number layout "
+"classes per page or cannot replay the scripts of a cached header, so it "
+"would clash with the page around it. It will start working on its own after "
+"you update WordPress."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:194
+msgid "Expire after (seconds)"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:204
+msgid "Cache template lookups"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:205
+msgid ""
+"Remember which block template each URL uses, instead of scanning the theme "
+"and querying the database every request."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:21
+msgid "Full-page cache"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:210
+msgid ""
+"Inactive: this needs a persistent object cache (Redis or Memcached), which "
+"this site does not have. Without one, storing the lookup costs more "
+"database queries than repeating it — we measured 81 queries per request "
+"cached against 75 uncached — so the setting stays off rather than making "
+"your site slower. It will start working on its own if an object cache is "
+"added."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:22
+msgid ""
+"Save each rendered page to disk so repeat visitors are served a finished "
+"HTML file instead of re-running WordPress, block parsing and theme "
+"rendering. Logged-in visitors, carts, previews, searches and "
+"password-protected pages are never cached."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:29
+#. %s: name of the other caching plugin.
+msgid ""
+"Inactive: %s is already caching pages on this site. Two page caches would "
+"serve each other's stale copies, so bBlocks leaves page caching to it. "
+"Moving inline CSS into files, the header and footer cache and template "
+"lookups are not affected by it."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:36
+msgid "Cache which pages"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:37
+msgid ""
+"\"Only pages built with bBlocks\" caches posts and pages whose content uses "
+"at least one bBlocks block; everything else is served fresh."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:47
+msgid "All public pages"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:48
+msgid "Only pages built with bBlocks"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:57
+msgid ""
+"Expire after (hours, 0 = never; pages with a security token are rebuilt "
+"every 10 hours)"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:66
+msgid "Allowed query parameters"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:67
+msgid ""
+"Any URL carrying a parameter not listed here is served fresh and never "
+"cached. Leave empty unless a parameter genuinely changes the page — this is "
+"what stops ?utm_source… from overwriting the cached copy of a page."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:70
+msgid "e.g. lang, currency"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:76
+msgid "Never cache these URLs"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:79
+msgid "e.g. /account/*, /cart"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:85
+msgid "Never cache when these cookies are set"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:86
+msgid ""
+"A visitor who has one of these cookies (its name, or the start of it) "
+"always gets a fresh page and never fills the cache. Use it for a language, "
+"currency or cookie-consent plugin that changes the page through a cookie. "
+"Logged-in users and carts are already excluded."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:89
+msgid "e.g. pll_language, wmc_current_currency"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:95
+msgid "Always purge these URLs"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:96
+msgid ""
+"Cleared whenever any post or product is saved. A post's own page, the home "
+"page, its archives and its categories are cleared already — add pages that "
+"list posts some other way, such as a landing page with a \"Latest posts\" "
+"block. End with * to include everything under it."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Caching.js:99
+msgid "e.g. /landing/, /news/*"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:118
+msgid "Could not load the performance settings."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:127
+msgid "Loading performance settings…"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:165
+msgid "Performance"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:169
+msgid "Performance sections"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:179
+msgid ""
+"The full-page cache and the options that rewrite the page's HTML (moving "
+"inline CSS into files, minifying inline CSS and JS, delaying JavaScript, "
+"WebP images, image and font preloads, critical and async CSS, and the "
+"Google Fonts options) need WordPress 6.9 or newer, so they are off on this "
+"site. Update WordPress to use them; your settings are kept."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:186
+msgid "Boost your page speed"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:187
+msgid ""
+"Once your website is complete, we recommend turning on a set of speed "
+"optimizations — combine & inline block CSS, defer scripts, lazy-load "
+"images, and remove WordPress bloat. Apply them in one click."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:190
+msgid "Apply recommended settings"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:191
+msgid "Not now"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:210
+msgid "Could not save — try again."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:210
+msgid "Unsaved changes"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:213
+msgid "Reset"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:214
+msgid "Saving…"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:214
+msgid "Save changes"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:216
+msgid "Settings saved."
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:36
+msgid "Caching"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:37
+msgid "Images"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:38
+msgid "Assets"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:39
+msgid "Fonts"
+msgstr ""
+
+#: src/admin/Dashboard/Pages/Settings/Performance/Performance.js:40
+msgid "Platform"
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:21
+msgid "Alert Settings"
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:23
+#: src/button-group/Components/Backend/Settings/Settings.js:134
+#: src/button/Components/Backend/Settings/Settings.js:112
+#: src/chart/Components/Backend/Settings/Settings.js:239
+#: src/countdown/Components/Backend/Settings/Settings.js:263
+msgid "Type:"
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:26
+#: src/button-group/Components/Backend/Settings/Settings.js:91
+msgid "Some settings may change when type will be changed."
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:28
+#: src/chart/Components/Backend/Settings/Settings.js:244
+#: src/container/Components/Backend/Settings/General/Layout.js:35
+#: src/countdown/Components/Backend/Settings/Settings.js:147
+#: src/counters/Components/Backend/Settings/Settings.js:189
+#: src/gif/Components/Backend/Edit.js:92
+#: src/image-comparison/Components/Backend/Settings/Styles/Styles.js:16
+#: src/info-box/Components/Backend/Settings/Settings.js:21
+#: src/lottie-player/Components/Backend/Settings/Settings.js:68
+#: src/td-viewer/Components/Backend/Settings/General/Model.js:44
+#: src/testimonials/Components/Backend/Settings/Settings.js:133
+msgid "Width:"
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:29
+#: src/countdown/Components/Backend/Settings/Settings.js:129
+#: src/gif/Components/Backend/Edit.js:93
+#: src/td-viewer/Components/Backend/Settings/General/Model.js:45
+msgid "Keep width 0, to auto width."
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:31
+msgid "Alert Icon:"
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:33
+msgid "Alert Dismissible?"
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:35
+msgid "Typography:"
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:39
+#: src/button-group/Components/Backend/Settings/Settings.js:95
+#: src/button/Components/Backend/Settings/Settings.js:160
+#: src/countdown/Components/Backend/Settings/Settings.js:133
+#: src/counters/Components/Backend/Settings/Settings.js:193
+#: src/image-comparison/Components/Backend/Settings/Styles/Styles.js:41
+#: src/image-gallery/Components/Backend/Settings/Settings.js:121
+#: src/info-box/Components/Backend/Settings/Settings.js:83
+#: src/mailto/Components/Backend/Settings/Settings.js:66
+#: src/services/Components/Backend/Settings/Settings.js:89
+#: src/slider/Components/Backend/Settings/Style/SliderStyle.js:13
+#: src/social-share/Components/Backend/Settings/Settings.js:181
+msgid "Padding:"
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:41
+#: src/counters/Components/Backend/Settings/Settings.js:195
+#: src/image-gallery/Components/Backend/Settings/Settings.js:123
+#: src/info-box/Components/Backend/Settings/Settings.js:85
+#: src/mailto/Components/Backend/Settings/Settings.js:68
+#: src/service/Components/Backend/Settings/Settings.js:36
+#: src/slider/Components/Backend/Settings/ItemSettings.js:28
+#: src/social-share/Components/Backend/Settings/Settings.js:185
+msgid "Border:"
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:43
+#: src/button/Components/Backend/Settings/Settings.js:164
+#: src/countdown/Components/Backend/Settings/Settings.js:155
+#: src/counters/Components/Backend/Settings/Settings.js:197
+#: src/image-gallery/Components/Backend/Settings/Settings.js:125
+#: src/info-box/Components/Backend/Settings/Settings.js:29
+#: src/services/Components/Backend/Settings/Settings.js:93
+#: src/social-share/Components/Backend/Settings/Settings.js:187
+#: src/testimonials/Components/Backend/Settings/Settings.js:128
+msgid "Shadow:"
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:49
+msgid "Alert Alignment"
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:50
+msgid "Alert in left"
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:51
+msgid "Alert in center"
+msgstr ""
+
+#: src/alert/Components/Backend/Settings/Settings.js:52
+msgid "Alert in right"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:19
+msgid "Short (3-8 words)"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:20
+msgid "Medium (10-15 words)"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:201
+msgid "Generate AI Content"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:21
+msgid "Large (20-30 words)"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:22
+msgid "Big (40-60 words)"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:223
+msgid "Describe the content you want to generate..."
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:230
+msgid "Error:"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:242
+msgid "Length"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:252
+msgid "Tone"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:26
+msgid "Informative"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:265
+msgid "Number of Words"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:27
+msgid "Casual"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:276
+msgid "Generating..."
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:276
+msgid "Generate Content"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:279
+msgid "Cancel"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:28
+msgid "Friendly"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:284
+msgid "Generated Content Preview:"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:29
+msgid "Professional"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:292
+#: src/gif/Components/Backend/Edit.js:129
+msgid "Replace"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:298
+msgid "Insert"
+msgstr ""
+
+#: src/backend/ContentGenerateApi/ContentGenerateApi.js:30
+msgid "Inspirational"
+msgstr ""
+
+#: src/backend/TemplateLibrary/TemplateLibrary.js:12
+msgid "Template Library"
+msgstr ""
+
+#: src/backend/TemplateLibrary/TemplateLibrary.js:13
+msgid "Templates Library"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:114
+#: src/service/Components/Backend/Settings/Settings.js:46
+msgid "Link:"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:118
+#: src/countdown/Components/Backend/Settings/Settings.js:153
+#: src/data-table/Components/Backend/Settings/Style/TableStyleOptions.js:44
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:75
+#: src/form-builder/Components/Backend/Settings/Style/MessageStyles.js:25
+#: src/image-gallery/Components/Backend/Settings/Settings.js:133
+#: src/services/Components/Backend/Settings/Settings.js:91
+#: src/testimonials/Components/Backend/Settings/Settings.js:137
+msgid "Border"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:122
+#: src/info-box/Components/Backend/Settings/Settings.js:81
+#: src/mailto/Components/Backend/Settings/Settings.js:64
+msgid "Hover Colors:"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:129
+msgid "Separator Settings"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:130
+#: src/countdown/Components/Backend/Settings/Settings.js:259
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:43
+msgid "Show Separator"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:139
+msgid "Separator Text:"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:142
+#: src/star-rating/Components/Backend/Settings/Settings.js:73
+msgid "Text Typography"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:144
+#: src/chart/Components/Backend/Settings/Settings.js:250
+msgid "Text Color:"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:149
+#: src/lottie-player/Components/Backend/Settings/Settings.js:76
+#: src/qr-code/Components/Backend/Settings/Settings.js:26
+#: src/service/Components/Backend/Settings/Settings.js:52
+msgid "Background Color:"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:156
+msgid "Button Group Align"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:157
+msgid "Button Group in left"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:158
+msgid "Button Group in center"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:159
+msgid "Button Group in right"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:17
+msgid "Button One"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:18
+msgid "Button Two"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:29
+#: src/info-box/Components/Backend/Settings/Settings.js:66
+#: src/mailto/Components/Backend/Settings/Settings.js:59
+msgid "Button Settings"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:30
+msgid "Container Width:"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:33
+#: src/container/Components/Backend/Settings/General/Layout.js:30
+#: src/facebook-page/Components/Backend/Settings/General/General.js:23
+#: src/image-gallery/Components/Backend/Settings/Settings.js:40
+#: src/list/Components/Backend/Settings/General/ListsSettings.js:14
+#: src/posts/Components/Backend/Settings/General.js:87
+#: src/testimonials/Components/Backend/Settings/Settings.js:77
+msgid "Layout"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:54
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:31
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:17
+#: src/facebook-page/Components/Backend/Settings/General/General.js:38
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:43
+#: src/list/Components/Backend/Settings/General/ListsSettings.js:30
+#: src/scroll-to-top/Components/Backend/Settings/General/ScrollSettings.js:15
+#: src/star-rating/Components/Backend/Settings/Settings.js:59
+msgid "Alignment"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:66
+msgid "Gap:"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:87
+msgid "Fill"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:88
+#: src/star-rating/Components/Backend/Settings/Settings.js:15
+msgid "Outline"
+msgstr ""
+
+#: src/button-group/Components/Backend/Settings/Settings.js:97
+msgid "Buttons:"
+msgstr ""
+
+#: src/button/Components/Backend/Edit.js:38
+msgid "Button Text"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:110
+msgid "Animation"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:116
+msgid "Duration (Speed) (s):"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:118
+msgid "Animation duration of speed in seconds"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:122
+#: src/countdown/Components/Backend/Settings/Settings.js:117
+msgid "Additional"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:124
+msgid "ID:"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:125
+msgid "Enter additional ID"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:128
+msgid "CSS:"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:129
+msgid "Enter additional CSS"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:129
+msgid "Only administrators and editors can add custom CSS."
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:134
+#: src/image-comparison/Components/Backend/Settings/General/General.js:63
+#: src/slider/utils/options.js:11
+#: src/svg-draw/Components/Backend/Settings/General/General.js:54
+msgid "Options"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:136
+msgid "Content Type, Image and Title/Caption are Pro options."
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:142
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:21
+#: src/services/utils/options.js:10
+#: src/testimonials/Components/Backend/Settings/Settings.js:70
+msgid "Button"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:158
+msgid "Colors:"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:175
+msgid "Button Alignment"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:176
+msgid "Button in left"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:177
+msgid "Button in center"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:178
+msgid "Button in right"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:28
+msgid "Text:"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:32
+msgid "URL:"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:35
+#: src/info-box/Components/Backend/Settings/Settings.js:75
+#: src/posts/Components/Backend/Settings/Elements.js:149
+msgid "Open link in new tab"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:37
+#: src/chart/Components/Backend/Settings/Settings.js:294
+msgid "Download Button"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:40
+msgid "Security, URL Relation and URL Referrer Policy are Pro options."
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:45
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:16
+#: src/posts/Components/Backend/Settings/Elements.js:15
+#: src/posts/utils/options.js:85
+#: src/testimonials/Components/Backend/Settings/Settings.js:56
+msgid "Elements"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:46
+#: src/social-share/Components/Backend/Settings/Settings.js:125
+msgid "Upload Icon?"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:49
+#: src/service/Components/Backend/Settings/Settings.js:30
+#: src/social-share/Components/Backend/Settings/Settings.js:129
+msgid "Enter Icon URL"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:52
+#: src/counters/Components/Backend/Settings/Settings.js:163
+msgid "Icon Position:"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:54
+msgid "Tooltip Text:"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:56
+msgid "If you want to add tooltip on button, type text rather then leave empty."
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:60
+msgid ""
+"Tooltip Position, Hide On Desktop, Hide On Tablet and Hide On Mobile are "
+"Pro options."
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:65
+msgid "Design"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:66
+msgid "Button Full Width?"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:69
+msgid "Button Size:"
+msgstr ""
+
+#: src/button/Components/Backend/Settings/Settings.js:94
+msgid "Button Type:"
+msgstr ""
+
+#: src/button/utils/options.js:10
+msgid "3D"
+msgstr ""
+
+#: src/button/utils/options.js:14
+msgid "Small"
+msgstr ""
+
+#: src/button/utils/options.js:15
+#: src/image-gallery/Components/Backend/Settings/Settings.js:73
+msgid "Medium"
+msgstr ""
+
+#: src/button/utils/options.js:16
+#: src/image-gallery/Components/Backend/Settings/Settings.js:72
+msgid "Large"
+msgstr ""
+
+#: src/button/utils/options.js:17
+msgid "X Large"
+msgstr ""
+
+#: src/button/utils/options.js:22
+#: src/infographic/utils/options.js:191
+#: src/posts/utils/options.js:36
+#: src/slider/utils/options.js:5
+msgid "Fade"
+msgstr ""
+
+#: src/button/utils/options.js:23
+msgid "Fade Up"
+msgstr ""
+
+#: src/button/utils/options.js:24
+msgid "Fade Down"
+msgstr ""
+
+#: src/button/utils/options.js:25
+msgid "Fade Left"
+msgstr ""
+
+#: src/button/utils/options.js:26
+msgid "Fade Right"
+msgstr ""
+
+#: src/button/utils/options.js:27
+msgid "Flip Up"
+msgstr ""
+
+#: src/button/utils/options.js:28
+msgid "Flip Down"
+msgstr ""
+
+#: src/button/utils/options.js:29
+msgid "Flip Left"
+msgstr ""
+
+#: src/button/utils/options.js:30
+msgid "Flip Right"
+msgstr ""
+
+#: src/button/utils/options.js:31
+#: src/infographic/utils/options.js:137
+msgid "Zoom In"
+msgstr ""
+
+#: src/button/utils/options.js:32
+msgid "Zoom In Up"
+msgstr ""
+
+#: src/button/utils/options.js:33
+msgid "Zoom In Down"
+msgstr ""
+
+#: src/button/utils/options.js:34
+msgid "Zoom In Left"
+msgstr ""
+
+#: src/button/utils/options.js:35
+msgid "Zoom In Right"
+msgstr ""
+
+#: src/button/utils/options.js:39
+#: src/form-builder/utils/options.js:5
+#: src/image-comparison/utils/options.js:11
+#: src/input-field/utils/options.js:6
+#: src/posts/utils/options.js:84
+#: src/slider/utils/options.js:10
+#: src/testimonials/utils/options.js:27
+#: src/timeline/utils/options.js:13
+msgid "General"
+msgstr ""
+
+#: src/button/utils/options.js:4
+#: src/infographic/utils/options.js:53
+#: src/posts/utils/options.js:63
+#: src/timeline/utils/options.js:130
+msgid "Left"
+msgstr ""
+
+#: src/button/utils/options.js:40
+msgid "Popup"
+msgstr ""
+
+#: src/button/utils/options.js:41
+#: src/form-builder/utils/options.js:6
+#: src/image-comparison/utils/options.js:12
+#: src/infographic/utils/options.js:126
+#: src/input-field/utils/options.js:7
+#: src/posts/utils/options.js:86
+#: src/slider/utils/options.js:12
+#: src/testimonials/utils/options.js:28
+#: src/timeline/utils/options.js:14
+msgid "Style"
+msgstr ""
+
+#: src/button/utils/options.js:5
+#: src/infographic/utils/options.js:54
+#: src/posts/utils/options.js:65
+#: src/timeline/utils/options.js:131
+msgid "Right"
+msgstr ""
+
+#: src/button/utils/options.js:9
+msgid "Flat"
+msgstr ""
+
+#: src/carousel/Components/Backend/Settings/General/AutoPlay.js:10
+#: src/lottie-player/Components/Backend/Settings/Settings.js:38
+#: src/posts/Components/Backend/Settings/General.js:30
+#: src/slider/Components/Backend/Settings/Options/Autoplay.js:8
+msgid "Enable Autoplay"
+msgstr ""
+
+#: src/carousel/Components/Backend/Settings/General/AutoPlay.js:12
+#: src/container/Components/Backend/Settings/General/Layout.js:51
+#: src/svg-draw/Components/Backend/Settings/General/General.js:62
+msgid "Direction"
+msgstr ""
+
+#: src/carousel/Components/Backend/Settings/General/AutoPlay.js:12
+msgid "Left To Right"
+msgstr ""
+
+#: src/carousel/Components/Backend/Settings/General/AutoPlay.js:12
+msgid "Right To Left"
+msgstr ""
+
+#: src/carousel/Components/Backend/Settings/General/AutoPlay.js:14
+msgid "Delay (s)"
+msgstr ""
+
+#: src/carousel/Components/Backend/Settings/General/AutoPlay.js:16
+msgid "Pause On Hover"
+msgstr ""
+
+#: src/carousel/Components/Backend/Settings/General/AutoPlay.js:9
+#: src/slider/Components/Backend/Settings/Options/Autoplay.js:7
+msgid "Autoplay"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:15
+msgid "Bar"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:16
+msgid "Pie"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:161
+msgid "Add or Remove Datasets"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:163
+#. %d: label number
+msgid "Label %d:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:166
+msgid "Remove this Dataset"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:17
+msgid "Radar"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:175
+msgid "Add New Dataset"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:178
+#. %d: dataset number
+msgid "Dataset Value %d:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:18
+msgid "Doughnut"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:180
+msgid "Label:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:189
+msgid "Dataset Background Color"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:19
+msgid "Polar Area"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:193
+msgid "Dataset Border Color"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:198
+msgid "Border Width:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:209
+msgid "Point Size:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:211
+msgid "Point Hover Size:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:214
+msgid "Point Style:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:222
+#: src/gif/Components/Backend/Edit.js:130
+#: src/social-share/Components/Backend/Settings/Settings.js:134
+msgid "Remove"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:227
+#: src/social-share/Components/Backend/Settings/Settings.js:136
+msgid "Duplicate"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:23
+msgid "Cross"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:232
+msgid "Add Dataset Value"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:237
+msgid "Chart Settings"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:24
+msgid "Cross Rot"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:242
+msgid "Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:246
+#: src/countdown/Components/Backend/Settings/Settings.js:149
+#: src/counters/Components/Backend/Settings/Settings.js:191
+#: src/image-comparison/Components/Backend/Settings/Styles/Styles.js:18
+#: src/lottie-player/Components/Backend/Settings/Settings.js:74
+#: src/td-viewer/Components/Backend/Settings/General/Model.js:47
+#: src/testimonials/Components/Backend/Settings/Settings.js:135
+msgid "Height:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:248
+#: src/countdown/Components/Backend/Settings/Settings.js:145
+#: src/counters/Components/Backend/Settings/Settings.js:182
+#: src/info-box/Components/Backend/Settings/Settings.js:23
+#: src/service/Components/Backend/Settings/Settings.js:20
+#: src/services/Components/Backend/Settings/Settings.js:82
+#: src/social-share/Components/Backend/Settings/Settings.js:177
+msgid "Background:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:25
+msgid "Dash"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:252
+msgid "Show X Scale"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:254
+msgid "Show X Grid Line"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:256
+msgid "Show Y Scale"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:258
+msgid "Show Y Grid Line"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:26
+msgid "Line"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:260
+msgid "Grid Line Color:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:264
+msgid "Title & Subtitle Settings"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:265
+#: src/posts/Components/Backend/Settings/Elements.js:35
+#: src/services/Components/Backend/Settings/Settings.js:111
+msgid "Show Title"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:268
+#: src/slider/Components/Backend/Settings/ItemSettings.js:45
+msgid "Title:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:27
+msgid "Rect"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:272
+msgid "Title Font Size:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:275
+#: src/service/Components/Backend/Settings/Settings.js:40
+#: src/slider/Components/Backend/Settings/ItemSettings.js:49
+msgid "Title Color:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:278
+msgid "Show Subtitle"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:28
+msgid "Rect Rounded"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:281
+msgid "Subtitle:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:285
+msgid "Subtitle Font Size:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:288
+msgid "Subtitle Color:"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:29
+msgid "Rect Rot"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:293
+msgid "Download Settings"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:30
+msgid "Star"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:300
+msgid "Chart Alignment"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:301
+msgid "Chart in left"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:302
+msgid "Chart in center"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:303
+msgid "Chart in right"
+msgstr ""
+
+#: src/chart/Components/Backend/Settings/Settings.js:31
+msgid "Triangle"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/Layout.js:26
+msgid "Desktop"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/Layout.js:26
+msgid "Tablet"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/Layout.js:31
+msgid "Enable Full Width"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/Layout.js:38
+#: src/data-table/Components/Backend/Settings/Style/TableStyleOptions.js:21
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:75
+#: src/facebook-page/Components/Backend/Settings/General/General.js:34
+msgid "Width"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/Layout.js:41
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:77
+#: src/facebook-page/Components/Backend/Settings/General/General.js:36
+msgid "Height"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/Layout.js:43
+msgid "Vertical Align"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/Layout.js:45
+msgid "Horizontal Align"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/Layout.js:60
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:37
+msgid "Justify Content"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/Layout.js:69
+msgid "Align Items"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/Layout.js:78
+msgid "Wrap"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/Layout.js:87
+msgid "Column Gap"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/Layout.js:94
+msgid "Row Gap"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/ShapePanel.js:25
+#. %s: shape position, Top or Bottom
+msgid "%s Shape Type"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/ShapePanel.js:33
+#. %s: shape position, Top or Bottom
+msgid "%s Shape Width:"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/ShapePanel.js:44
+#. %s: shape position, Top or Bottom
+msgid "%s Shape Height:"
+msgstr ""
+
+#: src/container/Components/Backend/Settings/General/ShapePanel.js:55
+#. %s: shape position, Top or Bottom
+msgid "%s Shape Color"
+msgstr ""
+
+#: src/countdown/Components/Backend/Edit.js:36
+msgid "Label"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:103
+msgid ""
+"Show expired content on expire, Hide box if value is 0, Hide Countdown on "
+"Mobile and Hide Countdown on Tablet are Pro options."
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:108
+msgid "Prefix & Suffix"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:111
+msgid "Prefix Suffix Direction, Prefix Text and Suffix Button Text are Pro options."
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:120
+msgid "ID, Class and CSS are Pro options."
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:127
+msgid "Countdown"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:139
+msgid "Boxes"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:141
+msgid "Box Position:"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:151
+msgid "Space Between Boxes:"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:159
+#: src/infographic/utils/options.js:125
+#: src/posts/utils/options.js:30
+msgid "Content"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:160
+msgid "Digit Typography:"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:165
+#: src/counters/Components/Backend/Settings/Settings.js:175
+msgid "Label Typography:"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:172
+msgid "Days Style"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:194
+msgid "Hours Style"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:215
+msgid "Minutes Style"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:236
+msgid "Seconds Style"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:239
+msgid "Enable Single Style"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:241
+msgid "Reset style according to parent"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:249
+msgid "Box Background:"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:25
+msgid "Countdown Settings"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:251
+msgid "Digit Color:"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:253
+msgid "Label Color:"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:258
+#: src/counters/Components/Backend/Settings/Settings.js:153
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:42
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:61
+msgid "Separator"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:26
+msgid "Destination Date:"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:267
+#: src/social-share/Components/Backend/Settings/Settings.js:179
+msgid "Size:"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:270
+#: src/image-gallery/Components/Backend/Settings/Settings.js:145
+#: src/info-box/Components/Backend/Settings/Settings.js:59
+#: src/qr-code/Components/Backend/Settings/Settings.js:24
+msgid "Color:"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:275
+msgid "Prefix Text"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:278
+msgid "Typography and Color are Pro options."
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:284
+msgid "Suffix Button"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:287
+msgid "Typography, Colors and Padding are Pro options."
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:293
+msgid "Dismiss Button"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:296
+msgid "Countdown Dismissible and Color are Pro options."
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:306
+msgid "Countdown Alignment"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:307
+msgid "Countdown in left"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:308
+msgid "Countdown in center"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:309
+msgid "Countdown in right"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:31
+#: src/counters/Components/Backend/Settings/Settings.js:64
+#: src/services/Components/Backend/Settings/Settings.js:35
+msgid "Layout Settings"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:33
+#: src/posts/Components/Backend/Settings/General.js:88
+#: src/services/Components/Backend/Settings/Settings.js:37
+#: src/testimonials/Components/Backend/Settings/Settings.js:79
+msgid "Layout:"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:87
+msgid "Responsive on Mobile"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:89
+msgid "Box Inline?"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:91
+#: src/image-comparison/Components/Backend/Settings/General/General.js:42
+msgid "Show Labels"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:93
+msgid "Show Days"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:95
+msgid "Show Hours"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:97
+msgid "Show Minutes"
+msgstr ""
+
+#: src/countdown/Components/Backend/Settings/Settings.js:99
+msgid "Show Seconds"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:139
+#: src/image-gallery/Components/Backend/Settings/Settings.js:50
+#: src/posts/Components/Backend/Settings/General.js:151
+#: src/services/Components/Backend/Settings/Settings.js:73
+#: src/testimonials/Components/Backend/Settings/Settings.js:92
+msgid "Columns:"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:144
+#: src/posts/Components/Backend/Settings/General.js:158
+#: src/services/Components/Backend/Settings/Settings.js:78
+#: src/testimonials/Components/Backend/Settings/Settings.js:98
+msgid "Column Gap:"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:146
+#: src/posts/Components/Backend/Settings/General.js:163
+#: src/services/Components/Backend/Settings/Settings.js:80
+#: src/testimonials/Components/Backend/Settings/Settings.js:100
+msgid "Row Gap:"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:149
+msgid "Counters Settings"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:150
+msgid "Duration:"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:151
+msgid "Duration in milliseconds:"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:156
+msgid "Counter Elements"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:157
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:71
+#: src/info-box/Components/Backend/Settings/Settings.js:34
+#: src/services/Components/Backend/Settings/Settings.js:103
+msgid "Show Icon"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:159
+msgid "Icon Size:"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:171
+msgid "Number Typography:"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:173
+msgid "Show Label"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:181
+msgid "Counters"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:188
+msgid "Single Counter"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:206
+msgid "Add New Counter"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:50
+msgid "Add or Remove counters"
+msgstr ""
+
+#: src/counters/Components/Backend/Settings/Settings.js:66
+#: src/social-share/Components/Backend/Settings/Settings.js:148
+#: src/testimonials/Components/Backend/Settings/Settings.js:84
+msgid "Theme:"
+msgstr ""
+
+#: src/data-table/Components/Backend/Settings/Style/TableStyleOptions.js:18
+msgid "Table Style"
+msgstr ""
+
+#: src/data-table/Components/Backend/Settings/Style/TableStyleOptions.js:26
+msgid "Alignment "
+msgstr ""
+
+#: src/data-table/Components/Backend/Settings/Style/TableStyleOptions.js:50
+msgid "Transition"
+msgstr ""
+
+#: src/document-library/Components/Backend/Edit.js:45
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:71
+msgid "F j, Y"
+msgstr ""
+
+#: src/document-library/Components/Backend/Edit.js:69
+msgid "Add documents"
+msgstr ""
+
+#: src/document-library/Components/Backend/Edit.js:78
+msgid "Document Library"
+msgstr ""
+
+#: src/document-library/Components/Backend/Edit.js:78
+msgid ""
+"Upload or pick the documents to list. You can also add files by URL in the "
+"block settings."
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:30
+#: src/form-builder/utils/options.js:71
+#: src/image-gallery/Components/Backend/Settings/Settings.js:90
+#: src/posts/Components/Backend/Settings/Elements.js:34
+#: src/posts/utils/options.js:47
+#: src/services/utils/options.js:9
+#: src/star-rating/Components/Backend/Settings/Settings.js:68
+msgid "Title"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:32
+#: src/posts/Components/Backend/Settings/Elements.js:60
+msgid "Category"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:32
+msgid "Used by the filter when Filter By is set to categories."
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:34
+msgid "Hide on Page"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:34
+msgid "Keeps the document in the list here without showing it to visitors."
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:36
+msgid "Featured"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:36
+msgid "Shown first, with a Featured label."
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:38
+msgid "Description"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:42
+msgid "File URL"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:45
+msgid "Paste a link or pick a file"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:76
+msgid "Media Library file: size, date and author come from it."
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:76
+msgid "A file hosted elsewhere."
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:79
+msgid "View Opens"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:79
+msgid "As set for the block"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:81
+msgid "Card Image"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:84
+msgid "Replace Card Image"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:84
+msgid "Choose Card Image"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:93
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:106
+msgid "Size"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:95
+#: src/input-field/utils/options.js:41
+#: src/posts/Components/Backend/Settings/Elements.js:53
+#: src/posts/utils/options.js:48
+msgid "Date"
+msgstr ""
+
+#: src/document-library/Components/Backend/Settings/General/ItemSettings.js:97
+#: src/posts/Components/Backend/Settings/Elements.js:47
+#: src/posts/utils/options.js:46
+msgid "Author"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:17
+msgid "Sort Elements:"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:20
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:20
+msgid "Heading"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:22
+msgid "HTML Tag"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:27
+msgid "First Part"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:27
+msgid "Last Part"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:66
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:54
+msgid "Sub Heading"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:76
+#: src/svg-draw/Components/Backend/Settings/General/General.js:40
+msgid "Icon Type"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:78
+#: src/svg-draw/Components/Backend/Settings/General/General.js:48
+msgid "Icon Library"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:82
+#: src/infographic/utils/options.js:130
+#: src/svg-draw/Components/Backend/Settings/General/General.js:28
+msgid "Icon"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/General/General.js:85
+msgid "Choose Icon"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:16
+msgid "Wrapper/Container"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:25
+msgid "First Color Type:"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:25
+msgid "Last Color Type:"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:58
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:107
+#: src/form-builder/Components/Backend/Settings/Style/MessageStyles.js:19
+#: src/testimonials/Components/Backend/Settings/Settings.js:156
+msgid "Color"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:63
+msgid "Alignment:"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:70
+msgid "Distance Between Lines"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:94
+#: src/star-rating/Components/Backend/Settings/Settings.js:41
+msgid "Icon Style"
+msgstr ""
+
+#: src/dual-color-heading/Components/Backend/Settings/Style/Style.js:95
+#: src/star-rating/Components/Backend/Settings/Settings.js:48
+msgid "Icon Size"
+msgstr ""
+
+#: src/facebook-page/Components/Backend/Settings/General/General.js:15
+msgid "Items"
+msgstr ""
+
+#: src/facebook-page/Components/Backend/Settings/General/General.js:21
+msgid "Link"
+msgstr ""
+
+#: src/facebook-page/Components/Backend/Settings/General/General.js:26
+msgid "Small Header"
+msgstr ""
+
+#: src/facebook-page/Components/Backend/Settings/General/General.js:28
+msgid "Cover Photo"
+msgstr ""
+
+#: src/facebook-page/Components/Backend/Settings/General/General.js:30
+msgid "Profile Photos"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptionSettings.js:10
+msgid "Redirect"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptionSettings.js:13
+msgid "Custom Redirect URL"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptionSettings.js:15
+msgid "Redirect to Previous Page"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptionSettings.js:20
+msgid "New users get the role set in Settings > General > New User Default Role."
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptionSettings.js:9
+msgid "Form Options"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:12
+#: src/form-builder/utils/options.js:61
+msgid "Form"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:14
+msgid "Form Type"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:14
+msgid "Choose…"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:14
+msgid "Register"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:14
+msgid "Login"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:15
+msgid "Contact"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:15
+msgid "Newsletter"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:18
+msgid "Form name"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:18
+msgid "Used in notification emails as [form_title]."
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:18
+msgid "Newsletter form"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:18
+msgid "Custom form"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:18
+msgid "Contact form"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/General/FormOptions.js:21
+msgid "Form Type: Multi-step is a Pro option."
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:100
+#: src/form-builder/Components/Backend/Settings/Style/MessageStyles.js:23
+#: src/testimonials/Components/Backend/Settings/Settings.js:154
+msgid "Typography"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:105
+msgid "Show Demo spinner"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:109
+#: src/form-builder/Components/Backend/Settings/Style/MessageStyles.js:17
+#: src/star-rating/Components/Backend/Settings/Settings.js:57
+msgid "Margin"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:20
+#: src/form-builder/utils/options.js:59
+#: src/image-comparison/Components/Backend/Settings/Styles/Styles.js:15
+msgid "Container"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:22
+#: src/testimonials/Components/Backend/Settings/Settings.js:114
+msgid "Navigation"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:33
+msgid "Display As"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:33
+msgid "Inline"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:33
+msgid "Block"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:51
+#: src/image-gallery/Components/Backend/Settings/Settings.js:68
+#: src/star-rating/Components/Backend/Settings/Settings.js:69
+msgid "Gap"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:73
+#: src/form-builder/Components/Backend/Settings/Style/MessageStyles.js:21
+#: src/slider/Components/Backend/Settings/ItemSettings.js:26
+#: src/slider/Components/Backend/Settings/Style/SliderStyle.js:11
+msgid "Background"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/Style/ButtonStyles.js:79
+#: src/image-gallery/Components/Backend/Settings/Settings.js:134
+msgid "Shadow"
+msgstr ""
+
+#: src/form-builder/Components/Backend/Settings/Style/MessageStyles.js:11
+msgid "Messages"
+msgstr ""
+
+#: src/form-builder/utils/options.js:60
+msgid "Form Wrapper"
+msgstr ""
+
+#: src/form-builder/utils/options.js:65
+msgid "Header Content"
+msgstr ""
+
+#: src/form-builder/utils/options.js:66
+msgid "Logo"
+msgstr ""
+
+#: src/form-builder/utils/options.js:67
+#: src/infographic/utils/options.js:131
+#: src/posts/utils/options.js:31
+#: src/testimonials/Components/Backend/Settings/Settings.js:131
+msgid "Image"
+msgstr ""
+
+#: src/form-builder/utils/options.js:72
+msgid "Subtitle"
+msgstr ""
+
+#: src/gif/Components/Backend/Edit.js:100
+msgid "GIF in left"
+msgstr ""
+
+#: src/gif/Components/Backend/Edit.js:101
+msgid "GIF in center"
+msgstr ""
+
+#: src/gif/Components/Backend/Edit.js:102
+msgid "GIF in right"
+msgstr ""
+
+#: src/gif/Components/Backend/Edit.js:126
+msgid "Insert GIF"
+msgstr ""
+
+#: src/gif/Components/Backend/Edit.js:142
+msgid "Search gif here"
+msgstr ""
+
+#: src/gif/Components/Backend/Edit.js:91
+msgid "Gif Settings"
+msgstr ""
+
+#: src/gif/Components/Backend/Edit.js:99
+msgid "GIF Alignment"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Edit.js:18
+#: src/image-comparison/Components/Backend/Settings/General/General.js:47
+msgid "Before image label"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Edit.js:20
+#: src/image-comparison/Components/Backend/Settings/General/General.js:49
+msgid "After image label"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Edit.js:22
+msgid "Caption of the image comparison"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Edit.js:35
+msgid "Before Image:"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Edit.js:42
+msgid "After Image:"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:16
+msgid "Image Comparison"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:18
+msgid "Orientation"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:28
+#: src/testimonials/Components/Backend/Settings/General/ItemSettings.js:23
+msgid "Enter Image URL"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:34
+msgid "Swap Images"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:37
+msgid "Theme: Slider is a Pro option."
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:41
+#: src/image-comparison/Components/Backend/Settings/Styles/Styles.js:24
+msgid "Labels"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:45
+msgid "Show labels on hover"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:47
+msgid "Before Label"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:49
+msgid "After Label"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:52
+msgid "Label Position is a Pro option."
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:57
+#: src/image-gallery/Components/Backend/Settings/Settings.js:85
+msgid "Show Caption"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:59
+#: src/image-comparison/Components/Backend/Settings/Styles/Styles.js:35
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:28
+#: src/image-gallery/Components/Backend/Settings/Settings.js:91
+#: src/lottie-player/Components/Backend/Settings/Settings.js:59
+msgid "Caption"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:66
+msgid ""
+"Default Offset, Move Slider On Click, Move Slider On Mouse Over, Auto "
+"Slide, Auto Slide Speed and Stop Slider On Mouse Over are Pro options."
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:71
+msgid "Presets"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/General/General.js:74
+msgid ""
+"Rectangle Stroke, Circle Small, Circle Big, Circle Outline, Circle Outline "
+"Line None, Capsule Fill, Capsule Stroke, Capsule Tiny Fill Big, Capsule "
+"Tiny Stroke Big, Capsule Tiny Fill Small and Capsule Tiny Stroke Small are "
+"Pro options."
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/Settings.js:31
+msgid "Edit Before Image:"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/Settings.js:32
+msgid "Edit After Image:"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/Settings.js:34
+msgid "Image Comparison Alignment"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/Settings.js:35
+msgid "Image Comparison in left"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/Settings.js:36
+msgid "Image Comparison in center"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/Settings.js:37
+msgid "Image Comparison in right"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/Styles/Styles.js:44
+msgid "Divider"
+msgstr ""
+
+#: src/image-comparison/Components/Backend/Settings/Styles/Styles.js:47
+msgid "Line Size, Line Color, Handler Color and Icon Color are Pro options."
+msgstr ""
+
+#: src/image-comparison/utils/options.js:4
+msgid "Before Img"
+msgstr ""
+
+#: src/image-comparison/utils/options.js:5
+msgid "After Img"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:12
+msgid "Link & Lightbox"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:13
+msgid "Link to"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:14
+msgid "As before (Preview button or image)"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:15
+msgid "Lightbox (whole image)"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:16
+msgid "Media file"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:21
+msgid "Preview Image?"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:22
+msgid "Preview will only for frontend!"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:26
+msgid "Lightbox"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:29
+msgid "Download button"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:30
+#: src/image-gallery/Components/Backend/Settings/Settings.js:98
+#: src/infographic/utils/options.js:194
+#: src/td-viewer/Components/Backend/Settings/General/Model.js:53
+msgid "Zoom"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:31
+msgid "Slideshow"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:32
+msgid "Full screen"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/General/LinkLightbox.js:33
+msgid "Thumbnails"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:101
+msgid "Caption at bottom (always shown)"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:120
+msgid "Image Settings"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:131
+#: src/infographic/utils/options.js:107
+msgid "Hover"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:132
+msgid "Opacity"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:135
+msgid "Transition (ms)"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:139
+msgid "Caption Settings"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:141
+msgid "Text Align:"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:147
+#: src/services/Components/Backend/Settings/Settings.js:117
+msgid "Title Typography:"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:149
+#: src/services/Components/Backend/Settings/Settings.js:124
+msgid "Description Typography:"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:152
+msgid "Overlay Background:"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:170
+msgid "Edit Gallery"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:39
+msgid "Layouts Settings"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:41
+#: src/posts/utils/options.js:6
+msgid "Grid"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:42
+#: src/posts/utils/options.js:8
+#: src/testimonials/utils/options.js:8
+msgid "Masonry"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:43
+msgid "Carousel"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:44
+msgid "Slider with thumbnails"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:45
+msgid "Mosaic"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:50
+msgid "Images per view:"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:57
+msgid "Row Height"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:59
+msgid "Tile Pattern"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:59
+msgid ""
+"Tile sizes repeat in this order. An image can have its own size in the "
+"Images panel."
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:60
+msgid "Tall and wide"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:61
+msgid "Featured (one large tile)"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:62
+msgid "Wide rows"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:65
+msgid "Fill gaps"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:65
+msgid ""
+"Resizes some tiles so the grid has no empty cells. The images keep their "
+"order."
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:70
+msgid "Image Size"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:70
+msgid "The lightbox always opens the full image."
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:71
+msgid "Full (original)"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:74
+msgid "Thumbnail"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:78
+msgid "Layout: Justified and Hexagon are Pro options."
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:88
+msgid "Caption Source"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:89
+msgid "Caption and description (as before)"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:92
+msgid "Alt text"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:93
+msgid "Also the lightbox caption."
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:95
+msgid "Hover Effect"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:96
+msgid "Slide-in caption (as before)"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:97
+msgid "Overlay with caption"
+msgstr ""
+
+#: src/image-gallery/Components/Backend/Settings/Settings.js:99
+msgid "Grayscale to colour"
+msgstr ""
+
+#: src/info-box/Components/Backend/Settings/Settings.js:20
+msgid "Info Box Settings"
+msgstr ""
+
+#: src/info-box/Components/Backend/Settings/Settings.js:33
+#: src/mailto/Components/Backend/Settings/Settings.js:72
+#: src/service/Components/Backend/Settings/Settings.js:25
+msgid "Icon Settings"
+msgstr ""
+
+#: src/info-box/Components/Backend/Settings/Settings.js:44
+msgid "Title Settings"
+msgstr ""
+
+#: src/info-box/Components/Backend/Settings/Settings.js:53
+msgid "Description Settings"
+msgstr ""
+
+#: src/info-box/Components/Backend/Settings/Settings.js:54
+#: src/services/Components/Backend/Settings/Settings.js:122
+msgid "Show Description"
+msgstr ""
+
+#: src/info-box/Components/Backend/Settings/Settings.js:61
+msgid "Margin:"
+msgstr ""
+
+#: src/info-box/Components/Backend/Settings/Settings.js:67
+msgid "Show Button"
+msgstr ""
+
+#: src/info-box/Components/Backend/Settings/Settings.js:71
+#: src/slider/Components/Backend/Settings/ItemSettings.js:62
+msgid "Button Link:"
+msgstr ""
+
+#: src/info-box/Components/Backend/Settings/Settings.js:72
+#: src/slider/Components/Backend/Settings/ItemSettings.js:63
+msgid "Button link"
+msgstr ""
+
+#: src/info-box/Components/Backend/Settings/Settings.js:92
+msgid "Info Box Alignment"
+msgstr ""
+
+#: src/info-box/Components/Backend/Settings/Settings.js:93
+msgid "Info Box in left"
+msgstr ""
+
+#: src/info-box/Components/Backend/Settings/Settings.js:94
+msgid "Info Box in center"
+msgstr ""
+
+#: src/info-box/Components/Backend/Settings/Settings.js:95
+msgid "Info Box in right"
+msgstr ""
+
+#: src/infographic/utils/options.js:106
+msgid "Normal"
+msgstr ""
+
+#: src/infographic/utils/options.js:108
+msgid "Active"
+msgstr ""
+
+#: src/infographic/utils/options.js:11
+#: src/posts/utils/options.js:64
+msgid "Center"
+msgstr ""
+
+#: src/infographic/utils/options.js:135
+msgid "Spread"
+msgstr ""
+
+#: src/infographic/utils/options.js:136
+msgid "Fade In"
+msgstr ""
+
+#: src/infographic/utils/options.js:138
+msgid "Spin In"
+msgstr ""
+
+#: src/infographic/utils/options.js:139
+msgid "Drop In"
+msgstr ""
+
+#: src/infographic/utils/options.js:140
+msgid "Bounce In"
+msgstr ""
+
+#: src/infographic/utils/options.js:141
+msgid "Flip In"
+msgstr ""
+
+#: src/infographic/utils/options.js:142
+msgid "Blur In"
+msgstr ""
+
+#: src/infographic/utils/options.js:143
+msgid "Swing In"
+msgstr ""
+
+#: src/infographic/utils/options.js:144
+msgid "Roll In"
+msgstr ""
+
+#: src/infographic/utils/options.js:145
+msgid "Unfold"
+msgstr ""
+
+#: src/infographic/utils/options.js:16
+msgid "Click"
+msgstr ""
+
+#: src/infographic/utils/options.js:174
+msgid "On page load"
+msgstr ""
+
+#: src/infographic/utils/options.js:175
+msgid "When scrolled into view"
+msgstr ""
+
+#: src/infographic/utils/options.js:176
+msgid "Every time it scrolls into view"
+msgstr ""
+
+#: src/infographic/utils/options.js:182
+msgid "Clockwise"
+msgstr ""
+
+#: src/infographic/utils/options.js:183
+msgid "Anti-clockwise"
+msgstr ""
+
+#: src/infographic/utils/options.js:184
+msgid "From Top Both Ways"
+msgstr ""
+
+#: src/infographic/utils/options.js:185
+msgid "From Bottom Both Ways"
+msgstr ""
+
+#: src/infographic/utils/options.js:186
+msgid "Random"
+msgstr ""
+
+#: src/infographic/utils/options.js:192
+msgid "Slide Up"
+msgstr ""
+
+#: src/infographic/utils/options.js:193
+msgid "Slide Sideways"
+msgstr ""
+
+#: src/infographic/utils/options.js:195
+msgid "Flip"
+msgstr ""
+
+#: src/infographic/utils/options.js:200
+msgid "Grow"
+msgstr ""
+
+#: src/infographic/utils/options.js:201
+msgid "Lift"
+msgstr ""
+
+#: src/infographic/utils/options.js:202
+msgid "Pulse"
+msgstr ""
+
+#: src/infographic/utils/options.js:203
+msgid "Wobble"
+msgstr ""
+
+#: src/infographic/utils/options.js:204
+msgid "Rotate"
+msgstr ""
+
+#: src/infographic/utils/options.js:27
+msgid "Stacked"
+msgstr ""
+
+#: src/infographic/utils/options.js:28
+msgid "Framed"
+msgstr ""
+
+#: src/infographic/utils/options.js:47
+#: src/timeline/utils/options.js:55
+msgid "Rounded"
+msgstr ""
+
+#: src/infographic/utils/options.js:51
+#: src/testimonials/Components/Backend/Settings/Settings.js:164
+msgid "Top"
+msgstr ""
+
+#: src/infographic/utils/options.js:52
+#: src/posts/utils/options.js:80
+msgid "Bottom"
+msgstr ""
+
+#: src/infographic/utils/options.js:65
+msgid "Ease"
+msgstr ""
+
+#: src/infographic/utils/options.js:66
+msgid "Linear"
+msgstr ""
+
+#: src/infographic/utils/options.js:67
+msgid "Ease In"
+msgstr ""
+
+#: src/infographic/utils/options.js:68
+msgid "Ease Out"
+msgstr ""
+
+#: src/infographic/utils/options.js:69
+msgid "Ease In Out"
+msgstr ""
+
+#: src/infographic/utils/options.js:70
+msgid "Back Out"
+msgstr ""
+
+#: src/infographic/utils/options.js:71
+msgid "Back In Out"
+msgstr ""
+
+#: src/infographic/utils/options.js:84
+#: src/star-rating/Components/Backend/Settings/Settings.js:14
+#: src/timeline/utils/options.js:114
+msgid "Solid"
+msgstr ""
+
+#: src/infographic/utils/options.js:85
+#: src/timeline/utils/options.js:115
+msgid "Dashed"
+msgstr ""
+
+#: src/infographic/utils/options.js:86
+#: src/timeline/utils/options.js:116
+msgid "Dotted"
+msgstr ""
+
+#: src/infographic/utils/options.js:87
+#: src/timeline/utils/options.js:86
+msgid "Double"
+msgstr ""
+
+#: src/infographic/utils/options.js:91
+#: src/posts/utils/options.js:58
+msgid "Cover"
+msgstr ""
+
+#: src/infographic/utils/options.js:92
+#: src/posts/utils/options.js:59
+msgid "Contain"
+msgstr ""
+
+#: src/input-field/Components/Backend/Settings/General/ValidationMessage.js:27
+msgid "Validation Message"
+msgstr ""
+
+#: src/input-field/Components/Backend/Settings/General/ValidationMessage.js:32
+msgid "Invalid Message"
+msgstr ""
+
+#: src/input-field/Components/Backend/Settings/General/ValidationMessage.js:35
+msgid "Missing Message"
+msgstr ""
+
+#: src/input-field/Components/Backend/Settings/General/ValidationMessage.js:37
+#. "%s" is literal text the author can type in a message; keep it as %s.
+msgid "%s is replaced with the limit."
+msgstr ""
+
+#: src/input-field/utils/options.js:20
+msgid "Basic"
+msgstr ""
+
+#: src/input-field/utils/options.js:21
+msgid "Text"
+msgstr ""
+
+#: src/input-field/utils/options.js:22
+msgid "Email"
+msgstr ""
+
+#: src/input-field/utils/options.js:23
+msgid "Phone"
+msgstr ""
+
+#: src/input-field/utils/options.js:24
+msgid "Number"
+msgstr ""
+
+#: src/input-field/utils/options.js:25
+msgid "URL"
+msgstr ""
+
+#: src/input-field/utils/options.js:26
+msgid "Textarea"
+msgstr ""
+
+#: src/input-field/utils/options.js:27
+msgid "Password"
+msgstr ""
+
+#: src/input-field/utils/options.js:28
+msgid "Hidden"
+msgstr ""
+
+#: src/input-field/utils/options.js:32
+msgid "Choice"
+msgstr ""
+
+#: src/input-field/utils/options.js:33
+msgid "Dropdown"
+msgstr ""
+
+#: src/input-field/utils/options.js:34
+msgid "Radio Buttons"
+msgstr ""
+
+#: src/input-field/utils/options.js:35
+msgid "Checkboxes"
+msgstr ""
+
+#: src/input-field/utils/options.js:36
+msgid "Consent"
+msgstr ""
+
+#: src/input-field/utils/options.js:42
+msgid "Time"
+msgstr ""
+
+#: src/input-field/utils/options.js:43
+msgid "Date & Time"
+msgstr ""
+
+#: src/input-field/utils/options.js:47
+#: src/timeline/utils/options.js:15
+msgid "Advanced"
+msgstr ""
+
+#: src/input-field/utils/options.js:48
+msgid "Range Slider"
+msgstr ""
+
+#: src/input-field/utils/options.js:77
+msgid "Required message"
+msgstr ""
+
+#: src/input-field/utils/options.js:78
+msgid "Invalid value message"
+msgstr ""
+
+#: src/input-field/utils/options.js:79
+msgid "Too short message"
+msgstr ""
+
+#: src/input-field/utils/options.js:80
+msgid "Too long message"
+msgstr ""
+
+#: src/input-field/utils/options.js:81
+msgid "Pattern mismatch message"
+msgstr ""
+
+#: src/input-field/utils/options.js:82
+msgid "Does not match message"
+msgstr ""
+
+#: src/input-field/utils/options.js:83
+msgid "Domain not allowed message"
+msgstr ""
+
+#: src/input-field/utils/options.js:84
+msgid "Below minimum message"
+msgstr ""
+
+#: src/input-field/utils/options.js:85
+msgid "Above maximum message"
+msgstr ""
+
+#: src/input-field/utils/options.js:86
+msgid "Wrong step message"
+msgstr ""
+
+#: src/input-field/utils/options.js:87
+msgid "Too few selected message"
+msgstr ""
+
+#: src/input-field/utils/options.js:88
+msgid "Too many selected message"
+msgstr ""
+
+#: src/instagram/Components/Common/Lightbox.js:115
+msgid "Instagram post"
+msgstr ""
+
+#: src/instagram/Components/Common/Lightbox.js:126
+msgid "Close"
+msgstr ""
+
+#: src/instagram/Components/Common/Lightbox.js:129
+msgid "Previous post"
+msgstr ""
+
+#: src/instagram/Components/Common/Lightbox.js:131
+msgid "Next post"
+msgstr ""
+
+#: src/instagram/Components/Common/Lightbox.js:147
+msgid "Instagram caption preview text with #hashtags"
+msgstr ""
+
+#: src/instagram/Components/Common/Lightbox.js:151
+msgid "View on Instagram"
+msgstr ""
+
+#: src/instagram/Components/Common/Lightbox.js:36
+msgid "Previous slide"
+msgstr ""
+
+#: src/instagram/Components/Common/Lightbox.js:38
+msgid "Next slide"
+msgstr ""
+
+#: src/list/Components/Backend/Settings/General/ListsSettings.js:13
+msgid "Lists Layout"
+msgstr ""
+
+#: src/list/Components/Backend/Settings/General/ListsSettings.js:39
+msgid "Lists"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:29
+msgid "Lottie file url:"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:31
+msgid "Enter lottie file url"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:32
+msgid "Support only .json or .lottie file!"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:34
+msgid "Show Controls"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:36
+msgid "Show Seek Bar"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:40
+#: src/posts/Components/Backend/Settings/General.js:26
+msgid "Enable Loop"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:42
+msgid "Animation:"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:42
+msgid "First"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:42
+msgid "This .lottie file holds several animations. Choose the one to play."
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:44
+msgid "Link the player:"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:46
+msgid ""
+"If you want to link the player, enter the link here. Otherwise, leave as "
+"blank."
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:49
+msgid ""
+"Enable Hover, Mode, Direction, Count, Speed, Interval, Renderer and Open "
+"link in a new tab are Pro options."
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:53
+msgid "Interactivity"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:55
+msgid ""
+"Interactivity (Sync with scroll, Scroll relative to container, Scroll with "
+"offset, Sync animation with cursor position, Sync animation with cursor "
+"horizontal movement, Play animation on click and Play animation when "
+"visible), Container Selector and Offset (%) are Pro options."
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:61
+msgid "Show Caption and Text are Pro options."
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:67
+msgid "Player"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:73
+msgid "Controls"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:78
+msgid "Icons Color:"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:80
+msgid "Icons Hover Color:"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:82
+msgid "Icons Active Color:"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:84
+msgid "Track Color:"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:86
+msgid "Thumb Color:"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:94
+msgid "Player Alignment"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:95
+msgid "Player in left"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:96
+msgid "Player in center"
+msgstr ""
+
+#: src/lottie-player/Components/Backend/Settings/Settings.js:97
+msgid "Player in right"
+msgstr ""
+
+#: src/mailto/Components/Backend/Settings/Settings.js:25
+msgid "Mail Settings"
+msgstr ""
+
+#: src/mailto/Components/Backend/Settings/Settings.js:26
+msgid "E-mail Address:"
+msgstr ""
+
+#: src/mailto/Components/Backend/Settings/Settings.js:27
+msgid "Email Address"
+msgstr ""
+
+#: src/mailto/Components/Backend/Settings/Settings.js:30
+msgid "Style:"
+msgstr ""
+
+#: src/mailto/Components/Backend/Settings/Settings.js:76
+msgid "Position:"
+msgstr ""
+
+#: src/mailto/Components/Backend/Settings/Settings.js:87
+msgid "Mail Button Alignment"
+msgstr ""
+
+#: src/mailto/Components/Backend/Settings/Settings.js:88
+msgid "Mail Button in left"
+msgstr ""
+
+#: src/mailto/Components/Backend/Settings/Settings.js:89
+msgid "Mail Button in center"
+msgstr ""
+
+#: src/mailto/Components/Backend/Settings/Settings.js:90
+msgid "Mail Button in right"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:101
+msgid "Reading Time will be displayed if the post has content!"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:103
+msgid "Show Reading Time Seconds"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:105
+msgid "Reading Time Label:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:105
+msgid "Reading Time Label"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:107
+msgid "Reading Time Icon:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:107
+msgid "Enter Reading Time Icon URL"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:112
+msgid "Comment"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:114
+msgid "Show Comment"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:117
+msgid "Comment Count will be displayed if the comment status is open!"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:121
+msgid ""
+"Author Link, Author Icon, Date Format, Date Icon, Category Icon and Comment "
+"Icon are Pro options."
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:126
+msgid "Excerpt"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:127
+msgid "Show Excerpt"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:130
+msgid "Show Excerpt from Content"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:132
+msgid "Excerpt Length:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:134
+msgid "Set -1 to show all the content"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:134
+msgid "Set -1 to show all the excerpt"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:137
+msgid "Show Ellipsis is a Pro option."
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:142
+msgid "Read More"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:143
+msgid "Show Read More"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:146
+msgid "Read More Label:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:152
+msgid "Position is a Pro option."
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:16
+msgid "Sort Element:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:20
+msgid "Feature Image"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:21
+msgid "Show Feature Image"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:24
+msgid "Fitting:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:26
+msgid "Enable Link"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:29
+msgid "Size is a Pro option."
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:37
+msgid "Enable Title Link"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:41
+msgid "Meta Data"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:42
+msgid "Show Meta Data"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:49
+msgid "Show Author"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:55
+msgid "Show Date"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:62
+msgid "Show Category"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:65
+msgid "Category In:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:71
+msgid "Taxonomies"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:77
+#. %s: taxonomy name
+msgid "Show %s Taxonomy"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:89
+#. %s: taxonomy name
+msgid "%s Icon:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:89
+#. %s: taxonomy name
+msgid "Enter %s Icon URL"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:96
+msgid "Reading Time"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/Elements.js:98
+msgid "Show Reading Time"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:147
+msgid "Some settings may change when sub layout will be changed."
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:15
+msgid "Ticker Options"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:167
+msgid "Post Equal Height"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:169
+msgid "Slider Min Height:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:17
+msgid ""
+"Direction, Speed, Interval, Height, Post Visible and Ticker Mouse Pause are "
+"Pro options."
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:171
+msgid "Content/Texts Height:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:174
+msgid "Posts Query"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:176
+msgid "Post Type:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:181
+msgid "Select Categories:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:189
+msgid "Post Per Page:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:191
+msgid "To show all posts set -1"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:194
+msgid "Post Order By:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:199
+msgid "Post Order:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:204
+msgid "Post Offset:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:205
+msgid "`Post Offset` will not work if `Post Per Page` is -1"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:209
+msgid ""
+"Post Type: Pages, Select Tags, Select Taxonomies for filter, Include Posts, "
+"Exclude Posts and Exclude Current Post are Pro options."
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:25
+msgid "Slider Options"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:28
+msgid "Enable Touch Move"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:33
+msgid "Autoplay Delay (s):"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:35
+#: src/slider/Components/Backend/Settings/Options/Autoplay.js:13
+msgid "Smaller delay value will be autoplay faster"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:38
+msgid "Speed (s):"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:40
+msgid "Smaller speed & delay value will be slide faster"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:43
+#: src/slider/Components/Backend/Settings/Options/Effects.js:13
+msgid "Effect:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:46
+msgid "To work fade & creative effects properly, set single column per view"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:48
+msgid "Pagination:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:49
+msgid "Show Pagination"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:52
+msgid "Enable Pagination Clickable"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:54
+msgid "Enable Pagination Dynamic Bullets"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:57
+msgid "Preview Next Button:"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:58
+msgid "Show Preview Next Button"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:64
+msgid "Pagination"
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:67
+msgid ""
+"Show Pagination, Previous Label, Next Label, Colors, Active & Hover Colors, "
+"Padding and Space Between are Pro options."
+msgstr ""
+
+#: src/posts/Components/Backend/Settings/General.js:98
+msgid "Sub Layout:"
+msgstr ""
+
+#: src/posts/utils/options.js:10
+msgid "Ticker"
+msgstr ""
+
+#: src/posts/utils/options.js:15
+msgid "Title Meta"
+msgstr ""
+
+#: src/posts/utils/options.js:16
+msgid "Left Image"
+msgstr ""
+
+#: src/posts/utils/options.js:17
+msgid "Right Image"
+msgstr ""
+
+#: src/posts/utils/options.js:18
+msgid "Overlay Content"
+msgstr ""
+
+#: src/posts/utils/options.js:19
+msgid "Overlay Content Hover"
+msgstr ""
+
+#: src/posts/utils/options.js:20
+msgid "Overlay Box"
+msgstr ""
+
+#: src/posts/utils/options.js:21
+msgid "Overlay Content Box"
+msgstr ""
+
+#: src/posts/utils/options.js:22
+msgid "Overlay Half Content"
+msgstr ""
+
+#: src/posts/utils/options.js:27
+msgid "Fill Available Space"
+msgstr ""
+
+#: src/posts/utils/options.js:35
+#: src/slider/utils/options.js:4
+msgid "Slide"
+msgstr ""
+
+#: src/posts/utils/options.js:37
+#: src/slider/utils/options.js:6
+msgid "Creative"
+msgstr ""
+
+#: src/posts/utils/options.js:41
+msgid "Up"
+msgstr ""
+
+#: src/posts/utils/options.js:42
+msgid "Down"
+msgstr ""
+
+#: src/posts/utils/options.js:49
+msgid "Last Modified"
+msgstr ""
+
+#: src/posts/utils/options.js:53
+msgid "Ascending"
+msgstr ""
+
+#: src/posts/utils/options.js:54
+msgid "Descending"
+msgstr ""
+
+#: src/posts/utils/options.js:66
+msgid "Justify"
+msgstr ""
+
+#: src/posts/utils/options.js:7
+msgid "Grid 1"
+msgstr ""
+
+#: src/posts/utils/options.js:70
+msgid "01/15/2022"
+msgstr ""
+
+#: src/posts/utils/options.js:71
+msgid "15/01/2022"
+msgstr ""
+
+#: src/posts/utils/options.js:72
+msgid "January 15, 2022"
+msgstr ""
+
+#: src/posts/utils/options.js:73
+msgid "Jan 15, 2022"
+msgstr ""
+
+#: src/posts/utils/options.js:74
+msgid "15th Jan, 2022"
+msgstr ""
+
+#: src/posts/utils/options.js:75
+msgid "15th January, 2022"
+msgstr ""
+
+#: src/posts/utils/options.js:79
+msgid "Auto"
+msgstr ""
+
+#: src/posts/utils/options.js:9
+#: src/slider/Components/Backend/Settings/Style/SliderStyle.js:10
+#: src/testimonials/Components/Backend/Settings/Settings.js:104
+#: src/testimonials/utils/options.js:7
+msgid "Slider"
+msgstr ""
+
+#: src/qr-code/Components/Backend/Settings/Settings.js:17
+msgid "QR Code Settings"
+msgstr ""
+
+#: src/qr-code/Components/Backend/Settings/Settings.js:19
+msgid "Website URL:"
+msgstr ""
+
+#: src/qr-code/Components/Backend/Settings/Settings.js:21
+msgid "Dimension:"
+msgstr ""
+
+#: src/qr-code/Components/Backend/Settings/Settings.js:32
+msgid "QR Code Alignment"
+msgstr ""
+
+#: src/qr-code/Components/Backend/Settings/Settings.js:33
+msgid "QR Code in left"
+msgstr ""
+
+#: src/qr-code/Components/Backend/Settings/Settings.js:34
+msgid "QR Code in center"
+msgstr ""
+
+#: src/qr-code/Components/Backend/Settings/Settings.js:35
+msgid "QR Code in right"
+msgstr ""
+
+#: src/scroll-to-top/Components/Backend/Settings/General/ScrollSettings.js:13
+msgid "Scroll To Top"
+msgstr ""
+
+#: src/scroll-to-top/Components/Backend/Settings/General/ScrollSettings.js:23
+msgid "Scroll Type"
+msgstr ""
+
+#: src/scroll-to-top/Components/Backend/Settings/General/ScrollSettings.js:25
+msgid "Scroll Text"
+msgstr ""
+
+#: src/service/Components/Backend/Settings/Settings.js:19
+msgid "Service Settings"
+msgstr ""
+
+#: src/service/Components/Backend/Settings/Settings.js:22
+msgid "Hover Background:"
+msgstr ""
+
+#: src/service/Components/Backend/Settings/Settings.js:29
+#: src/social-share/Components/Backend/Settings/Settings.js:131
+msgid "Icon:"
+msgstr ""
+
+#: src/service/Components/Backend/Settings/Settings.js:32
+msgid "Icon Width:"
+msgstr ""
+
+#: src/service/Components/Backend/Settings/Settings.js:39
+msgid "Colors Settings"
+msgstr ""
+
+#: src/service/Components/Backend/Settings/Settings.js:42
+#: src/slider/Components/Backend/Settings/ItemSettings.js:54
+msgid "Description Color:"
+msgstr ""
+
+#: src/service/Components/Backend/Settings/Settings.js:45
+msgid "Link Settings"
+msgstr ""
+
+#: src/service/Components/Backend/Settings/Settings.js:50
+msgid "Icon Color:"
+msgstr ""
+
+#: src/service/Components/Backend/Settings/Settings.js:54
+msgid "Background Hover Color:"
+msgstr ""
+
+#: src/services/Components/Backend/Settings/Settings.js:102
+msgid "Elements Settings"
+msgstr ""
+
+#: src/services/Components/Backend/Settings/Settings.js:106
+msgid "Icon Padding:"
+msgstr ""
+
+#: src/services/Components/Backend/Settings/Settings.js:108
+msgid "Icon Margin:"
+msgstr ""
+
+#: src/services/Components/Backend/Settings/Settings.js:119
+msgid "Title Margin:"
+msgstr ""
+
+#: src/services/Components/Backend/Settings/Settings.js:86
+msgid "Item Settings"
+msgstr ""
+
+#: src/services/Components/Backend/Settings/Settings.js:87
+msgid "Min Height:"
+msgstr ""
+
+#: src/services/Components/Backend/Settings/Settings.js:96
+msgid "Link In:"
+msgstr ""
+
+#: src/services/utils/options.js:5
+msgid "Layout 1"
+msgstr ""
+
+#: src/services/utils/options.js:8
+msgid "Service Element"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/ItemSettings.js:31
+msgid "Content Position"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/ItemSettings.js:42
+msgid "You can also change the content position by dragging element."
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/ItemSettings.js:46
+msgid "Slide title"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/ItemSettings.js:51
+msgid "Description:"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/ItemSettings.js:52
+msgid "Description of the slider"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/ItemSettings.js:57
+msgid "Button Text:"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/ItemSettings.js:58
+msgid "Button label"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/ItemSettings.js:66
+msgid "Button Colors:"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/ItemSettings.js:68
+msgid "Button Hover Colors:"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/Options/Autoplay.js:12
+msgid "Delay (s):"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/Options/Autoplay.js:15
+msgid "Disable on Interaction"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/Options/Autoplay.js:17
+msgid "Pause on Mouse Enter"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/Options/Autoplay.js:18
+msgid ""
+"If 'Disable on Interaction' is also enabled, it will stop autoplay instead "
+"of pause"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/Options/Autoplay.js:20
+msgid "Reverse Direction"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/Options/Autoplay.js:22
+msgid "Stop on Last Slide"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/Options/Autoplay.js:9
+msgid "Autoplay will not work in backend"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/Options/Effects.js:11
+msgid "Effects"
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/Options/Effects.js:24
+msgid "To work fade and creative effects properly, set single column per view."
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/Options/Effects.js:26
+msgid "Some settings may change when effect will be changed."
+msgstr ""
+
+#: src/slider/Components/Backend/Settings/Options/Effects.js:29
+msgid "Effect: Cube, Coverflow, Flip and Cards are Pro options."
+msgstr ""
+
+#: src/social-share/Components/Backend/Settings/Settings.js:113
+msgid "Network:"
+msgstr ""
+
+#: src/social-share/Components/Backend/Settings/Settings.js:141
+msgid "Add New Social"
+msgstr ""
+
+#: src/social-share/Components/Backend/Settings/Settings.js:146
+msgid "Social Icon Settings"
+msgstr ""
+
+#: src/social-share/Components/Backend/Settings/Settings.js:183
+msgid "Space Between:"
+msgstr ""
+
+#: src/social-share/Components/Backend/Settings/Settings.js:193
+msgid "Social Icons Alignment"
+msgstr ""
+
+#: src/social-share/Components/Backend/Settings/Settings.js:194
+msgid "Social Icons in left"
+msgstr ""
+
+#: src/social-share/Components/Backend/Settings/Settings.js:195
+msgid "Social Icons in center"
+msgstr ""
+
+#: src/social-share/Components/Backend/Settings/Settings.js:196
+msgid "Social Icons in right"
+msgstr ""
+
+#: src/social-share/Components/Backend/Settings/Settings.js:94
+msgid "Add or Remove socials"
+msgstr ""
+
+#: src/social-share/Components/Backend/Settings/Settings.js:96
+#. %d: item number
+msgid "Social No %d:"
+msgstr ""
+
+#: src/social-share/Components/Backend/Settings/Settings.js:99
+msgid "Network Type:"
+msgstr ""
+
+#: src/star-rating/Components/Backend/Settings/Settings.js:18
+msgid "left"
+msgstr ""
+
+#: src/star-rating/Components/Backend/Settings/Settings.js:19
+msgid "center"
+msgstr ""
+
+#: src/star-rating/Components/Backend/Settings/Settings.js:20
+msgid "right"
+msgstr ""
+
+#: src/star-rating/Components/Backend/Settings/Settings.js:32
+msgid "Rating Scale"
+msgstr ""
+
+#: src/star-rating/Components/Backend/Settings/Settings.js:37
+msgid "Prefix"
+msgstr ""
+
+#: src/star-rating/Components/Backend/Settings/Settings.js:39
+#: src/testimonials/Components/Backend/Settings/Settings.js:65
+msgid "Rating"
+msgstr ""
+
+#: src/star-rating/Components/Backend/Settings/Settings.js:45
+msgid "Star Rating"
+msgstr ""
+
+#: src/star-rating/Components/Backend/Settings/Settings.js:63
+msgid "Unmarked Icon Color"
+msgstr ""
+
+#: src/star-rating/Components/Backend/Settings/Settings.js:75
+msgid "Text Shadow"
+msgstr ""
+
+#: src/star-rating/Components/Backend/Settings/Settings.js:84
+msgid "Rating Alignment"
+msgstr ""
+
+#: src/star-rating/Components/Backend/Settings/Settings.js:85
+msgid "Rating in left"
+msgstr ""
+
+#: src/star-rating/Components/Backend/Settings/Settings.js:86
+msgid "Rating in center"
+msgstr ""
+
+#: src/star-rating/Components/Backend/Settings/Settings.js:87
+msgid "Rating in right"
+msgstr ""
+
+#: src/svg-draw/Components/Backend/Settings/General/General.js:30
+msgid "SVG Type"
+msgstr ""
+
+#: src/svg-draw/Components/Backend/Settings/General/General.js:40
+msgid "Upload"
+msgstr ""
+
+#: src/svg-draw/Components/Backend/Settings/General/General.js:40
+msgid "Library"
+msgstr ""
+
+#: src/svg-draw/Components/Backend/Settings/General/General.js:42
+msgid "Upload SVG"
+msgstr ""
+
+#: src/svg-draw/Components/Backend/Settings/General/General.js:56
+msgid "Fill Duration"
+msgstr ""
+
+#: src/svg-draw/Components/Backend/Settings/General/General.js:59
+msgid "Delay"
+msgstr ""
+
+#: src/svg-draw/Components/Backend/Settings/General/General.js:64
+msgid "Repeat Drawing"
+msgstr ""
+
+#: src/svg-draw/Components/Backend/Settings/General/General.js:66
+msgid "Animation Easing"
+msgstr ""
+
+#: src/svg-draw/Components/Backend/Settings/General/General.js:69
+msgid ""
+"Animation Easing: every easing except Linear, EaseInOutElastic and "
+"EaseInQuad is a Pro option."
+msgstr ""
+
+#: src/td-viewer/Components/Backend/Settings/General/Model.js:11
+msgid "3D Model Settings"
+msgstr ""
+
+#: src/td-viewer/Components/Backend/Settings/General/Model.js:12
+msgid "Model:"
+msgstr ""
+
+#: src/td-viewer/Components/Backend/Settings/General/Model.js:13
+msgid "Enter Model URL"
+msgstr ""
+
+#: src/td-viewer/Components/Backend/Settings/General/Model.js:48
+msgid "Keep height 0, to 350px height."
+msgstr ""
+
+#: src/td-viewer/Components/Backend/Settings/General/Model.js:50
+msgid "Controls via mouse/touch"
+msgstr ""
+
+#: src/td-viewer/Components/Backend/Settings/General/Model.js:54
+msgid "Enable 'Controls via mouse/touch' to work Zoom!"
+msgstr ""
+
+#: src/td-viewer/Components/Backend/Settings/General/Model.js:58
+msgid "Loading Type:"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Edit.js:51
+msgid "Enter your name"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Edit.js:53
+msgid "Enter your designation"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Edit.js:86
+msgid "Enter your review"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/General/General.js:10
+msgid "Testimonials"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/General/ItemSettings.js:22
+msgid "Image:"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/General/ItemSettings.js:25
+#: src/testimonials/Components/Backend/Settings/Settings.js:141
+msgid "Name"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/General/ItemSettings.js:27
+#: src/testimonials/Components/Backend/Settings/Settings.js:147
+msgid "Designation"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/General/ItemSettings.js:29
+msgid "Review"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/General/ItemSettings.js:31
+msgid "Rating:"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/Settings.js:110
+msgid "AutoPlay"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/Settings.js:112
+msgid "MouseWheel"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/Settings.js:119
+msgid "Card"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/Settings.js:153
+msgid "Review Text"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/Settings.js:158
+msgid "Rating Icon Color"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/Settings.js:160
+msgid "Excerpt length"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/Settings.js:177
+msgid "Add New Item"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/Settings.js:67
+msgid "Expanded Button"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/Settings.js:71
+msgid "Expand Text"
+msgstr ""
+
+#: src/testimonials/Components/Backend/Settings/Settings.js:73
+msgid "Collapse Text"
+msgstr ""
+
+#: src/testimonials/utils/options.js:13
+msgid "Theme-1"
+msgstr ""
+
+#: src/testimonials/utils/options.js:14
+msgid "Theme-2"
+msgstr ""
+
+#: src/testimonials/utils/options.js:15
+msgid "Theme-3"
+msgstr ""
+
+#: src/testimonials/utils/options.js:16
+msgid "Theme-4"
+msgstr ""
+
+#: src/testimonials/utils/options.js:17
+msgid "Theme-5"
+msgstr ""
+
+#: src/testimonials/utils/options.js:18
+msgid "Theme-6"
+msgstr ""
+
+#: src/testimonials/utils/options.js:22
+#: src/timeline/utils/options.js:19
+msgid "Vertical"
+msgstr ""
+
+#: src/testimonials/utils/options.js:23
+#: src/timeline/utils/options.js:20
+msgid "Horizontal"
+msgstr ""
+
+#: src/timeline/utils/options.js:129
+msgid "Auto (follow layout)"
+msgstr ""
+
+#: src/timeline/utils/options.js:153
+msgid "Describe what happened at this point on the timeline."
+msgstr ""
+
+#: src/timeline/utils/options.js:157
+msgid "First milestone"
+msgstr ""
+
+#: src/timeline/utils/options.js:158
+msgid "Second milestone"
+msgstr ""
+
+#: src/timeline/utils/options.js:159
+msgid "Third milestone"
+msgstr ""
+
+#: src/timeline/utils/options.js:28
+msgid "Alternate"
+msgstr ""
+
+#: src/timeline/utils/options.js:36
+msgid "Between markers"
+msgstr ""
+
+#: src/timeline/utils/options.js:37
+msgid "Full length"
+msgstr ""
+
+#: src/timeline/utils/options.js:57
+msgid "Diamond"
+msgstr ""
+
+#: src/timeline/utils/options.js:58
+msgid "Hexagon"
+msgstr ""
+
+#: src/whatsapp-chat/Components/Backend/Edit.js:42
+msgid "Please enter a WhatsApp phone number in the block settings."
+msgstr ""
+
+#: src/woo-product-grid/Components/Backend/Edit.js:18
+msgid ""
+"WooCommerce is not installed/activated on your site. Please install and "
+"activate <a>WooCommerce</a> first."
+msgstr ""
+
+#: src/woo-product-grid/Components/Backend/Edit.js:64
+msgid "Loading product grid…"
+msgstr ""
+
+#: src/woo-product-grid/Components/Backend/Edit.js:68
+msgid ""
+"Products could not be loaded. Check that you are still signed in, then "
+"reload the editor."
+msgstr ""

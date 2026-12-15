@@ -1,0 +1,16 @@
+
+@use './style.scss';
+
+.wp-block-b-blocks-woo-product-grid {
+	.b-blocks-woo-product-grid-loading {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+		padding: 24px;
+		color: #475569;
+		background: #f8fafc;
+		border: 1px dashed #cbd5e1;
+		border-radius: 8px;
+	}
+}

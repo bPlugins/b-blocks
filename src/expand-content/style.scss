@@ -1,0 +1,78 @@
+// Editor-only style adjustments for the Expand Content block.
+
+.wp-block-b-blocks-expand-content {
+	.b-blocks-expand-content-wrapper {
+		position: relative;
+		padding: 12px;
+		border: 1px dashed #d2d6dc;
+		border-radius: 6px;
+		background: #fafafa;
+	}
+
+	.b-blocks-expand-content-innerBlocks {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.b-blocks-expand-content-innerBlocks.is-clamped {
+		// max-height: var(--bb-ec-editor-preview-height, 200px);
+
+		// content + positioning only; height and gradient are emitted per
+		// instance (with the exact fade color) by Components/Common/Style.js.
+		&::after {
+			content: '';
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			pointer-events: none;
+		}
+	}
+
+	.b-blocks-expand-content-toggle-button-container {
+		display: flex;
+		justify-content: center;
+		margin-top: 12px;
+		gap: 8px;
+
+		&[data-align='left'] {
+			justify-content: flex-start;
+		}
+
+		&[data-align='right'] {
+			justify-content: flex-end;
+		}
+	}
+
+	.b-blocks-expand-content-toggle-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		border: none;
+		font-weight: 600;
+		line-height: 1.4;
+		pointer-events: auto;
+		cursor: pointer;
+		user-select: none;
+		padding: 10px 10px;
+		border-radius: 4px;
+	}
+
+	.bb-ec-editor-state-toggle {
+		font-size: 11px;
+		padding: 4px 10px;
+		border: 1px solid #c3c4c7;
+		border-radius: 4px;
+		background: #fff;
+		color: #50575e;
+		cursor: pointer;
+		line-height: 1.2;
+
+		&:hover,
+		&:focus-visible {
+			background: #f0f0f1;
+			border-color: #8c8f94;
+		}
+	}
+}

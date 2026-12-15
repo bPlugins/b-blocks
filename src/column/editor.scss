@@ -1,0 +1,19 @@
+.wp-block-b-blocks-column {
+	height: 100%;
+	position: relative;
+
+	&.wp-block {
+		margin-block-start: 0;
+	}
+
+	.components-resizable-box__container {
+		max-width: 100%;
+	}
+
+	.widthPlaceholder {
+		position: absolute;
+		top: 0;
+		right: 5px;
+		color: #999;
+	}
+}

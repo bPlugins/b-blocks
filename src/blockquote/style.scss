@@ -1,0 +1,119 @@
+// Blockquote Block — frontend + editor shared structural styles.
+//
+// Following the image-hotspot convention, all attribute-driven values
+// (colors, sizes, padding, border-radius, accent bar, responsive font
+// sizes) are injected per-instance by Components/Common/Style.js. This
+// stylesheet only carries the layout structure that never changes.
+// Layout / alignment modifier classes live on the `.bBlocks-blockquote-wrapper` <figure>.
+
+.wp-block-b-blocks-blockquote {
+	display: block;
+	margin: 0 0 1.25em;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	// ---------- Root figure wrapper ----------
+	.bBlocks-blockquote-wrapper {
+		position: relative;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+	}
+
+	// ---------- Quote body ----------
+	.bBlocks-blockquote-quote {
+		margin: 0;
+		padding: 0;
+		quotes: none;
+
+		// Strip default browser quotes; the decorative SVG (when present)
+		// is the only quotation marker.
+		&::before,
+		&::after {
+			content: none;
+		}
+	}
+
+	.bBlocks-blockquote-quoteText {
+		margin: 0;
+		padding: 0;
+
+		a {
+			color: inherit;
+			text-decoration: underline;
+		}
+
+		em, i { font-style: italic; }
+		strong, b { font-weight: 700; }
+	}
+
+	// ---------- Caption: avatar + cite ----------
+	.bBlocks-blockquote-caption {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+		margin-top: 16px;
+		padding: 0;
+		line-height: 1.4;
+	}
+
+	.bBlocks-blockquote-avatar {
+		flex: 0 0 auto;
+		display: block;
+		object-fit: cover;
+		background: #e5e7eb;
+	}
+
+	.bBlocks-blockquote-cite {
+		display: inline-flex;
+		flex-direction: column;
+		font-style: normal;
+		min-width: 0;
+	}
+
+	.bBlocks-blockquote-author {
+		font-weight: 600;
+	}
+
+	.bBlocks-blockquote-role {
+		font-weight: 400;
+		font-size: 0.9em;
+		opacity: 0.85;
+		margin-top: 2px;
+	}
+
+	// ---------- Alignment (modifier on the figure) ----------
+	.bBlocks-blockquote-wrapper.bBlocks-blockquote-align-left { text-align: left; }
+	.bBlocks-blockquote-wrapper.bBlocks-blockquote-align-center { text-align: center; }
+	.bBlocks-blockquote-wrapper.bBlocks-blockquote-align-right { text-align: right; }
+
+	.bBlocks-blockquote-wrapper.bBlocks-blockquote-align-center .bBlocks-blockquote-caption { justify-content: center; }
+	.bBlocks-blockquote-wrapper.bBlocks-blockquote-align-right .bBlocks-blockquote-caption { justify-content: flex-end; }
+
+	// ---------- Layout: quotation ----------
+	// Large decorative ❝ SVG that sits in normal flow above the quote. Its
+	// size, color and horizontal alignment (align-self) come from Style.js.
+	.bBlocks-blockquote-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 12px;
+
+		svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	// ---------- Reduced-motion ----------
+	@media (prefers-reduced-motion: reduce) {
+		* {
+			transition: none !important;
+			animation: none !important;
+		}
+	}
+}

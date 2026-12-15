@@ -1,0 +1,97 @@
+.wp-block-b-blocks-td-viewer {
+	* {
+		box-sizing: border-box;
+	}
+
+	.bBlocks3DViewer {
+		model-viewer {
+			display: inline-block;
+			--poster-color: transparent;
+		}
+	}
+
+	// Overlay UI added inside <model-viewer> (it is position: relative, so these sit on the model).
+	.bBlocks3DViewer {
+		model-viewer,
+		model-viewer:focus {
+			outline: none;
+		}
+
+		model-viewer:fullscreen {
+			background-color: #fff;
+		}
+
+		.bBlocks3DViewerBtns {
+			position: absolute;
+			right: 10px;
+			bottom: 10px;
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			z-index: 2;
+		}
+
+		.bBlocks3DViewerBtn {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 34px;
+			height: 34px;
+			padding: 0;
+			color: #333;
+			background-color: rgba(255, 255, 255, 0.9);
+			border: 0;
+			border-radius: 6px;
+			box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+			cursor: pointer;
+			text-decoration: none;
+			outline: none;
+			transition: opacity 0.2s ease;
+
+			&:focus,
+			&:focus-visible {
+				outline: none;
+			}
+
+			&:hover {
+				opacity: 0.8;
+			}
+		}
+
+		.bBlocks3DViewerSelectors {
+			position: absolute;
+			top: 10px;
+			left: 10px;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+			z-index: 2;
+
+			select {
+				min-height: 32px;
+				padding: 4px 28px 4px 10px;
+				font-size: 13px;
+				color: #333;
+				background-color: rgba(255, 255, 255, 0.9);
+				border: 0;
+				border-radius: 6px;
+				box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+				cursor: pointer;
+			}
+		}
+
+		.bBlocks3DViewerPercent {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			padding: 6px 12px;
+			font-size: 16px;
+			font-weight: 600;
+			color: #333;
+			background-color: rgba(255, 255, 255, 0.9);
+			border-radius: 6px;
+			pointer-events: none;
+		}
+	}
+}

@@ -1,0 +1,112 @@
+// Divider Block — frontend + editor shared structural styles.
+// All attribute-driven values (colors, sizes, borders, spacing, typography,
+// backgrounds) are injected per-instance by Components/Common/Style.js, scoped
+// to `#<id> .b-blocks-divider …`. This stylesheet carries only the layout structure.
+
+.b-blocks-divider {
+	display: block;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	// ---------- Inner container: max-width + alignment ----------
+	.b-blocks-divider-inner {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		width: 100%;
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	// ---------- Alignment ----------
+	&.b-blocks-divider-align--left .b-blocks-divider-inner {
+		margin-left: 0;
+		margin-right: auto;
+	}
+
+	&.b-blocks-divider-align--center .b-blocks-divider-inner {
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	&.b-blocks-divider-align--right .b-blocks-divider-inner {
+		margin-left: auto;
+		margin-right: 0;
+	}
+
+	// ---------- Plain line variant ----------
+	&.b-blocks-divider--line .b-blocks-divider-inner .b-blocks-divider-line {
+		flex: 1 1 auto;
+		width: 100%;
+		height: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+	}
+
+	// ---------- Icon variant ----------
+	&.b-blocks-divider--icon .b-blocks-divider-inner {
+		.b-blocks-divider-line {
+			flex: 1 1 0;
+			min-width: 12px;
+			height: 0;
+			border: 0;
+		}
+
+		.b-blocks-divider-icon {
+			flex: 0 0 auto;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			line-height: 1;
+
+			i,
+			svg {
+				display: inline-block;
+				font-size: inherit;
+				width: 1em;
+				height: 1em;
+				line-height: 1;
+			}
+		}
+	}
+
+	// ---------- Text variant ----------
+	&.b-blocks-divider--text .b-blocks-divider-inner {
+		.b-blocks-divider-line {
+			flex: 1 1 0;
+			min-width: 12px;
+			height: 0;
+			border: 0;
+		}
+
+		.b-blocks-divider-text {
+			flex: 0 0 auto;
+			display: inline-block;
+			line-height: 1.2;
+			letter-spacing: 0.02em;
+			border-radius: 999px;
+			max-width: 80%;
+			overflow-wrap: anywhere;
+			text-align: center;
+		}
+	}
+
+	// ---------- Compact viewports ----------
+	@media ( max-width: 480px ) {
+		.b-blocks-divider-inner {
+			gap: 8px;
+		}
+	}
+
+	// ---------- Reduced motion ----------
+	@media ( prefers-reduced-motion: reduce ) {
+		* {
+			transition: none !important;
+			animation: none !important;
+		}
+	}
+}

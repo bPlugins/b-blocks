@@ -1,0 +1,96 @@
+{
+	"apiVersion": 3,
+	"name": "b-blocks/star-rating",
+	"title": "Star Rating",
+	"description": "Gutenberg editing with easy-to-use, responsive star-rating more.",
+	"category": "bBlocks",
+	"keywords": [
+		"star-rating",
+		"Rating",
+		"Gutenberg"
+	],
+	"textdomain": "b-blocks",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": ""
+		},
+		"ratingScale": {
+			"type": "number",
+			"default": 5
+		},
+		"rating": {
+			"type": "number",
+			"default": 4.3
+		},
+		"iconStyle": {
+			"type": "string",
+			"default": "solid"
+		},
+		"iconColor": {
+			"type": "string",
+			"default": "#f0ad4e"
+		},
+		"prefix": {
+			"type": "string",
+			"default": ""
+		},
+		"gap": {
+			"type": "string",
+			"default": "0px"
+		},
+		"alignment": {
+			"type": "string",
+			"default": "center"
+		},
+		"margin": {
+			"type": "object",
+			"default": {
+				"top": "",
+				"right": "",
+				"bottom": "",
+				"left": ""
+			}
+		},
+		"textTypo": {
+			"type": "object",
+			"default": {
+				"fontSize": {
+					"desktop": "16px"
+				}
+			}
+		},
+		"textColor": {
+			"type": "string",
+			"default": "#7a7a7a"
+		},
+		"textShadow": {
+			"type": "array",
+			"default": []
+		},
+		"iconSize": {
+			"type": "string",
+			"default": "20px"
+		},
+		"unmarkedColor": {
+			"type": "string",
+			"default": "#ccd6df"
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false
+	},
+	"example": {
+		"attributes": {
+			"preview": true
+		}
+	},
+	"editorScript": "file:../index.js",
+	"style": "file:./view.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

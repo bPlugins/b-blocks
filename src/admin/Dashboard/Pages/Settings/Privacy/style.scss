@@ -1,0 +1,20 @@
+// Nested in .bPlDashboard to win over its `* { padding: 0; margin: 0 }` reset. The page itself is the
+// bpl-tools Admin/Settings layout (its cards and the Danger Zone).
+.bPlDashboard {
+	.bBlocksPrivacySettings {
+		// bpl-tools prints a "Settings" label above the page title; bBlocks doesn't show it.
+		.settingsEyebrow {
+			display: none;
+		}
+
+		> .components-spinner,
+		> .components-notice {
+			margin: 24px auto;
+		}
+
+		.components-notice {
+			margin: 0;
+			padding: 8px 12px;
+		}
+	}
+}

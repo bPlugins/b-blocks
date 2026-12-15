@@ -1,0 +1,86 @@
+/**
+ * Timeline Block — editor-only styles for the Timeline and its Timeline Item
+ * children.
+ *
+ * The visual design lives in style.scss (loaded in the editor too) and the
+ * configured values in Components/Common/Style.js. What is here only smooths
+ * over the editor's own chrome: block list margins and the empty-state
+ * appender that stands in for a card's content.
+ */
+
+.wp-block-b-blocks-timeline {
+	// The editor positions this appender absolutely and gives it a fixed
+	// width, which leaves it parked off to one side of the entries column and
+	// deaf to `align-self`. Returning it to flow is what lets it sit under the
+	// last entry and centre on the line.
+	// In a horizontal timeline the entries grid flows in columns, so the
+	// appender takes one of its own and has to span all three rows.
+	.b-blocks-timeline-horizontal & .b-blocks-timeline-items > .block-list-appender,
+	&.b-blocks-timeline-horizontal .b-blocks-timeline-items > .block-list-appender {
+		grid-row: 1 / -1;
+		align-self: center;
+	}
+
+	.b-blocks-timeline-items > .block-list-appender {
+		position: static;
+		display: flex;
+		justify-content: center;
+		width: auto;
+		max-width: none;
+		margin: 0;
+
+		// Left to stretch, the button becomes a full-width outlined slab under
+		// the timeline. A compact one reads as a control rather than a region.
+		.block-editor-button-block-appender {
+			width: auto;
+			padding-inline: 16px;
+		}
+	}
+
+	// Entries are laid out by the grid in style.scss; the editor adds its own
+	// margins to every block in a list, which would break the rhythm.
+	.b-blocks-timeline-item {
+		margin-block: 0;
+	}
+}
+
+.wp-block-b-blocks-timeline-item {
+	// The card is the inner-blocks container in the editor.
+	.b-blocks-timeline-card {
+		// Return the appender to flow: the editor positions it absolutely,
+		// which leaves it hanging off the card's edge.
+		.block-list-appender {
+			position: static;
+			width: auto;
+			margin: 0;
+		}
+
+		// Only an *empty* card shows the button appender, so the visible drop
+		// area belongs on the button rather than on the wrapper — on the
+		// wrapper it also lands on the default appender in a filled card,
+		// drawing a stray box beside the content.
+		.block-editor-button-block-appender {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+			min-height: 60px;
+			border: 1px solid rgba(30, 30, 30, 0.25);
+			border-radius: 2px;
+			box-shadow: none;
+			background: transparent;
+			color: inherit;
+		}
+	}
+
+	// The date is a RichText field in the editor; keep the empty placeholder
+	// from collapsing so the field stays clickable.
+	.b-blocks-timeline-date {
+		min-width: 40px;
+
+		&:focus {
+			outline: 1px solid var(--wp-admin-theme-color, #007cba);
+			outline-offset: 2px;
+		}
+	}
+}

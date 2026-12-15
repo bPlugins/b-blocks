@@ -1,0 +1,448 @@
+
+.wp-block-b-blocks-image-gallery .bBlockImageGalleryNew {
+
+	.bBlockImageGalleryWrapper.bBlockImageGalleryMasonry {
+		display: block;
+		position: relative;
+	}
+
+	.bBlockImageGalleryWrapper.bBlockImageGalleryMosaic {
+		display: grid;
+		grid-template-columns: repeat(var(--bBlockImageGalleryCols, 3), minmax(0, 1fr));
+		grid-auto-rows: var(--bBlockImageGalleryRowH, 160px);
+		align-content: start;
+
+		&.bBlockImageGalleryDense {
+			grid-auto-flow: row dense;
+		}
+
+		a.bBlockImageGalleryImgLink {
+			min-width: 0;
+			min-height: 0;
+
+			img.bBlockImageGalleryImg {
+				display: block;
+			}
+		}
+
+		.bBlockImageGalleryTileWide {
+			grid-column: span 2;
+		}
+
+		.bBlockImageGalleryTileTall {
+			grid-row: span 2;
+		}
+
+		.bBlockImageGalleryTileLarge {
+			grid-column: span 2;
+			grid-row: span 2;
+		}
+	}
+
+	// Caption at bottom (Hover Effect): title and description at the bottom, white over a dark gradient, always shown.
+	.bBlockImageGalleryWrapper.bBlockImageGalleryHoverBottom a.bBlockImageGalleryImgLink .bBlockImageGalleryImgCaption {
+		align-items: flex-end;
+
+		&::before {
+			background: linear-gradient(to top, rgba(0, 0, 0, .75) 0%, rgba(0, 0, 0, .35) 40%, rgba(0, 0, 0, 0) 70%);
+			backdrop-filter: none;
+			transform: none;
+			transition: none;
+		}
+
+		.bBlockImageGalleryCaptionContent {
+			padding: 16px;
+			transform: none;
+			transition: none;
+
+			h4 {
+				margin: 0 0 4px 0 !important;
+			}
+
+			p {
+				font-size: .85em;
+				opacity: .9;
+			}
+		}
+	}
+
+
+	// Hover effects (Caption → Hover Effect). '' keeps today's slide-in overlay. Each also shows on keyboard focus.
+	// Overlay: a dark overlay and the caption fade in together.
+	.bBlockImageGalleryWrapper.bBlockImageGalleryHoverOverlay a.bBlockImageGalleryImgLink {
+		.bBlockImageGalleryImgCaption {
+			&::before {
+				background: rgba(0, 0, 0, .55);
+				backdrop-filter: none;
+				transform: none;
+				opacity: 0;
+				transition: opacity .3s ease;
+				transition-delay: 0s;
+			}
+
+			.bBlockImageGalleryCaptionContent {
+				transform: none;
+				opacity: 0;
+				transition: opacity .3s ease;
+				transition-delay: 0s;
+			}
+		}
+
+		&:hover,
+		&:focus-within {
+			.bBlockImageGalleryImgCaption::before,
+			.bBlockImageGalleryImgCaption .bBlockImageGalleryCaptionContent {
+				opacity: 1;
+				transition-delay: 0s;
+			}
+		}
+	}
+
+	// Zoom: the image grows inside its box (Style.js clips it), with today's overlay.
+	.bBlockImageGalleryWrapper.bBlockImageGalleryHoverZoom a.bBlockImageGalleryImgLink {
+		img.bBlockImageGalleryImg {
+			transition: transform .4s ease;
+		}
+
+		&:hover,
+		&:focus-within {
+			img.bBlockImageGalleryImg {
+				transform: scale(1.08);
+			}
+		}
+	}
+
+	// Grayscale to colour (Style.js sets the filters), with today's overlay.
+	.bBlockImageGalleryWrapper.bBlockImageGalleryHoverGrayscale a.bBlockImageGalleryImgLink img.bBlockImageGalleryImg {
+		transition: filter .4s ease;
+	}
+
+	// None: no image effect, and the caption overlay shows at once.
+	.bBlockImageGalleryWrapper.bBlockImageGalleryHoverNone a.bBlockImageGalleryImgLink .bBlockImageGalleryImgCaption {
+		&::before,
+		.bBlockImageGalleryCaptionContent {
+			transition: none;
+		}
+	}
+
+	// Today's slide-in overlay also opens on keyboard focus (every hover effect but Overlay, which has its own rule). Without
+	// this, Tab could land on the Preview button while the caption still hides it.
+	.bBlockImageGalleryWrapper:not(.bBlockImageGalleryHoverOverlay) {
+		a.bBlockImageGalleryImgLink:focus-within .bBlockImageGalleryImgCaption {
+			&::before {
+				transform: scaleX(1);
+				transform-origin: left;
+				transition-delay: 0s;
+			}
+
+			.bBlockImageGalleryCaptionContent {
+				transform: translateX(0);
+			}
+		}
+	}
+
+	// Keyboard focus on an image link: a ring inside the link's edge (not cut off by a carousel's clipped track).
+	.bBlockImageGalleryWrapper a.bBlockImageGalleryImgLink:focus-visible {
+		outline: 2px solid #146EF5;
+		outline-offset: -2px;
+	}
+
+	// Reduced motion: hover effects, the caption overlay and the buttons change at once.
+	@media (prefers-reduced-motion: reduce) {
+		.bBlockImageGalleryWrapper.bBlockImageGalleryHoverZoom a.bBlockImageGalleryImgLink img.bBlockImageGalleryImg,
+		.bBlockImageGalleryWrapper.bBlockImageGalleryHoverGrayscale a.bBlockImageGalleryImgLink img.bBlockImageGalleryImg,
+		.bBlockImageGalleryWrapper a.bBlockImageGalleryImgLink .bBlockImageGalleryImgCaption,
+		.bBlockImageGalleryWrapper a.bBlockImageGalleryImgLink .bBlockImageGalleryImgCaption::before,
+		.bBlockImageGalleryWrapper a.bBlockImageGalleryImgLink .bBlockImageGalleryImgCaption .bBlockImageGalleryCaptionContent,
+		.bBlockImageGalleryWrapper a.bBlockImageGalleryImgLink .bBlockImageGalleryPreviewBtn,
+		.bBlockImageGalleryWrapper.bBlockImageGalleryHoverOverlay a.bBlockImageGalleryImgLink .bBlockImageGalleryImgCaption::before,
+		.bBlockImageGalleryWrapper.bBlockImageGalleryHoverOverlay a.bBlockImageGalleryImgLink .bBlockImageGalleryImgCaption .bBlockImageGalleryCaptionContent,
+		.bBlockImageGalleryFilter .bBlockImageGalleryFilterBtn,
+		.bBlockImageGalleryLoadMore .bBlockImageGalleryLoadMoreBtn {
+			transition: none;
+		}
+	}
+
+	// Filter bar: one button per category (and All), the chosen one `active`.
+	.bBlockImageGalleryFilter {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 10px;
+		margin-bottom: 20px;
+
+		.bBlockImageGalleryFilterBtn {
+			margin: 0;
+			padding: 8px 18px;
+			border: none;
+			border-radius: 3px;
+			background-color: #f2f4f7;
+			color: #333;
+			font: inherit;
+			font-size: 15px;
+			line-height: 1.4;
+			cursor: pointer;
+			transition: all .3s ease;
+
+			&:hover {
+				background-color: #e4e8ee;
+			}
+
+			&.bBlockImageGalleryActive {
+				background-color: #146EF5;
+				color: #fff;
+			}
+
+			&:focus-visible {
+				outline: 2px solid #146EF5;
+				outline-offset: 2px;
+			}
+		}
+	}
+
+	// Pagination: the Load more button (as the Preview button's colours), and the empty marker Infinite scroll watches.
+	.bBlockImageGalleryLoadMore {
+		display: flex;
+		justify-content: center;
+		margin-top: 20px;
+
+		.bBlockImageGalleryLoadMoreBtn {
+			margin: 0;
+			padding: 10px 24px;
+			border: none;
+			border-radius: 3px;
+			background-color: #146EF5;
+			color: #fff;
+			font: inherit;
+			font-size: 15px;
+			line-height: 1.4;
+			cursor: pointer;
+			transition: all .3s ease;
+
+			&:hover {
+				background-color: #FF7A00;
+			}
+
+			&:focus-visible {
+				outline: 2px solid #146EF5;
+				outline-offset: 2px;
+			}
+		}
+	}
+
+	// Read by screen readers only (the number of images after filtering or a new page).
+	.bBlockImageGallerySrOnly {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.bBlockImageGalleryThumb {
+		position: relative;
+	}
+
+	// Carousel and Slider (Swiper 11; its own CSS comes with swiper.js). One row of slides: Swiper sets each slide's width
+	// and the space between slides, so the grid's column widths and wrapping are off here.
+	.bBlockImageGalleryCarouselArea {
+		position: relative;
+	}
+
+	// Each image keeps its shape (none is cropped), centred in the row's height.
+	.bBlockImageGalleryCarousel > .bBlockImageGalleryWrapper {
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		align-items: center;
+
+		> a.bBlockImageGalleryImgLink {
+			flex: 0 0 auto;
+			max-width: none;
+			height: auto;
+		}
+	}
+
+	// Before Swiper starts: the first images side by side at their final width (no jump when it starts).
+	.bBlockImageGalleryCarousel:not(.swiper-initialized) > .bBlockImageGalleryWrapper > a.bBlockImageGalleryImgLink {
+		width: calc((100% - (var(--bBlockImageGalleryCols, 1) - 1) * var(--bBlockImageGalleryGap, 0px)) / var(--bBlockImageGalleryCols, 1));
+		margin-inline-end: var(--bBlockImageGalleryGap, 0px);
+	}
+
+	// Slider: Swiper fits its height to each image; a tall image is shown whole within three quarters of the screen height.
+	.bBlockImageGallerySlider > .bBlockImageGalleryWrapper > a.bBlockImageGalleryImgLink img.bBlockImageGalleryImg {
+		max-height: 75vh;
+		object-fit: contain;
+	}
+
+	// Arrows (previous at the start side, next at the end side; the icons turn round on right-to-left pages) and the
+	// autoplay button.
+	.bBlockImageGalleryArrow,
+	.bBlockImageGalleryPlayPause {
+		position: absolute;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: 50%;
+		background-color: rgba(255, 255, 255, .9);
+		color: #333;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+		cursor: pointer;
+		transition: all .3s ease;
+
+		svg {
+			display: block;
+		}
+
+		&:hover {
+			background-color: #146EF5;
+			color: #fff;
+		}
+
+		&:focus-visible {
+			outline: 2px solid #146EF5;
+			outline-offset: 2px;
+		}
+
+		&:disabled {
+			opacity: .35;
+			cursor: default;
+			background-color: rgba(255, 255, 255, .9);
+			color: #333;
+		}
+	}
+
+	.bBlockImageGalleryArrow {
+		top: 50%;
+		width: 40px;
+		height: 40px;
+		transform: translateY(-50%);
+	}
+
+	.bBlockImageGalleryArrowPrev {
+		inset-inline-start: 10px;
+	}
+
+	.bBlockImageGalleryArrowNext {
+		inset-inline-end: 10px;
+	}
+
+	.bBlockImageGalleryRtl .bBlockImageGalleryArrow svg {
+		transform: scaleX(-1);
+	}
+
+	.bBlockImageGalleryPlayPause {
+		top: 10px;
+		inset-inline-end: 10px;
+		width: 32px;
+		height: 32px;
+	}
+
+	// Dots: a 20px button around each 10px dot, so they are easy to hit.
+	.bBlockImageGalleryDots {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 4px;
+		margin-top: 12px;
+
+		.bBlockImageGalleryDot {
+			width: 20px;
+			height: 20px;
+			margin: 0;
+			padding: 0;
+			border: none;
+			border-radius: 50%;
+			background: none;
+			cursor: pointer;
+
+			&::before {
+				content: '';
+				display: block;
+				width: 10px;
+				height: 10px;
+				margin: auto;
+				border-radius: 50%;
+				background-color: #c9ced6;
+				transition: background-color .3s ease;
+			}
+
+			&:hover::before {
+				background-color: #8a93a3;
+			}
+
+			&.bBlockImageGalleryActive::before {
+				background-color: #146EF5;
+			}
+
+			&:focus-visible {
+				outline: 2px solid #146EF5;
+				outline-offset: 0;
+			}
+		}
+	}
+
+	// Slider thumbnails: the shown image's thumbnail is marked (aria-current).
+	.bBlockImageGalleryThumbs {
+		margin-top: 10px;
+
+		.bBlockImageGalleryThumb {
+			width: 100px;
+			height: 70px;
+			margin: 0;
+			padding: 0;
+			border: 2px solid transparent;
+			border-radius: 3px;
+			background: none;
+			overflow: hidden;
+			opacity: .6;
+			cursor: pointer;
+			transition: opacity .3s ease, border-color .3s ease;
+
+			img {
+				display: block;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+
+			&:hover,
+			&[aria-current='true'] {
+				opacity: 1;
+			}
+
+			&[aria-current='true'] {
+				border-color: #146EF5;
+			}
+
+			&:focus-visible {
+				opacity: 1;
+				outline: 2px solid #146EF5;
+				outline-offset: -2px;
+			}
+		}
+
+		@media only screen and (max-width: 640px) {
+			.bBlockImageGalleryThumb {
+				width: 70px;
+				height: 50px;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.bBlockImageGalleryArrow,
+		.bBlockImageGalleryPlayPause,
+		.bBlockImageGalleryDot::before,
+		.bBlockImageGalleryThumbs .bBlockImageGalleryThumb {
+			transition: none;
+		}
+	}
+}

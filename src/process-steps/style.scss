@@ -1,0 +1,145 @@
+// Process Steps Block — frontend + editor shared static styles.
+// Attribute-driven values (badge / card / connector / colors / responsive
+// sizing) are emitted per-instance by Components/Common/Style.js. This file
+// only carries structure that never depends on attributes, plus theme presets.
+// WCAG 2.1 AA friendly.
+
+.bBlocksProcessSteps {
+	* {
+		box-sizing: border-box;
+	}
+
+	.bBlocksProcessStepsEmpty {
+		margin: 0;
+		padding: 12px 16px;
+		font-style: italic;
+		color: #6c757d;
+		background: #f8f9fa;
+		border: 1px dashed #ced4da;
+		border-radius: 6px;
+	}
+
+	.bBlocksProcessStepsList {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+	}
+
+	.bBlocksProcessStepsItem {
+		position: relative;
+		display: flex;
+		gap: 14px;
+		min-width: 0;
+	}
+
+	.bBlocksProcessStepsBadge {
+		flex: 0 0 auto;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: 700;
+		line-height: 1;
+		user-select: none;
+		position: relative;
+		z-index: 1;
+
+		> i {
+			line-height: 1;
+		}
+	}
+
+	.bBlocksProcessStepsNumber {
+		display: inline-block;
+		line-height: 1;
+	}
+
+	.bBlocksProcessStepsBody {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.bBlocksProcessStepsTitle {
+		margin: 0 0 6px;
+		font-weight: 600;
+		line-height: 1.35;
+		word-break: break-word;
+	}
+
+	.bBlocksProcessStepsDescription {
+		line-height: 1.6;
+
+		> p {
+			margin: 0 0 8px;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+
+		a {
+			text-decoration: underline;
+
+			&:focus-visible {
+				outline: 2px solid currentColor;
+				outline-offset: 2px;
+			}
+		}
+	}
+
+	// --- Alignment modifiers (apply to step body text) -----------------
+	&.bBlocksProcessStepsAlignLeft .bBlocksProcessStepsBody {
+		text-align: left;
+	}
+
+	&.bBlocksProcessStepsAlignCenter .bBlocksProcessStepsBody {
+		text-align: center;
+	}
+
+	&.bBlocksProcessStepsAlignRight .bBlocksProcessStepsBody {
+		text-align: right;
+	}
+
+	// ===================================================================
+	// VERTICAL LAYOUT — classic stacked list. The connector line and its
+	// responsive geometry are emitted by Common/Style.js.
+	// ===================================================================
+	&.bBlocksProcessStepsLayoutVertical {
+		.bBlocksProcessStepsList {
+			grid-template-columns: 1fr;
+		}
+
+		.bBlocksProcessStepsItem {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+
+		// Vertical layout ignores alignment for the badge column but still
+		// applies to body text; keep the badge column flush left.
+		&.bBlocksProcessStepsAlignCenter .bBlocksProcessStepsItem,
+		&.bBlocksProcessStepsAlignRight .bBlocksProcessStepsItem {
+			text-align: initial;
+		}
+	}
+
+	// ===================================================================
+	// HORIZONTAL LAYOUT — grid with per-breakpoint column count. The
+	// column count and connector line are emitted by Common/Style.js.
+	// ===================================================================
+	&.bBlocksProcessStepsLayoutHorizontal {
+		.bBlocksProcessStepsItem {
+			flex-direction: column;
+			align-items: center;
+			text-align: center;
+		}
+
+		.bBlocksProcessStepsBody {
+			width: 100%;
+		}
+	}
+
+	// Theme presets are no longer CSS. Selecting a theme in the Layout panel
+	// writes preset values onto the block attributes (see utils/options.js →
+	// THEME_PRESETS / applyThemePreset), which Components/Common/Style.js then
+	// renders per-instance. Users can fine-tune any of those values afterwards.
+}

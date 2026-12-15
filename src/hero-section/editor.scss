@@ -1,0 +1,20 @@
+// Editor-only adjustments for the Hero Section block.
+// Frontend styles are loaded from style.scss via the build pipeline.
+@import './style.scss';
+
+.wp-block-b-blocks-hero-section {
+	// RichText placeholders inside the hero should pick up the editor styles.
+	.b-blocks-hero-section-heading,
+	.b-blocks-hero-section-subheading,
+	.b-blocks-hero-section-eyebrow {
+		&[contenteditable='true']:focus {
+			outline: 1px dashed currentColor;
+			outline-offset: 4px;
+		}
+	}
+
+	// Don't let CTAs in edit-mode preview navigate away on click.
+	.b-blocks-hero-section-cta {
+		pointer-events: auto;
+	}
+}

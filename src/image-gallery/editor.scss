@@ -1,0 +1,55 @@
+.wp-block-b-blocks-image-gallery {
+	.bBlockImageGalleryWrapper {
+		.bBlockImageGalleryImgLink {
+			position: relative;
+
+			.bBlockImageGalleryEditButton,
+			.bBlockImageGalleryImgDeleteButton {
+				position: absolute;
+				text-decoration: none;
+				top: 10px;
+				z-index: 2;
+				opacity: 0;
+				display: none;
+				transition: all 0.2s ease-in-out;
+			}
+
+			.bBlockImageGalleryEditButton {
+				right: 10px;
+				color:#146EF5 !important;
+				cursor: pointer;
+			}
+
+			.bBlockImageGalleryImgDeleteButton {
+				left: 10px;
+				color: #f33333 !important;
+				cursor: pointer;
+			}
+
+			&:hover {
+				.bBlockImageGalleryEditButton,
+				.bBlockImageGalleryImgDeleteButton {
+					color: #000;
+					display: block;
+					opacity: 1;
+				}
+			}
+		}
+	}
+
+	.bBlockImageGalleryUploadButton {
+		display: flex;
+		align-items: center;
+		justify-content: center !important;
+		height: 50px;
+		width: 100%;
+		background: #e3e3e3;
+		color: #666666;
+	}
+
+	.bBlockImageGalleryUpload {
+		.components-form-file-upload {
+			display: none;
+		}
+	}
+}

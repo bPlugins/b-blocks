@@ -1,0 +1,65 @@
+$primaryColor: #146EF5;
+
+.wp-block-b-blocks-team-members .bBlocksTeamMembers {
+	.teamMember {
+		ul.memberSocial {
+			li {
+				padding: 2px;
+				border: 2px solid transparent;
+				border-radius: 50%;
+
+				&.isSelected {
+					border: 2px solid $primaryColor;
+				}
+			}
+		}
+
+		i {
+			font-style: inherit;
+		}
+
+		.socialAction {
+
+			a,
+			button {
+				display: inline-flex;
+				align-items: center;
+				font-size: 14px;
+				font-weight: bold;
+				padding: 6px 12px;
+				border-radius: 3px;
+				cursor: pointer;
+
+				i {
+					font-size: 18px;
+					margin-right: 10px;
+				}
+			}
+		}
+
+		.memberSocialForm {
+			text-align: center;
+
+			.bPlLabel {
+				text-align: left;
+			}
+
+			.memberSocialRemove {
+				color: #fff;
+				background-color: #dc3545;
+			}
+		}
+
+		.memberSocialAdd {
+			button {
+				color: #fff;
+				background-color: $primaryColor;
+			}
+		}
+	}
+
+	.addMemberFirst {
+		text-align: center;
+		margin: 0;
+	}
+}

@@ -1,0 +1,47 @@
+:root {
+    --bpl-dashboard-primary-color: #8c74fd;
+    --bpl-dashboard-primary-color-rgb: 140, 116, 253;
+    --bpl-dashboard-secondary-color: #4017f2;
+    --bpl-dashboard-secondary-color-rgb: 64, 23, 242;
+    --bpl-dashboard-title-color: #070127;
+    --bpl-dashboard-title-color-rgb: 7, 1, 39;
+    --bpl-dashboard-content-color: #1b2e4b;
+    --bpl-dashboard-content-color-rgb: 27, 46, 75;
+}
+
+// Settings / API Integrations page styles now live alongside the component
+// at ./Dashboard/Pages/Settings/style.scss (imported by Settings.js).
+
+@import '../../../bpl-tools/Admin/style.scss';
+
+// V4 Welcome hero + Getting Started (ported from Pricing Table, retokenized to bBlocks)
+@import './Dashboard/welcome-v4.scss';
+
+// Header gutter — give the logo a left/right margin. The welcome-v4 header rule
+// is scoped to a stale #apbDashboard wrapper and never matches, so apply it on
+// this dashboard's real mount.
+#bBlocksDashboard .bPlDashboardHeader {
+	padding-left: 20px !important;
+	padding-right: 20px !important;
+}
+
+// WordPress components inside the dashboard. `.bPlDashboard *` (bpl-tools) gives every element Roboto, which hid
+// every Dashicon (trash, edit, …) as an empty box, and `.bPlDashboardV4 *` squares every corner, which turned
+// radio buttons into checkboxes.
+.bPlDashboard {
+	.dashicons,
+	.dashicon,
+	.dashicons-before::before {
+		font-family: dashicons;
+		line-height: 1;
+	}
+
+	input[type="radio"],
+	input[type="radio"]::before {
+		border-radius: 50% !important;
+	}
+}
+// Welcome: the blocks overview under bpl-tools' Welcome/Free (Dashboard.js), spaced like its rows.
+.bPlDashboardMain > .bp3dExtraRow {
+	margin-top: 20px;
+}

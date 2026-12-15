@@ -1,0 +1,136 @@
+{
+	"apiVersion": 3,
+	"name": "b-blocks/service",
+	"title": "Service",
+	"description": "Service item for services section.",
+	"parent": [
+		"b-blocks/services"
+	],
+	"category": "bBlocks",
+	"keywords": [
+		"our service",
+		"service item",
+		"service card"
+	],
+	"textdomain": "b-blocks",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": ""
+		},
+		"background": {
+			"type": "object",
+			"default": {
+				"color": "#0000"
+			}
+		},
+		"hoverBG": {
+			"type": "object",
+			"default": {
+				"type": "image",
+				"image": {
+					"url": ""
+				},
+				"overlayColor": "#0000",
+				"position": "bottom left",
+				"repeat": "no-repeat",
+				"size": "auto"
+			}
+		},
+		"isIcon": {
+			"type": "boolean",
+			"default": true
+		},
+		"isUpIcon": {
+			"type": "boolean",
+			"default": false
+		},
+		"icon": {
+			"type": "object",
+			"default": {
+				"class": "fa-brands fa-wordpress",
+				"fontSize": 70
+			}
+		},
+		"upIcon": {
+			"type": "object",
+			"default": {
+				"id": null,
+				"url": "",
+				"alt": "",
+				"title": ""
+			}
+		},
+		"iconWidth": {
+			"type": "string",
+			"default": "70px"
+		},
+		"iconBorder": {
+			"type": "object",
+			"default": {}
+		},
+		"isTitle": {
+			"type": "boolean",
+			"default": true
+		},
+		"title": {
+			"type": "string",
+			"selector": ".bBlocksService h3.title",
+			"default": "Service title"
+		},
+		"titleColor": {
+			"type": "string",
+			"default": "#222"
+		},
+		"isDesc": {
+			"type": "boolean",
+			"default": true
+		},
+		"desc": {
+			"type": "string",
+			"selector": ".bBlocksService h3.description",
+			"default": "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Accusamus, fuga."
+		},
+		"descColor": {
+			"type": "string",
+			"default": "#333"
+		},
+		"isLink": {
+			"type": "boolean",
+			"default": true
+		},
+		"link": {
+			"type": "string",
+			"default": "#"
+		},
+		"linkIn": {
+			"type": "string",
+			"default": "button"
+		},
+		"linkIconColor": {
+			"type": "string",
+			"default": "#fff"
+		},
+		"linkBGColor": {
+			"type": "string",
+			"default": "#d2d2d2"
+		},
+		"linkBGHovColor": {
+			"type": "string",
+			"default": "#146EF5"
+		}
+	},
+	"supports": {
+		"align": false,
+		"reusable": false,
+		"html": false
+	},
+	"example": {
+		"attributes": {
+			"preview": true
+		}
+	},
+	"editorScript": "file:../index.js",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

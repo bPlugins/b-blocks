@@ -1,0 +1,12 @@
+.wp-block-b-blocks-lottie-player {
+	* {
+		box-sizing: border-box;
+	}
+
+	.bBlocksLottiePlayer {
+		dotlottie-player {
+			display: inline-flex;
+			max-width: 100%;
+		}
+	}
+}
