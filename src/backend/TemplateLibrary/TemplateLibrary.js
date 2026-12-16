@@ -26,8 +26,7 @@ const TemplateLibrary = () => <BPLTemplateLibrary
 		host: 'templates.bplugins.com',
 		termsUrl: 'https://bplugins.com/terms-of-service/',
 		privacyUrl: 'https://bplugins.com/privacy-policy/',
-		// The free plugin never reports imports or favorites (Templates.php can_track() needs Freemius), so the
-		// Connect screen does not list them.
+		// The plugin never reports imports or favorites, so the Connect screen does not list them.
 		tracking: false
 	}}
 />;

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: bBlocks
  * Description: Gutenberg blocks plugin with 75+ customizable blocks, patterns and templates that turn the WordPress block editor into a fast, lightweight page builder.
- * Version: 2.1.19
+ * Version: 2.2.0
  * Requires at least: 6.7
  * Requires PHP: 7.4
  * Author: bPlugins

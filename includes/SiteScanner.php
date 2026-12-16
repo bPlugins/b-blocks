@@ -371,7 +371,9 @@ class BBlocksSiteScanner {
 					'label' => $open,
 				],
 				'run'      => function () {
-					require_once ABSPATH . 'wp-admin/includes/update.php';
+					if ( ! function_exists( 'get_core_updates' ) ) {
+						require_once ABSPATH . 'wp-admin/includes/update.php';
+					}
 					// Reads what WordPress last fetched (no request here).
 					$offer = null;
 					foreach ( (array) get_core_updates() as $update ) {

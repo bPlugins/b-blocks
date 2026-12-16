@@ -62,7 +62,7 @@ if( !class_exists('BBlocksEnqueueScripts') ){
 
 		function enqueueBockAssets(){
 			wp_register_script( 'easyTicker', B_BLOCKS_ASSETS . 'js/easy-ticker.min.js', [ 'jquery' ], '3.2.1', true ); // Posts
-			wp_register_script( 'dotLottiePlayer', B_BLOCKS_ASSETS . 'js/dotlottie-player.js', [], '1.5.7', true ); // Lottie Player
+			wp_register_script( 'dotLottiePlayer', B_BLOCKS_ASSETS . 'js/dotlottie-player.js', [], '1.4.0', true ); // Lottie Player
 			// The editor content is in an iframe, which only gets scripts enqueued here. Load the Lottie player there too,
 			// otherwise the Lottie Player block cannot render in the editor (a player made by the parent window cannot style itself inside the iframe).
 			if ( is_admin() ) {
@@ -72,18 +72,17 @@ if( !class_exists('BBlocksEnqueueScripts') ){
 			wp_register_script( 'plyr', B_BLOCKS_ASSETS . 'js/plyr.js', [], '3.8.5', true ); // Video
 			// Plyr's icons and blank video come from this plugin, never from cdn.plyr.io.
 			wp_add_inline_script( 'plyr', 'if ( window.Plyr ) { Plyr.defaults.iconUrl = ' . wp_json_encode( B_BLOCKS_ASSETS . 'plyr.svg' ) . '; Plyr.defaults.blankVideo = ' . wp_json_encode( B_BLOCKS_ASSETS . 'plyr-blank.mp4' ) . '; }' );
-			wp_register_script( 'textillate', B_BLOCKS_ASSETS . 'js/jquery.textillate.min.js', [ 'jquery' ], '0.6.1', true ); // Animated Text
-			wp_register_script( 'goodShare', B_BLOCKS_ASSETS . 'js/goodshare.min.js', [], B_BLOCKS_VERSION, true ); // Social Share
+			wp_register_script( 'textillate', B_BLOCKS_ASSETS . 'js/jquery.textillate.min.js', [ 'jquery' ], '0.4.1', true ); // Animated Text
+			wp_register_script( 'goodShare', B_BLOCKS_ASSETS . 'js/goodshare.min.js', [], '6.2.1', true ); // Social Share
 			wp_register_script( 'modelViewer', B_BLOCKS_ASSETS . 'js/model-viewer.min.js', [], '4.4.0', true ); // 3D Viewer
 			wp_register_script( 'aos', B_BLOCKS_ASSETS . 'js/aos.js', [], '3.0.0', true ); // Button
 			wp_register_script( 'peekbox', B_BLOCKS_ASSETS . 'js/peekbox.umd.js', [], '1.1.1', true ); // Image Gallery (lightbox)
 			wp_register_script( 'mailtoui', B_BLOCKS_ASSETS . 'js/mailtoui-min.js', [], '1.0.3.1', true ); // Mailto (1.0.3 without the credit link)
 
 			//Accordion
-			wp_register_script('zebra_accordion', B_BLOCKS_ASSETS . 'js/zebra_accordion.min.js', ['jquery'], B_BLOCKS_VERSION, true);
 
 			wp_register_style( 'fontAwesome', B_BLOCKS_ASSETS . 'css/font-awesome.min.css', [], '6.4.2' ); // Icon
-			wp_register_style( 'animate', B_BLOCKS_ASSETS . 'css/animate.min.css', [], '4.1.1' ); // Animated Text
+			wp_register_style( 'animate', B_BLOCKS_ASSETS . 'css/animate.min.css', [], B_BLOCKS_VERSION ); // Animated Text
 			wp_register_style( 'plyr', B_BLOCKS_ASSETS . 'css/plyr.css', [], '3.8.5' ); // Video
 			wp_register_style( 'aos', B_BLOCKS_ASSETS . 'css/aos.css', [], '3.0.0' ); // Button
 			wp_register_style( 'peekbox', B_BLOCKS_ASSETS . 'css/peekbox.css', [], '1.1.1' ); // Image Gallery (lightbox)

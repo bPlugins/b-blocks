@@ -319,8 +319,6 @@ class Templates {
 
 		self::require_consent();
 
-		$patternId = absint( wp_unslash( $_POST['id'] ?? 0 ) );
-
 		try {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- serialized block markup: kses strips HTML comments, which are the block delimiters. Gated by the nonce and capability checks above.
 			$content = wp_unslash( $_POST['original_content'] ?? '' );
@@ -328,7 +326,6 @@ class Templates {
 			// Sideloading copies the template's images into the media library, so it is limited to
 			// users who may upload. Everyone else gets the markup with its original image URLs.
 			$data = current_user_can( 'upload_files' ) ? Image::instance()->maybe_import_images( $content ) : $content;
-			$this->track_event( 'download', $patternId );
 			wp_send_json_success( $data );
 		} catch ( \Throwable $th ) {
 			wp_send_json_error( $th->getMessage() );
@@ -354,8 +351,6 @@ class Templates {
 		$optionKey = 'bblocksFavoritesTemplates';
 
 		if ( isset( $_POST['favorites'] ) ) {
-			$before = get_option( $optionKey, [ 'patterns' => [], 'pages' => [] ] );
-
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a JSON string; every decoded value is cast through absint() below.
 			$raw = json_decode( wp_unslash( $_POST['favorites'] ), true );
 
@@ -365,19 +360,6 @@ class Templates {
 			];
 
 			update_option( $optionKey, $favorites, false );
-
-			// Tell the pattern library which templates were added or removed.
-			foreach ( [ 'patterns', 'pages' ] as $favType ) {
-				$was = array_map( 'absint', (array) ( $before[ $favType ] ?? [] ) );
-
-				foreach ( array_diff( $favorites[ $favType ], $was ) as $id ) {
-					$this->track_event( 'favorite', $id );
-				}
-
-				foreach ( array_diff( $was, $favorites[ $favType ] ) as $id ) {
-					$this->track_event( 'unfavorite', $id );
-				}
-			}
 		}
 
 		wp_send_json_success( get_option( $optionKey, [ 'patterns' => [], 'pages' => [] ] ) );
@@ -422,40 +404,5 @@ class Templates {
 		return untrailingslashit( apply_filters( 'b_blocks_templates_api_base', 'https://templates.bplugins.com' ) );
 	}
 
-
-	private static function can_track() {
-		$allowed = function_exists( 'b_blocks_fs' ) && method_exists( b_blocks_fs(), 'is_tracking_allowed' ) && b_blocks_fs()->is_tracking_allowed();
-
-		return (bool) apply_filters( 'b_blocks_templates_tracking_allowed', $allowed );
-	}
-
-	/**
-	 * Tell the pattern library about an import or a favorite change.
-	 *
-	 * Fire and forget: non-blocking, so the user never waits and a failure never affects the import.
-	 * Nothing is sent unless the Template Library is connected and the site owner opted in to usage tracking.
-	 *
-	 * @param string $event     download, favorite or unfavorite.
-	 * @param int    $patternId Pattern ID from the library.
-	 * @return void
-	 */
-	private function track_event( $event, $patternId ) {
-		$patternId = absint( $patternId );
-
-		if ( ! $patternId || ! \BBlocksSettings::templateConsent() || ! self::can_track() ) {
-			return;
-		}
-
-		wp_remote_post( self::api_base() . '/wp-json/gutenberg-templates/v1/track', [
-			'blocking' => false,
-			'timeout'  => 2,
-			'user-agent' => 'bBlocks/' . B_BLOCKS_VERSION,
-			'body'     => [
-				'event'  => $event,
-				'id'     => $patternId,
-				'plugin' => 'b-blocks',
-			],
-		] );
-	}
 }
 new Templates();

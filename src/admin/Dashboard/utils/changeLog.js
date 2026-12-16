@@ -1,5 +1,33 @@
 export const changeLog = [
     {
+        version: '2.2.0 - 15 December 2026',
+        list: [
+            'Changed: Every feature in the free plugin works without a licence. Options that only worked in Pro are removed from the free blocks, and options earlier versions already showed to free users (Slider, Countdown, SVG Draw, Button icon position and Posts layouts) are now fully free.',
+            'Removed: Pro-only server code, the unused login handler and other unused files from the free plugin.',
+            'Added: Settings → Privacy & Data with Load Google Fonts, the Template Library connection and Delete plugin data on uninstall, all off until an administrator turns them on.',
+            'Changed: Fonts chosen in a block\'s Typography settings load from Google only after Load Google Fonts is turned on. Until then the bBlocks dashboard shows a notice with a link to the setting.',
+            'Changed: The Template Library loads templates from templates.bplugins.com only after an administrator connects it, in the library or in Settings → Privacy & Data, and it never reports imports or favorites. It can be disconnected the same way.',
+            'Changed: The Custom Cursor animation is now built into the plugin and no longer uses GSAP.',
+            'Changed: Updated the bundled libraries: Chart.js 4.6.3, Swiper 14.5.0, Plyr 3.8.5, model-viewer 4.4.0 (3D Viewer), PDF.js 6.5.438 (Document Library viewer) and svg-sanitize 1.1.1. The Video and 3D Viewer blocks no longer load any file from cdn.plyr.io or gstatic.com.',
+            'Changed: Image Gallery lightbox now uses PeekBox, a smaller lightbox with no dependencies; Fancybox is removed. Custom CSS that targets `.fancybox__*` must target `.peekbox` now.',
+            'Changed: The Freemius SDK is removed, and the Buy buttons open the checkout in a new tab.',
+            'Changed: The default images of the Service, Counters, Testimonials, Image Comparison, Lottie Player and 3D Viewer blocks and the dashboard\'s images are now included in the plugin, so they no longer load from other servers.',
+            'Improved: The readme\'s External Services section lists every service the plugin can contact, what is sent and when, with links to its terms and privacy policy.',
+            'Fixed: WordPress admin files are loaded only when WordPress has not loaded them already.',
+            'Changed: People who register through the Form block always get the site\'s default role from Settings → General.',
+            'Security: Plugin settings are sanitized when they are saved.',
+            'Changed: Performance page caching and HTML optimizations use the WordPress 6.9 output buffer, and are turned off on older WordPress versions.',
+            'Fixed: Every string uses the b-blocks text domain, so all of them can be translated.',
+            'Changed: The bBlocks admin menu no longer takes a fixed position near the top of the menu.',
+            'Security: Block style values are checked before they are written into the page CSS, and Custom CSS is saved only for users allowed to post unfiltered HTML.',
+            'Security: Every PHP file of the plugin stops when it is opened directly.',
+            'Fixed: The plugin header names the minimum WordPress (6.7) and PHP (7.4) versions, and the uninstall cleanup is no longer loaded on every page request.',
+            'Fixed: Post-listing blocks show only public post types, the MailtoUI "Powered by" link is removed, and the Container block no longer breaks the editor with older saved settings. Editors and Authors now see WooCommerce block previews in the editor.',
+            'Removed: The promotional campaign banner and sale page.'
+        ],
+        type: 'update'
+    },
+    {
         version: '2.1.19 - 3 December 2026',
         list: [
             'Added: Contact, Newsletter, Multi-step (Pro) and Custom forms to the Form block, with ready-made templates.',

@@ -193,7 +193,7 @@ class Image {
 		}
 
 		if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
-			include ABSPATH . 'wp-admin/includes/image.php';
+			require_once ABSPATH . 'wp-admin/includes/image.php';
 		}
 
 		$post_id = wp_insert_attachment( $post, $upload['file'] );

@@ -1,10 +1,10 @@
 === bBlocks – Essential Gutenberg Blocks & Patterns Collection ===
-Contributors: bplugins, abuhayat, muradwahid, adnankhan7792, freemius
+Contributors: bplugins, abuhayat, muradwahid, adnankhan7792
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, editor, gutenberg blocks, page builder, gutenberg page builder
 Requires at least: 6.7
-Tested up to: 7.1
-Stable tag: 2.1.19
+Tested up to: 7.2
+Stable tag: 2.2.0
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -212,6 +212,9 @@ bPlugins sells bBlocks Pro through Freemius. The buy buttons on the **Pricing** 
 Freemius Terms of Service: https://freemius.com/terms/
 Freemius Privacy Policy: https://freemius.com/privacy/
 
+**Social Share block**
+The share buttons are plain links. Only when a visitor clicks one does their browser open that network's share page (for example Facebook, Twitter (X), LinkedIn, Pinterest or WhatsApp) with the page address and title, and that network receives their IP address. The plugin never asks any network for share counts, so nothing is sent while the page loads.
+
 **Links to bPlugins sites** (`https://bblockswp.com`, `https://bplugins.com`)
 Demo, documentation, pricing and support links in the dashboard and block settings open these sites in a new tab only when you click them. Nothing from your site is sent.
 Terms of Service: https://bplugins.com/terms-of-service/
@@ -219,16 +222,47 @@ Privacy Policy: https://bplugins.com/privacy-policy/
 
 == Third-party libraries ==
 
-bBlocks bundles these open-source libraries. All of them are served from the plugin's own folder, never from a CDN, and their full source is public at the links below.
+bBlocks bundles these open-source libraries. All of them are served from the plugin's own folder, never from a CDN, and their full source is public at the links below. Each file copied into `assets` starts with a comment that names the library, its version, licence and source.
+
+**Files in the `assets` and `vendor` folders**
 
 * Chart.js 4.6.3 (MIT): https://github.com/chartjs/Chart.js
-* Swiper 14.5.0 (MIT): https://github.com/nolimits4web/swiper
-* Plyr 3.8.5 (MIT): https://github.com/sampotts/plyr
-* plyr-react 6.0.0 (MIT): https://github.com/chintan9/plyr-react
+* Plyr 3.8.5 (MIT), with its icon sprite and blank video: https://github.com/sampotts/plyr
 * model-viewer 4.4.0 (Apache-2.0), which includes three.js (MIT): https://github.com/google/model-viewer
 * Draco 3D decoder and Basis Universal transcoder, from three.js 0.187.0 (Apache-2.0): https://github.com/mrdoob/three.js/tree/dev/examples/jsm/libs
 * PDF.js 6.5.438 viewer, legacy build (Apache-2.0), with its image decoders OpenJPEG (BSD-2-Clause), PDFium JBIG2 (BSD-3-Clause) and qcms (MIT): https://github.com/mozilla/pdf.js
-* svg-sanitize 1.1.1 (GPL-2.0-or-later): https://github.com/darylldoyle/svg-sanitizer
+* dotLottie player 1.4.0 (`@dotlottie/player-component`, MIT), which includes lottie-web 5.10.0 (MIT), Lit 2 (BSD-3-Clause) and fflate (MIT). Changed for bBlocks: the toolbar height comes from a CSS variable. https://github.com/dotlottie/player-component
+* AOS (Animate On Scroll) 3.0.0-beta.6 (MIT): https://github.com/michalsnik/aos
+* textillate.js 0.4.1 (MIT), which includes Lettering.js 0.6.1 (WTFPL): https://github.com/jschr/textillate
+* Animate.css by Dan Eden, the 2012 version shipped with textillate (MIT-style licence): https://github.com/animate-css/animate.css
+* jQuery Easy Ticker 3.2.1 (MIT): https://github.com/vaakash/jquery-easy-ticker
+* goodshare.js 6.2.1 (MIT). Changed for bBlocks: the Skype share link passes the page address. https://github.com/koddr/goodshare.js
+* MailtoUI 1.0.3 (MIT). Changed for bBlocks: the "Powered by" link is removed. https://github.com/mariordev/mailtoui
+* Font Awesome Free 6.4.2 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT): https://github.com/FortAwesome/Font-Awesome
+* PeekBox 1.1.1 (MIT), by bPlugins: https://github.com/bPlugins/peekbox
+* svg-sanitize 1.1.1 (GPL-2.0-or-later), in the `vendor` folder: https://github.com/darylldoyle/svg-sanitizer
+
+**Compiled into the `build` folder** (npm packages, including those the shared bpl-tools components bring in)
+
+* Swiper 14.5.0 (MIT): https://github.com/nolimits4web/swiper
+* DataTables 2.3.8 with its Buttons 3.2.6, FixedHeader 4.0.6, Responsive 3.0.8 and Select 3.1.3 extensions (MIT): https://github.com/DataTables/DataTables
+* pdfmake 0.3.11 (MIT), which includes PDFKit (MIT) and the Roboto font (SIL OFL 1.1): https://github.com/bpampuch/pdfmake
+* JSZip 3.10.1 (MIT or GPL-3.0-or-later): https://github.com/Stuk/jszip
+* DOMPurify 3.4.17 (MPL-2.0 or Apache-2.0): https://github.com/cure53/DOMPurify
+* Ace code editor 1.44.0 and 1.45.2 (BSD-3-Clause): https://github.com/ajaxorg/ace-builds
+* react-ace 14.0.1 and 15.0.0 (MIT): https://github.com/securingsincity/react-ace, with diff-match-patch 1.0.5 (Apache-2.0): https://github.com/JackuB/diff-match-patch
+* anime.js 3.2.2 (MIT): https://github.com/juliangarnier/anime
+* Immer 10.1.1 and 11.2.14 (MIT): https://github.com/immerjs/immer
+* React Router 7.15.1 (MIT): https://github.com/remix-run/react-router, with cookie 1.1.1 (MIT): https://github.com/jshttp/cookie and set-cookie-parser 2.7.2 (MIT): https://github.com/nfriedly/set-cookie-parser
+* react-hot-toast 2.6.0 (MIT): https://github.com/timolins/react-hot-toast, with goober 2.1.19 (MIT): https://github.com/cristianbote/goober
+* react-inlinesvg 4.4.1 (MIT): https://github.com/gilbarbara/react-inlinesvg, with react-from-dom 0.7.5 (MIT): https://github.com/gilbarbara/react-from-dom
+* react-responsive-masonry 2.7.2 (MIT): https://github.com/cedricdelpoux/react-responsive-masonry
+* dnd kit: core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 (MIT): https://github.com/clauderic/dnd-kit
+* select-pure 0.6.3 (MIT): https://github.com/dudyn5ky1/select-pure
+* fast-equals 5.4.8 (MIT): https://github.com/planttheidea/fast-equals
+* prop-types 15.8.1 (MIT): https://github.com/facebook/prop-types
+* lodash.get 4.4.2 and lodash.isequal 4.5.0 (MIT): https://github.com/lodash/lodash
+* @wordpress/icons 13.1.0 (GPL-2.0-or-later): https://github.com/WordPress/gutenberg/tree/trunk/packages/icons
 
 == Source Code ==
 
@@ -324,18 +358,35 @@ To build it yourself, with Node.js 18 or later:
 
 == Changelog ==
 
+= 2.2.0 - 15 December 2026 =
+* Changed: Every feature in the free plugin works without a licence. Options that only worked in Pro are removed from the free blocks, and options earlier versions already showed to free users (Slider, Countdown, SVG Draw, Button icon position and Posts layouts) are now fully free.
+* Removed: Pro-only server code, the unused login handler and other unused files from the free plugin.
+* Added: Settings → Privacy & Data with Load Google Fonts, the Template Library connection and Delete plugin data on uninstall, all off until an administrator turns them on.
+* Changed: Fonts chosen in a block's Typography settings load from Google only after Load Google Fonts is turned on. Until then the bBlocks dashboard shows a notice with a link to the setting.
+* Changed: The Template Library loads templates from templates.bplugins.com only after an administrator connects it, in the library or in Settings → Privacy & Data, and it never reports imports or favorites. It can be disconnected the same way.
+* Changed: The Custom Cursor animation is now built into the plugin and no longer uses GSAP.
+* Changed: Updated the bundled libraries: Chart.js 4.6.3, Swiper 14.5.0, Plyr 3.8.5, model-viewer 4.4.0 (3D Viewer), PDF.js 6.5.438 (Document Library viewer) and svg-sanitize 1.1.1. The Video and 3D Viewer blocks no longer load any file from cdn.plyr.io or gstatic.com.
+* Changed: Image Gallery lightbox now uses PeekBox, a smaller lightbox with no dependencies; Fancybox is removed. Custom CSS that targets `.fancybox__*` must target `.peekbox` now.
+* Changed: The Freemius SDK is removed, and the Buy buttons open the checkout in a new tab.
+* Changed: The default images of the Service, Counters, Testimonials, Image Comparison, Lottie Player and 3D Viewer blocks and the dashboard's images are now included in the plugin, so they no longer load from other servers.
+* Improved: The readme's External Services section lists every service the plugin can contact, what is sent and when, with links to its terms and privacy policy.
+* Fixed: WordPress admin files are loaded only when WordPress has not loaded them already.
+* Changed: People who register through the Form block always get the site's default role from Settings → General.
+* Security: Plugin settings are sanitized when they are saved.
+* Changed: Performance page caching and HTML optimizations use the WordPress 6.9 output buffer, and are turned off on older WordPress versions.
+* Fixed: Every string uses the b-blocks text domain, so all of them can be translated.
+* Changed: The bBlocks admin menu no longer takes a fixed position near the top of the menu.
+* Security: Block style values are checked before they are written into the page CSS, and Custom CSS is saved only for users allowed to post unfiltered HTML.
+* Security: Every PHP file of the plugin stops when it is opened directly.
+* Fixed: The plugin header names the minimum WordPress (6.7) and PHP (7.4) versions, and the uninstall cleanup is no longer loaded on every page request.
+* Fixed: Post-listing blocks show only public post types, the MailtoUI "Powered by" link is removed, and the Container block no longer breaks the editor with older saved settings. Editors and Authors now see WooCommerce block previews in the editor.
+* Removed: The promotional campaign banner and sale page.
+
 = 2.1.19 - 3 December 2026 =
 * Added: Contact, Newsletter, Multi-step (Pro) and Custom forms to the Form block, with ready-made templates.
 * Added: Form Submissions page in the dashboard to read, search, filter and delete entries, with Forms settings.
 * Added: New Input Field types: phone, number, textarea, hidden, dropdown, radio, checkboxes, consent, date, time and range.
 * Added: New Image Gallery Block layouts: Masonry, Justified (Pro), Mosaic, Hexagon (Pro), Carousel, and Slider with thumbnails.
-* Added: Settings → Privacy & Data with Load Google Fonts, the Template Library connection and Delete plugin data on uninstall, all off until an administrator turns them on.
-* Changed: Image Gallery lightbox now uses PeekBox, a smaller lightbox with no dependencies; Fancybox is removed. Custom CSS that targets `.fancybox__*` must target `.peekbox` now.
-* Changed: Updated the bundled libraries: Chart.js 4.6.3, Swiper 14.5.0, Plyr 3.8.5, model-viewer 4.4.0 (3D Viewer), PDF.js 6.5.438 (Document Library viewer) and svg-sanitize 1.1.1. The Video and 3D Viewer blocks no longer load any file from cdn.plyr.io or gstatic.com.
-* Changed: Fonts chosen in a block's Typography settings load from Google only after Load Google Fonts is turned on. Until then the bBlocks dashboard shows a notice with a link to the setting.
-* Changed: The Template Library loads templates from templates.bplugins.com only after an administrator connects it, in the library or in Settings → Privacy & Data. It can be disconnected the same way.
-* Changed: The dashboard's images and the default images of the Testimonials and Image Comparison blocks are now included in the plugin, so they no longer load from other servers. The Freemius SDK is removed, and the Buy buttons open the checkout in a new tab.
-* Changed: The uninstall cleanup is no longer loaded on every page request.
 
 = 2.1.18 - 22 November 2026 =
 * Added: Advanced Search Block.

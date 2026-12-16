@@ -101,10 +101,14 @@ if( !class_exists( 'BBlocksDashboard' ) ){
                 wp_send_json_error(['message' => 'Insufficient permissions.'], 403);
             }
 
-            $plugin_name = sanitize_text_field($_GET['plugin_name'] ?? '');
+            $plugin_name = sanitize_key( wp_unslash( $_GET['plugin_name'] ?? '' ) );
 
-            include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-            include_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+            if ( ! class_exists( 'Plugin_Upgrader' ) ) {
+                require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+            }
+            if ( ! function_exists( 'plugins_api' ) ) {
+                require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+            }
         
             try {
                 // Fetch plugin information
@@ -177,7 +181,7 @@ if( !class_exists( 'BBlocksDashboard' ) ){
 		}
 	
 		function adminEnqueueScripts( $hook ) {
-			if( str_contains( $hook, 'b-blocks' ) ){
+			if( false !== strpos( $hook, 'b-blocks' ) ){
 				wp_enqueue_media();
 
 				wp_enqueue_style( 'b-blocks-dashboard-style', B_BLOCKS_BUILD . 'admin-dashboard.css', ['wp-components','wp-edit-blocks','wp-block-editor'], B_BLOCKS_VERSION );
