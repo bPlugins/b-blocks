@@ -29,9 +29,13 @@ class Image {
       $image_links  = array();
       $other_links  = array();
 
+      // Only images of the bPlugins Template Library are copied into the Media Library. An image from any other
+      // address keeps its link: the posted markup could name any server.
+      $allowed_hosts = [ 'templates.bplugins.com', 'forum.bplugins.com', wp_parse_url( apply_filters( 'b_blocks_templates_api_base', 'https://templates.bplugins.com' ), PHP_URL_HOST ) ];
+
       // // Extract normal and image links.
       foreach ( $all_links as $key => $link ) {
-        if ( $this->ast_block_templates_is_valid_image( $link ) ) {
+        if ( $this->ast_block_templates_is_valid_image( $link ) && in_array( strtolower( (string) wp_parse_url( $link, PHP_URL_HOST ) ), $allowed_hosts, true ) ) {
 
           // Get all image links.
           // Avoid *-150x, *-300x and *-1024x images.
@@ -99,7 +103,7 @@ class Image {
 		global $wpdb;
 
 		// 1. Is already imported in Batch Import Process?
-		$post_id = $wpdb->get_var( $wpdb->prepare( 'SELECT `post_id` FROM `' . $wpdb->postmeta . '` WHERE `meta_key` = \'_ast_block_templates_image_hash\' AND `meta_value` = %s;', $this->get_hash_image( $attachment['url'] ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$post_id = $wpdb->get_var( $wpdb->prepare( 'SELECT `post_id` FROM `' . $wpdb->postmeta . '` WHERE `meta_key` IN ( \'_bblocks_template_image_hash\', \'_ast_block_templates_image_hash\' ) AND `meta_value` = %s;', $this->get_hash_image( $attachment['url'] ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		// 2. Is image already imported though XML?
 		if ( empty( $post_id ) ) {
@@ -175,6 +179,15 @@ class Image {
 
 		$upload = wp_upload_bits( $filename, null, $file_content );
 
+		// Keep it only when the file is a real image (its content, not its name).
+		if ( ! empty( $upload['error'] ) ) {
+			return $attachment;
+		}
+		if ( ! in_array( wp_get_image_mime( $upload['file'] ), [ 'image/jpeg', 'image/png', 'image/gif', 'image/webp' ], true ) ) {
+			wp_delete_file( $upload['file'] );
+			return $attachment;
+		}
+
 		// Helper::instance()->ast_block_templates_log( $filename );
 		// Helper::instance()->ast_block_templates_log( wp_json_encode( $upload ) );
 
@@ -201,7 +214,8 @@ class Image {
 			$post_id,
 			wp_generate_attachment_metadata( $post_id, $upload['file'] )
 		);
-		update_post_meta( $post_id, '_ast_block_templates_image_hash', $this->get_hash_image( $attachment['url'] ) );
+		// Images imported before 2.2.0 carry the hash under _ast_block_templates_image_hash: still found above.
+		update_post_meta( $post_id, '_bblocks_template_image_hash', $this->get_hash_image( $attachment['url'] ) );
 
 		$new_attachment = array(
 			'id'  => $post_id,
@@ -228,7 +242,7 @@ class Image {
 	}
 
   public function ast_block_templates_is_valid_image( $link = '' ) {
-		return preg_match( '/^((https?:\/\/)|(www\.))([a-z0-9-].?)+(:[0-9]+)?\/[\w\-]+\.(jpg|png|gif|jpeg)\/?$/i', $link );
+		return preg_match( '/^((https?:\/\/)|(www\.))([a-z0-9-].?)+(:[0-9]+)?\/[\w\-]+\.(jpg|png|gif|jpeg|webp)\/?$/i', $link );
 	}
 }
 new Image();

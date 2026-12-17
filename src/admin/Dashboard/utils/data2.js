@@ -1,5 +1,5 @@
 import {
-    FaFacebook, GoogleMapsIcon,
+    FaFacebook,
     InstagramIcon,
     // InstagramIcon,
     OpenAiIcon
@@ -391,33 +391,13 @@ export const apiKeyData = [
     },
     { name: 'facebook', label: 'Facebook', icon: <FaFacebook className="cartIcon" />, inputLabel: 'App ID', infoEl: `<p>Enter your App ID. get it from <a target='_blank' rel='noreferrer' href='https://developers.facebook.com/apps'>Facebook Platform</a></p>` },
     {
+        name: 'giphy', label: 'GIPHY', icon: <svg className='cartIcon' viewBox='0 0 24 24' width='28' height='28' aria-hidden='true'><rect width='24' height='24' rx='5' fill='#121212' /><text x='12' y='15.5' textAnchor='middle' fontSize='8' fontWeight='700' fontFamily='Arial, sans-serif' fill='#fff'>GIF</text></svg>, inputLabel: 'API Key', infoEl: `<p>Lets the GIF block search GIPHY. On the <a target='_blank' rel='noreferrer' href='https://developers.giphy.com/dashboard/'>GIPHY Developers dashboard</a> create an app, choose <strong>API</strong>, then copy its <strong>API Key</strong>.</p>
+            <p><strong>Used by:</strong> the GIF block in the editor. The editor's browser sends this key to GIPHY with each search, so anyone who can edit posts can see it. GIFs already added keep showing without a key.</p>`
+    },
+    {
         name: 'instagram', label: 'Instagram', icon: <InstagramIcon className="cartIcon" />, inputLabel: 'Access Token', infoEl: `<p>Enter a long-lived Instagram access token. Create one from the <a target='_blank' rel='noreferrer' href='https://developers.facebook.com/apps'>Meta for Developers</a> console, under Instagram &rsaquo; API setup.</p>
             <p><strong>Used by:</strong> The Instagram Feed block. The token is kept on your server and every request to Instagram is made from PHP, so it is never exposed on a published page.</p>
             <p><strong>Note:</strong> Long-lived tokens expire after 60 days unless refreshed. Saving a new token here clears the cached feed straight away.</p>`
-    },
-    {
-        name: 'googleMaps', label: 'Google Maps', icon: <GoogleMapsIcon className="cartIcon" />, inputLabel: 'Api Key', infoEl: `<p>Enter your Google Maps API key. Create one in the <a target='_blank' rel='noreferrer' href='https://console.cloud.google.com/google/maps-apis/credentials'>Google Cloud console</a>.</p>
-            <p><strong>Enable these APIs:</strong> Maps JavaScript API (required), plus Geocoding, Places (New) and Directions if you use address lookup, the search box or routes.</p>
-            <p><strong>Map ID:</strong> markers need one — create it under <a target='_blank' rel='noreferrer' href='https://console.cloud.google.com/google/maps-apis/studio/maps'>Map Management</a> and paste it into the block's Map Source panel.</p>
-            <p><strong>Restrict your key:</strong> this key is public on the front end, so add an HTTP referrer restriction for your domain and limit it to the APIs above.</p>`
-    },
-    // Document Embed: "Browse" buttons for cloud files. Sharing a link works without any of these.
-    {
-        name: 'dropbox', label: 'Dropbox', icon: <svg className='cartIcon' viewBox='0 0 24 24' width='28' height='28' fill='#0061FE' aria-hidden='true'><path d='M12.012 1.5L4.851 6.136l7.161 4.673 7.16-4.673L12.012 1.5zm-7.161 9.42l7.161 4.636 7.16-4.636 4.828 3.125-11.988 7.455-11.988-7.455 4.827-3.125zm0 1.93l-4.827 3.125L12.012 23.5l11.988-7.513-4.828-3.125-7.16 4.636-7.161-4.636z' /></svg>, inputLabel: 'App Key', infoEl: `<p>Lets editors pick files from Dropbox in the Document Embed block. Create a "Scoped access" app in the <a target='_blank' rel='noreferrer' href='https://www.dropbox.com/developers/apps'>Dropbox App Console</a> and copy its <strong>App key</strong> (no secret is needed).</p>
-            <p><strong>Chooser / Saver domains:</strong> add this site's domain in the app's Settings tab, or the picker will not open.</p>`
-    },
-    {
-        name: 'googleDrive', label: 'Google Drive', icon: <svg className='cartIcon' viewBox='0 0 192 192' width='28' height='28' fill='none' aria-hidden='true'><mask id='bbGDriveMask' width='168' height='154' x='12' y='18' maskUnits='userSpaceOnUse' style={{ maskType: 'alpha' }}><path fill='#b43333' d='M63.09 37c14.626-25.333 51.193-25.334 65.819 0l45.033 78c14.626 25.334-3.657 57.001-32.91 57.001H50.967c-29.253 0-47.536-31.667-32.91-57.001z' /></mask><g mask='url(#bbGDriveMask)'><path fill='url(#bbGDriveB)' d='M206.905 172.02h-91.888l-19.015-32.934 45.944-79.578z' /><path fill='url(#bbGDriveC)' d='M-14.919 172.006 50.04 59.494v.002L31.032 92.422h38.02L115 172.004l-129.918.001z' /><path fill='url(#bbGDriveD)' d='M96.007-20.085 141.954 59.5l-19.011 32.928H31.048z' /></g><defs><linearGradient id='bbGDriveB' x1='193.6' x2='103.09' y1='165.6' y2='111.21' gradientUnits='userSpaceOnUse'><stop offset='.09' stopColor='#ffe921' /><stop offset='1' stopColor='#fec700' /></linearGradient><linearGradient id='bbGDriveC' x1='114.4' x2='15.53' y1='181.61' y2='121.8' gradientUnits='userSpaceOnUse'><stop offset='.15' stopColor='#a9a8ff' /><stop offset='.33' stopColor='#6d97ff' /><stop offset='.48' stopColor='#3186ff' /></linearGradient><linearGradient id='bbGDriveD' x1='128.88' x2='28.7' y1='37.88' y2='84.64' gradientUnits='userSpaceOnUse'><stop offset='.55' stopColor='#0ebc5f' /><stop offset='.85' stopColor='#78c9ff' /></linearGradient></defs></svg>, inputLabel: 'API Key', fields: [
-            { name: 'clientId', label: 'OAuth Client ID', placeholder: '123456789-abc.apps.googleusercontent.com' },
-            { name: 'appId', label: 'App ID (project number)', placeholder: '123456789012' }
-        ], infoEl: `<p>Lets editors pick files from Google Drive in the Document Embed block. In the <a target='_blank' rel='noreferrer' href='https://console.cloud.google.com/apis/credentials'>Google Cloud console</a>: enable the <strong>Google Picker API</strong> and <strong>Google Drive API</strong>, create an <strong>API key</strong> and an <strong>OAuth client ID</strong> (Web application, with this site as an authorized JavaScript origin). The App ID is the project number on the project dashboard.</p>
-            <p><strong>Restrict your key:</strong> it is used in the editor, so add an HTTP referrer restriction for your domain.</p>`
-    },
-    {
-        name: 'box', label: 'Box', icon: <svg className='cartIcon' viewBox='0 0 24 24' width='28' height='28' aria-hidden='true'><rect width='24' height='24' rx='5' fill='#0061D5' /><g fill='none' stroke='#fff' strokeWidth='1.9' strokeLinecap='round'><path d='M3.6 7.4v8.1' /><circle cx='6.4' cy='13.1' r='2.5' /><circle cx='12.6' cy='13.1' r='2.5' /><path d='M16.6 10.6l4 5M20.6 10.6l-4 5' /></g></svg>, inputLabel: 'Client ID', fields: [
-            { name: 'clientSecret', label: 'Client Secret', secret: true }
-        ], redirect: 'admin-post.php?action=bb_de_box_callback', infoEl: `<p>Lets editors pick files from Box in the Document Embed block. Create a <strong>Custom App</strong> with <strong>User Authentication (OAuth 2.0)</strong> in the <a target='_blank' rel='noreferrer' href='https://app.box.com/developers/console'>Box Developer Console</a>, add this site as a CORS domain, and paste the Redirect URI below.</p>
-            <p><strong>Secret:</strong> kept on the server and never shown again after saving. Editors sign in to Box when they browse; the site only keeps that sign-in for about an hour.</p>`
     },
     // Form block (Contact, Newsletter, Custom): spam protection and email list.
     {

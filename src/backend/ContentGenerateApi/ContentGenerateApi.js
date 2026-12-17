@@ -75,7 +75,7 @@ const aiContentEditorControls = createHigherOrderComponent((BlockEdit) => {
         const [contents, setContents] = useState('')
         const [showError, setShowError] = useState(false);
         const [targetedEl, setTargetedEl] = useState(null);
-        const { data, isLoading, error: ajaxError, refetch } = useWPAjax('generate_ai_content', { nonce: aiContentGenerator.nonce }, false);
+        const { data, isLoading, error: ajaxError, refetch } = useWPAjax('bblocks_generate_ai_content', { nonce: bBlocksAiContentGenerator.nonce }, false);
 
         const { ref, btnRef } = useOutsideDetect(() => {
             setIsModalOpen(false)
@@ -213,7 +213,7 @@ const aiContentEditorControls = createHigherOrderComponent((BlockEdit) => {
                                     {pluginIcon}
                                     <h2>bBlocks Ai Content Generator</h2>
                                 </div>
-                                {aiContentGenerator.hasApiKey ? '' : <div className='bBlocksContentGenerateWarning'>
+                                {bBlocksAiContentGenerator.hasApiKey ? '' : <div className='bBlocksContentGenerateWarning'>
                                     <p>Please add your OpenAi Api Key. <a href={apiSettingsPage} target='_blank' rel='noreferrer'>Go to Settings</a></p>
                                 </div>}
                                 <TextareaControl

@@ -260,7 +260,11 @@ class Templates {
 					$apiPage++;
 				} while ( 100 === count( $batch ) && count( $matches ) < $total && $apiPage < 20 );
 
-				set_transient( $listKey, $matches, HOUR_IN_SECONDS );
+				// Kept only for a category list without a search: a typed search or an odd category would add a new
+				// stored entry for every value someone sends.
+				if ( '' === $search && preg_match( '/^[a-z0-9_-]{1,50}$/', $category ) ) {
+					set_transient( $listKey, $matches, HOUR_IN_SECONDS );
+				}
 			}
 
 			$free = array_keys( array_filter( $matches ) ); // positions of the free templates in the library's list

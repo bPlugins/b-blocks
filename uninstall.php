@@ -55,6 +55,9 @@ $bblocks_transients = [
 	'b_blocks_instagram_feed_', 'bb_ig_rl_', 'bblocks_cache_stats', 'bblocks_preload_', 'bblocks_alt_', 'bblocks_font_', 'bbhf2_',
 	'bblocks_tpl_counts_', 'bb_de_ip_', 'bb_de_dl_', 'bb_de_box_', 'bb_dl_ids_', 'b_blocks_svg_', 'bb_vp_vimeo_thumb_',
 	'bblocks_show_activation_notice',
+	// The same data under the bblocks_ names used since 2.2.0 (the bb_ ones above are what 2.1.x left behind)
+	'bblocks_form_loc_', 'bblocks_rl_', 'bblocks_ai_', 'bblocks_form_lists_', 'bblocks_form_unread', 'bblocks_lock_', 'bblocks_reglimit_',
+	'bblocks_captcha_last_error', 'bblocks_ig_rl_', 'bblocks_hf2_', 'bblocks_dl_ids_',
 ];
 
 $bblocks_cron = [ 'bblocks_forms_retention', 'bblocks_performance_preload', 'bblocks_performance_rebuild', 'bblocks_performance_fonts' ];

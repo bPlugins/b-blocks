@@ -192,6 +192,6 @@
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"dotLottiePlayer"
+		"bblocks-dotlottie-player"
 	]
 }

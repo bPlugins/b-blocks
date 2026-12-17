@@ -49,8 +49,8 @@ const LeadForm = ({ children, attributes, isFrontend = false, lead = {}, editorC
 	const errorMessage = 'Something went wrong!' === message?.error?.default ? text.errorDefault : message?.error?.default;
 	// Full route URLs from render.php; query arguments are added with the URL API, so plain
 	// permalinks ("…/index.php?rest_route=…") work too.
-	const tokenUrl = lead.tokenUrl || '/wp-json/b-blocks/v1/form/token';
-	const submitUrl = lead.submitUrl || '/wp-json/b-blocks/v1/form/submit';
+	const tokenUrl = lead.tokenUrl;
+	const submitUrl = lead.submitUrl;
 
 	const formRef = useRef(null);
 	const tokenRef = useRef(null);

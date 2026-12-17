@@ -15,6 +15,7 @@ const proBlocks = [
 	__('Stacked Cards', 'b-blocks'),
 	__('Advanced Search', 'b-blocks'),
 	__('Content Ticker', 'b-blocks'),
+	__('One Page Navigation', 'b-blocks'),
 	__('Google Map', 'b-blocks'),
 	__('Woo Product Carousel', 'b-blocks')
 ];

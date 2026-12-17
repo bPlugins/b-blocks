@@ -294,7 +294,7 @@
     "editorScript": [
         "file:../index.js",
         "facebookPage",
-        "aos"
+        "bblocks-aos"
     ],
     "style": "file:./view.css",
     "render": "file:./render.php",

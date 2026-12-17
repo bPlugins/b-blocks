@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		public static $_instance = null;
 
 		function __construct(){
-			add_action( 'wp_ajax_generate_ai_content', [ $this, 'handle_open_ai_generation' ] );
+			add_action( 'wp_ajax_bblocks_generate_ai_content', [ $this, 'handle_open_ai_generation' ] );
             add_action( 'enqueue_block_editor_assets', [ $this, 'editorContentGenerateAiAssets' ] );
 		}
 
@@ -25,15 +25,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 
         function editorContentGenerateAiAssets(){
 
+			// Only for users who may use it (see handle_open_ai_generation()).
+			if ( ! current_user_can( apply_filters( 'bblocks_ai_capability', 'edit_posts' ) ) ) {
+				return;
+			}
+
 			wp_enqueue_style( 'b-blocks-ai-generate-content-style', B_BLOCKS_BUILD . 'b-blocks-ai/content-generate-ai.css', ['wp-components','wp-edit-blocks','wp-block-editor'], B_BLOCKS_VERSION );
 
             wp_enqueue_script('b-blocks-ai-generate-content-script', B_BLOCKS_BUILD . 'b-blocks-ai/content-generate-ai.js',['react', 'wp-util', 'wp-hooks', 'wp-components', 'wp-block-editor', 'wp-compose', 'wp-i18n'],B_BLOCKS_VERSION, true);
 			wp_set_script_translations( 'b-blocks-ai-generate-content-script', 'b-blocks', B_BLOCKS_DIR_PATH . 'languages' );
 			// Only a flag goes to the editor; the key itself stays on the server
 			$api_data = get_option( 'bBlocksApiKeys', [] );
-			wp_localize_script( 'b-blocks-ai-generate-content-script', 'aiContentGenerator', [
+			wp_localize_script( 'b-blocks-ai-generate-content-script', 'bBlocksAiContentGenerator', [
 				'ajax_url' => admin_url( 'admin-ajax.php' ),
-				'nonce' => wp_create_nonce( 'wp_ajax' ),
+				'nonce' => wp_create_nonce( 'bblocks_ai' ),
 				'hasApiKey' => ! empty( trim( $api_data['openAi']['key'] ?? '' ) )
 			] );
             wp_enqueue_script( 'b-blocks-ai-generate-content-script');
@@ -89,14 +94,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		public function handle_open_ai_generation() {
 			// Verify nonce
-			if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'wp_ajax' ) ) {
+			if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'bblocks_ai' ) ) {
 				wp_send_json_error( [ 'message' => 'Security check failed' ] );
 				return;
 			}
 
-			// Check if user has permissions
-			if ( ! current_user_can( 'edit_posts' ) ) {
+			// Check if user has permissions. Every request is paid for with the site's OpenAI key: the
+			// 'bblocks_ai_capability' filter can raise the role (default: anyone who can write posts).
+			if ( ! current_user_can( apply_filters( 'bblocks_ai_capability', 'edit_posts' ) ) ) {
 				wp_send_json_error( [ 'message' => 'Insufficient permissions' ] );
+				return;
+			}
+
+			// At most this many requests per user an hour (filter 'bblocks_ai_hourly_limit', 0 = no limit).
+			$limit_key = 'bblocks_ai_' . get_current_user_id();
+			$used      = (int) get_transient( $limit_key );
+			$limit     = (int) apply_filters( 'bblocks_ai_hourly_limit', 30 );
+			if ( $limit > 0 && $used >= $limit ) {
+				wp_send_json_error( [ 'message' => __( 'You have reached the hourly limit for AI content. Please try again later.', 'b-blocks' ) ] );
 				return;
 			}
 
@@ -111,6 +126,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			$tone   = sanitize_key( wp_unslash( $_POST['tone'] ?? 'informative' ) );
 
 			$custom_words = absint( wp_unslash( $_POST['customWords'] ?? 0 ) );
+
+			set_transient( $limit_key, $used + 1, HOUR_IN_SECONDS );
 
 			$generated_content = $this->call_ai_service( $prompt, $length, $tone, $custom_words );
 			

@@ -4,7 +4,6 @@ import { Toaster } from 'react-hot-toast';
 import Layout from './Layout/Layout';
 import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
 import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
-import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 import Blocks from '../../../../bpl-tools/Admin/Blocks';
 
 import FreeWelcome from '../../../../bpl-tools/Admin/Welcome/Free';
@@ -76,7 +75,7 @@ const Dashboard = (props) => {
 
 				{/* bpl-tools' free Welcome (no Pro ad panel, WordPress.org guideline 5), then the blocks overview. */}
 				<Route path='welcome' element={<>
-					<FreeWelcome {...props} description={props.tagline} />
+					<FreeWelcome {...props} description={props?.tagline} />
 
 					<div className='bp3dExtraRow'>
 						<BlocksCard {...props} allBlocks={overviewBlocks} seeAllLink='#/blocks' visibleCount={9} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
@@ -102,7 +101,6 @@ const Dashboard = (props) => {
 
 				<Route path='pricing' element={<PricingBase {...props} pricingInfo={pricingInfo} freemius={freemius} options={{}} product={productInfo} />} />
 
-				<Route path='our-plugins' element={<OurPlugins {...props} />} />
 
 			</Route>
 

@@ -467,7 +467,7 @@
     },
     "editorScript": [
         "file:../index.js",
-        "aos"
+        "bblocks-aos"
     ],
     "style": [
         "file:./view.css"

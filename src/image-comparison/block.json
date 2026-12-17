@@ -316,7 +316,7 @@
 			"preview": true
 		}
 	},
-	"editorScript":[ "file:../index.js","aos"],
+	"editorScript":[ "file:../index.js","bblocks-aos"],
 	"style": "file:./view.css",
 	"render": "file:./render.php",
 	"viewScript": [

@@ -10,11 +10,12 @@ $id = wp_unique_id( "$prefix-" );
 $layout = $attributes['layout'] ?? null;
 $hamburger = $attributes['hamburger'] ?? null;
 
-$orientation = $layout['orientation'];
-$isWrapMultipleLine = $layout['isWrapMultipleLine'];
-$displayMenu = $hamburger['displayMenu'];
+// A key missing from a block saved by an older version gets the block's default (block.json).
+$orientation = $layout['orientation'] ?? 'is-horizontal';
+$isWrapMultipleLine = $layout['isWrapMultipleLine'] ?? true;
+$displayMenu = $hamburger['displayMenu'] ?? 'mobile';
 
-$align = ($orientation === 'is-vertical') ? 'vertical-align-' . $layout['verticalAlignment'] : 'horizontal-align-' . $layout['alignment'];
+$align = ($orientation === 'is-vertical') ? 'vertical-align-' . ( $layout['verticalAlignment'] ?? 'left' ) : 'horizontal-align-' . ( $layout['alignment'] ?? 'left' );
 
 $className = "$prefix $orientation $displayMenu ". ( $isWrapMultipleLine ? '' : 'no-wrap' ) ." $align";
 ?>

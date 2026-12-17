@@ -206,7 +206,7 @@
     "editorScript": [
         "file:../index.js",
         "facebookEmbbed",
-        "aos"
+        "bblocks-aos"
     ],
     "style": "file:./view.css",
     "render": "file:./render.php",

@@ -33,7 +33,7 @@ foreach ( (array) ( $attributes['items'] ?? [] ) as $item ) {
 	}
 }
 if ( $toLookUp ) {
-	$cacheKey = 'bb_dl_ids_' . md5( implode( '|', array_keys( $toLookUp ) ) );
+	$cacheKey = 'bblocks_dl_ids_' . md5( implode( '|', array_keys( $toLookUp ) ) );
 	$linked   = get_transient( $cacheKey );
 	if ( ! is_array( $linked ) ) {
 		$linked = [];
@@ -45,7 +45,7 @@ if ( $toLookUp ) {
 }
 
 // One query for every Media Library item (saved or found by address) instead of one per item.
-_prime_post_caches( array_filter( array_merge( array_map( 'absint', wp_list_pluck( array_filter( (array) ( $attributes['items'] ?? [] ), 'is_array' ), 'id' ) ), array_values( $linked ) ) ), false, true );
+_prime_post_caches( array_filter( array_merge( array_map( 'absint', array_column( array_filter( (array) ( $attributes['items'] ?? [] ), 'is_array' ), 'id' ) ), array_values( $linked ) ) ), false, true );
 
 // Each item: the attachment wins over client-saved values, and a URL with a disallowed
 // scheme (javascript:, data:, …) drops the item.
@@ -88,9 +88,8 @@ foreach ( is_array( $attributes['items'] ?? null ) ? $attributes['items'] : [] a
 		'description' => (string) ( $item['description'] ?? '' ),
 		'mime'        => (string) $document['mime'],
 		'size'        => (string) $document['size'],
-		// The date format the Media Library gives the editor (WordPress core string), so editor and page match.
-		// phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- deliberately the core translation of the Media Library format.
-		'date'        => $isAttachment ? mysql2date( __( 'F j, Y' ), get_post_field( 'post_date', $attachmentId ) ) : (string) ( $item['date'] ?? '' ),
+		// The site's date format (Settings → General), as the editor shows it.
+		'date'        => $isAttachment ? mysql2date( get_option( 'date_format' ), get_post_field( 'post_date', $attachmentId ) ) : (string) ( $item['date'] ?? '' ),
 		// Only when the author is shown: otherwise the uploader's name would sit in the page source.
 		'author'      => empty( $attributes['itemOptions']['showAuthor'] ) ? '' : ( $isAttachment ? get_the_author_meta( 'display_name', get_post_field( 'post_author', $attachmentId ) ) : (string) ( $item['author'] ?? '' ) ),
 		'category'    => sanitize_text_field( (string) ( $item['category'] ?? '' ) ),

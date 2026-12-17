@@ -17,21 +17,34 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-if (function_exists('b_blocks_fs')) {
-	register_activation_hook(__FILE__, function () {
-		if (is_plugin_active('b-blocks/plugin.php')) {
-			deactivate_plugins('b-blocks/plugin.php');
+// bBlocks Pro already has everything in this plugin. While Pro is active (on this site or network-wide), or another
+// bBlocks copy is already loaded, load nothing, so no class or function is declared twice, and say so on the Plugins
+// screen. Plugins load in folder-name order, so this file runs before Pro's and b_blocks_fs() does not exist yet:
+// read the active plugin lists instead. This plugin never deactivates Pro; with Pro turned off it runs again.
+if (
+	function_exists( 'b_blocks_fs' ) || defined( 'B_BLOCKS_FILE' ) || (
+		file_exists( WP_PLUGIN_DIR . '/b-blocks-pro/plugin.php' ) && (
+			in_array( 'b-blocks-pro/plugin.php', (array) get_option( 'active_plugins', [] ), true ) ||
+			( is_multisite() && isset( ( (array) get_site_option( 'active_sitewide_plugins', [] ) )['b-blocks-pro/plugin.php'] ) )
+		)
+	)
+) {
+	add_action( 'all_admin_notices', function () {
+		$screen = get_current_screen();
+		if ( ! current_user_can( 'activate_plugins' ) || ! $screen || ! in_array( $screen->id, [ 'plugins', 'plugins-network' ], true ) ) {
+			return;
 		}
-		if (is_plugin_active('b-blocks-pro/plugin.php')) {
-			deactivate_plugins('b-blocks-pro/plugin.php');
-		}
-	});
+		?>
+		<div class="notice notice-info">
+			<p><?php esc_html_e( 'bBlocks is paused because bBlocks Pro is active and already includes all of its blocks and settings. You can deactivate bBlocks here: your content and settings stay.', 'b-blocks' ); ?></p>
+		</div>
+		<?php
+	} );
 } else {
 
 	define( 'B_BLOCKS_FILE', __FILE__ );
 
 	require_once plugin_dir_path( __FILE__ ) . 'includes/Constants.php';
-	require_once B_BLOCKS_DIR_PATH . 'includes/StyleGenerator.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/Sanitize.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/Settings.php';
 
@@ -39,6 +52,7 @@ if (function_exists('b_blocks_fs')) {
 	require_once B_BLOCKS_DIR_PATH . 'includes/Dashboard.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/EnqueueScripts.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/Utils.php';
+	require_once B_BLOCKS_DIR_PATH . 'includes/BlockFunctions.php';
 
 	require_once B_BLOCKS_DIR_PATH . 'includes/posts/Posts.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/Templates/Templates.php';
@@ -57,7 +71,6 @@ if (function_exists('b_blocks_fs')) {
 	require_once B_BLOCKS_DIR_PATH . 'includes/blocks/form/Entries.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/blocks/form/Integrations.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/blocks/form/Files.php';
-	require_once B_BLOCKS_DIR_PATH . 'includes/blocks/newsletter/NewsletterHandler.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/blocks/document-embed/DocumentEmbedHandler.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/blocks/woo-add-to-cart/WooAddToCart.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/blocks/woo-product-details/WooProductDetails.php';

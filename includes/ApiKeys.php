@@ -23,6 +23,11 @@ class BBlocksApiKeys{
         // provider confirms them the first time someone browses from the editor.
         $invalid = fn( $message ) => [ 'valid' => false, 'message' => $message ];
 
+        // GIF block: GIPHY keys are 32 letters and digits; GIPHY checks the key on the first search.
+        if ( 'giphy' === $key && ! preg_match( '/^[A-Za-z0-9]{20,64}$/', $value ) ) {
+            return $invalid( __( 'This does not look like a GIPHY API key.', 'b-blocks' ) );
+        }
+
         if ( 'dropbox' === $key && ! preg_match( '/^[a-z0-9]{8,40}$/i', $value ) ) {
             return $invalid( __( 'This does not look like a Dropbox app key.', 'b-blocks' ) );
         }
@@ -94,7 +99,8 @@ class BBlocksApiKeys{
     function bBlocksApiKeys(){
         $nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce']?? null ) ) ;
 
-        if( !wp_verify_nonce( $nonce, 'wp_ajax' ) ){
+        // From the dashboard's Integrations screen (Dashboard.php) or a block in the editor (cursor.php's nonce).
+        if( !wp_verify_nonce( $nonce, 'bblocks_dashboard' ) && !wp_verify_nonce( $nonce, 'bblocks_cursor' ) ){
             wp_send_json_error( [ 'message' => __( 'Your session has expired. Reload the page and try again.', 'b-blocks' ) ] );
         }
 
@@ -104,6 +110,11 @@ class BBlocksApiKeys{
 
         $key   = sanitize_text_field(wp_unslash($_POST['key'] ?? ''));
         $value = sanitize_text_field(wp_unslash($_POST['value'] ?? ''));
+
+        // Only the services of the Integrations screen: any other name would add an entry to the saved keys.
+        if ( '' !== $key && ! in_array( $key, [ 'openAi', 'mailchimp', 'instagram', 'turnstile', 'recaptcha', 'recaptchaV2', 'facebook', 'giphy' ], true ) ) {
+            wp_send_json_error( [ 'message' => __( 'Unknown service.', 'b-blocks' ) ] );
+        }
         $apiKeys = get_option('bBlocksApiKeys',[]);
 
         // Model ids are like "gpt-4.1-mini"; reject anything else.
@@ -152,7 +163,7 @@ class BBlocksApiKeys{
 
             // Mailchimp: the editor's list picker caches the audiences of the old key for 10 minutes.
             if ( 'mailchimp' === $key ) {
-                delete_transient( 'bb_form_lists_' . $key );
+                delete_transient( 'bblocks_form_lists_' . $key );
             }
         }
         wp_send_json_success( $this->forBrowser( $apiKeys ) );

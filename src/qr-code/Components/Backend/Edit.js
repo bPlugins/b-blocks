@@ -8,7 +8,7 @@ const Edit = props => {
 	const { attributes, setAttributes, clientId } = props;
 	const { qrAlign, url, dimension, color, bgColor } = attributes;
 
-	const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${dimension}x${dimension}&color=${color.replace('#', '')}&bgcolor=${bgColor.replace('#', '')}&ecc=L&qzone=1&data=${url || 'http://bplugins.com'}`;
+	const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${dimension}x${dimension}&color=${encodeURIComponent(color.replace('#', ''))}&bgcolor=${encodeURIComponent(bgColor.replace('#', ''))}&ecc=L&qzone=1&data=${encodeURIComponent(url || 'http://bplugins.com')}`;
 
 	const id = `block-${clientId}`;
 

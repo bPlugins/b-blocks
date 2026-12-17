@@ -48,7 +48,7 @@ if ( ! class_exists( 'BBlocksOptinRateLimit' ) ) {
 		 */
 		public static function check( $prefix ) {
 			$ip  = self::get_ip();
-			$key = 'bb_rl_' . sanitize_key( $prefix ) . '_' . md5( $ip );
+			$key = 'bblocks_rl_' . sanitize_key( $prefix ) . '_' . md5( $ip );
 
 			$hits = (int) get_transient( $key );
 
@@ -78,7 +78,7 @@ if ( ! class_exists( 'BBlocksOptinRateLimit' ) ) {
 		 * @return bool
 		 */
 		public static function exceeded( $prefix ) {
-			$key  = 'bb_rl_' . sanitize_key( $prefix ) . '_' . md5( self::get_ip() );
+			$key  = 'bblocks_rl_' . sanitize_key( $prefix ) . '_' . md5( self::get_ip() );
 			$hits = (int) get_transient( $key );
 
 			if ( $hits >= self::MAX_HITS ) {
@@ -90,45 +90,22 @@ if ( ! class_exists( 'BBlocksOptinRateLimit' ) ) {
 		}
 
 		/**
-		 * Resolve the client IP address.
-		 *
-		 * Falls back through common proxy headers to REMOTE_ADDR. Each value
-		 * is validated with filter_var so a spoofed X-Forwarded-For cannot
-		 * inject an arbitrary string into the transient key.
+		 * The visitor's IP address for the rate limit: REMOTE_ADDR, the address the request really came from.
+		 * Headers such as X-Forwarded-For or CF-Connecting-IP are not read: any visitor can send them, and a
+		 * new made-up address each time would skip the limit. A site behind a proxy (a load balancer,
+		 * Cloudflare without its real-IP module) can return the forwarded address with the filter.
 		 *
 		 * @return string A valid IP string, or '0.0.0.0' as a safe fallback.
 		 */
 		private static function get_ip() {
-			$candidates = [];
-
-			// Trusted proxy headers — only check these when WordPress itself
-			// is behind a known proxy (e.g. a load balancer). Using them
-			// without a trusted proxy allowlist means clients can spoof the
-			// value, but a spoofed IP only affects which rate-limit bucket
-			// they land in — it doesn't bypass the check.
-			if ( isset( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
-				// X-Forwarded-For can be a comma-separated list; the leftmost
-				// IP is the originating client.
-				$xfwd = explode( ',', sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) );
-				$candidates[] = trim( $xfwd[0] );
-			}
-
-			if ( isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
-				$candidates[] = sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) );
-			}
-
-			if ( isset( $_SERVER['REMOTE_ADDR'] ) ) {
-				$candidates[] = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
-			}
-
-			foreach ( $candidates as $candidate ) {
-				$ip = filter_var( trim( $candidate ), FILTER_VALIDATE_IP );
-				if ( false !== $ip ) {
-					return $ip;
-				}
-			}
-
-			return '0.0.0.0';
+			$ip = filter_var( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ), FILTER_VALIDATE_IP ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated as an IP address.
+			/**
+			 * The visitor IP used by the bBlocks rate limits (newsletter sign-ups, Instagram feed).
+			 *
+			 * @param string $ip REMOTE_ADDR, or '0.0.0.0'.
+			 */
+			$ip = filter_var( apply_filters( 'b_blocks_client_ip', $ip ? $ip : '0.0.0.0' ), FILTER_VALIDATE_IP );
+			return $ip ? $ip : '0.0.0.0';
 		}
 	}
 }

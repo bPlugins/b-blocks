@@ -86,14 +86,14 @@
 			"sourceType": "link"
 		}
 	},
-	"editorScript": ["file:../index.js","plyr"],
+	"editorScript": ["file:../index.js","bblocks-plyr"],
 	"style": [
 		"file:./view.css",
-		"plyr"
+		"bblocks-plyr"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"plyr"
+		"bblocks-plyr"
 	]
 }

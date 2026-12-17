@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
-import { dateI18n } from '@wordpress/date';
+import { dateI18n, getSettings } from '@wordpress/date';
 import { addQueryArgs } from '@wordpress/url';
 import { select, useDispatch } from '@wordpress/data';
 import { SelectControl, TextControl, TextareaControl, ToggleControl } from '@wordpress/components';
@@ -68,7 +68,7 @@ const ItemSettings = ({ attributes, setAttributes, index }) => {
 					const editor = select('core/block-editor');
 					const latest = editor.getBlockAttributes(editor.getSelectedBlockClientId())?.items || [];
 					// WordPress's own date format (core translation, no text domain on purpose), as render.php prints it.
-					commit({ items: latest.map((it, i) => (i === index && it.url === val ? { ...it, id: media.id, mime: media.mime_type || '', size: formatBytes(media.media_details?.filesize), date: dateI18n(__('F j, Y'), media.date), author: media._embedded?.author?.[0]?.name || '', title: it.title || name } : it)) });
+					commit({ items: latest.map((it, i) => (i === index && it.url === val ? { ...it, id: media.id, mime: media.mime_type || '', size: formatBytes(media.media_details?.filesize), date: dateI18n(getSettings().formats.date, media.date), author: media._embedded?.author?.[0]?.name || '', title: it.title || name } : it)) });
 				}).catch(() => { });
 			}}
 		/>

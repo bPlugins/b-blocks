@@ -205,13 +205,13 @@
 	"editorScript": "file:../index.js",
 	"style": [
 		"file:./view.css",
-		"fontAwesome",
-		"aos"
+		"bblocks-font-awesome",
+		"bblocks-aos"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"aos",
+		"bblocks-aos",
 		"wp-util"
 	]
 }

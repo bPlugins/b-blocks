@@ -13,7 +13,7 @@ $layout = $attributes['layout'] ?? null;
 $align = $attributes['align'] ?? null;
 
 if( 'ticker' === $layout ){
-	wp_enqueue_script( 'easyTicker' );
+	wp_enqueue_script( 'bblocks-easy-ticker' );
 }
 
 $skeletonAllowedTags = [

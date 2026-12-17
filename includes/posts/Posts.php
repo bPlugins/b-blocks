@@ -21,9 +21,9 @@ class Posts{
 		$postsOffset = $attributes['postsOffset'] ?? null;
 
 		// Only post types visitors may view (core's Query Loop rule): never form entries or another private type.
-		// A block saved with such a type lists posts instead. Pages are a bBlocks Pro option: a saved Pages block lists
-		// posts here. So are the tags, taxonomy filters and include / exclude lists: they are not read.
-		$postType = is_string( $postType ?? null ) && 'page' !== $postType && is_post_type_viewable( $postType ) ? $postType : 'post';
+		// A block saved with such a type lists posts instead. Tags, taxonomy filters and include / exclude lists are
+		// bBlocks Pro options: they are not read.
+		$postType = is_string( $postType ?? null ) && is_post_type_viewable( $postType ) ? $postType : 'post';
 
 		$selectedCategories = $selectedCategories ?? [];
 
@@ -107,9 +107,10 @@ class Posts{
 		$tickerVisible = $attributes['tickerVisible'] ?? null;
 		$posts = self::getPosts( $attributes );
 
-		$colD = $columns['desktop'];
-		$colT = $columns['tablet'];
-		$colM = $columns['mobile'];
+		// A key missing from a block saved by an older version gets the block's default (block.json).
+		$colD = $columns['desktop'] ?? 3;
+		$colT = $columns['tablet'] ?? 2;
+		$colM = $columns['mobile'] ?? 1;
 		$gridClass = $prefix ."LayoutGrid columns-$colD columns-tablet-$colT columns-mobile-$colM";
 
 		$placeholderId = wp_unique_id( $prefix .'LoadingPlaceholder-' );

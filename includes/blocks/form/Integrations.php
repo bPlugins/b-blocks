@@ -35,7 +35,7 @@ if ( ! class_exists( 'BBlocksFormIntegrations' ) ) {
 			// Email list calls can take seconds: they run after the visitor got the answer.
 			add_action( 'b_blocks_form_submitted', fn( $values, $attrs, $context ) => self::later( fn() => $this->subscribe( $values, $attrs, $context ) ), 10, 3 );
 			add_action( 'rest_api_init', [ $this, 'routes' ] );
-			add_action( 'admin_post_bb_captcha_preview', [ $this, 'captcha_preview' ] );
+			add_action( 'admin_post_bblocks_captcha_preview', [ $this, 'captcha_preview' ] );
 		}
 
 		/**
@@ -64,15 +64,27 @@ if ( ! class_exists( 'BBlocksFormIntegrations' ) ) {
 				: [ 'sitekey' => $key, 'theme' => $theme, 'size' => $size ];
 			$src = add_query_arg( [ 'onload' => 'bbPreview', 'render' => 'explicit', 'hl' => self::v2_widget( [] )['hl'] ], 'https://www.google.com/recaptcha/api.js' );
 
+			wp_register_style( 'bblocks-captcha-preview', false, [], B_BLOCKS_VERSION );
+			wp_add_inline_style( 'bblocks-captcha-preview', 'html,body{margin:0;padding:0;background:transparent;overflow:hidden}' );
+			// Google's script: the reCAPTCHA service itself, loaded only in this editor preview.
+			wp_register_script( 'bblocks-captcha-preview', $src, [], null, [ 'strategy' => 'async' ] ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google's own URL.
+			// The editor learns whether the widget appeared ("ok") or Google's script could not load ("failed").
+			wp_add_inline_script( 'bblocks-captcha-preview', 'function bbTell(s){try{parent.postMessage({bbCaptchaPreview:s},"*")}catch(e){}}'
+				. 'window.bbPreview=function(){try{grecaptcha.render("bb-captcha",' . wp_json_encode( $widget ) . ');bbTell("ok")}catch(e){bbTell("failed")}};', 'before' );
+			add_filter( 'wp_script_attributes', function ( $attributes ) {
+				if ( 'bblocks-captcha-preview-js' === ( $attributes['id'] ?? '' ) ) {
+					$attributes['onerror'] = "bbTell('failed')";
+				}
+				return $attributes;
+			} );
+
 			nocache_headers();
 			header( 'Content-Type: text/html; charset=utf-8' );
-			// The editor learns whether the widget appeared ("ok") or Google's script could not load ("failed").
-			echo '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-				. '<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}</style></head><body><div id="bb-captcha"></div>'
-				. '<script>function bbTell(s){try{parent.postMessage({bbCaptchaPreview:s},"*")}catch(e){}}'
-				. 'window.bbPreview=function(){try{grecaptcha.render("bb-captcha",' . wp_json_encode( $widget ) . ');bbTell("ok")}catch(e){bbTell("failed")}};</script>'
-				. '<script src="' . esc_url( $src ) . '" async defer onerror="bbTell(\'failed\')"></script>' // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- a standalone preview document.
-				. '</body></html>';
+			echo '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">';
+			wp_print_styles( 'bblocks-captcha-preview' );
+			echo '</head><body><div id="bb-captcha"></div>';
+			wp_print_scripts( 'bblocks-captcha-preview' );
+			echo '</body></html>';
 			exit;
 		}
 
@@ -191,7 +203,7 @@ if ( ! class_exists( 'BBlocksFormIntegrations' ) ) {
 					return self::captcha_refused( $type, sprintf( 'action "%s" instead of "%s"', sanitize_key( (string) ( $body['action'] ?? '' ) ), $action ) );
 				}
 			}
-			delete_transient( 'bb_captcha_last_error' );
+			delete_transient( 'bblocks_captcha_last_error' );
 			return true;
 		}
 
@@ -201,7 +213,7 @@ if ( ! class_exists( 'BBlocksFormIntegrations' ) ) {
 		 */
 		private static function captcha_refused( $type, $reason ) {
 			error_log( 'bBlocks form: ' . $type . ' check refused - ' . $reason ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-			set_transient( 'bb_captcha_last_error', [ 'type' => $type, 'reason' => $reason, 'time' => time() ], DAY_IN_SECONDS );
+			set_transient( 'bblocks_captcha_last_error', [ 'type' => $type, 'reason' => $reason, 'time' => time() ], DAY_IN_SECONDS );
 			return false;
 		}
 
@@ -378,11 +390,11 @@ if ( ! class_exists( 'BBlocksFormIntegrations' ) ) {
 						'recaptcha_v2' => self::site_key( 'recaptcha_v2' ),
 					],
 					// Editor preview page for Google's widgets (see captcha_preview()).
-					'captchaPreviewUrl' => admin_url( 'admin-post.php?action=bb_captcha_preview' ),
+					'captchaPreviewUrl' => admin_url( 'admin-post.php?action=bblocks_captcha_preview' ),
 					'mailchimp'  => (bool) self::endpoint( 'mailchimp', self::keys( 'mailchimp' )['key'] ?? '' ),
 					'canManage'  => current_user_can( 'manage_options' ),
 					// The last refused captcha check (for the site owner only).
-					'captchaLastError' => current_user_can( 'manage_options' ) ? get_transient( 'bb_captcha_last_error' ) : false,
+					'captchaLastError' => current_user_can( 'manage_options' ) ? get_transient( 'bblocks_captcha_last_error' ) : false,
 				] ),
 				'permission_callback' => $editor,
 			] );
@@ -400,7 +412,7 @@ if ( ! class_exists( 'BBlocksFormIntegrations' ) ) {
 			if ( 'mailchimp' !== $provider ) {
 				return new WP_REST_Response( [ 'message' => __( 'Unknown email service.', 'b-blocks' ) ], 400 );
 			}
-			$cache_key = 'bb_form_lists_' . $provider;
+			$cache_key = 'bblocks_form_lists_' . $provider;
 			$cache     = get_transient( $cache_key );
 			if ( is_array( $cache ) && ! rest_sanitize_boolean( $request->get_param( 'refresh' ) ) ) {
 				return new WP_REST_Response( $cache );

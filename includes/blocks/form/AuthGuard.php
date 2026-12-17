@@ -2,7 +2,7 @@
 /**
  * Login & Register forms: spam and abuse protection (the form's Security panel).
  *
- * Runs on the same AJAX action as FormHandler (wp_ajax_nopriv_b_form_submit) at priority 1, so it
+ * Runs on the same AJAX action as FormHandler (wp_ajax_nopriv_bblocks_form_submit, and the old b_form_submit) at priority 1, so it
  * refuses a request before the existing handler runs, or returns and lets it run unchanged. It
  * never rewrites $_POST. Every option is off by default: existing forms are not affected.
  *
@@ -37,6 +37,8 @@ if ( ! class_exists( 'BBlocksFormAuthGuard' ) ) {
 		const DISPOSABLE = [ 'mailinator.com', 'guerrillamail.com', 'guerrillamail.net', 'sharklasers.com', '10minutemail.com', 'tempmail.com', 'temp-mail.org', 'tempail.com', 'yopmail.com', 'trashmail.com', 'getnada.com', 'dispostable.com', 'maildrop.cc', 'throwawaymail.com', 'fakeinbox.com', 'mailnesia.com', 'mintemail.com', 'emailondeck.com', 'mohmal.com', 'moakt.com', 'burnermail.io', 'mail.tm', 'spamgourmet.com', 'mytemp.email', 'tempr.email' ];
 
 		public function __construct() {
+			add_action( 'wp_ajax_nopriv_bblocks_form_submit', [ $this, 'check' ], 1 );
+			// The old action name stays guarded as long as FormHandler.php answers it.
 			add_action( 'wp_ajax_nopriv_b_form_submit', [ $this, 'check' ], 1 );
 			add_action( 'b_blocks_form_registered', [ __CLASS__, 'count_registration' ], 5, 3 );
 			add_action( 'save_post', [ __CLASS__, 'index_post' ], 10, 2 );
@@ -181,7 +183,7 @@ if ( ! class_exists( 'BBlocksFormAuthGuard' ) ) {
 			}
 			if ( ! empty( $s['registerLimit']['enabled'] ) ) {
 				$max = max( 1, (int) $s['registerLimit']['perHour'] );
-				if ( (int) get_transient( 'bb_reglimit_' . md5( self::ip() ) ) >= $max ) {
+				if ( (int) get_transient( 'bblocks_reglimit_' . md5( self::ip() ) ) >= $max ) {
 					self::refuse( __( 'Too many accounts were created from your connection. Please try again later.', 'b-blocks' ), 'bb_limit' );
 				}
 			}
@@ -192,7 +194,7 @@ if ( ! class_exists( 'BBlocksFormAuthGuard' ) ) {
 			if ( '' === $who ) {
 				return;
 			}
-			$key     = 'bb_lock_' . md5( self::ip() . '|' . $who );
+			$key     = 'bblocks_lock_' . md5( self::ip() . '|' . $who );
 			$minutes = max( 1, (int) $lockout['minutes'] );
 			if ( (int) get_transient( $key ) >= max( 1, (int) $lockout['attempts'] ) ) {
 				/* translators: %d: minutes. */
@@ -211,7 +213,7 @@ if ( ! class_exists( 'BBlocksFormAuthGuard' ) ) {
 		public static function count_registration( $user_id, $payload, $attributes ) {
 			$s = self::settings( (array) $attributes );
 			if ( ! empty( $s['registerLimit']['enabled'] ) ) {
-				$key = 'bb_reglimit_' . md5( self::ip() );
+				$key = 'bblocks_reglimit_' . md5( self::ip() );
 				$ttl = (int) get_option( '_transient_timeout_' . $key ) - time();
 				set_transient( $key, (int) get_transient( $key ) + 1, $ttl > 0 ? $ttl : HOUR_IN_SECONDS );
 			}

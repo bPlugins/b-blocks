@@ -1,12 +1,8 @@
 $primaryColor: #146EF5;
 $secondaryColor: #FF7A00;
 
-body {
-	box-sizing: border-box;
-}
-
-// Dashicon
-.dashicons {
+// Dashicon: only in bBlocks blocks (this file loads on every page).
+[class*="wp-block-b-blocks-"] .dashicons {
 	font-family: dashicons !important;
 }
 

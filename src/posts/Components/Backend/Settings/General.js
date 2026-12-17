@@ -174,7 +174,7 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 		<PanelBody className='bPlPanelBody' title={__('Posts Query', 'b-blocks')} initialOpen={false}>
 			<PanelRow>
 				<Label className=''>{__('Post Type:', 'b-blocks')}</Label>
-				<SelectControl value={postType} onChange={val => setAttributes({ postType: val, selectedTaxonomies: [] })} options={postTypes?.filter(p => 'page' !== p.value || 'page' === postType)} />
+				<SelectControl value={postType} onChange={val => setAttributes({ postType: val, selectedTaxonomies: [] })} options={postTypes} />
 			</PanelRow>
 
 			{'post' === postType && getTaxonomy('category')?.length ? <>
@@ -206,7 +206,7 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 			</>}
 
 			<Notice className='mt20' status='info' isDismissible={false}>
-				{__('Post Type: Pages, Select Tags, Select Taxonomies for filter, Include Posts, Exclude Posts and Exclude Current Post are Pro options.', 'b-blocks')}
+				{__('Select Tags, Select Taxonomies for filter, Include Posts, Exclude Posts and Exclude Current Post are Pro options.', 'b-blocks')}
 			</Notice>
 		</PanelBody>
 

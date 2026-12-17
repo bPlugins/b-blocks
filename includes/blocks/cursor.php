@@ -37,7 +37,8 @@ if( !class_exists( 'BBlocksCustomCursor' ) ){
 
 		public function bBlocks_cursor_data_settings(){
 
-			if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'wp_ajax' ) ) {
+			// Saved from the dashboard's Custom Cursor page only.
+			if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'bblocks_dashboard' ) ) {
 				wp_send_json_error( 'invalid request' );
 			}
 
@@ -47,10 +48,15 @@ if( !class_exists( 'BBlocksCustomCursor' ) ){
 
 			$data = json_decode( sanitize_text_field( wp_unslash( $_POST['bBlocksCustomCursor'] ?? '' ) ), true );
 
-			if(!$data){
+			if( ! is_array( $data ) || ! $data ){
 				$data = get_option('bBlocks_custom_cursor_settings', []);
 				wp_send_json_success($data);
 			}
+
+			// Only the settings the Custom Cursor page has; every text value is sanitized again after decoding.
+			$data = map_deep( array_intersect_key( $data, array_flip( [ 'source', 'shape', 'effect', 'enableCursor' ] ) ), function ( $value ) {
+				return is_string( $value ) ? sanitize_text_field( $value ) : $value;
+			} );
 
 			update_option('bBlocks_custom_cursor_settings', $data);
 			
@@ -59,7 +65,9 @@ if( !class_exists( 'BBlocksCustomCursor' ) ){
 		}
 
 		public function bBlocks_get_cursor_data_settings(){
-			if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'wp_ajax' ) ) {
+			// Read by the cursor on the site and in the editor (bblocks_cursor) and by the dashboard's playground.
+			$nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
+			if ( ! wp_verify_nonce( $nonce, 'bblocks_cursor' ) && ! wp_verify_nonce( $nonce, 'bblocks_dashboard' ) ) {
 				wp_send_json_error('invalid request');
 			}
 
@@ -75,7 +83,7 @@ if( !class_exists( 'BBlocksCustomCursor' ) ){
 
 			wp_localize_script( 'bBlocks-cursor', 'bBlocksCursorDataConfig', array(
 				'ajax_url' => admin_url( 'admin-ajax.php' ),
-				'nonce' => wp_create_nonce('wp_ajax'),
+				'nonce' => wp_create_nonce('bblocks_cursor'),
 				'dirUrl' => B_BLOCKS_DIR_URL
 			));
 		}

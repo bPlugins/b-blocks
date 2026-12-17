@@ -17,7 +17,8 @@ $bgColor   = $attributes['bgColor'] ?? '';
 $qrStyles = "#$id .$prefix{ " . ( in_array( $qrAlign, [ 'left', 'center', 'right', 'justify', 'start', 'end' ], true ) ? "text-align: $qrAlign; " : '' ) . "}";
 $siteUrl = $url ? $url : 'https://bplugins.com';
 
-$qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=$dimension"."x"."$dimension&color=". str_replace( '#', '', $color ) ."&bgcolor=". str_replace( '#', '', $bgColor ) ."&ecc=L&qzone=1&data=$siteUrl";
+// Each value is encoded, so a link with its own ?a=1&b=2 reaches the QR code whole.
+$qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=' . absint( $dimension ) . 'x' . absint( $dimension ) . '&color=' . rawurlencode( str_replace( '#', '', $color ) ) . '&bgcolor=' . rawurlencode( str_replace( '#', '', $bgColor ) ) . '&ecc=L&qzone=1&data=' . rawurlencode( $siteUrl );
 
 // The CSS goes to the page through WordPress (wp_add_inline_style), after the block's own stylesheet.
 wp_register_style( 'b-blocks-qr-code-inline', false, wp_style_is( 'b-blocks-qr-code-style', 'registered' ) ? [ 'b-blocks-qr-code-style' ] : [], B_BLOCKS_VERSION );

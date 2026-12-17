@@ -326,7 +326,7 @@
 	},
 	"editorScript": [
 		"file:../index.js",
-		"aos",
+		"bblocks-aos",
 		"wp-util",
 		"wp-api"
 	],

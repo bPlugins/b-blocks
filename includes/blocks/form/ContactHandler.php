@@ -12,7 +12,7 @@
  *
  * SECURITY: the browser sends only the form id, where the form was shown and the field values.
  * Everything else (recipients, subject, required flags, choices, rules, actions) is read from the
- * SAVED block, found server-side, the same way NewsletterHandler resolves its recipient.
+ * SAVED block, found server-side.
  *
  * @package bBlocks
  */
@@ -35,6 +35,9 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 
 		/** The one instance (Login / Register use its form lookup and field checks: Helper.php, FormHandler.php). */
 		public static $instance = null;
+
+		/** Where find_form() found the form: the post it is saved in (a synced pattern is its own post), 0 for a template or template part. */
+		public $form_source = 0;
 
 		public function __construct() {
 			self::$instance = $this;
@@ -81,7 +84,7 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 				// The site's date: the browser counts "relative to today" date limits from it, like the server.
 				'today' => wp_date( 'Y-m-d' ),
 				// Login / Register (BForm.js) send this fresh nonce: a cached page's own nonce may have expired.
-				'nonce' => wp_create_nonce( 'wp_ajax' ),
+				'nonce' => wp_create_nonce( 'bblocks_form_auth' ),
 			] );
 			$response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0' );
 			return $response;
@@ -118,6 +121,7 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 		 * fresh, so an edited form is never answered with old settings.
 		 */
 		public function find_form( $form_id, $candidates ) {
+			$this->form_source = null; // set by the search that finds the form, innermost first
 			$post_ids = array_values( array_unique( array_filter( array_map( 'absint', $candidates ) ) ) );
 
 			// The page the form was sent from comes first: a copied page (duplicate-post plugins keep the
@@ -129,9 +133,9 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 				}
 			}
 
-			// Elsewhere (synced pattern found by reference above, template part, template): cached per
-			// form id and page.
-			$cache_key = 'bb_form_loc_' . md5( $form_id . '|' . implode( ',', $post_ids ) );
+			// Elsewhere (synced pattern found by reference above, template part, template): cached per form id
+			// only (the pages sent are searched above), so the page numbers a request sends add no entries.
+			$cache_key = 'bblocks_form_loc_' . md5( $form_id );
 			$cached    = get_transient( $cache_key );
 
 			if ( is_array( $cached ) ) {
@@ -169,7 +173,11 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 				}
 			}
 			$visited = [];
-			return $this->search_blocks( parse_blocks( $content ), $form_id, $visited, 0 );
+			$block   = $this->search_blocks( parse_blocks( $content ), $form_id, $visited, 0 );
+			if ( $block ) {
+				$this->form_source = $this->form_source ?? ( 'post' === $kind ? (int) $id : 0 );
+			}
+			return $block;
 		}
 
 		private function readable_content( $post_id ) {
@@ -206,6 +214,7 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 						$content = $this->readable_content( absint( $block['attrs']['ref'] ) );
 						$found   = '' !== $content ? $this->search_blocks( parse_blocks( $content ), $form_id, $visited, $depth + 1 ) : null;
 						if ( $found ) {
+							$this->form_source = $this->form_source ?? absint( $block['attrs']['ref'] );
 							return $found;
 						}
 					}
@@ -219,6 +228,7 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 						$content = $this->template_content( $theme . '//' . $block['attrs']['slug'], 'wp_template_part' );
 						$found   = '' !== $content ? $this->search_blocks( parse_blocks( $content ), $form_id, $visited, $depth + 1 ) : null;
 						if ( $found ) {
+							$this->form_source = $this->form_source ?? 0;
 							return $found;
 						}
 					}
@@ -357,6 +367,21 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 
 			$actions = $attrs['formActions'] ?? [];
 			$email   = $actions['email'] ?? [];
+
+			// To, Cc and Bcc set by an author who may not post unfiltered HTML (Author, Contributor; on a network,
+			// everyone but super admins and site administrators) can only be this site's own addresses, so such a
+			// form cannot make the site mail anyone else. The post's author counts: only they and users who can
+			// edit others' posts can change it. Templates need edit_theme_options. Filter: 'bblocks_form_any_recipient'.
+			$source = $this->form_source;
+			$author = $source ? (int) get_post_field( 'post_author', $source ) : 0;
+			if ( ! apply_filters( 'bblocks_form_any_recipient', ! $source || user_can( $author, 'unfiltered_html' ) || user_can( $author, 'manage_options' ), $source ) ) {
+				$host  = strtolower( preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) );
+				$admin = strtolower( (string) get_option( 'admin_email' ) );
+				foreach ( [ 'to', 'cc', 'bcc' ] as $key ) {
+					$email[ $key ] = implode( ',', array_filter( self::emails( $email[ $key ] ?? '' ), fn( $address ) => strtolower( $address ) === $admin || strtolower( substr( strrchr( $address, '@' ), 1 ) ) === $host ) );
+				}
+				$actions['email'] = $email;
+			}
 
 			// The entry is saved first: when the email then fails, the message is still not lost.
 			$entry_id = false !== ( $actions['saveEntry'] ?? true ) ? BBlocksFormEntries::save( $form_id, $values, $attrs, $context ) : 0;

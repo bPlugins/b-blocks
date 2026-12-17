@@ -229,7 +229,7 @@ class BBlocksInstagram {
 
 		$wanted  = sanitize_text_field( wp_unslash( $_POST['account'] ?? '' ) );
 		$limit   = min( 100, max( 1, absint( $_POST['limit'] ?? 50 ) ) );
-		$minutes = $this->cache_minutes( $_POST['cache'] ?? 30 );
+		$minutes = $this->cache_minutes( absint( wp_unslash( $_POST['cache'] ?? 30 ) ) );
 		$account = $this->find_account( $wanted );
 
 		$token = $account ? $this->token_for( $account ) : '';
@@ -306,7 +306,7 @@ class BBlocksInstagram {
 			return;
 		}
 
-		$key  = 'bb_ig_rl_' . md5( $this->client_ip() );
+		$key  = 'bblocks_ig_rl_' . md5( $this->client_ip() );
 		$hits = (int) get_transient( $key );
 
 		if ( $hits >= $max ) {
@@ -319,36 +319,14 @@ class BBlocksInstagram {
 	}
 
 	/**
-	 * Client IP for the throttle key, validated so a spoofed proxy header
-	 * cannot inject arbitrary text into the transient name. A spoofed value
-	 * only changes which bucket the caller lands in; it does not skip the
-	 * check.
+	 * Client IP for the throttle key: REMOTE_ADDR, the address the request really came from. Proxy headers are
+	 * not read (any visitor can send them, and a new made-up address each time would skip the throttle). A site
+	 * behind a proxy can return the forwarded address with the b_blocks_client_ip filter (OptinRateLimit.php).
 	 */
 	private function client_ip() {
-		$candidates = [];
-
-		if ( isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
-			$candidates[] = sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) );
-		}
-
-		if ( isset( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
-			$forwarded    = explode( ',', sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) );
-			$candidates[] = trim( $forwarded[0] );
-		}
-
-		if ( isset( $_SERVER['REMOTE_ADDR'] ) ) {
-			$candidates[] = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
-		}
-
-		foreach ( $candidates as $candidate ) {
-			$ip = filter_var( trim( $candidate ), FILTER_VALIDATE_IP );
-
-			if ( false !== $ip ) {
-				return $ip;
-			}
-		}
-
-		return '0.0.0.0';
+		$ip = filter_var( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ), FILTER_VALIDATE_IP ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated as an IP address.
+		$ip = filter_var( apply_filters( 'b_blocks_client_ip', $ip ? $ip : '0.0.0.0' ), FILTER_VALIDATE_IP );
+		return $ip ? $ip : '0.0.0.0';
 	}
 
 	/**

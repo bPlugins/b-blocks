@@ -3,8 +3,8 @@ import SVG from 'react-inlinesvg';
 
 import DynamicTag from '../../../../../../bpl-tools/Components/DynamicTag/DynamicTag';
 import { isExist } from '../../../../../../bpl-tools/utils/common';
-import svgIcon from '../../../../../assets/icons/christmas-star-icon.svg';
-import oktaIconSvg from '../../../../../assets/icons/okta-icon.svg';
+import svgIcon from '../../../../../assets/icons/star-icon.svg';
+import headingIconSvg from '../../../../../assets/icons/heading-icon.svg';
 import { isSVGFile } from '../../../utils/functions';
 import { sanitizeHtml } from '../../../../utils/sanitizeHtml';
 
@@ -51,9 +51,9 @@ const DualColorHeading = ({ attributes }) => {
 						{icon.iconType === 'upload' && <span className='dch-dual-color-icon-svg'>
 
 							{isSVGFile(icon.icon?.upload.url) ? <SVG
-								src={icon.icon?.upload.url || oktaIconSvg}
+								src={icon.icon?.upload.url || headingIconSvg}
 							/> : isExist(icon.icon?.upload.url) ? <img src={icon.icon?.upload.url} alt="" /> : <SVG
-								src={icon.icon?.upload.url || oktaIconSvg}
+								src={icon.icon?.upload.url || headingIconSvg}
 							/>}
 
 						</span>}

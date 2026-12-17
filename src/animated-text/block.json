@@ -97,11 +97,11 @@
 	"editorScript": "file:../index.js",
 	"style": [
 		"file:./view.css",
-		"animate"
+		"bblocks-animate"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"textillate"
+		"bblocks-textillate"
 	]
 }

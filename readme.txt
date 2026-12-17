@@ -38,16 +38,6 @@ https://www.youtube.com/watch?v=Ml4UehEwI-s
 - **Buttons, forms and social**: [Button](https://bblockswp.com/blocks/button/), [Button Group](https://bblockswp.com/blocks/button-group/), [Form](https://bblockswp.com/blocks/form/) (contact, newsletter, login and registration), [Mail To](https://bblockswp.com/blocks/mail-to/), [Social Share](https://bblockswp.com/blocks/social-share/), WhatsApp Chat, [Facebook Page](https://bblockswp.com/blocks/facebook-page/), [Facebook Embed](https://bblockswp.com/blocks/facebook-embed/), Instagram Feed
 - **WooCommerce** (needs WooCommerce): Product Grid, Product Images, Product Price, Product Rating, Product Details, Add to Cart
 
-## bBlocks Pro
-[**bBlocks Pro**](https://bblockswp.com/pricing) is a separate plugin. It adds more blocks (Image Hotspot, Logo Slider, Content Ticker, Stacked Cards, Stat Cards, Article Card, Event Card, Key Takeaways, File Download Card, Google Map, Advanced Search, Code Highlight, Document Embed, One Page Navigation and Woo Product Carousel) and extra options for popular blocks:
-
-- **Posts**: more grid, list and ticker layouts, taxonomy filters, offset, include/exclude by ID, numbered pagination, reading time and the `b_blocks_posts_query` filter.
-- **Countdown**: after-expiry message or layout, hide at zero, prefix and suffix, per-unit styling and extra patterns.
-- **Slider**: Cube, Coverflow, Flip and Card effects, free mode, pause on hover, keyboard and mousewheel navigation.
-- **Image Comparison**: label positions, custom divider and handle, auto-slide, move on hover or click.
-- **Button**: popups for images, video, audio, iframes, block content and documents, protected popups, custom download names and tooltips.
-- **Lottie Player**: Lottie files from the Media Library, hover triggers, bounce mode, loop count and interactivity rules.
-
 ## Quick Start
 https://www.youtube.com/watch?v=rdPWz1Ekkro
 
@@ -120,15 +110,6 @@ You can use unlimited times as you want.
 
 You can post your questions on the [support forum here](https://wordpress.org/support/plugin/b-blocks/)
 
-= How do I set up the Google Map block? =
-
-1. In Google Cloud console, create an API key and enable the **Maps JavaScript API**. Also enable **Geocoding API** (address lookup), **Places API (New)** (the search box) and **Directions API** (routes) if you use those features.
-2. Create a **Map ID** under Google Maps Platform → Map Management. Markers use Advanced Markers, which require one.
-3. Restrict the key: add an **HTTP referrer** restriction for your domain (`https://example.com/*`) and an **API restriction** limiting it to the APIs above. The key is visible in the page source of any site using Google Maps, so restricting it is what keeps it from being abused.
-4. Paste the key into **bBlocks → Settings → Google Maps**, then paste the Map ID into the block's Map Source panel.
-
-Without a key the block still renders the address and an "Open in Google Maps" link, so the page is never broken.
-
 = Does bBlocks load anything from other servers? =
 
 Only when you use or turn on the feature that needs it. Google Fonts and the Template Library stay off until an administrator turns them on in **bBlocks → Settings → Privacy & Data**, and the plugin sends no usage data. The External Services section of this readme lists every service, when it is contacted and what it receives.
@@ -136,6 +117,10 @@ Only when you use or turn on the feature that needs it. Google Fonts and the Tem
 = What happens to my data when I delete bBlocks? =
 
 By default nothing is removed: your settings, form entries and API keys stay, so you can reinstall without losing anything. To remove them too, an administrator can turn on **Delete plugin data on uninstall** in **bBlocks → Settings → Privacy & Data** (Danger Zone; you confirm by typing DELETE). Deleting the plugin from the Plugins screen then removes form entries and their uploaded files, saved API keys, the bBlocks settings and options, its page cache and font files, Template Library favorites and its caches. Blocks already in your posts and pages, and images imported into your Media Library, are kept. If bBlocks Pro is still installed, nothing is removed.
+
+= My site is behind Cloudflare or another proxy. Do the limits still tell visitors apart? =
+
+bBlocks counts newsletter sign-ups, Instagram feed refreshes and Login and Register attempts by the address each request comes from (`REMOTE_ADDR`). It does not trust headers such as `X-Forwarded-For`, because any visitor can send them. If your server sees the proxy's address instead of the visitor's, turn on your host's or Cloudflare's real visitor IP setting. Developers can also return the visitor's address with the `b_blocks_client_ip` filter (sign-ups and Instagram) and the `b_blocks_auth_client_ip` filter (Login and Register).
 
 = Where do I report security bugs found in this plugin? =
 Please report security bugs found in the source code of the bBlocks plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc32-7c9b-43f0-8095-b109c089829f). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
@@ -156,7 +141,7 @@ Google Fonts API Terms: https://developers.google.com/fonts/terms
 Google Privacy Policy: https://policies.google.com/privacy
 
 **OpenAI API** (`https://api.openai.com`)
-Used by the AI Content Generator, only after an administrator enters their own OpenAI API key in **bBlocks → Settings → Integration**. When an editor asks it to generate content, your server sends the editor's prompt to OpenAI.
+Used by the AI Content Generator, only after an administrator enters their own OpenAI API key in **bBlocks → Settings → Integration**. When an editor asks it to generate content, your server sends the editor's prompt to OpenAI. When the key is saved, your server sends one short test request (the prompt "Say hi", with the chosen model) to OpenAI to check that the key works.
 OpenAI Terms of Use: https://openai.com/policies/terms-of-use/
 OpenAI Privacy Policy: https://openai.com/policies/privacy-policy/
 
@@ -169,12 +154,12 @@ Cloudflare Privacy Policy: https://www.cloudflare.com/privacypolicy/
 Turnstile Privacy Addendum: https://www.cloudflare.com/turnstile-privacy-policy/
 
 **Mailchimp** (`https://<dc>.api.mailchimp.com`)
-Adds subscribers from the Form block to a Mailchimp audience, only after an administrator enters their own Mailchimp API key in **bBlocks → Settings → Integration** and connects a form to a list. When a visitor submits that form, your server sends their email address and, if the form asks for them, their first and last name. If the form has a consent checkbox, only visitors who tick it are sent. The settings screen also asks Mailchimp for your audience lists.
+Adds subscribers from the Form block to a Mailchimp audience, only after an administrator enters their own Mailchimp API key in **bBlocks → Settings → Integration** and connects a form to a list. When a visitor submits that form, your server sends their email address and, if the form asks for them, their first and last name. If the form has a consent checkbox, only visitors who tick it are sent. When someone who can edit posts opens a form's email list settings in the block editor, your server also asks Mailchimp for your audience lists.
 Mailchimp Terms of Use: https://mailchimp.com/legal/terms/
 Intuit (Mailchimp) Privacy Statement: https://www.intuit.com/privacy/statement/
 
 **Instagram API** (`https://graph.instagram.com`)
-Used by the Instagram Feed block, only after an administrator enters their own Instagram access token in **bBlocks → Settings → Integration**. Your server sends the token to Instagram to fetch your profile and recent posts, and visitors' browsers load the post images from Instagram.
+Used by the Instagram Feed block, only after an administrator enters their own Instagram access token in **bBlocks → Settings → Integration**. Your server sends the token to Instagram to fetch your profile and recent posts, and visitors' browsers load the post images from Instagram. Saving a token checks it with Instagram. When a visitor views a page with the block and the cached feed has expired, their visit makes your server fetch the posts from Instagram again and cache them for the time set in the block.
 Meta Platform Terms: https://developers.facebook.com/terms/
 Instagram Privacy Policy: https://privacycenter.instagram.com/policy/
 
@@ -191,7 +176,11 @@ Vimeo Terms of Service: https://vimeo.com/terms
 Vimeo Privacy Policy: https://vimeo.com/privacy
 
 **Google Docs Viewer and Microsoft Office Online Viewer** (`https://docs.google.com`, `https://view.officeapps.live.com`)
-Preview Word, Excel, PowerPoint and other files that browsers cannot show, in the Document Library block. The public URL of the document is sent to Google or Microsoft, and the preview loads in an iframe in the visitor's browser. PDFs open in the PDF viewer bundled with the plugin and are not sent to either service. A file linked from Google Drive or Dropbox loads from that service in the visitor's browser.
+Preview Word, Excel, PowerPoint and other files that browsers cannot show, in the Document Library block. The public URL of the document is sent to Google or Microsoft, and the preview loads in an iframe in the visitor's browser. PDFs open in the PDF viewer bundled with the plugin and are not sent to either service. A file linked from Google Drive, Dropbox or Box loads from that service in the visitor's browser (Box files in an iframe from box.com).
+Dropbox Terms of Service: https://www.dropbox.com/terms
+Dropbox Privacy Policy: https://www.dropbox.com/privacy
+Box Terms of Service: https://www.box.com/legal/termsofservice
+Box Privacy Notice: https://www.box.com/legal/privacypolicy
 Google Terms of Service: https://policies.google.com/terms
 Google Privacy Policy: https://policies.google.com/privacy
 Microsoft Services Agreement: https://www.microsoft.com/servicesagreement
@@ -203,7 +192,7 @@ goQR.me API Terms of Service: https://goqr.me/legal/tos-api.html
 goQR.me Privacy Policy: https://goqr.me/privacy-safety-security/
 
 **GIPHY** (`https://api.giphy.com`, `https://media.giphy.com`)
-Used by the GIF block. When an editor adds the block, the editor's browser asks GIPHY for trending GIFs, and for search results when the editor searches; the search words are sent to GIPHY. The GIF you choose then loads from GIPHY in visitors' browsers.
+Used by the GIF block, only after an administrator enters their own GIPHY API key in **bBlocks → Settings → Integration**. When an editor opens the GIF picker, the editor's browser asks GIPHY for trending GIFs, and for search results when the editor searches; the key and the search words are sent to GIPHY. The GIF you choose then loads from GIPHY in visitors' browsers.
 GIPHY Terms of Service: https://giphy.com/terms
 GIPHY Privacy Policy: https://giphy.com/privacy
 
@@ -232,13 +221,12 @@ bBlocks bundles these open-source libraries. All of them are served from the plu
 * Draco 3D decoder and Basis Universal transcoder, from three.js 0.187.0 (Apache-2.0): https://github.com/mrdoob/three.js/tree/dev/examples/jsm/libs
 * PDF.js 6.5.438 viewer, legacy build (Apache-2.0), with its image decoders OpenJPEG (BSD-2-Clause), PDFium JBIG2 (BSD-3-Clause) and qcms (MIT): https://github.com/mozilla/pdf.js
 * dotLottie player 1.4.0 (`@dotlottie/player-component`, MIT), which includes lottie-web 5.10.0 (MIT), Lit 2 (BSD-3-Clause) and fflate (MIT). Changed for bBlocks: the toolbar height comes from a CSS variable. https://github.com/dotlottie/player-component
-* AOS (Animate On Scroll) 3.0.0-beta.6 (MIT): https://github.com/michalsnik/aos
+* AOS (Animate On Scroll) 2.3.4 (MIT): https://github.com/michalsnik/aos
 * textillate.js 0.4.1 (MIT), which includes Lettering.js 0.6.1 (WTFPL): https://github.com/jschr/textillate
-* Animate.css by Dan Eden, the 2012 version shipped with textillate (MIT-style licence): https://github.com/animate-css/animate.css
+* Animate.css 4.1.1 (MIT), animate.compat.css: https://github.com/animate-css/animate.css
 * jQuery Easy Ticker 3.2.1 (MIT): https://github.com/vaakash/jquery-easy-ticker
 * goodshare.js 6.2.1 (MIT). Changed for bBlocks: the Skype share link passes the page address. https://github.com/koddr/goodshare.js
-* MailtoUI 1.0.3 (MIT). Changed for bBlocks: the "Powered by" link is removed. https://github.com/mariordev/mailtoui
-* Font Awesome Free 6.4.2 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT): https://github.com/FortAwesome/Font-Awesome
+* Font Awesome Free 6.7.2 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT): https://github.com/FortAwesome/Font-Awesome
 * PeekBox 1.1.1 (MIT), by bPlugins: https://github.com/bPlugins/peekbox
 * svg-sanitize 1.1.1 (GPL-2.0-or-later), in the `vendor` folder: https://github.com/darylldoyle/svg-sanitizer
 
@@ -258,7 +246,7 @@ bBlocks bundles these open-source libraries. All of them are served from the plu
 * react-inlinesvg 4.4.1 (MIT): https://github.com/gilbarbara/react-inlinesvg, with react-from-dom 0.7.5 (MIT): https://github.com/gilbarbara/react-from-dom
 * react-responsive-masonry 2.7.2 (MIT): https://github.com/cedricdelpoux/react-responsive-masonry
 * dnd kit: core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 (MIT): https://github.com/clauderic/dnd-kit
-* select-pure 0.6.3 (MIT): https://github.com/dudyn5ky1/select-pure
+* select-pure 0.6.3 (MIT): https://www.npmjs.com/package/select-pure
 * fast-equals 5.4.8 (MIT): https://github.com/planttheidea/fast-equals
 * prop-types 15.8.1 (MIT): https://github.com/facebook/prop-types
 * lodash.get 4.4.2 and lodash.isequal 4.5.0 (MIT): https://github.com/lodash/lodash
@@ -266,9 +254,10 @@ bBlocks bundles these open-source libraries. All of them are served from the plu
 
 == Source Code ==
 
-The JavaScript and CSS in the `build` folder are compiled. Their human-readable source ships with the plugin in the `src` folder, together with the build tools (`package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js`, `.eslintrc.js` and `remove-block-in-build.js`).
+The JavaScript and CSS in the `build` folder are compiled. Their human-readable source ships with the plugin in the `src` folder, together with the build tools (`package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js`, `.eslintrc.js`, `composer.json` and `composer.lock`).
 
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.0.0](https://github.com/bPlugins/bpl-tools/tree/v3.0.0)
+* **Plugin source:** [github.com/bPlugins/b-blocks](https://github.com/bPlugins/b-blocks), tag [2.2.0](https://github.com/bPlugins/b-blocks/tree/2.2.0)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.0.1](https://github.com/bPlugins/bpl-tools/tree/v3.0.1)
 
 To build it yourself, with Node.js 18 or later:
 
@@ -282,7 +271,7 @@ To build it yourself, with Node.js 18 or later:
 1. 75+ blocks in one plugin, each can be turned on or off
 2. Ready-made templates and sections from the Template Library
 3. Slider block with image backgrounds, effects and Pro options
-4. Posts block: grid, slider and masonry layouts (Grid 1 and Overlay Half Content are Pro)
+4. Posts block: grid, slider and masonry layouts
 5. Advanced Tabs with icons and full style controls
 6. Pricing Table block
 7. Testimonials block: slider and grid layouts
@@ -331,7 +320,7 @@ To build it yourself, with Node.js 18 or later:
 50. Media & Text Section block
 51. Container and Row layout blocks
 52. bBlocks Navigation and Breadcrumb blocks
-53. One Page Navigation and Scroll To Top blocks
+53. One Page Navigation (Pro) and Scroll To Top blocks
 54. Content Ticker block (Pro)
 55. News Ticker block
 56. Google Map block (embed) and theme settings (Pro)
@@ -358,14 +347,14 @@ To build it yourself, with Node.js 18 or later:
 
 == Changelog ==
 
-= 2.2.0 - 15 December 2026 =
-* Changed: Every feature in the free plugin works without a licence. Options that only worked in Pro are removed from the free blocks, and options earlier versions already showed to free users (Slider, Countdown, SVG Draw, Button icon position and Posts layouts) are now fully free.
-* Removed: Pro-only server code, the unused login handler and other unused files from the free plugin.
+= 2.2.0 - 17 December 2026 =
+* Changed: Every feature in the free plugin works without a licence. Options that only worked in Pro are removed from the free blocks, and options earlier versions already showed to free users (Slider, Countdown, SVG Draw, Button icon position and Posts layouts) are now fully free. The Posts block can also list Pages and any other public post type.
+* Removed: Pro-only server code and Integration settings, the unused login and newsletter handlers, the Our Plugins page with its plugin installer, and other unused files from the free plugin.
 * Added: Settings → Privacy & Data with Load Google Fonts, the Template Library connection and Delete plugin data on uninstall, all off until an administrator turns them on.
 * Changed: Fonts chosen in a block's Typography settings load from Google only after Load Google Fonts is turned on. Until then the bBlocks dashboard shows a notice with a link to the setting.
 * Changed: The Template Library loads templates from templates.bplugins.com only after an administrator connects it, in the library or in Settings → Privacy & Data, and it never reports imports or favorites. It can be disconnected the same way.
 * Changed: The Custom Cursor animation is now built into the plugin and no longer uses GSAP.
-* Changed: Updated the bundled libraries: Chart.js 4.6.3, Swiper 14.5.0, Plyr 3.8.5, model-viewer 4.4.0 (3D Viewer), PDF.js 6.5.438 (Document Library viewer) and svg-sanitize 1.1.1. The Video and 3D Viewer blocks no longer load any file from cdn.plyr.io or gstatic.com.
+* Changed: Updated the bundled libraries: Chart.js 4.6.3, Swiper 14.5.0, Plyr 3.8.5, model-viewer 4.4.0 (3D Viewer), PDF.js 6.5.438 (Document Library viewer), svg-sanitize 1.1.1, AOS 2.3.4, Animate.css 4.1.1 and Font Awesome 6.7.2. The Video and 3D Viewer blocks no longer load any file from cdn.plyr.io or gstatic.com.
 * Changed: Image Gallery lightbox now uses PeekBox, a smaller lightbox with no dependencies; Fancybox is removed. Custom CSS that targets `.fancybox__*` must target `.peekbox` now.
 * Changed: The Freemius SDK is removed, and the Buy buttons open the checkout in a new tab.
 * Changed: The default images of the Service, Counters, Testimonials, Image Comparison, Lottie Player and 3D Viewer blocks and the dashboard's images are now included in the plugin, so they no longer load from other servers.
@@ -376,10 +365,20 @@ To build it yourself, with Node.js 18 or later:
 * Changed: Performance page caching and HTML optimizations use the WordPress 6.9 output buffer, and are turned off on older WordPress versions.
 * Fixed: Every string uses the b-blocks text domain, so all of them can be translated.
 * Changed: The bBlocks admin menu no longer takes a fixed position near the top of the menu.
+* Changed: AJAX actions, transients and script and style handles use the bblocks prefix. The old form and product grid action names keep working for this release. Reload any dashboard or editor tab that was open during the update.
+* Changed: Block CSS and plugin scripts are added through the WordPress style and script queue instead of printed tags.
+* Changed: The Mailto block opens its own email chooser instead of MailtoUI.
+* Changed: The Dual Color Heading block has new default heading and separator icons, drawn for the plugin.
+* Changed: The GIF block searches GIPHY with the administrator's own API key from bBlocks → Settings → Integration; the built-in key is removed.
+* Changed: Activating bBlocks no longer turns bBlocks Pro off. While Pro is active, the free plugin stays idle and says so on the Plugins screen.
 * Security: Block style values are checked before they are written into the page CSS, and Custom CSS is saved only for users allowed to post unfiltered HTML.
 * Security: Every PHP file of the plugin stops when it is opened directly.
+* Security: Form fields are sanitized, News Ticker style values are checked, 3D model and Lottie uploads are checked by their content (other .json files are refused), template import copies images only from the bPlugins Template Library, and rate limits use the visitor's own connection address (filter `b_blocks_client_ip`).
+* Security: Each screen uses its own nonce, AI content is limited to users who can edit posts and to 30 requests per user per hour (filters `bblocks_ai_capability` and `bblocks_ai_hourly_limit`), and QR Code values are encoded.
+* Security: A form in a post whose author cannot post unfiltered HTML sends email only to the site's own addresses (filter `bblocks_form_any_recipient`).
 * Fixed: The plugin header names the minimum WordPress (6.7) and PHP (7.4) versions, and the uninstall cleanup is no longer loaded on every page request.
-* Fixed: Post-listing blocks show only public post types, the MailtoUI "Powered by" link is removed, and the Container block no longer breaks the editor with older saved settings. Editors and Authors now see WooCommerce block previews in the editor.
+* Fixed: The Login and Register forms reset the captcha after a refused attempt, admin links work on sites in a subfolder, the Document Library uses the site's date format, template import also copies WebP images, and blocks saved by older versions no longer cause PHP warnings (Social Share, Navigation, Breadcrumb, Services, Posts and Document Library).
+* Fixed: Post-listing blocks show only public post types, and the Container block no longer breaks the editor with older saved settings. Editors and Authors now see WooCommerce block previews in the editor.
 * Removed: The promotional campaign banner and sale page.
 
 = 2.1.19 - 3 December 2026 =
@@ -389,7 +388,7 @@ To build it yourself, with Node.js 18 or later:
 * Added: New Image Gallery Block layouts: Masonry, Justified (Pro), Mosaic, Hexagon (Pro), Carousel, and Slider with thumbnails.
 
 = 2.1.18 - 22 November 2026 =
-* Added: Advanced Search Block.
+* Added: Advanced Search Block (Pro).
 * Added: New screenshots.
 * Fixed: Button Block link options (rel, referrer policy, download file name and tooltip position) now work on the front end.
 * Fixed: Password-protected Button Block no longer opens its link before the password is entered.
@@ -400,7 +399,7 @@ To build it yourself, with Node.js 18 or later:
 * Added: 3D Viewer Block fullscreen, zoom, screenshot and download buttons.
 * Added: 3D Viewer Block style options: viewer background, progress bar and poster colors, and button color, background, border, radius and shadow.
 * Security: Sanitized 3D Viewer Block model links.
-* Added: Document Embed Block.
+* Added: Document Embed Block (Pro).
 * Added: Document Library Block.
 * Added: Promotional campaign banner.
 
@@ -414,7 +413,7 @@ To build it yourself, with Node.js 18 or later:
 * Fixed: Accordion Block no longer breaks when its saved settings cannot be read.
 
 = 2.1.15 - 02 November 2026 =
-* Added: Woo Product Carousel Block.
+* Added: Woo Product Carousel Block (Pro).
 
 = 2.1.14 - 28 October 2026 =
 * Added: Woo Product Ratings Block.
@@ -447,11 +446,11 @@ To build it yourself, with Node.js 18 or later:
 
 = 2.1.7 - 22 September, 2026 =
 * Added: Instagram Feed block.
-* Added : One Page Navigation Block.
+* Added : One Page Navigation Block (Pro).
 * Added : Advanced Option Motion Effects, Floating Effects and position.
 
 = 2.1.6 - 7 September 2026 =
-* Added: Code Highlight Block.
+* Added: Code Highlight Block (Pro).
 
 = 2.1.5 - 7 September 2026 =
 * Added: Infographic Block.
@@ -467,12 +466,12 @@ To build it yourself, with Node.js 18 or later:
 
 = 2.1.2 - 24 August 2026 =
 * Added: 1 new blocks
-	* Google Map
+	* Google Map (Pro)
 
 = 2.1.1 - 02 August 2026 =
 * Added: 4 new blocks
 	* Hero Section
-	* File Download Card
+	* File Download Card (Pro)
 	* Off-Canvas Drawer
 	* Audio Player
 
@@ -483,11 +482,11 @@ To build it yourself, with Node.js 18 or later:
 	* Process Steps
 	* Blockquote
 	* Divider
-	* Key Takeaways
-	* Stat Cards
+	* Key Takeaways (Pro)
+	* Stat Cards (Pro)
 	* Interactive Checklist
-	* Article Card
-	* Event Card
+	* Article Card (Pro)
+	* Event Card (Pro)
 
 = 2.0.44 - 18 June 2026 =
 * Compatible apiVersion 3 Carousel Block.
@@ -534,7 +533,7 @@ To build it yourself, with Node.js 18 or later:
 * Added New Dashboard.
 
 = 2.0.34 - 6 Mar 2026 =
-* Added Stacked Cards Block.
+* Added Stacked Cards Block (Pro).
 
 = 2.0.33 - 3 Mar 2026 =
 * Fixed Carousel Block issues.
@@ -597,7 +596,7 @@ To build it yourself, with Node.js 18 or later:
 
 = 2.0.17 - 16 Oct 2025 =
 * Added option pause on hover for logo slider.
-* Added Image Hotspot block.
+* Added Image Hotspot block (Pro).
 * Fixed slider width issue.
 * Fixed logo slider radius.
 
@@ -607,7 +606,7 @@ To build it yourself, with Node.js 18 or later:
 * Add easing option for the logo slider block.
 
 = 2.0.15 - 29 Sep 2025 =
-* Added Logo Slider block.
+* Added Logo Slider block (Pro).
 * Fixed icon box extra space issue.
 
 = 2.0.14 - 21 Sep 2025 =

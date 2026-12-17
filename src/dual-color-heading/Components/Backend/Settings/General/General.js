@@ -3,8 +3,8 @@ import { __ } from "@wordpress/i18n";
 import { BButtonGroup, IconLibrary, Label, MediaArea, SortableControl, TinyEditor } from "../../../../../../../bpl-tools/Components";
 
 import { updateData } from '../../../../../../../bpl-tools/utils/functions';
-import svgIcon from "../../../../../../assets/icons/christmas-star-icon.svg";
-import oktaIconSvg from "../../../../../../assets/icons/okta-icon.svg";
+import svgIcon from "../../../../../../assets/icons/star-icon.svg";
+import headingIconSvg from "../../../../../../assets/icons/heading-icon.svg";
 import { htmlTags } from "../../../../utils/options";
 import { CenterIcon, JustifyIcon, LeftIcon, RightIcon } from '../../../../utils/icon';
 
@@ -82,7 +82,7 @@ const General = (props) => {
 							<Label>{__("Icon", "b-blocks")}</Label>
 							<MediaArea
 							// types="image/svg+xml"
-							default={oktaIconSvg} value={icon.icon.upload} label={__("Choose Icon", "b-blocks")} onChange={(value) => setAttributes({ icon: updateData(icon, value, "icon", "upload"), })} />
+							default={headingIconSvg} value={icon.icon.upload} label={__("Choose Icon", "b-blocks")} onChange={(value) => setAttributes({ icon: updateData(icon, value, "icon", "upload"), })} />
 						</>
 					)}
 				</>

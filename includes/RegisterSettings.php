@@ -22,7 +22,7 @@ class RegisterSettings
 				'schema' => ['type' => 'string']
 			],
 			'type' => 'string',
-			'default' => wp_json_encode(['nonce' => wp_create_nonce('wp_ajax')]),
+			'default' => wp_json_encode(['nonce' => wp_create_nonce('bblocks_utils')]),
 			'sanitize_callback' => [$this, 'sanitizeUtils']
 		]);
 	}
@@ -37,7 +37,7 @@ class RegisterSettings
 	function sanitizeUtils( $value )
 	{
 		$current = json_decode( (string) get_option( 'bBlocksUtils' ), true );
-		$nonce   = is_array( $current ) && isset( $current['nonce'] ) && is_string( $current['nonce'] ) && preg_match( '/^[a-f0-9]{10}$/', $current['nonce'] ) ? $current['nonce'] : wp_create_nonce( 'wp_ajax' );
+		$nonce   = is_array( $current ) && isset( $current['nonce'] ) && is_string( $current['nonce'] ) && preg_match( '/^[a-f0-9]{10}$/', $current['nonce'] ) ? $current['nonce'] : wp_create_nonce( 'bblocks_utils' );
 
 		return wp_json_encode( ['nonce' => $nonce] );
 	}

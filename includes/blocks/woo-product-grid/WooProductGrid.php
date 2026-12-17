@@ -9,8 +9,8 @@
  * initial server render.
  *
  * Security model:
- *   - `bb_wpg_query` is public (nopriv) and verifies a `wp_ajax` nonce;
- *     `bb_wpg_search` additionally requires `edit_posts` because it is only
+ *   - `bblocks_wpg_query` is public (nopriv) and verifies the grid's or the editor's nonce;
+ *     `bblocks_wpg_search` additionally requires `edit_posts` because it is only
  *     ever called from the editor. Adding to the cart is left to WooCommerce's
  *     own endpoint rather than a second one here.
  *   - Attributes arriving over AJAX are untrusted: every value goes back through
@@ -72,10 +72,13 @@ class WooProductGrid {
 	 * grid has to work for logged-out shoppers; search is editor-only.
 	 */
 	public function __construct() {
+		add_action( 'wp_ajax_bblocks_wpg_query', [ $this, 'ajaxQuery' ] );
+		add_action( 'wp_ajax_nopriv_bblocks_wpg_query', [ $this, 'ajaxQuery' ] );
+		// The old action name, for pages cached with the grid script of 2.1.x: remove in a later release.
 		add_action( 'wp_ajax_bb_wpg_query', [ $this, 'ajaxQuery' ] );
 		add_action( 'wp_ajax_nopriv_bb_wpg_query', [ $this, 'ajaxQuery' ] );
 
-		add_action( 'wp_ajax_bb_wpg_search', [ $this, 'ajaxSearch' ] );
+		add_action( 'wp_ajax_bblocks_wpg_search', [ $this, 'ajaxSearch' ] );
 	}
 
 	const NESTED_MAP = [
@@ -2071,7 +2074,11 @@ class WooProductGrid {
 	 * and the editor preview.
 	 */
 	public function ajaxQuery() {
-		check_ajax_referer( 'wp_ajax', '_wpnonce' );
+		// The grid on a page (render.php) or its preview in the editor (bBlocksGlobal, EnqueueScripts.php).
+		$nonce = sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ?? '' ) );
+		if ( ! wp_verify_nonce( $nonce, 'bblocks_woo_grid' ) && ! wp_verify_nonce( $nonce, 'bblocks_editor' ) ) {
+			wp_die( -1, 403 );
+		}
 
 		$a = self::postedAttributes();
 
@@ -2113,7 +2120,7 @@ class WooProductGrid {
 	 * enumerates content, and nothing on the frontend calls it.
 	 */
 	public function ajaxSearch() {
-		check_ajax_referer( 'wp_ajax', '_wpnonce' );
+		check_ajax_referer( 'bblocks_editor', '_wpnonce' );
 
 		if ( ! current_user_can( 'edit_posts' ) ) {
 			wp_send_json_error( [ 'message' => __( 'Unauthorized', 'b-blocks' ) ] );

@@ -91,8 +91,8 @@ class WooProductRating {
 		$advanced = self::advanced( $attributes['advanced'] ?? null );
 		// Advanced → Animation plays through AOS (bpl-tools sets data-aos): loaded only for a block that animates.
 		if ( ! empty( $advanced['animation']['type'] ) ) {
-			wp_enqueue_script( 'aos' );
-			wp_enqueue_style( 'aos' );
+			wp_enqueue_script( 'bblocks-aos' );
+			wp_enqueue_style( 'bblocks-aos' );
 		}
 
 		return [

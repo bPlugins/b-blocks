@@ -5,10 +5,6 @@ import { gsIcons } from '../../Components/GettingStartedTabs';
 
 const slug = 'b-blocks';
 
-const origin = location.origin;
-
-export const pricingPage = `${origin}/wp-admin/tools.php?page=b-blocks#/pricing`;
-
 export const dashboardInfo = (info) => {
     const { version } = info;
 
@@ -19,7 +15,6 @@ export const dashboardInfo = (info) => {
         slug,
         version,
         info,
-        displayOurPlugins: true,
         tagline:
             'Power up the block editor with 75+ lightweight, responsive Gutenberg blocks — no code required.',
         keywordsLabel: 'Popular Blocks',
@@ -77,7 +72,7 @@ export const dashboardInfo = (info) => {
         },
         changelogs: changeLog,
         proFeatures: [
-            '14 Premium Blocks',
+            '15 Premium Blocks',
             'Pro features of Posts Block',
             'Pro features of Countdown Block',
             'Pro features of Slider Block',
@@ -192,7 +187,7 @@ export const productInfo = {
             ],
             features: [
                 ...freeFeatures,
-                { title: __( '12 Premium Blocks', 'b-blocks' ) },
+                { title: __( '15 Premium Blocks', 'b-blocks' ) },
                 { title: __( 'Pro features of Posts Block', 'b-blocks' ) },
                 { title: __( 'Pro features of Countdown Block', 'b-blocks' ) },
                 { title: __( 'Pro features of Slider Block', 'b-blocks' ) },

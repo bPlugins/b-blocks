@@ -157,19 +157,4 @@ $primaryColor: #4527a4;
       }
     }
   }
-
-  // A Pro card on a free site.
-  .b-blocks-b-form-skeleton-wrapper > .is-locked {
-    cursor: not-allowed;
-    opacity: 0.6;
-
-    .b-blocks-b-form-skeleton {
-      cursor: not-allowed;
-    }
-
-    &:hover .b-blocks-b-form-skeleton {
-      border-color: #ddd;
-      box-shadow: none;
-    }
-  }
 }

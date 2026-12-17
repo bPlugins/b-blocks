@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { dateI18n } from '@wordpress/date';
+import { dateI18n, getSettings } from '@wordpress/date';
 import { withSelect, useDispatch, useSelect } from '@wordpress/data';
 import { useBlockProps, BlockControls, MediaPlaceholder, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import { ToolbarGroup, ToolbarButton } from '@wordpress/components';
@@ -36,13 +36,13 @@ const Edit = (props) => {
 			}
 			// The Media Library file wins over what the item saved, as render.php does on the page (a size typed
 			// before the file was replaced, a File block's missing date): size in the Media Library format, date
-			// as F j, Y. Raw bytes and upload time sort the list the same way the page does.
+			// in the site's date format. Raw bytes and upload time sort the list the same way the page does.
 			return {
 				...item,
 				mime: record.mime_type || item.mime || '',
 				size: formatBytes(record.media_details?.filesize) || item.size || '',
-				// WordPress's own date format (core translation, no text domain on purpose), as render.php prints it.
-				date: dateI18n(__('F j, Y'), record.date),
+				// The site's date format (Settings → General), as render.php prints it.
+				date: dateI18n(getSettings().formats.date, record.date),
 				author: record._embedded?.author?.[0]?.name ?? item.author ?? '',
 				bytes: Number(record.media_details?.filesize) || 0,
 				time: Math.floor(Date.parse(`${record.date_gmt}Z`) / 1000) || 0,

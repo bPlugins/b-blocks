@@ -21,6 +21,7 @@ export const socialShareDocs = `${docsURL}social-share-block/`;
 export const teamMembersDocs = `${docsURL}team-block/`;
 
 
-export const apiSettingsPage = `${location.origin}/wp-admin/admin.php?page=b-blocks#/settings`
+// bBlocksGlobal.adminUrl comes from EnqueueScripts.php (admin_url()), so the link works in any install folder.
+export const apiSettingsPage = `${window.bBlocksGlobal?.adminUrl || ''}admin.php?page=b-blocks#/settings/integration`
 
 export const placeholderImg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='510' height='350' viewBox='0 0 510 350'%3E%3Crect x='9' y='9' width='492' height='332' fill='%23fff' stroke='%23adb0b3' stroke-width='18'/%3E%3Ccircle cx='344' cy='118' r='40' fill='%23adb0b3'/%3E%3Cpath d='M18 332 188 158 306 278 368 220 492 332z' fill='%23adb0b3'/%3E%3C/svg%3E";

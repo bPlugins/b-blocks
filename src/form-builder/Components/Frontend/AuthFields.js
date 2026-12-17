@@ -159,30 +159,18 @@ const AuthFields = ({ auth, formId, wrapperRef }) => {
 		};
 	}, [slot, captchaType]);
 
-	// A Turnstile answer works once: after every answer of the Login/Register request, get a fresh one.
+	// A Turnstile or reCAPTCHA v2 answer works once: after every reply to this form's Login/Register request
+	// (BForm.js fires bblocks-form-answer on the form), get a fresh Turnstile answer or untick the box.
 	useEffect(() => {
-		const $ = window.jQuery;
-		if (!$ || 'turnstile' !== captchaType) return;
-		const onAnswer = (event, xhr, settings) => {
-			if (!String(settings?.data || '').includes('action=b_form_submit')) return;
-			if (window.turnstile && null !== widgetIdRef.current) window.turnstile.reset(widgetIdRef.current);
+		const form = slot?.closest('form');
+		if (!form || !['turnstile', 'recaptcha_v2'].includes(captchaType)) return;
+		const onAnswer = () => {
+			if ('turnstile' === captchaType && window.turnstile && null !== widgetIdRef.current) window.turnstile.reset(widgetIdRef.current);
+			if ('recaptcha_v2' === captchaType && window.grecaptcha && null !== v2IdRef.current) window.grecaptcha.reset(v2IdRef.current);
 		};
-		$(document).on('ajaxComplete', onAnswer);
-		return () => $(document).off('ajaxComplete', onAnswer);
-	}, [captchaType]);
-
-	// A reCAPTCHA v2 answer works once: after the answer to this form's Login/Register request, untick the box.
-	useEffect(() => {
-		const $ = window.jQuery;
-		if (!$ || 'recaptcha_v2' !== captchaType) return;
-		const onAnswer = (event, xhr, settings) => {
-			const data = String(settings?.data || '');
-			if (!data.includes('action=b_form_submit') || !data.includes(`formId=${encodeURIComponent(formId)}`)) return;
-			if (window.grecaptcha && null !== v2IdRef.current) window.grecaptcha.reset(v2IdRef.current);
-		};
-		$(document).on('ajaxComplete', onAnswer);
-		return () => $(document).off('ajaxComplete', onAnswer);
-	}, [captchaType]);
+		form.addEventListener('bblocks-form-answer', onAnswer);
+		return () => form.removeEventListener('bblocks-form-answer', onAnswer);
+	}, [slot, captchaType]);
 
 	if (!slot) return null;
 

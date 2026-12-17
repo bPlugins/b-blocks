@@ -1,14 +1,14 @@
 export const changeLog = [
     {
-        version: '2.2.0 - 15 December 2026',
+        version: '2.2.0 - 17 December 2026',
         list: [
-            'Changed: Every feature in the free plugin works without a licence. Options that only worked in Pro are removed from the free blocks, and options earlier versions already showed to free users (Slider, Countdown, SVG Draw, Button icon position and Posts layouts) are now fully free.',
-            'Removed: Pro-only server code, the unused login handler and other unused files from the free plugin.',
+            'Changed: Every feature in the free plugin works without a licence. Options that only worked in Pro are removed from the free blocks, and options earlier versions already showed to free users (Slider, Countdown, SVG Draw, Button icon position and Posts layouts) are now fully free. The Posts block can also list Pages and any other public post type.',
+            'Removed: Pro-only server code and Integration settings, the unused login and newsletter handlers, the Our Plugins page with its plugin installer, and other unused files from the free plugin.',
             'Added: Settings → Privacy & Data with Load Google Fonts, the Template Library connection and Delete plugin data on uninstall, all off until an administrator turns them on.',
             'Changed: Fonts chosen in a block\'s Typography settings load from Google only after Load Google Fonts is turned on. Until then the bBlocks dashboard shows a notice with a link to the setting.',
             'Changed: The Template Library loads templates from templates.bplugins.com only after an administrator connects it, in the library or in Settings → Privacy & Data, and it never reports imports or favorites. It can be disconnected the same way.',
             'Changed: The Custom Cursor animation is now built into the plugin and no longer uses GSAP.',
-            'Changed: Updated the bundled libraries: Chart.js 4.6.3, Swiper 14.5.0, Plyr 3.8.5, model-viewer 4.4.0 (3D Viewer), PDF.js 6.5.438 (Document Library viewer) and svg-sanitize 1.1.1. The Video and 3D Viewer blocks no longer load any file from cdn.plyr.io or gstatic.com.',
+            'Changed: Updated the bundled libraries: Chart.js 4.6.3, Swiper 14.5.0, Plyr 3.8.5, model-viewer 4.4.0 (3D Viewer), PDF.js 6.5.438 (Document Library viewer), svg-sanitize 1.1.1, AOS 2.3.4, Animate.css 4.1.1 and Font Awesome 6.7.2. The Video and 3D Viewer blocks no longer load any file from cdn.plyr.io or gstatic.com.',
             'Changed: Image Gallery lightbox now uses PeekBox, a smaller lightbox with no dependencies; Fancybox is removed. Custom CSS that targets `.fancybox__*` must target `.peekbox` now.',
             'Changed: The Freemius SDK is removed, and the Buy buttons open the checkout in a new tab.',
             'Changed: The default images of the Service, Counters, Testimonials, Image Comparison, Lottie Player and 3D Viewer blocks and the dashboard\'s images are now included in the plugin, so they no longer load from other servers.',
@@ -19,10 +19,20 @@ export const changeLog = [
             'Changed: Performance page caching and HTML optimizations use the WordPress 6.9 output buffer, and are turned off on older WordPress versions.',
             'Fixed: Every string uses the b-blocks text domain, so all of them can be translated.',
             'Changed: The bBlocks admin menu no longer takes a fixed position near the top of the menu.',
+            'Changed: AJAX actions, transients and script and style handles use the bblocks prefix. The old form and product grid action names keep working for this release. Reload any dashboard or editor tab that was open during the update.',
+            'Changed: Block CSS and plugin scripts are added through the WordPress style and script queue instead of printed tags.',
+            'Changed: The Mailto block opens its own email chooser instead of MailtoUI.',
+            'Changed: The Dual Color Heading block has new default heading and separator icons, drawn for the plugin.',
+            'Changed: The GIF block searches GIPHY with the administrator\'s own API key from bBlocks → Settings → Integration; the built-in key is removed.',
+            'Changed: Activating bBlocks no longer turns bBlocks Pro off. While Pro is active, the free plugin stays idle and says so on the Plugins screen.',
             'Security: Block style values are checked before they are written into the page CSS, and Custom CSS is saved only for users allowed to post unfiltered HTML.',
             'Security: Every PHP file of the plugin stops when it is opened directly.',
+            'Security: Form fields are sanitized, News Ticker style values are checked, 3D model and Lottie uploads are checked by their content (other .json files are refused), template import copies images only from the bPlugins Template Library, and rate limits use the visitor\'s own connection address (filter `b_blocks_client_ip`).',
+            'Security: Each screen uses its own nonce, AI content is limited to users who can edit posts and to 30 requests per user per hour (filters `bblocks_ai_capability` and `bblocks_ai_hourly_limit`), and QR Code values are encoded.',
+            'Security: A form in a post whose author cannot post unfiltered HTML sends email only to the site\'s own addresses (filter `bblocks_form_any_recipient`).',
             'Fixed: The plugin header names the minimum WordPress (6.7) and PHP (7.4) versions, and the uninstall cleanup is no longer loaded on every page request.',
-            'Fixed: Post-listing blocks show only public post types, the MailtoUI "Powered by" link is removed, and the Container block no longer breaks the editor with older saved settings. Editors and Authors now see WooCommerce block previews in the editor.',
+            'Fixed: The Login and Register forms reset the captcha after a refused attempt, admin links work on sites in a subfolder, the Document Library uses the site\'s date format, template import also copies WebP images, and blocks saved by older versions no longer cause PHP warnings (Social Share, Navigation, Breadcrumb, Services, Posts and Document Library).',
+            'Fixed: Post-listing blocks show only public post types, and the Container block no longer breaks the editor with older saved settings. Editors and Authors now see WooCommerce block previews in the editor.',
             'Removed: The promotional campaign banner and sale page.'
         ],
         type: 'update'
@@ -40,7 +50,7 @@ export const changeLog = [
     {
         version: '2.1.18 - 22 November 2026',
         list: [
-            'Added: Advanced Search Block.',
+            'Added: Advanced Search Block (Pro).',
             'Added: New screenshots.',
             'Fixed: Button Block link options (rel, referrer policy, download file name and tooltip position) now work on the front end.',
             'Fixed: Password-protected Button Block no longer opens its link before the password is entered.',
@@ -55,7 +65,7 @@ export const changeLog = [
             'Added: 3D Viewer Block fullscreen, zoom, screenshot and download buttons.',
             'Added: 3D Viewer Block style options: viewer background, progress bar and poster colors, and button color, background, border, radius and shadow.',
             'Security: Sanitized 3D Viewer Block model links.',
-            'Added: Document Embed Block.',
+            'Added: Document Embed Block (Pro).',
             'Added: Document Library Block.',
             'Added: Promotional campaign banner.'
         ],
@@ -77,7 +87,7 @@ export const changeLog = [
     {
         version: '2.1.15 - 02 November 2026',
         list: [
-            'Added: Woo Product Carousel Block.'
+            'Added: Woo Product Carousel Block (Pro).'
         ],
         type: 'new'
     },
@@ -142,7 +152,7 @@ export const changeLog = [
         version: '2.1.7 - 22 September, 2026',
         list: [
             'Added: Instagram Feed block.',
-            'Added : One Page Navigation Block.',
+            'Added : One Page Navigation Block (Pro).',
             'Added : Advanced Option Motion Effects, Floating Effects and position.',
         ],
         type: 'new'
@@ -150,7 +160,7 @@ export const changeLog = [
     {
         version: '2.1.6 - 10 September 2026',
         list: [
-            'Added: Code Highlight Block.'
+            'Added: Code Highlight Block (Pro).'
         ],
         type: 'new'
     },
@@ -182,7 +192,7 @@ export const changeLog = [
         version: '2.1.2 - 24 August 2026',
         list: [
             'Added: 2 new blocks',
-            '> Google Map'
+            '> Google Map (Pro)'
         ],
         type: 'new'
     },
@@ -191,7 +201,7 @@ export const changeLog = [
         list: [
             'Added: 4 new blocks',
             '> Hero Section',
-            '> File Download Card',
+            '> File Download Card (Pro)',
             '> Off-Canvas Drawer',
             '> Audio Player'
         ],
@@ -206,11 +216,11 @@ export const changeLog = [
             '> Process Steps',
             '> Blockquote',
             '> Divider',
-            '> Key Takeaways',
-            '> Stat Cards',
+            '> Key Takeaways (Pro)',
+            '> Stat Cards (Pro)',
             '> Interactive Checklist',
-            '> Article Card',
-            '> Event Card',
+            '> Article Card (Pro)',
+            '> Event Card (Pro)',
         ],
         type: 'new'
     },
@@ -300,7 +310,7 @@ export const changeLog = [
     {
         version: '2.0.34 - 6 Mar 2026',
         list: [
-            'Added: Stacked Cards Block.'
+            'Added: Stacked Cards Block (Pro).'
         ],
         type: 'new'
     },
@@ -439,7 +449,7 @@ export const changeLog = [
         version: '2.0.17 - 16 Oct 2025',
         list: [
             'Added option pause on hover for logo slider.',
-            'Added Image Hotspot block.',
+            'Added Image Hotspot block (Pro).',
             'Fixed slider width issue.',
             'Fixed logo slider radius.'
         ],
@@ -457,7 +467,7 @@ export const changeLog = [
     {
         version: '2.0.15 - 29 Sep 2025',
         list: [
-            'Added Logo Slider block.',
+            'Added Logo Slider block (Pro).',
             'Fixed icon box extra space issue.',
         ],
         type: 'new'

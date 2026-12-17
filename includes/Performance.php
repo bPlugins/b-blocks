@@ -329,7 +329,8 @@ class BBlocksPerformance {
 			add_filter( 'heartbeat_settings', [ $this, 'heartbeat_settings' ] );
 		}
 		if ( $platform['touchTargets'] ) {
-			add_action( 'wp_head', [ $this, 'touch_targets_css' ], 100 );
+			// Enqueued last, so it prints after the theme's and the blocks' styles.
+			add_action( 'wp_enqueue_scripts', [ $this, 'touch_targets_css' ], PHP_INT_MAX );
 		}
 	}
 
@@ -511,7 +512,7 @@ class BBlocksPerformance {
 	 */
 	public function ajax() {
 		$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
-		if ( ! wp_verify_nonce( $nonce, 'wp_ajax' ) ) {
+		if ( ! wp_verify_nonce( $nonce, 'bblocks_dashboard' ) ) {
 			wp_send_json_error( [ 'message' => __( 'Invalid Request', 'b-blocks' ) ] );
 		}
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -2529,8 +2530,8 @@ class BBlocksPerformance {
 			}
 		}
 		// Logged-out visitors share one copy; a logged-in user only ever gets their own.
-		// bbhf2_: the styles are kept as style-engine rules (an older bbhf_ copy, with plain CSS, is ignored and expires).
-		return 'bbhf2_' . md5( wp_json_encode( [ $attrs, get_stylesheet(), get_locale(), get_current_user_id(), is_ssl(), get_option( self::HF_VERSION, 0 ) ] ) );
+		// bblocks_hf2_: the styles are kept as style-engine rules (older bbhf_ / bbhf2_ copies are ignored and expire).
+		return 'bblocks_hf2_' . md5( wp_json_encode( [ $attrs, get_stylesheet(), get_locale(), get_current_user_id(), is_ssl(), get_option( self::HF_VERSION, 0 ) ] ) );
 	}
 
 	private function block_support_rules() {
@@ -3972,7 +3973,9 @@ class BBlocksPerformance {
 	}
 
 	public function touch_targets_css() {
-		echo '<style id="bblocks-touch-targets">@media (max-width:781px){.wp-block-button__link,.wp-element-button,.wp-block-social-link-anchor,[class*="wp-block-b-blocks-"] button,[class*="wp-block-b-blocks-"] a:has(>svg),[class*="wp-block-b-blocks-"] a:has(>i){min-width:44px;min-height:44px}.wp-block-social-link-anchor,[class*="wp-block-b-blocks-"] a:has(>svg),[class*="wp-block-b-blocks-"] a:has(>i){display:inline-flex;align-items:center;justify-content:center}}</style>' . "\n";
+		wp_register_style( 'bblocks-touch-targets', false, [], B_BLOCKS_VERSION );
+		wp_enqueue_style( 'bblocks-touch-targets' );
+		wp_add_inline_style( 'bblocks-touch-targets', '@media (max-width:781px){.wp-block-button__link,.wp-element-button,.wp-block-social-link-anchor,[class*="wp-block-b-blocks-"] button,[class*="wp-block-b-blocks-"] a:has(>svg),[class*="wp-block-b-blocks-"] a:has(>i){min-width:44px;min-height:44px}.wp-block-social-link-anchor,[class*="wp-block-b-blocks-"] a:has(>svg),[class*="wp-block-b-blocks-"] a:has(>i){display:inline-flex;align-items:center;justify-content:center}}' );
 	}
 }
 

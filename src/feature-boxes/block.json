@@ -211,7 +211,7 @@
 	],
 	"style": [
 		"file:./view.css",
-		"fontAwesome"
+		"bblocks-font-awesome"
 	],
 	"render": "file:./render.php",
 	"viewScript": "file:./view.js"

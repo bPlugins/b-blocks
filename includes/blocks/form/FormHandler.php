@@ -7,14 +7,15 @@ require_once B_BLOCKS_DIR_PATH . 'includes/blocks/form/Helper.php';
 require_once B_BLOCKS_DIR_PATH . 'includes/blocks/form/Sanitizer.php';
 class BBlocksFormHandler{
 	function __construct(){
-		add_action('wp_ajax_nopriv_b_form_submit', [$this, 'b_form_submit']);	
-		// add_action('wp_ajax_b_form_submit', [$this, 'b_form_submit']);
+		add_action('wp_ajax_nopriv_bblocks_form_submit', [$this, 'b_form_submit']);
+		// The old action name, for pages cached with the form script of 2.1.x: remove in a later release (AuthGuard.php keeps the same pair).
+		add_action('wp_ajax_nopriv_b_form_submit', [$this, 'b_form_submit']);
 	}
 
 	function b_form_submit(){
 
     // verify nonce
-		if ( ! isset( $_POST['_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_nonce'] ) ), 'wp_ajax' ) ) {
+		if ( ! isset( $_POST['_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_nonce'] ) ), 'bblocks_form_auth' ) ) {
 			wp_send_json_error([ 'message' => __( 'Something went wrong.', 'b-blocks' ) ]);
 		}
     // sanitize field data and validate and create wp user_error
@@ -23,20 +24,22 @@ class BBlocksFormHandler{
 		// $adminEmail = $this->sanitize_array($_POST['adminEmail']) ?? null;
 
 		$payload = [
-			'username' => sanitize_text_field($_POST['username'] ?? null),
-			'email' => sanitize_email($_POST['email'] ?? null),
-			'password' => sanitize_text_field($_POST['password'] ?? null),
-			'first_name' => sanitize_text_field($_POST['first_name'] ?? null),
-			'last_name' => sanitize_text_field($_POST['last_name'] ?? null),
-			'user_url' => sanitize_text_field($_POST['user_url'] ?? null),
-			'current_post_id' => sanitize_text_field($_POST['current_post_id'] ?? ''),
-			'formId' => sanitize_text_field($_POST['formId'] ?? ''),
+			'username' => sanitize_text_field( wp_unslash( $_POST['username'] ?? '' ) ),
+			'email' => sanitize_email( wp_unslash( $_POST['email'] ?? '' ) ),
+			// A password is used exactly as typed, never sanitized, as wp-login.php does: changing it would make it
+			// differ from the one the user sets or types elsewhere. It is only hashed (wp_create_user, wp_signon).
+			'password' => is_string( $_POST['password'] ?? null ) ? wp_unslash( $_POST['password'] ) : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			'first_name' => sanitize_text_field( wp_unslash( $_POST['first_name'] ?? '' ) ),
+			'last_name' => sanitize_text_field( wp_unslash( $_POST['last_name'] ?? '' ) ),
+			'user_url' => esc_url_raw( wp_unslash( $_POST['user_url'] ?? '' ) ),
+			'current_post_id' => absint( $_POST['current_post_id'] ?? 0 ),
+			'formId' => sanitize_text_field( wp_unslash( $_POST['formId'] ?? '' ) ),
 			// The page the form is shown on (render.php): with current_post_id, where the form is looked for.
 			'page_id' => absint( $_POST['page_id'] ?? 0 ),
-			'rememberme' => sanitize_text_field($_POST['rememberme'] ?? ''),
+			'rememberme' => sanitize_text_field( wp_unslash( $_POST['rememberme'] ?? '' ) ),
 		];
 
-		$form_type = sanitize_text_field( $_POST['type'] ?? '' );
+		$form_type = sanitize_text_field( wp_unslash( $_POST['type'] ?? '' ) );
 
 		if($form_type === 'register'){
 			return $this->register_user($payload);
@@ -118,13 +121,17 @@ class BBlocksFormHandler{
 		// Every field of the form is checked like a Contact & Lead form's field (required, length, pattern, choices,
 		// consent, dates, email domains, confirm email) before the account
 		// exists. Passwords are never returned, so they are never stored.
+		// check_fields() reads only the fields this saved form has, each by its name, and sanitizes and validates
+		// each one by its field type (ContactHandler::check_field()); everything else sent is ignored.
 		$checked = BBlocksFormContactHandler::$instance && ! empty( $block_data['block'] )
-			? BBlocksFormContactHandler::$instance->check_fields( $block_data['block'], wp_unslash( $_POST ), [ 'postId' => absint( $payload['current_post_id'] ), 'pageId' => $payload['page_id'] ] )
+			? BBlocksFormContactHandler::$instance->check_fields( $block_data['block'], wp_unslash( $_POST ), [ 'postId' => $payload['current_post_id'], 'pageId' => $payload['page_id'] ] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			: [ 'values' => [], 'errors' => [] ];
 		if ( $checked['errors'] ) {
 			wp_send_json_error( [ 'message' => reset( $checked['errors'] ), 'errors' => $checked['errors'], 'errorCode' => 'bb_fields' ] );
 		}
-		$user_id = wp_create_user( $payload['username'], $payload['password'], $payload['email'] );
+		// WordPress hashes the password slashed, as wp-login.php and the REST API send it, so the same password
+		// works on every login screen. wp_create_user() slashes the username and email itself.
+		$user_id = wp_create_user( $payload['username'], wp_slash( $payload['password'] ), $payload['email'] );
 
 		if ( is_wp_error( $user_id ) ) {
 			wp_send_json_error( $user_id->get_error_message() );
@@ -135,12 +142,13 @@ class BBlocksFormHandler{
 		( new \WP_User( $user_id ) )->set_role( get_option( 'default_role' ) );
 
     if( $user_id ){ // sent mail after create account
-				wp_update_user([
+				// wp_update_user() expects slashed data and unslashes it itself.
+				wp_update_user( wp_slash( [
 					'ID' => $user_id,
 					'first_name' => $payload['first_name'],
 					'last_name' => $payload['last_name'],
 					'user_url' => $payload['user_url']
-				]);
+				] ) );
 		}
 
 		// The other fields of the form, as checked above: hidden fields keep their saved or server value, passwords
@@ -185,10 +193,22 @@ class BBlocksFormHandler{
 			$username = $email;
 		}
 
+		// Slashed, as wp-login.php sends it (see register_user()).
+		$user_password = wp_slash( $password );
+		// Accounts this form created before 2.2.0 have the password after sanitize_text_field() (tags, line
+		// breaks, extra spaces and %xx codes taken out). When the typed one does not match but that form does,
+		// sign in with that, so those accounts keep working. Checked here, so a failed try is counted once.
+		if ( sanitize_text_field( $user_password ) !== $user_password ) {
+			$user = get_user_by( is_email( $username ) ? 'email' : 'login', $username );
+			if ( $user && ! wp_check_password( $user_password, $user->user_pass, $user->ID ) && wp_check_password( sanitize_text_field( $user_password ), $user->user_pass, $user->ID ) ) {
+				$user_password = sanitize_text_field( $user_password );
+			}
+		}
+
 		$secure_cookie = is_ssl();
 		$user_signon = wp_signon( array(
 			'user_login' => $username,
-			'user_password' => $password,
+			'user_password' => $user_password,
 			'remember'      => $remember,
 		), $secure_cookie );
 

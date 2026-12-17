@@ -201,14 +201,14 @@ const BForm = ({ children, attributes, isFrontend = false }) => {
 
 			// The form's own FormData: fields with several values (checkboxes) keep them all.
 			const body = new FormData(formEl);
-			body.append('action', 'b_form_submit');
+			body.append('action', 'bblocks_form_submit');
 			body.append('_nonce', nonce);
 			body.append('type', form.formType);
 			body.append('current_post_id', postId || '');
 			body.append('page_id', attributes.pageId || 0);
 			body.append('formId', formId);
 
-			const res = await fetch(attributes.ajaxUrl || '/wp-admin/admin-ajax.php', { method: 'POST', body, credentials: 'same-origin' });
+			const res = await fetch(attributes.ajaxUrl, { method: 'POST', body, credentials: 'same-origin' });
 			const json = await res.json().catch(() => null);
 			if (json?.success) {
 				formEl.querySelectorAll('.b-blocks-input-field-container[data-iserror]').forEach((c) => mark(c, false));
@@ -222,6 +222,8 @@ const BForm = ({ children, attributes, isFrontend = false }) => {
 		} catch {
 			setErrorText(defaultError);
 		}
+		// A captcha answer works once: AuthFields.js gets a fresh one.
+		formEl.dispatchEvent(new Event('bblocks-form-answer'));
 		setIsLoading(false);
 	};
 

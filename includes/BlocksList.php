@@ -1,4 +1,5 @@
 <?php
+
 namespace BBlocks\Inc;
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -18,7 +18,7 @@ $columns = $attributes['columns'] ?? null;
 >
 	<div class='<?php echo esc_attr( $prefix ); ?>Style'></div>
 
-	<div class='<?php echo esc_attr( $prefix ); ?> <?php echo esc_attr( $layout ); ?> columns-<?php echo esc_attr( $columns['desktop'] ); ?> columns-tablet-<?php echo esc_attr( $columns['tablet'] ); ?> columns-mobile-<?php echo esc_attr( $columns['mobile'] ); ?>'>
+	<div class='<?php echo esc_attr( $prefix ); ?> <?php echo esc_attr( $layout ); ?> columns-<?php echo esc_attr( $columns['desktop'] ?? 3 ); ?> columns-tablet-<?php echo esc_attr( $columns['tablet'] ?? 2 ); ?> columns-mobile-<?php echo esc_attr( $columns['mobile'] ?? 1 ); ?>'>
 		<?php echo wp_kses_post( $content ); ?>
 	</div>
 </div>

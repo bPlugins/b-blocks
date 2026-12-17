@@ -42,7 +42,7 @@ class BBlocksSiteScanner {
 	 */
 	public function ajax() {
 		$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
-		if ( ! wp_verify_nonce( $nonce, 'wp_ajax' ) ) {
+		if ( ! wp_verify_nonce( $nonce, 'bblocks_dashboard' ) ) {
 			wp_send_json_error( [ 'message' => __( 'Invalid Request', 'b-blocks' ) ] );
 		}
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -480,8 +480,8 @@ class BBlocksSiteScanner {
 				],
 				'run'      => function () {
 					$tagline = trim( (string) get_option( 'blogdescription' ) );
-					// phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- WordPress's own default tagline, in its own text domain.
-					$default = in_array( $tagline, [ 'Just another WordPress site', __( 'Just another WordPress site' ) ], true );
+					// WordPress's old default tagline (new sites since WordPress 6.1 have none).
+					$default = 'Just another WordPress site' === $tagline;
 					if ( '' === $tagline || $default ) {
 						return [ 'passed' => false, 'state' => '' === $tagline ? __( 'No tagline', 'b-blocks' ) : __( 'Still the WordPress default', 'b-blocks' ) ];
 					}

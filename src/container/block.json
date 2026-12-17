@@ -300,11 +300,11 @@
 	"editorScript": "file:../index.js",
 	"style": [
 		"file:./view.css",
-		"aos"
+		"bblocks-aos"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"aos"
+		"bblocks-aos"
 	]
 }

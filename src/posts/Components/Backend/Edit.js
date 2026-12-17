@@ -39,8 +39,7 @@ export default withSelect((select, { attributes }) => {
 	const { getUsers, getEntityRecords, getTaxonomies, getMedia, getComments } = select('core');
 
 	const { selectedCategories = [], isPostsPerPageAll, postsPerPage, postsOrderBy, postsOrder, postsOffset = 0 } = attributes;
-	// Pages are a bBlocks Pro option: a saved Pages block lists posts, as on the page (includes/posts/Posts.php).
-	const postType = 'page' === attributes.postType ? 'post' : attributes.postType;
+	const { postType } = attributes;
 	const fImgSize = 'full';
 	const metaDateFormat = 'M j, Y';
 

@@ -9,140 +9,17 @@ if( !class_exists( 'BBlocksDashboard' ) ){
 	class BBlocksDashboard{
 		function __construct(){
 			add_action('wp_ajax_bBlocksDisabledBlocks', [$this, 'bBlocksDisabledBlocks']);
-			add_action('wp_ajax_activated_block', [$this, 'activated_block']);
-			add_action('admin_notices', [$this, 'display_activation_notice']);
-			add_action('wp_ajax_get_active_plugins', [$this, 'get_active_plugins']);
-			add_action('wp_ajax_get_popular_plugins', [$this, 'get_popular_plugins']);
 			add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts'] );
 			add_action( 'admin_menu', [$this, 'adminMenu'] );
 			add_action( 'admin_notices', [$this, 'googleFontsNotice'] );
 			add_action( 'admin_post_bblocks_dismiss_fonts_notice', [$this, 'dismissGoogleFontsNotice'] );
 		}
 	
-		public function get_popular_plugins () {
-			if (!isset($_POST['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'wp_ajax')) {
-				wp_send_json_error(['message' => 'Invalid nonce or request.'], 400);
-			}
-
-			if (!current_user_can('manage_options')) {
-				wp_send_json_error(['message' => 'Insufficient permissions.'], 403);
-			}
-
-			if ( !function_exists( 'plugins_api' ) ) {
-				require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
-			}
-
-			$cached_plugins = plugins_api( 'query_plugins', array(
-				'author' => 'bplugins',
-				'per_page' => 100
-			) );
-
-			wp_send_json_success($cached_plugins->plugins);
-		}
-	
-		public function get_active_plugins() {
-			if (!isset($_GET['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['nonce'])), 'wp_ajax')) {
-                wp_send_json_error(['message' => 'Invalid nonce or request.'], 400);
-            }
-
-            if (!current_user_can('manage_options')) {
-                wp_send_json_error(['message' => 'Insufficient permissions.'], 403);
-            }
-
-            // Get the list of all installed plugins
-            if (!function_exists('get_plugins')) {
-                include_once ABSPATH . '/wp-admin/includes/plugin.php';
-            }
-
-            $installed_plugins = get_plugins();
-
-            // Return the plugin basenames as an array
-            $installed_plugin_slugs = array_keys($installed_plugins);
-
-            wp_send_json_success($installed_plugin_slugs);
-		}
-		public function display_activation_notice() {
-            // Check if transient is set
-            $plugin_slug = get_transient('bblocks_show_activation_notice');
-
-            $first_part = explode("/", $plugin_slug)[0];
-            $cleaned_string = str_replace("-", " ", $first_part);
-
-            if ($plugin_slug) {
-                // Remove transient after displaying the notice
-                delete_transient('bblocks_show_activation_notice');
-        
-                // Generate activation URL
-                $activation_url = wp_nonce_url(
-                    admin_url('plugins.php?action=activate&plugin=' . $plugin_slug),
-                    'activate-plugin_' . $plugin_slug
-                );
-        
-                // Display notice with activation button
-                ?>
-                <div class="notice notice-success is-dismissible advScrollbar-notice">
-                    <p><?php echo esc_html( $cleaned_string . ' ' . __( 'plugin was successfully installed.', 'b-blocks' ) ); ?></p>
-                    <p>
-                        <a href="<?php echo esc_url($activation_url); ?>" class="button button-primary">
-                            <?php esc_html_e('Activate Plugin', 'b-blocks'); ?>
-                        </a>
-                    </p>
-                </div>
-                <?php
-            }
-    }
-		public function activated_block() {
-			 // Verify nonce
-            if (!isset($_GET['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['nonce'])), 'wp_ajax')) {
-                wp_send_json_error(['message' => 'Invalid nonce or request.'], 400);
-            }
-
-            if (!current_user_can('install_plugins')) {
-                wp_send_json_error(['message' => 'Insufficient permissions.'], 403);
-            }
-
-            $plugin_name = sanitize_key( wp_unslash( $_GET['plugin_name'] ?? '' ) );
-
-            if ( ! class_exists( 'Plugin_Upgrader' ) ) {
-                require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-            }
-            if ( ! function_exists( 'plugins_api' ) ) {
-                require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
-            }
-        
-            try {
-                // Fetch plugin information
-                $api = plugins_api('plugin_information', ['slug' => $plugin_name, 'fields' => ['sections' => false]]);
-                if (is_wp_error($api)) {
-                    wp_send_json_error(['message' => 'Failed to fetch plugin information.']);
-                }
-        
-                // Suppress unexpected output
-                ob_start();
-                $upgrader = new Plugin_Upgrader();
-                $result = $upgrader->install($api->download_link);
-                ob_end_clean();
-            
-                $plugin_slug = "{$plugin_name}/{$plugin_name}.php";
-
-                if ($result) {
-                    // Set transient to show notice
-                    set_transient('bblocks_show_activation_notice', $plugin_slug, 1000000); // Valid for 60 seconds
-                    $redirect_url = admin_url('plugins.php?plugin_status=all');
-                    wp_send_json_success(['message' => 'Plugin installed successfully.', 'redirectUrl' => $redirect_url]);
-
-                } else {
-                    wp_send_json_error(['message' => 'Plugin installation failed.']);
-                }
-            } catch (Exception $e) {
-                wp_send_json_error(['message' => 'An unexpected error occurred: ' . $e->getMessage()]);
-            }
-		}
-	
 		public function bBlocksDisabledBlocks(){
 			$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
 
-			if( !wp_verify_nonce( $nonce, 'wp_ajax' )){
+			// The nonce of the bBlocksUtils setting (RegisterSettings.php), which the Blocks page reads.
+			if( !wp_verify_nonce( $nonce, 'bblocks_utils' )){
 				wp_send_json_error( 'Invalid Request' );
 			}
 
@@ -189,10 +66,6 @@ if( !class_exists( 'BBlocksDashboard' ) ){
 				wp_enqueue_script( 'b-blocks-dashboard-script', B_BLOCKS_BUILD . 'admin-dashboard.js', [ 'react', 'react-dom', 'wp-api', 'wp-util', 'wp-data', 'wp-components', 'wp-i18n', 'lodash',  'wp-media-utils', 'wp-core-data', 'wp-api-request', 'wp-element', 'wp-edit-post', 'wp-block-editor' ], B_BLOCKS_VERSION, true );
 	
 				wp_set_script_translations( 'b-blocks-dashboard-script', 'b-blocks', B_BLOCKS_DIR_PATH . 'languages' );
-
-				wp_localize_script( 'b-blocks-dashboard-script', 'pluginAction', [
-					'ajaxUrl' => admin_url('admin-ajax.php'),
-				]);
 			}
 		}
 	
@@ -262,10 +135,10 @@ if( !class_exists( 'BBlocksDashboard' ) ){
 		function dashboardPage(){ ?>
 			<div id='bBlocksDashboard' data-info='<?php echo esc_attr( wp_json_encode([
 				'version' => B_BLOCKS_VERSION,
-				'nonce' => wp_create_nonce( 'wp_ajax' ),
+				// The dashboard's own requests: API keys, Site Scanner, Performance, Custom Cursor.
+				'nonce' => wp_create_nonce( 'bblocks_dashboard' ),
 				'dirUrl' => B_BLOCKS_DIR_URL,
 				'adminUrl' => admin_url(),
-				'licenseActiveNonce' => wp_create_nonce("bBlocksLicenseActivation"),
 				'uninstallNonce' => wp_create_nonce( 'bblocks_uninstall_option' )
 			]) ); ?>'></div>
 		<?php }

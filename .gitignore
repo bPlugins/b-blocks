@@ -6,3 +6,11 @@ b-blocks-pro.zip
 .kiro
 *.zip
 docs
+# Private or local-only files: never in the public repository
+todo.txt
+.wpd-*.php
+verify-admin.js
+workflow/
+bblocks-full-audit.md
+blocks-directory.txt
+.DS_Store

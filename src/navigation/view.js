@@ -1,4 +1,4 @@
-import style from './Components/Common/style';
+import style from './Components/Common/Style';
 import './style.scss';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 

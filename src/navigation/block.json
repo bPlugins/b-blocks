@@ -322,7 +322,7 @@
 	"editorScript": [
 		"file:../index.js",
 		"lodash",
-		"aos"
+		"bblocks-aos"
 	],
 	"style": "file:./view.css",
 	"render": "file:./render.php",

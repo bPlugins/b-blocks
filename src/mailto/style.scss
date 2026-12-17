@@ -26,54 +26,146 @@ $secondaryColor: #FF7A00;
 }
 
 .mailtoui-modal {
+	--bblocks-mailto-primary: #{$primaryColor};
+	--bblocks-mailto-secondary: #{$secondaryColor};
+	box-sizing: border-box;
+	width: min(480px, calc(100% - 32px));
+	max-height: calc(100% - 100px);
+	margin: auto;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background-color: #f1f1f1;
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, .2), 0 6px 20px 0 rgba(0, 0, 0, .19);
+	color: #303131;
+	font-family: sans-serif;
+	line-height: 1.5;
+	text-align: start;
+	text-transform: none;
+	letter-spacing: normal;
+	overflow: auto;
+
+	&[open] {
+		animation: bBlocksMailtoAppear .3s;
+	}
+
+	&::backdrop {
+		background-color: rgba(0, 0, 0, .4);
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
 	a {
 		text-decoration: none !important;
 	}
 
 	.mailtoui-modal-head {
+		display: flex;
+		align-items: center;
+		padding: 10px 20px;
+		background-color: #fff;
+
 		.mailtoui-modal-title {
-			color: $primaryColor;
+			flex: 1;
+			margin: 0;
+			padding: 0;
+			overflow: hidden;
+			color: var(--bblocks-mailto-primary);
+			font-family: inherit;
+			font-size: 120%;
+			font-weight: 700;
+			line-height: 1.4;
+			text-overflow: ellipsis;
+			white-space: nowrap;
 		}
 
 		.mailtoui-modal-close {
-			color: $secondaryColor;
+			margin: 0 0 0 20px;
+			padding: 0;
+			border: 0;
+			background: none;
+			color: var(--bblocks-mailto-secondary);
+			font-size: 38px;
+			line-height: 1;
+			cursor: pointer;
 
 			&:focus,
 			&:hover {
-				color: $primaryColor;
+				color: var(--bblocks-mailto-primary);
 			}
 		}
 	}
 
 	.mailtoui-modal-body {
-		background-color: #f1f1f1;
+		padding: 20px;
 
-		.mailtoui-button:focus .mailtoui-button-content {
-			color: #fff;
-			background-color: $primaryColor;
+		.mailtoui-button {
+			display: block;
+			margin-bottom: 20px;
+			outline: 0;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
 		}
 
 		.mailtoui-button-content,
 		.mailtoui-button-copy {
+			display: block;
+			padding: 15px 20px;
+			overflow: hidden;
+			border: 0;
+			border-radius: 8px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, .18);
 			color: #fff;
-			background-color: $secondaryColor;
+			background-color: var(--bblocks-mailto-secondary);
+			font-size: 100%;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
 
-			&:hover,
-			&:focus {
-				color: #fff;
-				background-color: $primaryColor;
-			}
+		.mailtoui-button:hover .mailtoui-button-content,
+		.mailtoui-button:focus .mailtoui-button-content,
+		.mailtoui-button-copy:hover,
+		.mailtoui-button-copy:focus {
+			color: #fff;
+			background-color: var(--bblocks-mailto-primary);
+			outline: 0;
+		}
 
-			.mailtoui-button-icon,
-			.mailtoui-button-text {
-				top: 0;
+		.mailtoui-button-icon {
+			display: inline-block;
+			vertical-align: middle;
+
+			svg {
+				display: block;
+				width: 24px;
+				height: 24px;
 			}
 		}
 
-		.mailtoui-email-address {
-			color: $primaryColor;
+		.mailtoui-button-text {
+			display: inline-block;
+			margin-left: 5px;
+			vertical-align: middle;
+		}
+
+		.mailtoui-copy {
+			display: flex;
+			margin-top: 20px;
+			border-radius: 8px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, .18);
 			background-color: #fff;
-			font-weight: bold;
+
+			.mailtoui-button-copy {
+				flex: none;
+				width: 120px;
+				border-radius: 8px 0 0 8px;
+				box-shadow: none;
+				cursor: pointer;
+			}
 		}
 
 		.mailtoui-button-copy-clicked,
@@ -82,5 +174,34 @@ $secondaryColor: #FF7A00;
 			background-color: #1F9D55;
 			color: #fff;
 		}
+
+		.mailtoui-email-address {
+			flex: 1;
+			min-width: 0;
+			padding: 15px 20px;
+			overflow: hidden;
+			color: var(--bblocks-mailto-primary);
+			font-weight: bold;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			user-select: all;
+		}
+	}
+}
+
+// The page behind does not scroll while the chooser is open.
+html:has(.mailtoui-modal[open]) {
+	overflow: hidden;
+}
+
+@keyframes bBlocksMailtoAppear {
+	from {
+		opacity: 0;
+		transform: scale(.9);
+	}
+
+	to {
+		opacity: 1;
+		transform: scale(1);
 	}
 }

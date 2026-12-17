@@ -31,10 +31,7 @@ const Style = ({ attributes, setAttributes, updateObj, device, gradients }) => {
 						</>
 					) : (
 						<ColorControl
-							label={__(
-								`${part[0].toUpperCase() + part.substring(1)} Color:`,
-								"b-blocks"
-							)}
+							label={'first' === part ? __('First Color:', 'b-blocks') : __('Last Color:', 'b-blocks')}
 							value={heading[part].color}
 							onChange={(val) =>
 								setAttributes({

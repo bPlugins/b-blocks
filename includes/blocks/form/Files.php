@@ -5,7 +5,7 @@
  * Storing new uploads is Pro (ProFields.php, premium only). What is here is in the free plugin too,
  * so a site that used Pro and went back to the free plugin can still download its files, and
  * deleting an entry (dashboard, privacy eraser, retention, uninstall) still deletes them:
- *   - admin-only download (admin-post.php?action=bb_form_file),
+ *   - admin-only download (admin-post.php?action=bblocks_form_file),
  *   - file deletion together with the entry,
  *   - a Site Health check that the folder is really private.
  *
@@ -24,7 +24,7 @@ if ( ! class_exists( 'BBlocksFormFiles' ) ) {
 
 		public function __construct() {
 			add_action( 'before_delete_post', [ __CLASS__, 'delete_entry_files' ] );
-			add_action( 'admin_post_bb_form_file', [ __CLASS__, 'download' ] );
+			add_action( 'admin_post_bblocks_form_file', [ __CLASS__, 'download' ] );
 			add_filter( 'site_status_tests', [ __CLASS__, 'health_tests' ] );
 		}
 
@@ -73,18 +73,18 @@ if ( ! class_exists( 'BBlocksFormFiles' ) ) {
 
 		public static function download_url( $entry_id, $field, $index ) {
 			return add_query_arg( [
-				'action'   => 'bb_form_file',
+				'action'   => 'bblocks_form_file',
 				'entry'    => (int) $entry_id,
 				'field'    => rawurlencode( $field ),
 				'i'        => (int) $index,
-				'_wpnonce' => wp_create_nonce( 'bb_form_file_' . (int) $entry_id ),
+				'_wpnonce' => wp_create_nonce( 'bblocks_form_file_' . (int) $entry_id ),
 			], admin_url( 'admin-post.php' ) );
 		}
 
-		/** admin-post.php?action=bb_form_file: admins only, always a download (never shown inline). */
+		/** admin-post.php?action=bblocks_form_file: admins only, always a download (never shown inline). */
 		public static function download() {
 			$entry_id = absint( $_GET['entry'] ?? 0 );
-			if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ?? '' ) ), 'bb_form_file_' . $entry_id ) ) {
+			if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ?? '' ) ), 'bblocks_form_file_' . $entry_id ) ) {
 				wp_die( esc_html__( 'Sorry, you are not allowed to download this file.', 'b-blocks' ), '', [ 'response' => 403 ] );
 			}
 			$field  = sanitize_text_field( rawurldecode( wp_unslash( $_GET['field'] ?? '' ) ) );
@@ -134,7 +134,7 @@ if ( ! class_exists( 'BBlocksFormFiles' ) ) {
 				return $result;
 			}
 			$uploads = wp_upload_dir( null, false );
-			$res     = wp_remote_get( trailingslashit( $uploads['baseurl'] ) . self::UPLOAD_DIR . '/' . $name, [ 'timeout' => 5, 'sslverify' => false, 'redirection' => 0 ] );
+			$res     = wp_remote_get( trailingslashit( $uploads['baseurl'] ) . self::UPLOAD_DIR . '/' . $name, [ 'timeout' => 5, 'sslverify' => apply_filters( 'https_local_ssl_verify', false ), 'redirection' => 0 ] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook, as WordPress's own loopback requests.
 			wp_delete_file( $base . '/' . $name );
 
 			if ( is_wp_error( $res ) ) {

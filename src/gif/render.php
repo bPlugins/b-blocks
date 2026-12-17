@@ -6,29 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $prefix = 'bBlocksGif';
 $id = wp_unique_id( "$prefix-" );
 
-// Generate Styles
-if( !function_exists( 'bBlocksGifStyle' ) ) {
-	function bBlocksGifStyle($attributes, $id, $prefix){
-		$gifAlign = $attributes['gifAlign'] ?? '';
-		$gifWidth = $attributes['gifWidth'] ?? '';
-
-		$mainSl = "#$id";
-		$gifSl = "$mainSl .$prefix";
-
-		$gifW = '0px' === $gifWidth || '0%' === $gifWidth || '0em' === $gifWidth ? 'auto' : $gifWidth;
-
-		// Only a known alignment and a number with a unit reach the CSS. Anything else (such as a saved
-		// "red;}body{display:none}") is left out, as the browser already ignored an invalid value.
-		$gifCSS = "$gifSl{
-			" . ( in_array( $gifAlign, [ 'left', 'center', 'right', 'justify', 'start', 'end' ], true ) ? "text-align: $gifAlign;" : '' ) . "
-		}
-		$gifSl figure{
-			" . ( is_scalar( $gifW ) && preg_match( '/^(\d*\.?\d+(%|[a-z]{1,5})?|auto)$/i', (string) $gifW ) ? "width: $gifW;" : '' ) . "
-		}";
-
-		return $gifCSS;
-	}
-}
+// bBlocksGifStyle(): includes/BlockFunctions.php.
 
 $gif = $attributes['gif'] ?? null;
 

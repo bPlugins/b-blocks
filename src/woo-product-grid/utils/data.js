@@ -2,9 +2,9 @@ export const prefix = 'bBlocksWooProductGrid';
 
 export const wrapperClass = 'b-blocks-woo-product-grid';
 
-export const queryAction = 'bb_wpg_query';
+export const queryAction = 'bblocks_wpg_query';
 export const cartAction = 'bb_wpg_add_to_cart';
-export const searchAction = 'bb_wpg_search';
+export const searchAction = 'bblocks_wpg_search';
 
 export const contentElements = {
 	price: 'Price',

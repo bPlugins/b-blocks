@@ -197,7 +197,7 @@ if ( ! class_exists( 'BBlocksFormEntries' ) ) {
 
 		/** Number of unread entries; cached, since the admin menu shows it on every admin page. */
 		public static function unread_count() {
-			$cached = get_transient( 'bb_form_unread' );
+			$cached = get_transient( 'bblocks_form_unread' );
 			if ( false !== $cached ) {
 				return (int) $cached;
 			}
@@ -208,12 +208,12 @@ if ( ! class_exists( 'BBlocksFormEntries' ) ) {
 				'posts_per_page' => 1,
 				'meta_query'     => [ [ 'key' => '_bb_read', 'value' => '0' ] ], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 			] );
-			set_transient( 'bb_form_unread', (int) $query->found_posts, HOUR_IN_SECONDS );
+			set_transient( 'bblocks_form_unread', (int) $query->found_posts, HOUR_IN_SECONDS );
 			return (int) $query->found_posts;
 		}
 
 		public static function flush_unread() {
-			delete_transient( 'bb_form_unread' );
+			delete_transient( 'bblocks_form_unread' );
 		}
 
 		public function menu() {

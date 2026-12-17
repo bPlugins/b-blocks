@@ -15,7 +15,7 @@ const General = (props) => {
         <PanelBody className="bPlPanelBody" title={__("Items", "b-blocks")}>
 
             {!facebookKey && <Notice className='mb10' status='warning' isDismissible={false}>
-                Set your Facebook App ID in the <a href={`${location.origin}/wp-admin/admin.php?page=b-blocks#/settings`} target="_blank" rel="noopener noreferrer"><em>Settings</em></a> to use this block.
+                Set your Facebook App ID in the <a href={`${window.bBlocksGlobal?.adminUrl || ''}admin.php?page=b-blocks#/settings/integration`} target="_blank" rel="noopener noreferrer"><em>Settings</em></a> to use this block.
             </Notice>}
 
             <TextControl label={__("Link", "b-blocks")} value={facebook.link} onChange={(value) => updateObj('facebook', value, "link")} />

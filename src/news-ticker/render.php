@@ -9,16 +9,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Only post types visitors may view (never form entries or another private type); otherwise posts.
 $post_type = isset( $attributes['postType'] ) && is_string( $attributes['postType'] ) && is_post_type_viewable( $attributes['postType'] ) ? $attributes['postType'] : 'post';
-$selected_posts = isset( $attributes['selectedPosts'] ) ? $attributes['selectedPosts'] : array();
-$selected_categories = isset( $attributes['selectedCategories'] ) ? $attributes['selectedCategories'] : array();
+$selected_posts = isset( $attributes['selectedPosts'] ) && is_array( $attributes['selectedPosts'] ) ? array_filter( array_map( 'absint', $attributes['selectedPosts'] ) ) : array();
+$selected_categories = isset( $attributes['selectedCategories'] ) && is_array( $attributes['selectedCategories'] ) ? array_filter( array_map( 'absint', $attributes['selectedCategories'] ) ) : array();
 $select_all_categories = isset( $attributes['selectAllCategories'] ) ? $attributes['selectAllCategories'] : false;
-$speed = isset( $attributes['speed'] ) ? $attributes['speed'] : 50;
 $enable_click = isset( $attributes['enableClick'] ) ? $attributes['enableClick'] : true;
-$text_color = isset( $attributes['textColor'] ) ? $attributes['textColor'] : '#ffffff';
-$background_color = isset( $attributes['backgroundColor'] ) ? $attributes['backgroundColor'] : '#667eea';
-$font_size = isset( $attributes['fontSize'] ) ? $attributes['fontSize'] : 15;
-$font_weight = isset( $attributes['fontWeight'] ) ? $attributes['fontWeight'] : '400';
-$font_family = isset( $attributes['fontFamily'] ) ? $attributes['fontFamily'] : '';
+
+// The style values go into style attributes, so each one must be a value of its own kind: a value that is not is
+// left out, as the browser already ignored it. A color: hex, a color name, or a color function / var() without
+// brackets inside (as in table-cell/render.php).
+$color_pattern = '/^(#[0-9a-f]{3,8}|[a-z]+|(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|var)\([a-z0-9_#.,%\s\/+-]*\))$/i';
+$speed = isset( $attributes['speed'] ) && is_numeric( $attributes['speed'] ) ? (float) $attributes['speed'] : 50;
+$text_color = (string) ( $attributes['textColor'] ?? '#ffffff' );
+$text_color = preg_match( $color_pattern, $text_color ) ? $text_color : '';
+$background_color = (string) ( $attributes['backgroundColor'] ?? '#667eea' );
+$background_color = preg_match( $color_pattern, $background_color ) ? $background_color : '';
+// A number of pixels (the Font Size control saves a number).
+$font_size = isset( $attributes['fontSize'] ) && is_numeric( $attributes['fontSize'] ) ? (float) $attributes['fontSize'] : ( isset( $attributes['fontSize'] ) ? '' : 15 );
+$font_weight = (string) ( $attributes['fontWeight'] ?? '400' );
+$font_weight = preg_match( '/^([1-9]00|normal|bold|bolder|lighter)$/', $font_weight ) ? $font_weight : '';
+// Font names, quotes, commas and spaces only (the Font Family list saves e.g. "Times New Roman", serif).
+$font_family = (string) ( $attributes['fontFamily'] ?? '' );
+$font_family = preg_match( '/^[a-z0-9 ,"\'_-]+$/i', $font_family ) ? $font_family : '';
 $heading_text = isset( $attributes['headingText'] ) ? $attributes['headingText'] : __( 'News:', 'b-blocks' );
 
 if ( $select_all_categories && ! empty( $selected_categories ) ) {
@@ -40,7 +51,8 @@ if ( $select_all_categories && ! empty( $selected_categories ) ) {
 	
 	$args = array(
 		'post_type' => $post_type,
-		'posts_per_page' => -1,
+		// The newest 100: a ticker never needs more, and the query stays small on big sites.
+		'posts_per_page' => 100,
 		'post_status' => 'publish',
 		'orderby' => 'date',
 		'order' => 'DESC',
@@ -53,7 +65,7 @@ if ( $select_all_categories && ! empty( $selected_categories ) ) {
 	$args = array(
 		'post_type' => $post_type,
 		'post__in' => $selected_posts,
-		'posts_per_page' => -1,
+		'posts_per_page' => count( $selected_posts ),
 		'post_status' => 'publish',
 		'orderby' => 'post__in',
 	);
@@ -70,20 +82,13 @@ if ( ! $query->have_posts() ) {
 $wrapper_attributes = get_block_wrapper_attributes( array(
 	'data-speed' => esc_attr( $speed ),
 	'data-enable-click' => esc_attr( $enable_click ? '1' : '0' ),
-	'style' => sprintf(
-		'background-color: %s; color: %s;',
-		esc_attr( $background_color ),
-		esc_attr( $text_color )
-	),
+	'style' => ( $background_color ? 'background-color: ' . $background_color . ';' : '' ) . ( $text_color ? ' color: ' . $text_color . ';' : '' ),
 ) );
 
-$item_style = sprintf(
-	'color: %s; font-size: %spx; font-weight: %s;%s',
-	esc_attr( $text_color ),
-	esc_attr( $font_size ),
-	esc_attr( $font_weight ),
-	$font_family ? ' font-family: ' . esc_attr( $font_family ) . ';' : ''
-);
+$item_style = ( $text_color ? 'color: ' . $text_color . ';' : '' )
+	. ( '' !== $font_size ? ' font-size: ' . $font_size . 'px;' : '' )
+	. ( $font_weight ? ' font-weight: ' . $font_weight . ';' : '' )
+	. ( $font_family ? ' font-family: ' . $font_family . ';' : '' );
 
 $item_class = $enable_click ? 'news-ticker-item' : 'news-ticker-item no-click';
 ?>
@@ -91,7 +96,7 @@ $item_class = $enable_click ? 'news-ticker-item' : 'news-ticker-item no-click';
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>>
 
 	<div class="news-ticker-wrapper">
-		<div class="news-ticker-label" style="background-color: rgba(0, 0, 0, 0.2); color: <?php echo esc_attr( $text_color ); ?>;">
+		<div class="news-ticker-label" style="background-color: rgba(0, 0, 0, 0.2);<?php echo $text_color ? esc_attr( ' color: ' . $text_color . ';' ) : ''; ?>">
 			<?php echo esc_html( $heading_text ); ?>
 		</div>
 		<div class="news-ticker-content">

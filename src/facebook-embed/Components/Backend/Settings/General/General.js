@@ -9,7 +9,7 @@ const General = ({ attributes, updateObj, facebookKey }) => {
     const { facebook } = attributes;
     return <PanelBody className='bPlPanelBody' title={__('Embed', 'b-blocks')} initialOpen={true}>
         {!facebookKey && <Notice className='mb10' status='warning' isDismissible={false}>
-            Set your Facebook App ID in the <a href={`${location.origin}/wp-admin/admin.php?page=b-blocks#/settings`} target="_blank" rel="noopener noreferrer"><em>Settings</em></a> to use this block.
+            Set your Facebook App ID in the <a href={`${window.bBlocksGlobal?.adminUrl || ''}admin.php?page=b-blocks#/settings/integration`} target="_blank" rel="noopener noreferrer"><em>Settings</em></a> to use this block.
         </Notice>}
         <SelectControl label={__('Type', 'b-blocks')} labelPosition='edge' value={facebook.type} onChange={(value) => updateObj('facebook', value, 'type')} options={typeOptions} />
 

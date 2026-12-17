@@ -712,11 +712,11 @@
 	],
 	"style": [
 		"file:./view.css",
-		"peekbox"
+		"bblocks-peekbox"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"peekbox"
+		"bblocks-peekbox"
 	]
 }

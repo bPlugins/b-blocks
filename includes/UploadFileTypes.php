@@ -42,17 +42,28 @@ class UploadFileTypes
 			$ext = $f_sp[$f_exp_count - 1];
 		}
 
-		if ( 'glb' === $ext || 'gltf' === $ext ) { // 3D Viewer
-			$type = 'model/gltf-binary';
-			$proper_filename = '';
-			return compact('ext', 'type', 'proper_filename');
-		} elseif ( 'json' === $ext || 'lottie' === $ext ) { // Lottie Player
-			$type = 'application/json';
-			$proper_filename = '';
-			return compact('ext', 'type', 'proper_filename');
-		} else {
+		if ( ! in_array( $ext, [ 'glb', 'gltf', 'json', 'lottie' ], true ) ) {
 			return $data;
 		}
+
+		// The name alone proves nothing: the file must be what its extension says. A binary 3D model starts with
+		// "glTF", a glTF text model is JSON with asset.version, a Lottie animation is JSON with "v" and "layers",
+		// and a .lottie file is a ZIP archive. Anything else is refused, like a type WordPress does not allow.
+		$content = is_string( $file ) && is_file( $file ) && is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- the uploaded file in the temp folder.
+		$json    = in_array( $ext, [ 'gltf', 'json' ], true ) ? json_decode( $content, true ) : null;
+		if (
+			( 'glb' === $ext && 'glTF' === substr( $content, 0, 4 ) ) ||
+			( 'gltf' === $ext && isset( $json['asset']['version'] ) ) ||
+			( 'json' === $ext && isset( $json['v'], $json['layers'] ) && is_array( $json['layers'] ) ) ||
+			( 'lottie' === $ext && "PK\x03\x04" === substr( $content, 0, 4 ) )
+		) {
+			// 3D Viewer picks models by model/gltf-binary, Lottie Player animations by application/json.
+			$type = in_array( $ext, [ 'glb', 'gltf' ], true ) ? 'model/gltf-binary' : 'application/json';
+			$proper_filename = '';
+			return compact('ext', 'type', 'proper_filename');
+		}
+
+		return [ 'ext' => false, 'type' => false, 'proper_filename' => false ];
 	}
 
 	public function sanitizeSvgUpload( $file ) {
@@ -141,7 +152,8 @@ class UploadFileTypes
 	}
 
 	public function enableSvgMimeType() {
-		if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'] ?? null)), 'wp_ajax')) {
+		// The bBlocksUtils nonce (RegisterSettings.php), which the SVG blocks read in the editor.
+		if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'] ?? null)), 'bblocks_utils')) {
 			wp_send_json_error();
 		}
 

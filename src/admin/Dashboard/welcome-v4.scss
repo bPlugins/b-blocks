@@ -279,16 +279,6 @@
 		color: var(--bpl-dashboard-content-color, #1b2e4b);
 		background: #f1f3f8;
 	}
-
-	&.isPro {
-		color: #fff;
-		background: linear-gradient(135deg, #8c74fd 0%, #4017f2 100%);
-		box-shadow: 0 2px 6px rgba(20, 110, 245, 0.25);
-
-		svg {
-			stroke: #ffd25c;
-		}
-	}
 }
 
 .bp3dWelcomeVer {
@@ -718,6 +708,3 @@
     > .bp3dGettingStarted { order: 2; }
     > .bp3dWelcomeCard { order: 1; }
 }
-
-// V3 Activation page — redesigned license activation UX
-// =============================================================

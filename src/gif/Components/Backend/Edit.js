@@ -1,12 +1,12 @@
 import { __ } from '@wordpress/i18n';
 import { useEffect, useRef, useState } from 'react';
 import { useBlockProps, InspectorControls, AlignmentToolbar, BlockControls } from '@wordpress/block-editor';
-import { PanelBody, __experimentalUnitControl as UnitControl, Button, TextControl } from '@wordpress/components';
+import { PanelBody, __experimentalUnitControl as UnitControl, Button, TextControl, Notice } from '@wordpress/components';
 
 import { HelpPanel } from '../../../../../bpl-tools/Components';
 import { pxUnit, perUnit, emUnit } from '../../../../../bpl-tools/utils/options';
 
-import { pluginSlug, gifDocs } from '../../../utils/data';
+import { pluginSlug, gifDocs, apiSettingsPage } from '../../../utils/data';
 import { prefix } from '../../utils/data';
 import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
 
@@ -22,24 +22,17 @@ const Edit = props => {
 
 	const id = `block-${clientId}`;
 
-	// Gif scripts for modal
-	const GIFAPI = 'dM3iQq13qK0Mls9ygR2zjxxPDQVlw1Ql';
+	// The administrator's own GIPHY key (Settings → Integration). Without one the picker shows how to add it.
+	const giphyKey = window.bBlocksGlobal?.giphyKey || '';
 
-	// First Trending
-	search === '' && useEffect(() => {
-		let url = `https://api.giphy.com/v1/gifs/trending?api_key=${GIFAPI}&limit=25`;
+	// Trending GIFs, or the search results once something is typed. One effect, called on every render.
+	useEffect(() => {
+		if (!giphyKey) return;
 
-		fetch(url).then(res => res.json()).then(data => {
-			setGifData(data.data);
-		}).catch(err => alert(err.message));
-	}, [search]);
-
-	// Search
-	search && search !== '' && useEffect(() => {
-		let url = `https://api.giphy.com/v1/gifs/search?api_key=${GIFAPI}&limit=25&q=${search}`;
+		const url = search ? `https://api.giphy.com/v1/gifs/search?api_key=${giphyKey}&limit=25&q=${encodeURIComponent(search)}` : `https://api.giphy.com/v1/gifs/trending?api_key=${giphyKey}&limit=25`;
 
 		fetch(url).then(res => res.json()).then(data => {
-			setGifData(data.data);
+			setGifData(data.data || []);
 		}).catch(err => alert(err.message));
 	}, [search]);
 
@@ -143,6 +136,12 @@ const Edit = props => {
 						</div>
 
 						<div className='gifModalBody'>
+							{!giphyKey && <Notice status='warning' isDismissible={false}>
+								{__('Add your GIPHY API key in ', 'b-blocks')}
+								<a href={apiSettingsPage} target='_blank' rel='noopener noreferrer'>{__('Dashboard → Settings → API Integrations', 'b-blocks')}</a>
+								{__(' to search GIFs.', 'b-blocks')}
+							</Notice>}
+
 							<div className='gifData'>
 								{0 !== gifData.length && gifData.map(gif => <figure key={gif.id} onClick={() => {
 									setAttributes({ gif, width: `${parseInt(gif.images.original.width)}px` });
