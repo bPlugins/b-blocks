@@ -61,11 +61,6 @@ jobs:
         with:
           node-version: 22
 
-      # package-lock.json is written by npm 11; the npm 10 that comes with Node 22 refuses it in `npm ci`
-      # ("Missing: @emnapi/core from lock file").
-      - name: Use npm 11
-        run: npm install -g npm@11 && npm -v
-
       - name: Install bpl-tools packages
         working-directory: bpl-tools
         run: npm install --legacy-peer-deps --no-audit --no-fund
