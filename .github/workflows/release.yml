@@ -1,0 +1,109 @@
+name: Release zip
+
+# Builds the b-blocks release zip and attaches it to a GitHub Release.
+# Runs when a version tag is pushed (2.2.1, 2.3.0, ...), or by hand from the Actions tab
+# ("Run workflow", enter an existing tag such as 2.2.0).
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to build, for example 2.2.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - name: Check out b-blocks at the tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+          path: b-blocks
+
+      - name: Check that the versions match the tag
+        working-directory: b-blocks
+        run: |
+          header=$(grep -m1 -E '^[[:space:]]*\*[[:space:]]*Version:' plugin.php | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
+          stable=$(grep -m1 -E '^Stable tag:' readme.txt | sed -E 's/Stable tag:[[:space:]]*//' | tr -d '[:space:]')
+          constant=$(grep -m1 -oE "B_BLOCKS_VERSION'[[:space:]]*,[[:space:]]*'[^']+'" includes/Constants.php | sed -E "s/.*'([^']+)'$/\1/")
+          echo "tag=$TAG plugin.php=$header readme=$stable constant=$constant"
+          if [ "$header" != "$TAG" ] || [ "$stable" != "$TAG" ] || [ "$constant" != "$TAG" ]; then
+            echo "::error::Version mismatch: tag, plugin.php Version, readme Stable tag and B_BLOCKS_VERSION must all be $TAG"
+            exit 1
+          fi
+
+      - name: Find the bpl-tools version named in readme.txt
+        id: bpl
+        working-directory: b-blocks
+        run: |
+          ref=$(grep -o -m1 'bpl-tools/tree/v[0-9][0-9.]*' readme.txt | sed 's#.*/tree/##')
+          if [ -z "$ref" ]; then echo "::error::readme.txt names no bpl-tools version"; exit 1; fi
+          echo "bpl-tools $ref"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+      - name: Check out bpl-tools next to b-blocks
+        uses: actions/checkout@v4
+        with:
+          repository: bPlugins/bpl-tools
+          ref: ${{ steps.bpl.outputs.ref }}
+          path: bpl-tools
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install bpl-tools packages
+        working-directory: bpl-tools
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Install b-blocks packages
+        working-directory: b-blocks
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        working-directory: b-blocks
+        run: |
+          npm run build
+          # The build rewrites languages/b-blocks-js.pot; ship the committed translation files instead.
+          git checkout -- languages
+
+      - name: Make the zip
+        run: |
+          mkdir -p dist/b-blocks
+          cd b-blocks
+          cp -R assets build includes languages vendor src \
+            index.php plugin.php uninstall.php readme.txt \
+            package.json package-lock.json webpack.config.js babel.config.js .eslintrc.js composer.json composer.lock \
+            ../dist/b-blocks/
+          cd ../dist
+          rm -f b-blocks/vendor/enshrined/svg-sanitize/src/svg-scanner.php
+          find b-blocks \( -name '*.map' -o -name '.DS_Store' \) -delete
+          zip -r -q "b-blocks-$TAG.zip" b-blocks
+          echo "Files in zip: $(unzip -l "b-blocks-$TAG.zip" | tail -1)"
+
+      - name: Keep the zip on this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: b-blocks-${{ env.TAG }}
+          path: dist/b-blocks-${{ env.TAG }}.zip
+
+      - name: Attach the zip to the GitHub Release
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "b-blocks-$TAG.zip" --clobber
+          else
+            gh release create "$TAG" "b-blocks-$TAG.zip" --title "bBlocks $TAG" --notes "Release zip for bBlocks $TAG, built from tag $TAG."
+          fi
