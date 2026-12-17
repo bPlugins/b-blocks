@@ -23,7 +23,7 @@ jobs:
       TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - name: Check out b-blocks at the tag
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: ${{ env.TAG }}
           path: b-blocks
@@ -50,14 +50,14 @@ jobs:
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
       - name: Check out bpl-tools next to b-blocks
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: bPlugins/bpl-tools
           ref: ${{ steps.bpl.outputs.ref }}
           path: bpl-tools
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 22
 
@@ -91,7 +91,7 @@ jobs:
           echo "Files in zip: $(unzip -l "b-blocks-$TAG.zip" | tail -1)"
 
       - name: Keep the zip on this run
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: b-blocks-${{ env.TAG }}
           path: dist/b-blocks-${{ env.TAG }}.zip
