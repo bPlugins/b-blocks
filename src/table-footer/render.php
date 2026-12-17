@@ -18,5 +18,5 @@ wp_add_inline_style( 'b-blocks-table-footer-inline', wp_strip_all_tags( "#$id{" 
 ?>
 
 <tfoot <?php echo wp_kses_post(get_block_wrapper_attributes()); ?> id='<?php echo esc_attr( $id ); ?>'>
-  <?php echo $content; ?>
+  <?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InnerBlocks pre-rendered content, escaped by core block pipeline. ?>
 </tfoot>

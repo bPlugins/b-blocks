@@ -194,7 +194,10 @@ if ( ! class_exists( 'BBlocksFormAuthGuard' ) ) {
 			if ( '' === $who ) {
 				return;
 			}
-			$key     = 'bblocks_lock_' . md5( self::ip() . '|' . $who );
+			// One count per address and real account; names that are no account share one count per address,
+			// so random names cannot add a stored entry each.
+			$user    = get_user_by( 'login', $who ) ?: get_user_by( 'email', $who );
+			$key     = 'bblocks_lock_' . md5( self::ip() . '|' . ( $user ? $user->ID : '' ) );
 			$minutes = max( 1, (int) $lockout['minutes'] );
 			if ( (int) get_transient( $key ) >= max( 1, (int) $lockout['attempts'] ) ) {
 				/* translators: %d: minutes. */

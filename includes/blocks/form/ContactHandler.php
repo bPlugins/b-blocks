@@ -269,11 +269,24 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 		 * @param array $form    The saved form block (parse_blocks() shape).
 		 * @param array $input   name => value sent by the browser (unslashed).
 		 * @param array $context postId / pageId of the page the form was sent from.
+		 * @param bool  $slashed $input is the slashed $_POST (the Register form).
 		 * @return array [ 'values' => name => [ name, label, type, value ], 'errors' => name => message ]
 		 */
-		public function check_fields( $form, $input, $context ) {
+		public function check_fields( $form, $input, $context, $slashed = false ) {
 			$fields = [];
 			$this->collect_fields( $form['innerBlocks'] ?? [], $fields );
+			// Only this form's own names are read from the request: each field, its "Other" answer. A request from
+			// the Register form ($slashed) is unslashed here, name by name.
+			$own = [];
+			foreach ( $fields as $field ) {
+				$name = (string) ( $field['inputField']['name'] ?? '' );
+				foreach ( '' === $name ? [] : [ $name, $name . '__other' ] as $key ) {
+					if ( isset( $input[ $key ] ) ) {
+						$own[ $key ] = $slashed ? wp_unslash( $input[ $key ] ) : $input[ $key ];
+					}
+				}
+			}
+			$input = $own;
 			$values = [];
 			$errors = [];
 			foreach ( $fields as $field ) {

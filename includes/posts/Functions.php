@@ -77,9 +77,12 @@ class Functions{
 				$links = '';
 				foreach( $terms as $index => $t ){
 					$link = get_term_link( $t->slug, $slug );
+					if ( is_wp_error( $link ) ) {
+						continue;
+					}
 					$terms[$index]->link = $link;
 
-					$links .= "<a href='$link' rel='$slug'>$t->name</a>";
+					$links .= '<a href="' . esc_url( $link ) . '" rel="' . esc_attr( $slug ) . '">' . esc_html( $t->name ) . '</a>';
 				};
 				$taxonomies[$slug] = $links;
 			}

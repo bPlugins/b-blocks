@@ -12,6 +12,6 @@ $id = wp_unique_id( 'bBlocksMediaTextSection-' );
 	data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'
 >
   <div class="bBlocksMediaTextSectionInnerBlockContent">
-     <?php echo $content; ?>
+     <?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InnerBlocks pre-rendered content, escaped by core block pipeline. ?>
   </div>
 </div>

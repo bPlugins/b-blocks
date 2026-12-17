@@ -124,7 +124,7 @@ class BBlocksFormHandler{
 		// check_fields() reads only the fields this saved form has, each by its name, and sanitizes and validates
 		// each one by its field type (ContactHandler::check_field()); everything else sent is ignored.
 		$checked = BBlocksFormContactHandler::$instance && ! empty( $block_data['block'] )
-			? BBlocksFormContactHandler::$instance->check_fields( $block_data['block'], wp_unslash( $_POST ), [ 'postId' => $payload['current_post_id'], 'pageId' => $payload['page_id'] ] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			? BBlocksFormContactHandler::$instance->check_fields( $block_data['block'], $_POST, [ 'postId' => $payload['current_post_id'], 'pageId' => $payload['page_id'] ], true ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- check_fields() reads only this form's own field names, each unslashed and sanitized by its field type.
 			: [ 'values' => [], 'errors' => [] ];
 		if ( $checked['errors'] ) {
 			wp_send_json_error( [ 'message' => reset( $checked['errors'] ), 'errors' => $checked['errors'], 'errorCode' => 'bb_fields' ] );

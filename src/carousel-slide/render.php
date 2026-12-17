@@ -6,5 +6,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 $id = wp_unique_id( 'bBlocksCarouselSlide-' );
 ?>
 <div <?php echo get_block_wrapper_attributes(['class' => 'swiper-slide']); ?> id='<?php echo esc_attr( $id ); ?>'>
-  <?php echo $content; ?>
+  <?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InnerBlocks pre-rendered content, escaped by core block pipeline. ?>
 </div>

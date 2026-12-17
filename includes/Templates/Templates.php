@@ -260,9 +260,9 @@ class Templates {
 					$apiPage++;
 				} while ( 100 === count( $batch ) && count( $matches ) < $total && $apiPage < 20 );
 
-				// Kept only for a category list without a search: a typed search or an odd category would add a new
-				// stored entry for every value someone sends.
-				if ( '' === $search && preg_match( '/^[a-z0-9_-]{1,50}$/', $category ) ) {
+				// Kept only for a category list without a search, and only for "all" or a category the library has
+				// templates in: a typed search or a made-up category would add a new stored entry for every value sent.
+				if ( '' === $search && preg_match( '/^[a-z0-9_-]{1,50}$/', $category ) && ( 'all' === $category || $matches ) ) {
 					set_transient( $listKey, $matches, HOUR_IN_SECONDS );
 				}
 			}

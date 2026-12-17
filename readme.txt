@@ -130,8 +130,8 @@ Please report security bugs found in the source code of the bBlocks plugin throu
 
 bBlocks contacts the services below only after the action named for each one. Installing and activating the plugin contacts none of them, and the plugin sends no usage data.
 
-**bPlugins Template Library** (`https://templates.bplugins.com`)
-Loads ready-made patterns and pages into the Template Library in the block editor. It is off until an administrator clicks **Connect** in the library or turns it on in **bBlocks → Settings → Privacy & Data**, and it can be disconnected from either place. While connected, your server sends the plugin name and version, the template type, category, search words and page number when someone opens, browses, searches or imports from the library. The library sees your server's IP address, not your site address. Template thumbnails load in the editor's browser without a referrer. Importing a template downloads its images into your Media Library.
+**bPlugins Template Library** (`https://templates.bplugins.com`, `https://forum.bplugins.com`)
+Loads ready-made patterns and pages into the Template Library in the block editor. It is off until an administrator clicks **Connect** in the library or turns it on in **bBlocks → Settings → Privacy & Data**, and it can be disconnected from either place. While connected, your server sends the plugin name and version, the template type, category, search words and page number when someone opens, browses, searches or imports from the library. The library sees your server's IP address, not your site address. Template thumbnails load in the editor's browser without a referrer. Importing a template downloads its images from templates.bplugins.com or forum.bplugins.com into your Media Library.
 Terms of Service: https://bplugins.com/terms-of-service/
 Privacy Policy: https://bplugins.com/privacy-policy/
 
@@ -146,7 +146,7 @@ OpenAI Terms of Use: https://openai.com/policies/terms-of-use/
 OpenAI Privacy Policy: https://openai.com/policies/privacy-policy/
 
 **Google reCAPTCHA** (`https://www.google.com/recaptcha`) **and Cloudflare Turnstile** (`https://challenges.cloudflare.com`)
-Spam checks for the Form block, used only after an administrator enters their own reCAPTCHA or Turnstile keys in **bBlocks → Settings → Integration** and turns one on for a form. Pages with that form load the service's script in the visitor's browser. On submit, your server sends the check token and the visitor's IP address to Google or Cloudflare for verification.
+Spam checks for the Form block, used only after an administrator enters their own reCAPTCHA or Turnstile keys in **bBlocks → Settings → Integration** and turns one on for a form. Pages with that form load the service's script in the visitor's browser. While someone edits a form with a spam check turned on, the form's preview in the block editor also loads the script in their browser. On submit, your server sends the check token and the visitor's IP address to Google or Cloudflare for verification.
 Google Terms of Service: https://policies.google.com/terms
 Google Privacy Policy: https://policies.google.com/privacy
 Cloudflare Terms of Use: https://www.cloudflare.com/website-terms/
@@ -167,13 +167,6 @@ Instagram Privacy Policy: https://privacycenter.instagram.com/policy/
 The Facebook Page block loads Facebook's JavaScript SDK in the visitor's browser, and the Facebook Embed block shows a post or video in an iframe from facebook.com. Nothing loads unless one of these blocks is on the page. Facebook receives the visitor's IP address and may set its own cookies.
 Meta Terms of Service: https://www.facebook.com/terms.php
 Meta Privacy Policy: https://www.facebook.com/privacy/policy/
-
-**YouTube and Vimeo** (`https://www.youtube.com`, `https://www.youtube-nocookie.com`, `https://player.vimeo.com`)
-Used when you add a YouTube or Vimeo link to the Image Gallery or Button (video lightbox) blocks. The player loads from YouTube or Vimeo in the visitor's browser, and that service receives the visitor's IP address.
-YouTube Terms of Service: https://www.youtube.com/t/terms
-Google Privacy Policy: https://policies.google.com/privacy
-Vimeo Terms of Service: https://vimeo.com/terms
-Vimeo Privacy Policy: https://vimeo.com/privacy
 
 **Google Docs Viewer and Microsoft Office Online Viewer** (`https://docs.google.com`, `https://view.officeapps.live.com`)
 Preview Word, Excel, PowerPoint and other files that browsers cannot show, in the Document Library block. The public URL of the document is sent to Google or Microsoft, and the preview loads in an iframe in the visitor's browser. PDFs open in the PDF viewer bundled with the plugin and are not sent to either service. A file linked from Google Drive, Dropbox or Box loads from that service in the visitor's browser (Box files in an iframe from box.com).
@@ -362,7 +355,7 @@ To build it yourself, with Node.js 18 or later:
 * Fixed: WordPress admin files are loaded only when WordPress has not loaded them already.
 * Changed: People who register through the Form block always get the site's default role from Settings → General.
 * Security: Plugin settings are sanitized when they are saved.
-* Changed: Performance page caching and HTML optimizations use the WordPress 6.9 output buffer, and are turned off on older WordPress versions.
+* Changed: Performance page caching and HTML optimizations use the WordPress 6.9 output buffer, and are turned off on older WordPress versions. In wp-admin the cache menu's script loads only on the bBlocks screens, the post lists and the editor.
 * Fixed: Every string uses the b-blocks text domain, so all of them can be translated.
 * Changed: The bBlocks admin menu no longer takes a fixed position near the top of the menu.
 * Changed: AJAX actions, transients and script and style handles use the bblocks prefix. The old form and product grid action names keep working for this release. Reload any dashboard or editor tab that was open during the update.
@@ -376,6 +369,7 @@ To build it yourself, with Node.js 18 or later:
 * Security: Form fields are sanitized, News Ticker style values are checked, 3D model and Lottie uploads are checked by their content (other .json files are refused), template import copies images only from the bPlugins Template Library, and rate limits use the visitor's own connection address (filter `b_blocks_client_ip`).
 * Security: Each screen uses its own nonce, AI content is limited to users who can edit posts and to 30 requests per user per hour (filters `bblocks_ai_capability` and `bblocks_ai_hourly_limit`), and QR Code values are encoded.
 * Security: A form in a post whose author cannot post unfiltered HTML sends email only to the site's own addresses (filter `bblocks_form_any_recipient`).
+* Security: Post term links and the Table, Carousel and Media & Text output are escaped, the PDF viewer accepts only real toolbar colours, uploads with upper-case extensions are checked by their content too, the Register form, Add to Cart and the page cache read only the request values they use, and login lockouts and Template Library lists no longer store an entry for every value sent.
 * Fixed: The plugin header names the minimum WordPress (6.7) and PHP (7.4) versions, and the uninstall cleanup is no longer loaded on every page request.
 * Fixed: The Login and Register forms reset the captcha after a refused attempt, admin links work on sites in a subfolder, the Document Library uses the site's date format, template import also copies WebP images, and blocks saved by older versions no longer cause PHP warnings (Social Share, Navigation, Breadcrumb, Services, Posts and Document Library).
 * Fixed: Post-listing blocks show only public post types, and the Container block no longer breaks the editor with older saved settings. Editors and Authors now see WooCommerce block previews in the editor.

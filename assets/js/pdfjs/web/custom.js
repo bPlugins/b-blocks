@@ -180,8 +180,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (parseURL?.toolbar_theme) {
     const theme = parseURL.toolbar_theme;
-    const bgColor = parseURL.toolbar_bg_color || "#343434";
-    const textColor = parseURL.toolbar_text_color || "#ffffff";
+    // Only a real CSS colour from the address goes into the style (hex, rgb(), hsl() or a name); anything
+    // else, such as "red;}body{display:none", gets the default colour.
+    const bgColor = /^[#\w(),.%/\s-]+$/.test(parseURL.toolbar_bg_color || "") && CSS.supports("color", parseURL.toolbar_bg_color) ? parseURL.toolbar_bg_color : "#343434";
+    const textColor = /^[#\w(),.%/\s-]+$/.test(parseURL.toolbar_text_color || "") && CSS.supports("color", parseURL.toolbar_text_color) ? parseURL.toolbar_text_color : "#ffffff";
 
     if (theme === "light") {
       css += `

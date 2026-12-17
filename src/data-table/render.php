@@ -10,7 +10,7 @@ $id = wp_unique_id( 'bBlocksTable-' );
 
 <div class="b-blocks-table-innerBlocks-contents">
 	<table class='b-blocks-table-main-container'>
-		<?php echo $content; ?>
+		<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InnerBlocks pre-rendered content, escaped by core block pipeline. ?>
 	</table>
 </div>
 </div>

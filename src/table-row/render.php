@@ -19,5 +19,5 @@ wp_add_inline_style( 'b-blocks-table-row-inline', wp_strip_all_tags( "#$id{" . b
 ?>
 
 <tr <?php echo get_block_wrapper_attributes(); ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'>
-	<?php echo $content; ?>
+	<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InnerBlocks pre-rendered content, escaped by core block pipeline. ?>
 </tr>

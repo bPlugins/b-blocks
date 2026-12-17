@@ -39,7 +39,8 @@ class UploadFileTypes
 			return $data;
 		} else {
 			$f_name = $f_sp[0];
-			$ext = $f_sp[$f_exp_count - 1];
+			// WordPress matches extensions in any case (.JSON is allowed like .json): compare in lower case.
+			$ext = strtolower( $f_sp[$f_exp_count - 1] );
 		}
 
 		if ( ! in_array( $ext, [ 'glb', 'gltf', 'json', 'lottie' ], true ) ) {

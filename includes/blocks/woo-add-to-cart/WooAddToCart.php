@@ -1039,11 +1039,13 @@ class WooAddToCart {
 			return __( 'Please choose product options before adding this product to your cart.', 'b-blocks' );
 		}
 
-		// The form's chosen attributes, as WooCommerce's own form handler reads them.
+		// The form's chosen attributes: only this product's own variation attributes, each by its field name
+		// (attribute_pa_color, attribute_size), as WooCommerce's variation form names them.
 		$attributes = [];
-		foreach ( wp_unslash( $_POST ) as $key => $value ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each key and value is sanitized below.
-			if ( is_string( $key ) && 0 === strpos( $key, 'attribute_' ) && is_scalar( $value ) ) {
-				$attributes[ sanitize_title( $key ) ] = wc_clean( (string) $value );
+		foreach ( array_keys( $product->get_variation_attributes() ) as $name ) {
+			$key = 'attribute_' . sanitize_title( $name );
+			if ( isset( $_POST[ $key ] ) && is_scalar( $_POST[ $key ] ) ) {
+				$attributes[ $key ] = wc_clean( wp_unslash( (string) $_POST[ $key ] ) );
 			}
 		}
 

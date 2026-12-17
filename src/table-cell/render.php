@@ -21,6 +21,6 @@ wp_enqueue_style( 'b-blocks-table-cell-inline' );
 wp_add_inline_style( 'b-blocks-table-cell-inline', wp_strip_all_tags( "#$id{display:table-cell;" . ( in_array( $alignment, [ 'left', 'center', 'right', 'justify' ], true ) ? "text-align:$alignment;" : '' ) . b_blocks_table_cell_getBackgroundCSS( $normal['bg'] ?? '' ) . ( is_numeric( $transition ) && $transition > 0 ? 'transition: background ' . (float) $transition . 's ease-in-out;' : '' ) . "}#$id:hover{" . b_blocks_table_cell_getBackgroundCSS( $hover['bg'] ?? '' ) . '}' ) );
 ?>
 
-<<?php echo $tagName; ?> <?php echo wp_kses_post(get_block_wrapper_attributes()); ?> id='<?php echo esc_attr( $id ); ?>' colspan='<?php echo esc_attr( is_numeric( $colSpan ) ? absint( $colSpan ) : 1 ); ?>' rowspan='<?php echo esc_attr( is_numeric( $rowSpan ) ? absint( $rowSpan ) : 1 ); ?>'>
-  <?php echo $content; ?>
-</<?php echo $tagName; ?>>
+<<?php echo tag_escape( $tagName ); ?> <?php echo wp_kses_post(get_block_wrapper_attributes()); ?> id='<?php echo esc_attr( $id ); ?>' colspan='<?php echo esc_attr( is_numeric( $colSpan ) ? absint( $colSpan ) : 1 ); ?>' rowspan='<?php echo esc_attr( is_numeric( $rowSpan ) ? absint( $rowSpan ) : 1 ); ?>'>
+  <?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InnerBlocks pre-rendered content, escaped by core block pipeline. ?>
+</<?php echo tag_escape( $tagName ); ?>>

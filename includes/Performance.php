@@ -688,12 +688,18 @@ class BBlocksPerformance {
 			}
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only cache key.
-		$query   = array_map( 'sanitize_text_field', wp_unslash( (array) $_GET ) );
+		// The query's names first: a name outside "Allowed query parameters" means no cache. Then only the
+		// values of the allowed names are read, each sanitized.
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only cache key.
 		$allowed = array_filter( array_map( 'trim', explode( ',', $c['allowedQuery'] ) ) );
-		if ( array_diff( array_keys( $query ), $allowed ) ) {
+		if ( array_diff( array_keys( $_GET ), $allowed ) ) {
 			return '';
 		}
+		$query = [];
+		foreach ( array_keys( $_GET ) as $key ) {
+			$query[ $key ] = sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		foreach ( array_filter( array_map( 'trim', explode( ',', $c['neverCache'] ) ) ) as $pattern ) {
 			$regex = '#^' . str_replace( '\*', '.*', preg_quote( '/' . ltrim( $pattern, '/' ), '#' ) ) . '$#i';
@@ -1301,22 +1307,28 @@ class BBlocksPerformance {
 			}
 		} else {
 			// The address as the page cache keys it: the request path, and only "Allowed query parameters".
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only.
-			$query = array_map( 'sanitize_text_field', wp_unslash( (array) $_GET ) );
-			unset( $query['bblocks_cache_done'], $query['bblocks_cache_counts'] ); // the message after one of this menu's own actions
+			// The query's names (without the message after one of this menu's own actions), and the values of
+			// the allowed names only, each sanitized.
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only.
+			$names   = array_diff( array_keys( $_GET ), [ 'bblocks_cache_done', 'bblocks_cache_counts' ] );
 			$allowed = array_filter( array_map( 'trim', explode( ',', $this->s['caching']['allowedQuery'] ) ) );
+			$query   = [];
+			foreach ( array_intersect( $names, $allowed ) as $key ) {
+				$query[ $key ] = sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
+			}
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
 			// The address being viewed (…/2/, /comment-page-2/, ?lang=… each have their own copy); the post only for its rules.
 			$post = is_singular() ? get_queried_object() : null;
 			$home = wp_parse_url( home_url() );
 			$path = (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ) ), PHP_URL_PATH );
-			$url  = add_query_arg( array_map( 'rawurlencode', array_intersect_key( $query, array_flip( $allowed ) ) ), $home['scheme'] . '://' . $home['host'] . ( isset( $home['port'] ) ? ':' . $home['port'] : '' ) . ( '' === $path ? '/' : $path ) );
+			$url  = add_query_arg( array_map( 'rawurlencode', $query ), $home['scheme'] . '://' . $home['host'] . ( isset( $home['port'] ) ? ':' . $home['port'] : '' ) . ( '' === $path ? '/' : $path ) );
 			if ( is_search() ) {
 				$reason = __( 'search results', 'b-blocks' );
 			} elseif ( is_404() ) {
 				$reason = __( 'page not found', 'b-blocks' );
 			} elseif ( is_preview() ) {
 				$reason = __( 'preview', 'b-blocks' );
-			} elseif ( array_diff( array_keys( $query ), $allowed ) ) {
+			} elseif ( array_diff( $names, $allowed ) ) {
 				$reason = __( 'excluded by its query parameters', 'b-blocks' );
 			}
 		}
@@ -1642,6 +1654,12 @@ class BBlocksPerformance {
 	/** The menu's script (actions without a reload) and its few styles — only where the menu shows. */
 	public function cache_menu_assets() {
 		if ( ! current_user_can( 'manage_options' ) || ! is_admin_bar_showing() ) {
+			return;
+		}
+		// In wp-admin only on the bBlocks screens, the post lists and the editor. Elsewhere the menu's links
+		// still work, through admin-post.php and a reload.
+		$screen = is_admin() && function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( is_admin() && ! ( $screen && ( in_array( $screen->base, [ 'edit', 'post' ], true ) || false !== strpos( $screen->id, 'b-blocks' ) ) ) ) {
 			return;
 		}
 		wp_enqueue_script( 'bblocks-cache-menu', B_BLOCKS_ASSETS . 'js/cache-menu.js', [], B_BLOCKS_VERSION, true );
