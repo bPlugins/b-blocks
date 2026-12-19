@@ -1,12 +1,7 @@
 $primaryColor: #4527a4;
 
-// Common CSS
-html {
-	scroll-behavior: smooth;
-}
-
-// Dashicon
-.dashicons {
+// Dashicons inside the block keep their icon font, whatever font the theme sets.
+.wp-block-b-blocks-testimonials .dashicons {
 	font-family: dashicons !important;
 }
 

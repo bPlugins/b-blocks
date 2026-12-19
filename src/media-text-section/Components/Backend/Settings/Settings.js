@@ -3,7 +3,7 @@ import Style from './Style/Style';
 import { InspectorControls } from '@wordpress/block-editor';
 import { TabPanel } from '@wordpress/components';
 import { tabController } from '../../../../../../bpl-tools/utils/functions';
-import Advanced from '../../../../../../bpl-tools/Advanced';
+import Advanced from '../../../../../../bpl-tools/Advanced/Free';
 import { allTabs } from '../../../../utils/options';
 const Settings = (props) => {
     const { attributes, setAttributes } = props;

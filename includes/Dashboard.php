@@ -133,7 +133,7 @@ if( !class_exists( 'BBlocksDashboard' ) ){
 		}
 
 		function dashboardPage(){ ?>
-			<div id='bBlocksDashboard' data-info='<?php echo esc_attr( wp_json_encode([
+			<div id='bBlocksDashboard' data-info='<?php echo esc_attr( \BBlocks\Inc\Sanitize::json([
 				'version' => B_BLOCKS_VERSION,
 				// The dashboard's own requests: API keys, Site Scanner, Performance, Custom Cursor.
 				'nonce' => wp_create_nonce( 'bblocks_dashboard' ),

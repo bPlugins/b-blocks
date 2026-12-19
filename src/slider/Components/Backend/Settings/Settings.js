@@ -14,10 +14,7 @@ import Slides from './General/Slides';
 import LayoutSettings from './General/LayoutSettings';
 import BasicOptions from './Options/BasicOptions';
 import Autoplay from './Options/Autoplay';
-import FreeMode from './Options/FreeMode';
 import Effects from './Options/Effects';
-import KeyboardControl from './Options/KeyboardControl';
-import Mousewheel from './Options/Mousewheel';
 import Pagination from './Options/Pagination';
 import Navigation from './Options/Navigation';
 import SliderStyle from './Style/SliderStyle';
@@ -71,13 +68,10 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 
 					<Autoplay {...panelProps} />
 
-					<FreeMode {...panelProps} />
 
 					<Effects {...panelProps} />
 
-					<KeyboardControl {...panelProps} />
 
-					<Mousewheel {...panelProps} />
 
 					<Pagination {...panelProps} />
 

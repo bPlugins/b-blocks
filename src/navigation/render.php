@@ -23,7 +23,7 @@ $className = "$prefix $orientation $displayMenu ". ( $isWrapMultipleLine ? '' : 
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
 	<?php echo get_block_wrapper_attributes(); ?>
 	id='<?php echo esc_attr( $id ); ?>'
-	data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'
+	data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes ) ); ?>'
 >
 	<div class='<?php echo esc_attr( $className ) ?>'>
 		<?php echo wp_kses( $content, BBlocks\Inc\Utils::allowedInnerHTML() ); ?>

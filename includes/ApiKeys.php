@@ -19,39 +19,11 @@ class BBlocksApiKeys{
             return BBlocksInstagram::test_token($value);
         }
 
-        // Document Embed cloud pickers: these ids are only checked for their format here; the
-        // provider confirms them the first time someone browses from the editor.
         $invalid = fn( $message ) => [ 'valid' => false, 'message' => $message ];
 
         // GIF block: GIPHY keys are 32 letters and digits; GIPHY checks the key on the first search.
         if ( 'giphy' === $key && ! preg_match( '/^[A-Za-z0-9]{20,64}$/', $value ) ) {
             return $invalid( __( 'This does not look like a GIPHY API key.', 'b-blocks' ) );
-        }
-
-        if ( 'dropbox' === $key && ! preg_match( '/^[a-z0-9]{8,40}$/i', $value ) ) {
-            return $invalid( __( 'This does not look like a Dropbox app key.', 'b-blocks' ) );
-        }
-
-        if ( 'googleDrive' === $key ) {
-            if ( ! preg_match( '/^[A-Za-z0-9_\-]{20,60}$/', $value ) ) {
-                return $invalid( __( 'This does not look like a Google API key.', 'b-blocks' ) );
-            }
-            if ( ! preg_match( '/^[A-Za-z0-9\-]+\.apps\.googleusercontent\.com$/', $this->field( 'clientId' ) ) ) {
-                return $invalid( __( 'The OAuth client ID ends with .apps.googleusercontent.com.', 'b-blocks' ) );
-            }
-            if ( ! preg_match( '/^\d{6,20}$/', $this->field( 'appId' ) ) ) {
-                return $invalid( __( 'The App ID is your Google Cloud project number (digits only).', 'b-blocks' ) );
-            }
-        }
-
-        if ( 'box' === $key ) {
-            if ( ! preg_match( '/^[a-z0-9]{20,64}$/i', $value ) ) {
-                return $invalid( __( 'This does not look like a Box client ID.', 'b-blocks' ) );
-            }
-            $saved = get_option( 'bBlocksApiKeys', [] );
-            if ( '' === $this->field( 'clientSecret' ) && empty( $saved['box']['clientSecret'] ) ) {
-                return $invalid( __( 'Enter the Box client secret.', 'b-blocks' ) );
-            }
         }
 
         // Form block captchas: a public site key plus a secret that stays on the server.
@@ -75,12 +47,12 @@ class BBlocksApiKeys{
         }
     }
 
-    // An extra credential field sent with a key (cloud pickers).
+    // An extra credential field sent with a key (the captchas' secret).
     private function field( $name ) {
         return sanitize_text_field( wp_unslash( $_POST[ $name ] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in bBlocksApiKeys().
     }
 
-    // Saved keys for the settings page: the Box client secret never goes back to the browser.
+    // Saved keys for the settings page: secrets never go back to the browser (Box: saved by bBlocks Pro, which shares this option).
     private function forBrowser( $apiKeys ) {
         if ( ! empty( $apiKeys['box']['clientSecret'] ) ) {
             $apiKeys['box']['clientSecret'] = '';
@@ -134,18 +106,8 @@ class BBlocksApiKeys{
             $previous      = $apiKeys[$key] ?? [];
             $apiKeys[$key] = ['key'=> $value];
 
-            // Cloud pickers: the extra ids go with the key, and are cleared with it.
-            if ( 'googleDrive' === $key && '' !== $value ) {
-                $apiKeys[$key]['clientId'] = $this->field( 'clientId' );
-                $apiKeys[$key]['appId']    = $this->field( 'appId' );
-            }
-            if ( 'box' === $key && '' !== $value ) {
-                // Left empty on a later save: keep the secret already stored.
-                $secret = $this->field( 'clientSecret' );
-                $apiKeys[$key]['clientSecret'] = '' !== $secret ? $secret : ( $previous['clientSecret'] ?? '' );
-            }
             if ( in_array( $key, [ 'turnstile', 'recaptcha', 'recaptchaV2' ], true ) && '' !== $value ) {
-                // Same rule: an empty secret field on a later save keeps the stored secret.
+                // An empty secret field on a later save keeps the stored secret.
                 $secret = $this->field( 'secret' );
                 $apiKeys[$key]['secret'] = '' !== $secret ? $secret : ( $previous['secret'] ?? '' );
             }

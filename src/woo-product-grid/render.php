@@ -71,9 +71,9 @@ wp_reset_postdata();
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped. ?>
 	<?php echo get_block_wrapper_attributes(); ?>
 	id='<?php echo esc_attr( $id ); ?>'
-	data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'
+	data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes ) ); ?>'
 	data-nonce='<?php echo esc_attr( wp_json_encode( wp_create_nonce( 'bblocks_woo_grid' ) ) ); ?>'
 	data-ajax-url='<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>'
-	data-first-products='<?php echo esc_attr( wp_json_encode( $firstData ) ); ?>'
-	data-bblocks-advanced='<?php echo esc_attr( wp_json_encode( $attributes['advanced'] ?? [] ) ); ?>'
+	data-first-products='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $firstData ) ); ?>'
+	data-bblocks-advanced='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes['advanced'] ?? [] ) ); ?>'
 ></div>

@@ -26,10 +26,10 @@ $skeletonAllowedTags = [
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
 	<?php echo get_block_wrapper_attributes( [ 'class' => "free align$align" ] ); ?>
 	id='<?php echo esc_attr( $id ); ?>'
-	data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'
+	data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes ) ); ?>'
 >
 	<pre id='firstPosts' style='display: none;'>
-		<?php echo esc_html( wp_json_encode( Posts::getPosts( $attributes ) ) ) ?>
+		<?php echo esc_html( BBlocks\Inc\Sanitize::json( Posts::getPosts( $attributes ) ) ) ?>
 	</pre>
 
 	<?php echo wp_kses( Posts::loadingPlaceholder( $attributes, $prefix ), $skeletonAllowedTags ); ?>

@@ -198,10 +198,10 @@ if ( ! class_exists( 'BBlocksFormRegisterMail' ) ) {
 			$template = (string) ( $opt['mail']['message'] ?? '' );
 			// Forms saved with the first default text (a placeholder site name and a localhost link): the current default.
 			$old = [
-				'user'  => '<p>Thank you for registering on gutenberg plugin development!</p> <p>Username: [username]</p> <p>Password: [password]</p> <p>Please click the following address to login to your account:</p> <p>http://localhost/my-site/wp-admin/post.php/ </p>',
+				'user'  => '<p>Thank you for registering on gutenberg plugin development!</p> <p>Username: [username]</p> <p>Password: [password]</p> <p>Please click the following address to login to your account:</p>',
 				'admin' => '<p>New user registration on your site gutenberg plugin development</p> <p>Username: [username]</p> <p>Email: [email]</p>',
 			];
-			if ( preg_replace( '/\s+/', ' ', trim( $template ) ) === $old[ $which ] ) {
+			if ( trim( preg_replace( [ '~<p>http://\S+ ?</p>~', '/\s+/' ], [ '', ' ' ], trim( $template ) ) ) === $old[ $which ] ) {
 				$type     = WP_Block_Type_Registry::get_instance()->get_registered( 'b-blocks/form-builder' );
 				$template = (string) ( $type->attributes['emailOptions']['default'][ $which ]['mail']['message'] ?? $template );
 			}

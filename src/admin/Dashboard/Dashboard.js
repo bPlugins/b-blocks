@@ -4,10 +4,10 @@ import { Toaster } from 'react-hot-toast';
 import Layout from './Layout/Layout';
 import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
 import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
-import Blocks from '../../../../bpl-tools/Admin/Blocks';
+import FreeBlocks from '../../../../bpl-tools/Admin/Blocks/Free';
 
 import FreeWelcome from '../../../../bpl-tools/Admin/Welcome/Free';
-import BlocksCard from '../../../../bpl-tools/Admin/Blocks/Card';
+import FreeBlocksCard from '../../../../bpl-tools/Admin/Blocks/CardFree';
 import { overviewBlocks } from './utils/blocks';
 import {
 	pricingInfo,
@@ -78,14 +78,14 @@ const Dashboard = (props) => {
 					<FreeWelcome {...props} description={props?.tagline} />
 
 					<div className='bp3dExtraRow'>
-						<BlocksCard {...props} allBlocks={overviewBlocks} seeAllLink='#/blocks' visibleCount={9} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
+						<FreeBlocksCard {...props} allBlocks={overviewBlocks} seeAllLink='#/blocks' visibleCount={9} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
 					</div>
 				</>} />
 
 				<Route path='blocks' element={<>
 					<ProBlocksNotice />
 
-					<Blocks {...props} pageTitle={`All Blocks (${totalBlocksCount})`} allBlocks={blocks} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
+					<FreeBlocks {...props} pageTitle={`All Blocks (${totalBlocksCount})`} allBlocks={blocks} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
 				</>} />
 
 				<Route path='cursor' element={<CursorEffect info={info} />} />

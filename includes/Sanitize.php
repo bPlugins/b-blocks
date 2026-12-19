@@ -211,6 +211,22 @@ class Sanitize
 		return user_can( $authorId, 'unfiltered_html' );
 	}
 
+	/**
+	 * Block data as JSON for an escaped attribute or tag: esc_attr() and esc_html() leave an entity the text already
+	 * has (&quot;, &lt;) as it is, so the browser would turn it into a real quote or tag. Here such an entity keeps its
+	 * own text: it can't end a JSON string or become markup.
+	 */
+	public static function json( $data )
+	{
+		$json = wp_json_encode( $data );
+
+		if ( ! is_string( $json ) ) {
+			return '';
+		}
+
+		return (string) preg_replace( '/&(?=quot;|lt;|gt;|#0*(?:[12]?\d|3[01]|34|60|62|92);|#x0*(?:1?[0-9a-f]|22|3c|3e|5c);)/i', '\\\\u0026', $json );
+	}
+
 	public static function attributes( $attributes, $text = [] )
 	{
 		if ( is_string( $attributes ) ) {

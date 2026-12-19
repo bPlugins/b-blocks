@@ -1,7 +1,7 @@
 $primaryColor: #146EF5;
 
-// Dashicon
-.dashicons {
+// Dashicons inside the block keep their icon font, whatever font the theme sets.
+.wp-block-b-blocks-button .dashicons {
 	font-family: dashicons !important;
 }
 

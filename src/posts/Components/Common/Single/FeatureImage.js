@@ -1,4 +1,5 @@
 import { prefix } from '../../../utils/data';
+import { sanitizeHtml } from '../../../../utils/sanitizeHtml';
 
 const FeatureImage = ({ post, attributes }) => {
 	const { link, thumbnail: { url: thumbUrl, alt: thumbAlt }, categories } = post;
@@ -9,7 +10,7 @@ const FeatureImage = ({ post, attributes }) => {
 			<img src={thumbUrl} alt={thumbAlt} />
 		</a> : <img src={thumbUrl} alt={thumbAlt} />}
 
-		{(isMeta && isMetaCategory && 'image' === metaCategoryIn && categories.space) && <div className={`${prefix}ElThumbCats`} dangerouslySetInnerHTML={{ __html: categories.space }} />}
+		{(isMeta && isMetaCategory && 'image' === metaCategoryIn && categories.space) && <div className={`${prefix}ElThumbCats`} dangerouslySetInnerHTML={{ __html: sanitizeHtml(categories.space) }} />}
 	</figure> : null;
 };
 export default FeatureImage;

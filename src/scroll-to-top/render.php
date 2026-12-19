@@ -6,4 +6,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 $id = wp_unique_id( 'bBlocksScrollToTop-' );
 $attributes = BBlocks\Inc\Sanitize::attributes( $attributes );
 ?>
-<div <?php echo get_block_wrapper_attributes(); ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'></div>
+<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes ) ); ?>'></div>

@@ -131,13 +131,6 @@ const Settings = ({ attributes, setAttributes }) => {
 				</>}
 
 
-				{'popup' === tab.name && <PanelBody className='bPlPanelBody' title={__('Options', 'b-blocks')}>
-					<Notice className='mt20' status='info' isDismissible={false}>
-						{__('Content Type, Image and Title/Caption are Pro options.', 'b-blocks')}
-					</Notice>
-				</PanelBody>}
-
-
 				{'style' === tab.name && <>
 					<PanelBody className='bPlPanelBody' title={__('Button', 'b-blocks')}>
 						<Typography value={typography} onChange={val => setAttributes({ typography: val })} defaults={{ fontSize: { desktop: 18, tablet: 17, mobile: 16 }, textDecoration: 'none' }} />

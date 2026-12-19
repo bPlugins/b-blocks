@@ -6,7 +6,6 @@ import { ColorsControl, Device, Typography } from '../../../../../../../bpl-tool
 import { SpaceControl } from '../../../../../../../bpl-tools/Components/Deprecated';
 
 import { emUnit, perUnit, pxUnit, vwUnit } from '../../../../../../../bpl-tools/utils/options';
-import { Notice } from '@wordpress/components';
 
 const Styles = ({ attributes, updateObj, device }) => {
     const { styles, width, isLabel, labelTypo, labelColors, labelPadding, isCap, capTypo, capColors, capPadding } = attributes;
@@ -41,14 +40,6 @@ const Styles = ({ attributes, updateObj, device }) => {
                 <SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={capPadding} onChange={val => updateObj('capPadding', val)} defaults={{ vertical: '10px', horizontal: '15px' }} />
             </PanelBody>
         </>}
-        <PanelBody className='bPlPanelBody' title={__('Divider', 'b-blocks')} initialOpen={false}>
-
-            <Notice className='mt20' status='info' isDismissible={false}>
-                {__('Line Size, Line Color, Handler Color and Icon Color are Pro options.', 'b-blocks')}
-            </Notice>
-            
-        </PanelBody>
-
     </>
 };
 export default withSelect((select) => {

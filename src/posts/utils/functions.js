@@ -1,3 +1,5 @@
+import { sanitizeHtml } from '../../utils/sanitizeHtml';
+
 export const truncate = (str, nu_words) => {
 	if (!str) return '';
 
@@ -11,7 +13,7 @@ export const filterNaN = array => array?.filter(id => id && !isNaN(id));
 
 export const wordCount = content => content ? (content?.replace(/(<([^>]+)>)/gi, '').split(/\s+/) || []).length : 0;
 
-export const renderHTML = raw => <span dangerouslySetInnerHTML={{ __html: raw }} />;
+export const renderHTML = raw => <span dangerouslySetInnerHTML={{ __html: sanitizeHtml(raw) }} />;
 
 export const filterObject = (obj, callback) => Object.fromEntries(Object.entries(obj).filter(([key, val]) => callback(key, val)));
 

@@ -15,7 +15,6 @@ import { generalStyleTabs } from '../../../../utils/options';
 import { verticalAlignments } from '../../../utils/options';
 
 import ItemSettings from './ItemSettings';
-import { Notice } from '@wordpress/components';
 
 const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, device }) => {
 	const { cards = [], columns, columnGap, rowGap, layout, textAlign, padding, imgPos, imgHeight, isCat, catTypo, catMargin, isTitle, titlePos, titleTypo, titleMargin, isDesc, descTypo, imgWidth, imgAlign } = attributes;
@@ -137,13 +136,6 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 					</PanelBody>
 
 
-					<PanelBody className='bPlPanelBody' title={__('Link', 'b-blocks')} initialOpen={false}>
-
-						<Notice className='mt20' status='info' isDismissible={false}>
-							{__('Open link in new tab and Link to: Image or Title are Pro options.', 'b-blocks')}
-						</Notice>
-
-					</PanelBody>
 				</>}
 
 

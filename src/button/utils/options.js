@@ -37,6 +37,5 @@ export const animationTypes = [
 
 export const tabs = [
 	{ name: 'general', title: __('General', 'b-blocks') },
-	{ name: 'popup', title: __('Popup', 'b-blocks') },
 	{ name: 'style', title: __('Style', 'b-blocks') }
 ];

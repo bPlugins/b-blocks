@@ -2872,15 +2872,15 @@ msgid "Volume"
 msgstr ""
 
 #: build/index.js:1
+msgid "Download audio"
+msgstr ""
+
+#: build/index.js:1
 msgid "Pause"
 msgstr ""
 
 #: build/index.js:1
 msgid "Play"
-msgstr ""
-
-#: build/index.js:1
-msgid "Download audio"
 msgstr ""
 
 #: build/index.js:1
@@ -3344,10 +3344,6 @@ msgid "Only administrators and editors can add custom CSS."
 msgstr ""
 
 #: build/index.js:1
-msgid "Content Type, Image and Title/Caption are Pro options."
-msgstr ""
-
-#: build/index.js:1
 msgid "Button"
 msgstr ""
 
@@ -3514,10 +3510,6 @@ msgid "Zoom In Right"
 msgstr ""
 
 #: build/index.js:1
-msgid "Popup"
-msgstr ""
-
-#: build/index.js:1
 msgid "Flat"
 msgstr ""
 
@@ -3599,10 +3591,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Show Description"
-msgstr ""
-
-#: build/index.js:1
-msgid "Open link in new tab and Link to: Image or Title are Pro options."
 msgstr ""
 
 #: build/index.js:1
@@ -4540,18 +4528,6 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
-msgid "Prefix & Suffix"
-msgstr ""
-
-#: build/index.js:1
-msgid "Prefix Suffix Direction, Prefix Text and Suffix Button Text are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "ID, Class and CSS are Pro options."
-msgstr ""
-
-#: build/index.js:1
 msgid "Countdown"
 msgstr ""
 
@@ -4604,10 +4580,6 @@ msgid "Box Background:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Countdown Settings"
-msgstr ""
-
-#: build/index.js:1
 msgid "Digit Color:"
 msgstr ""
 
@@ -4616,7 +4588,7 @@ msgid "Label Color:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Destination Date:"
+msgid "Countdown Settings"
 msgstr ""
 
 #: build/index.js:1
@@ -4624,23 +4596,7 @@ msgid "Size:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Typography and Color are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Suffix Button"
-msgstr ""
-
-#: build/index.js:1
-msgid "Typography, Colors and Padding are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Dismiss Button"
-msgstr ""
-
-#: build/index.js:1
-msgid "Countdown Dismissible and Color are Pro options."
+msgid "Destination Date:"
 msgstr ""
 
 #: build/index.js:1
@@ -6395,24 +6351,6 @@ msgid "Form Type: Multi-step is a Pro option."
 msgstr ""
 
 #: build/index.js:1
-msgid "Send an auto-reply, Subject and Message are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Webhook"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Send each submission to a URL, Webhook URL and Signing secret are Pro "
-"options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Spam Protection"
-msgstr ""
-
-#: build/index.js:1
 msgid ""
 "A hidden trap field, a minimum fill time and a per-visitor limit always "
 "protect this form."
@@ -6527,7 +6465,7 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
-msgid "Auto-reply"
+msgid "Spam Protection"
 msgstr ""
 
 #: build/index.js:1
@@ -6984,24 +6922,6 @@ msgid "Label Position is a Pro option."
 msgstr ""
 
 #: build/index.js:1
-msgid ""
-"Default Offset, Move Slider On Click, Move Slider On Mouse Over, Auto "
-"Slide, Auto Slide Speed and Stop Slider On Mouse Over are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Presets"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Rectangle Stroke, Circle Small, Circle Big, Circle Outline, Circle Outline "
-"Line None, Capsule Fill, Capsule Stroke, Capsule Tiny Fill Big, Capsule "
-"Tiny Stroke Big, Capsule Tiny Fill Small and Capsule Tiny Stroke Small are "
-"Pro options."
-msgstr ""
-
-#: build/index.js:1
 msgid "Edit Before Image:"
 msgstr ""
 
@@ -7023,14 +6943,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Image Comparison in right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Divider"
-msgstr ""
-
-#: build/index.js:1
-msgid "Line Size, Line Color, Handler Color and Icon Color are Pro options."
 msgstr ""
 
 #: build/index.js:1
@@ -7835,6 +7747,10 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
+msgid "Divider"
+msgstr ""
+
+#: build/index.js:1
 msgid "Weight"
 msgstr ""
 
@@ -8032,16 +7948,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Option"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Show or Hide this field, Match all or any rules, Field, Operator, Value, "
-"Add rule and Remove rule are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Show/Hide Conditions"
 msgstr ""
 
 #: build/index.js:1
@@ -9373,22 +9279,6 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
-msgid "Interactivity"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Interactivity (Sync with scroll, Scroll relative to container, Scroll with "
-"offset, Sync animation with cursor position, Sync animation with cursor "
-"horizontal movement, Play animation on click and Play animation when "
-"visible), Container Selector and Offset (%) are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Show Caption and Text are Pro options."
-msgstr ""
-
-#: build/index.js:1
 msgid "Player"
 msgstr ""
 
@@ -10040,21 +9930,11 @@ msgid "Some settings may change when sub layout will be changed."
 msgstr ""
 
 #: build/index.js:1
-msgid "Ticker Options"
-msgstr ""
-
-#: build/index.js:1
 msgid "Post Equal Height"
 msgstr ""
 
 #: build/index.js:1
 msgid "Slider Min Height:"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Direction, Speed, Interval, Height, Post Visible and Ticker Mouse Pause are "
-"Pro options."
 msgstr ""
 
 #: build/index.js:1
@@ -10071,6 +9951,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Select Categories:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slider Options"
 msgstr ""
 
 #: build/index.js:1
@@ -10101,10 +9985,6 @@ msgstr ""
 msgid ""
 "Select Tags, Select Taxonomies for filter, Include Posts, Exclude Posts and "
 "Exclude Current Post are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Slider Options"
 msgstr ""
 
 #: build/index.js:1
@@ -10145,12 +10025,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Show Preview Next Button"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Show Pagination, Previous Label, Next Label, Colors, Active & Hover Colors, "
-"Padding and Space Between are Pro options."
 msgstr ""
 
 #: build/index.js:1
@@ -10900,39 +10774,11 @@ msgid "Effect: Cube, Coverflow, Flip and Cards are Pro options."
 msgstr ""
 
 #: build/index.js:1
-msgid "Free Mode"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable Free Mode and Sticky are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Keyboard Control"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable Keyboard Control is a Pro option."
-msgstr ""
-
-#: build/index.js:1
-msgid "Mousewheel"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable Slide on Mousewheel is a Pro option."
-msgstr ""
-
-#: build/index.js:1
 msgid "Show On Tablet and Show On Mobile are Pro options."
 msgstr ""
 
 #: build/index.js:1
 msgid "Show Previous/Next Buttons"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add New Slide"
 msgstr ""
 
 #: build/index.js:1
@@ -10949,6 +10795,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Slider in right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add New Slide"
 msgstr ""
 
 #: build/index.js:1
@@ -14046,34 +13896,6 @@ msgid "Rated"
 msgstr ""
 
 #: build/index.js:1
-msgid "Get Pro"
-msgstr ""
-
-#: build/index.js:1
-msgid "Required"
-msgstr ""
-
-#: build/index.js:1
-msgid "Blocks"
-msgstr ""
-
-#: build/index.js:1
-msgid "Saved successfully!"
-msgstr ""
-
-#: build/index.js:1
-msgid "Failed to save"
-msgstr ""
-
-#: build/index.js:1
-msgid "Saving changes..."
-msgstr ""
-
-#: build/index.js:1
-msgid "View All"
-msgstr ""
-
-#: build/index.js:1
 msgid "Search..."
 msgstr ""
 
@@ -14091,6 +13913,30 @@ msgstr ""
 
 #: build/index.js:1
 msgid "All Blocks"
+msgstr ""
+
+#: build/index.js:1
+msgid "Saved successfully!"
+msgstr ""
+
+#: build/index.js:1
+msgid "Failed to save"
+msgstr ""
+
+#: build/index.js:1
+msgid "Saving changes..."
+msgstr ""
+
+#: build/index.js:1
+msgid "Required"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blocks"
+msgstr ""
+
+#: build/index.js:1
+msgid "View All"
 msgstr ""
 
 #: build/index.js:1
@@ -14670,6 +14516,10 @@ msgid "Hover Background Type"
 msgstr ""
 
 #: build/index.js:1
+msgid "Leave blank if you don't want to use/apply this option."
+msgstr ""
+
+#: build/index.js:1
 msgid "Border & Shadow"
 msgstr ""
 
@@ -14698,10 +14548,6 @@ msgid "Hide on Mobile"
 msgstr ""
 
 #: build/index.js:1
-msgid "Transform"
-msgstr ""
-
-#: build/index.js:1
 msgid "Visibility"
 msgstr ""
 
@@ -14711,10 +14557,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Overflow"
-msgstr ""
-
-#: build/index.js:1
-msgid "Leave blank if you don't want to use/apply this option."
 msgstr ""
 
 #: build/index.js:1
@@ -14801,66 +14643,6 @@ msgid "Video"
 msgstr ""
 
 #: build/index.js:1
-msgid "Skew Y (deg)"
-msgstr ""
-
-#: build/index.js:1
-msgid "Flip Horizontal"
-msgstr ""
-
-#: build/index.js:1
-msgid "Flip Vertical"
-msgstr ""
-
-#: build/index.js:1
-msgid "Rotate (deg)"
-msgstr ""
-
-#: build/index.js:1
-msgid "3D Rotate"
-msgstr ""
-
-#: build/index.js:1
-msgid "Rotate X (deg)"
-msgstr ""
-
-#: build/index.js:1
-msgid "Rotate Y (deg)"
-msgstr ""
-
-#: build/index.js:1
-msgid "Offset X"
-msgstr ""
-
-#: build/index.js:1
-msgid "Offset Y"
-msgstr ""
-
-#: build/index.js:1
-msgid "Keep Proportions"
-msgstr ""
-
-#: build/index.js:1
-msgid "Scale"
-msgstr ""
-
-#: build/index.js:1
-msgid "Scale X"
-msgstr ""
-
-#: build/index.js:1
-msgid "Scale Y"
-msgstr ""
-
-#: build/index.js:1
-msgid "Skew"
-msgstr ""
-
-#: build/index.js:1
-msgid "Skew X (deg)"
-msgstr ""
-
-#: build/index.js:1
 #. %d: Button number.
 msgid "Button %d"
 msgstr ""
@@ -14915,10 +14697,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Theme Colors"
-msgstr ""
-
-#: build/index.js:1
-msgid "Back to default"
 msgstr ""
 
 #: build/index.js:1
@@ -15117,38 +14895,6 @@ msgstr ""
 #: build/index.js:1
 #. %s: Item label, e.g. Slide.
 msgid "Add New %s"
-msgstr ""
-
-#: build/index.js:1
-msgid "Mask"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fit"
-msgstr ""
-
-#: build/index.js:1
-msgid "No-repeat"
-msgstr ""
-
-#: build/index.js:1
-msgid "Repeat-x"
-msgstr ""
-
-#: build/index.js:1
-msgid "Repeat-y"
-msgstr ""
-
-#: build/index.js:1
-msgid "Space"
-msgstr ""
-
-#: build/index.js:1
-msgid "Flower"
-msgstr ""
-
-#: build/index.js:1
-msgid "Sketch"
 msgstr ""
 
 #: build/index.js:1

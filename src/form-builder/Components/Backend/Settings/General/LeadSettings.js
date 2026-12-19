@@ -96,18 +96,6 @@ const LeadSettings = ({ attributes, updateObj, setAttributes, clientId }) => {
 			</>}
 		</PanelBody>
 
-		<PanelBody className='bPlPanelBody' title={`${__('Auto-reply', 'b-blocks')}`} initialOpen={false}>
-			<Notice className='mt20' status='info' isDismissible={false}>
-				{__('Send an auto-reply, Subject and Message are Pro options.', 'b-blocks')}
-			</Notice>
-		</PanelBody>
-
-		<PanelBody className='bPlPanelBody' title={`${__('Webhook', 'b-blocks')}`} initialOpen={false}>
-			<Notice className='mt20' status='info' isDismissible={false}>
-				{__('Send each submission to a URL, Webhook URL and Signing secret are Pro options.', 'b-blocks')}
-			</Notice>
-		</PanelBody>
-
 		<PanelBody className='bPlPanelBody' title={__('Spam Protection', 'b-blocks')} initialOpen={false}>
 			<p><small>{__('A hidden trap field, a minimum fill time and a per-visitor limit always protect this form.', 'b-blocks')}</small></p>
 			<SelectControl label={__('Extra check', 'b-blocks')} value={captcha} onChange={(val) => setAttributes({ formSpam: { ...formSpam, captcha: val } })} options={[

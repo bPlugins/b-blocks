@@ -60,21 +60,6 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 
 		</PanelBody>
 
-		<PanelBody className='bPlPanelBody' title={__('Options', 'b-blocks')} initialOpen={false}>
-
-			<Notice className='mt20' status='info' isDismissible={false}>
-				{__('Default Offset, Move Slider On Click, Move Slider On Mouse Over, Auto Slide, Auto Slide Speed and Stop Slider On Mouse Over are Pro options.', 'b-blocks')}
-			</Notice>
-
-		</PanelBody>
-
-		<PanelBody className='bPlPanelBody' title={__('Presets', 'b-blocks')} initialOpen={false}>
-
-			<Notice className='mt20' status='info' isDismissible={false}>
-				{__('Rectangle Stroke, Circle Small, Circle Big, Circle Outline, Circle Outline Line None, Capsule Fill, Capsule Stroke, Capsule Tiny Fill Big, Capsule Tiny Stroke Big, Capsule Tiny Fill Small and Capsule Tiny Stroke Small are Pro options.', 'b-blocks')}
-			</Notice>
-
-		</PanelBody>
 	</>
 };
 

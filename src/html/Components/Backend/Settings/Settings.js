@@ -3,7 +3,7 @@ import { TabPanel } from "@wordpress/components";
 
 import { tabController } from "../../../../../../bpl-tools/utils/functions";
 
-import Advanced from "../../../../../../bpl-tools/Advanced";
+import Advanced from "../../../../../../bpl-tools/Advanced/Free";
 
 import { generalStyleTabs } from "../../../utils/options";
 import General from "./General/General";

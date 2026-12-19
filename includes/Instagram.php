@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class BBlocksInstagram {
 	const OPTION    = 'b_blocks_instagram';
 	const CACHE_KEY = 'b_blocks_instagram_feed_';
+	const CACHE_VERSION = 'bblocks_instagram_cache_version'; // part of each cache name, changed by flush()
 
 	/**
 	 * Nonce action for every endpoint in this class.
@@ -240,7 +241,7 @@ class BBlocksInstagram {
 
 		$privileged = current_user_can( 'edit_posts' );
 		$bucket     = $this->fetch_bucket( $limit, $privileged );
-		$cache_key  = self::CACHE_KEY . md5( $token . '|' . $bucket );
+		$cache_key  = self::CACHE_KEY . md5( $token . '|' . $bucket . '|' . get_option( self::CACHE_VERSION, '' ) );
 		$cached     = $minutes ? get_transient( $cache_key ) : false;
 
 		if ( false !== $cached ) {
@@ -436,7 +437,14 @@ class BBlocksInstagram {
 	public static function flush() {
 		global $wpdb;
 
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", '_transient_' . self::CACHE_KEY . '%' ) );
+		// A new name for every feed, so saved ones are not read again, with a persistent object cache too (its
+		// entries cannot be listed; they expire by themselves).
+		update_option( self::CACHE_VERSION, wp_generate_password( 8, false ) );
+
+		$names = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( '_transient_' . self::CACHE_KEY ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no WordPress function lists transients.
+		foreach ( $names as $name ) {
+			delete_transient( substr( $name, strlen( '_transient_' ) ) );
+		}
 	}
 }
 

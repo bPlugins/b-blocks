@@ -18,6 +18,6 @@ wp_enqueue_style( 'b-blocks-table-body-inline' );
 wp_add_inline_style( 'b-blocks-table-body-inline', wp_strip_all_tags( "#$id{" . b_blocks_table_cell_getBackgroundCSS( $normalBg ) . ( is_numeric( $transition ) && $transition > 0 ? 'transition: background ' . (float) $transition . 's ease-in-out;' : '' ) . "}#$id:hover{" . b_blocks_table_cell_getBackgroundCSS( $hoverBg ) . '}' ) );
 ?>
 
-<tbody <?php echo get_block_wrapper_attributes(); ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'>
+<tbody <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes ) ); ?>'>
 	<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InnerBlocks pre-rendered content, escaped by core block pipeline. ?>
 </tbody>

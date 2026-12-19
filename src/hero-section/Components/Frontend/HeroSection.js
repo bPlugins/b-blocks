@@ -10,6 +10,7 @@
 
 import { __ } from '@wordpress/i18n';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
+import { sanitizeURL } from '../../../../../bpl-tools/utils/common';
 
 const NewTabHint = () => <span className='screen-reader-text'>{__('(opens in a new tab)', 'b-blocks')}</span>;
 
@@ -46,7 +47,7 @@ const HeroSection = ({ attributes, id }) => {
 					<div className='b-blocks-hero-section-actions'>
 						<a
 							className='b-blocks-hero-section-cta b-blocks-hero-section-cta--primary'
-							href={button.url || '#'}
+							href={sanitizeURL(button.url, ['http:', 'https:', 'mailto:', 'tel:', 'sms:']) || '#'}
 							{...(button.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
 						>
 							<span dangerouslySetInnerHTML={{ __html: sanitizeHtml( button.text ) }} />

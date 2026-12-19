@@ -115,7 +115,7 @@ wp_styles()->add_data( 'b-blocks-container-inline', 'after', array_merge( [ wp_s
 
 <div
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
-	<?php echo get_block_wrapper_attributes(); ?> id='<?php echo esc_attr( $id ) ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>' data-bblocks-advanced='<?php echo esc_attr( wp_json_encode( $attributes['advanced'] ) ); ?>'
+	<?php echo get_block_wrapper_attributes(); ?> id='<?php echo esc_attr( $id ) ?>' data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes ) ); ?>' data-bblocks-advanced='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes['advanced'] ) ); ?>'
 >
 	<div class='<?php echo esc_attr( $prefix ) ?>'>
 		<?php if( ( $shape['top']['uploadSvg']['url'] ?? null ) || 'none' !== ( $shape['top']['type'] ?? null ) ){ ?>

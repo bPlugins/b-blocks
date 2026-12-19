@@ -20,9 +20,6 @@ class BBlocksFormHandler{
 		}
     // sanitize field data and validate and create wp user_error
 
-    // $userEmail = $this->sanitize_array($_POST['userEmail']) ?? null;
-		// $adminEmail = $this->sanitize_array($_POST['adminEmail']) ?? null;
-
 		$payload = [
 			'username' => sanitize_text_field( wp_unslash( $_POST['username'] ?? '' ) ),
 			'email' => sanitize_email( wp_unslash( $_POST['email'] ?? '' ) ),
@@ -49,36 +46,10 @@ class BBlocksFormHandler{
 			return $this->login_user($payload);
 		}
 
-		if($form_type === 'logout'){
-			return $this->logout_user();
-		}
-
 		wp_send_json_error([
 				'message' => __( 'Something went wrong.', 'b-blocks' )
 			]);
 	}
-
-	function sanitize_array($array){
-		if(!is_array($array)){
-			return [];
-		}
-
-		foreach($array as $key => $value){
-			if(strpos($key, 'secret_key') !== false && strlen($value) == 32){
-				$value = sanitize_text_field(str_replace('<', '&lt;', $value) ); 
-				$value = sanitize_text_field($value);
-				$array[$key] = str_replace(['&lt;', '&gt;', '&amp;'], [ '<', '>', '&'], $value);
-			}else {
-				if(is_array($value)){
-					$array[$key] = $this->sanitize_array($value);
-				}else {
-					$array[$key] =$value == 'true' ? true : ($value == 'false' ? false :  sanitize_text_field($value));
-				}
-			}
-		}
-		return $array;
-	}
-
 
 	function register_user($payload){
 
@@ -98,13 +69,11 @@ class BBlocksFormHandler{
 			]);
 		}
 
-		
-	// 	$this->send_user_email($user_mail, $payload);
-	// 	$this->send_admin_email($admin_mail, $payload);
-
-	//  wp_send_json_success([
-	// 		'message' => __( 'User registered successfully.', 'b-blocks' )
-	// 	]);
+		// The admin email of a form by an author who may not post unfiltered HTML stays on this site, as with
+		// Contact & Lead forms. With no address left, the site admin gets it (RegisterMail.php).
+		if ( BBlocksFormContactHandler::$instance && isset( $block_data['attributes']['emailOptions']['admin'] ) ) {
+			$block_data['attributes']['emailOptions']['admin'] = BBlocksFormContactHandler::limit_recipients( (array) $block_data['attributes']['emailOptions']['admin'], [ 'email' ], BBlocksFormContactHandler::$instance->form_source );
+		}
 
 		$error = $this->validate_registration_data($payload, BBlocksFormHelper::get_password_requirements($block_data['innerBlocks']));
 		if($error){
@@ -161,17 +130,6 @@ class BBlocksFormHandler{
 			update_user_meta( $user_id, 'bblocks_' . $name, is_array( $field['value'] ) ? implode( ', ', $field['value'] ) : $field['value'] );
 		}
 
-		$user_data = get_userdata($user_id);
-
-		// wp_set_current_user( $user_id );
-		// wp_set_auth_cookie( $user_id );
-
-		// $user_mail= $block_data['attributes']['emailOptions']['user'] ?? null;
-		// $admin_mail= $block_data['attributes']['emailOptions']['admin'] ?? null;
-
-		// $this->send_user_email($user_mail, $payload);
-		// $this->send_admin_email($admin_mail, $payload);
-
 		// After a successful registration (emails, auto-login, verification, approval hook in here).
 		do_action( 'b_blocks_form_registered', $user_id, $payload, $block_data['attributes'] ?? [] );
 
@@ -223,10 +181,6 @@ class BBlocksFormHandler{
 		]);
 	}	
 
-	function logout_user(){
-		
-	}
-
 	private function validate_registration_data( $payload, $passwordRequirements ) {
 		if ( empty( $payload['username'] ) || ! validate_username( $payload['username'] ) ) {
 			return __( 'Invalid username.', 'b-blocks' );
@@ -277,64 +231,6 @@ class BBlocksFormHandler{
 
 		return null;
 	}
-
-	private function get_custom_fields( $form_data ) {
-		$reserved_keys = [ 'username', 'email', 'password', 'confirm_password', 'first_name', 'last_name', 'user_url', 'current_post_id', 'block_id', 'security', 'action' ];
-		return array_diff_key( $form_data, array_flip( $reserved_keys ) );
-	}
-
-	function send_user_email($user_email,$payload){
-		if(!$user_email){
-			return;
-		}
-
-		$template = $this->processEmailTemplate($user_email['mail']['message'], $payload);
-
-		$headers[] =  'Content-Type: text/html; charset=UTF-8';
-		
-		$sent = wp_mail($payload['email'], $user_email['subject'], $template, $headers);
-		
-		if(!$sent){
-			add_action('wp_mail_failed', function ($error) {
-				error_log('Failed to send email to user - ' . $error->get_error_message());
-			});
-		}
-	}
-	function send_admin_email($admin_email,$payload){
-		if(!$admin_email){
-			return;
-		}
-		$template = $this->processEmailTemplate($admin_email['mail']['message'], $payload);
-		
-		$headers[] =  'Content-Type: text/html; charset=UTF-8';
-		
-		$sent = wp_mail($admin_email['email'], $admin_email['subject'], $template, $headers);
-		
-		if(!$sent){
-			add_action('wp_mail_failed', function ($error) {
-				error_log('Failed to send email to admin - ' . $error->get_error_message());
-			});
-		}
-	}
-
-
-	function processEmailTemplate($template,$data)
-	{
-			$processedTemplate = $template;
-
-			foreach ($data as $key => $value) {
-					$placeholder = '[' . $key . ']';
-					$value = isset($value) ? (string)$value : '';
-
-					$escapedPlaceholder = preg_quote($placeholder, '/');
-					$regex = '/' . $escapedPlaceholder . '/g'; 
-					$processedTemplate = preg_replace('/' . $escapedPlaceholder . '/', $value, $processedTemplate);
-			}
-
-			return $processedTemplate;
-	}
-
-
 }
 
 new BBlocksFormHandler();

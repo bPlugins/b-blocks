@@ -16,9 +16,9 @@ $panel_b_html = isset($inner_blocks[1]) ? render_block($inner_blocks[1]) : '';
 
 ?>
 <div
-	<?php echo get_block_wrapper_attributes(); ?>
+	<?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?>
 	id="<?php echo esc_attr($id); ?>"
-	data-attributes="<?php echo esc_attr(wp_json_encode($attributes)); ?>"
+	data-attributes="<?php echo esc_attr(BBlocks\Inc\Sanitize::json($attributes)); ?>"
 >
 	<div class="b-blocks-toggle-content__wrapper is-a">
 		<div class="b-blocks-toggle-content__head">

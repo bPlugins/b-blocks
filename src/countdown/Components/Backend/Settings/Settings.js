@@ -14,7 +14,7 @@ import { layouts, sepTypes } from '../../../utils/options';
 import { Notice } from '@wordpress/components';
 
 const Settings = ({ attributes, setAttributes }) => {
-	const { destDate, layout, isResponsive, boxIsInline, boxPosition, isLabels, isDays, isHours, isMinutes, isSeconds, prefixText = '', suffixButtonText = '', width, background, padding, shadow, alignment, boxBG, boxWidth, boxHeight, boxSpace, boxBorder, boxShadow, digitTypo, digitColor, labelTypo, labelColor, isDaysSingleStyle = false, daysBG, daysDigitColor, daysLabelColor, isHoursSingleStyle = false, hoursBG, hoursDigitColor, hoursLabelColor, isMinutesSingleStyle = false, minutesBG, minutesDigitColor, minutesLabelColor, isSecondsSingleStyle = false, secondsBG, secondsDigitColor, secondsLabelColor, isSep, sepType, sepSize, sepColor } = attributes;
+	const { destDate, layout, isResponsive, boxIsInline, boxPosition, isLabels, isDays, isHours, isMinutes, isSeconds, width, background, padding, shadow, alignment, boxBG, boxWidth, boxHeight, boxSpace, boxBorder, boxShadow, digitTypo, digitColor, labelTypo, labelColor, isDaysSingleStyle = false, daysBG, daysDigitColor, daysLabelColor, isHoursSingleStyle = false, hoursBG, hoursDigitColor, hoursLabelColor, isMinutesSingleStyle = false, minutesBG, minutesDigitColor, minutesLabelColor, isSecondsSingleStyle = false, secondsBG, secondsDigitColor, secondsLabelColor, isSep, sepType, sepSize, sepColor } = attributes;
 
 	return <>
 		<InspectorControls>
@@ -105,22 +105,6 @@ const Settings = ({ attributes, setAttributes }) => {
 					</PanelBody>
 
 
-					<PanelBody className='bPlPanelBody' title={__('Prefix & Suffix', 'b-blocks')} initialOpen={false}>
-
-						<Notice className='mt20' status='info' isDismissible={false}>
-							{__('Prefix Suffix Direction, Prefix Text and Suffix Button Text are Pro options.', 'b-blocks')}
-						</Notice>
-
-					</PanelBody>
-
-
-					<PanelBody className='bPlPanelBody' title={__('Additional', 'b-blocks')} initialOpen={false}>
-
-						<Notice className='mt20' status='info' isDismissible={false}>
-							{__('ID, Class and CSS are Pro options.', 'b-blocks')}
-						</Notice>
-
-					</PanelBody>
 				</>}
 
 				{'style' == tab.name && <>
@@ -272,31 +256,6 @@ const Settings = ({ attributes, setAttributes }) => {
 					</PanelBody>
 
 
-					{prefixText && <PanelBody className='bPlPanelBody' title={__('Prefix Text', 'b-blocks')} initialOpen={false}>
-
-						<Notice className='mt20' status='info' isDismissible={false}>
-							{__('Typography and Color are Pro options.', 'b-blocks')}
-						</Notice>
-
-					</PanelBody>}
-
-
-					{suffixButtonText && <PanelBody className='bPlPanelBody' title={__('Suffix Button', 'b-blocks')} initialOpen={false}>
-
-						<Notice className='mt20' status='info' isDismissible={false}>
-							{__('Typography, Colors and Padding are Pro options.', 'b-blocks')}
-						</Notice>
-
-					</PanelBody>}
-
-
-					<PanelBody className='bPlPanelBody' title={__('Dismiss Button', 'b-blocks')} initialOpen={false}>
-
-						<Notice className='mt20' status='info' isDismissible={false}>
-							{__('Countdown Dismissible and Color are Pro options.', 'b-blocks')}
-						</Notice>
-
-					</PanelBody>
 				</>}
 			</>}</TabPanel>
 		</InspectorControls>

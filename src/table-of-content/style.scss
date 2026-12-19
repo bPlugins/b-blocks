@@ -1,4 +1,5 @@
-html {
+// Links of the table of contents scroll smoothly to their heading: only on a page that has the block.
+html:has(.wp-block-b-blocks-table-of-content) {
   scroll-behavior: smooth !important;
 }
 
@@ -258,9 +259,6 @@ html {
   }
 }
 
-.wp-block-post-content-is-layout-constrained {
-  position: relative;
-}
 
 .panel-table-container-order-list {
   margin: 0;

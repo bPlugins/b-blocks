@@ -43,7 +43,7 @@ if ( file_exists( trailingslashit( WP_PLUGIN_DIR ) . $bblocks_other ) ) {
 $bblocks_options = [
 	'bBlocksForms', 'bBlocksSettings', 'bBlocksAuthGuard', 'bBlocksAuthGuardVersion', 'bBlocksApiKeys',
 	'bBlocksDisabledBlocks', 'bBlocksPerformance', 'bBlocksPerformancePreloadFails', 'bBlocksPerformanceHFVersion',
-	'bBlocksPerformanceWebpUsed', 'bBlocksSiteScan', 'bBlocksSiteScanIgnored', 'b_blocks_instagram', 'bBlocksUtils',
+	'bBlocksPerformanceWebpUsed', 'bBlocksSiteScan', 'bBlocksSiteScanIgnored', 'b_blocks_instagram', 'bBlocksUtils', 'bblocks_instagram_cache_version',
 	'bBlocks_custom_cursor_settings', 'bblocksFavoritesTemplates', 'b_blocks_de_download_counts',
 ];
 
@@ -101,7 +101,7 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 				$bblocks_items = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $bblocks_real, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::CHILD_FIRST );
 				foreach ( $bblocks_items as $bblocks_item ) {
 					if ( $bblocks_item->isDir() && ! $bblocks_item->isLink() ) {
-						@rmdir( $bblocks_item->getPathname() ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+						@rmdir( $bblocks_item->getPathname() ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
 					} else {
 						wp_delete_file( $bblocks_item->getPathname() );
 					}
@@ -109,10 +109,10 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 			} catch ( UnexpectedValueException $bblocks_error ) {
 				continue; // A folder that cannot be read is left as it is.
 			}
-			@rmdir( $bblocks_real ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			@rmdir( $bblocks_real ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
 		}
 		if ( is_dir( trailingslashit( $bblocks_uploads['basedir'] ) . 'b-blocks' ) ) {
-			@rmdir( trailingslashit( $bblocks_uploads['basedir'] ) . 'b-blocks' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- only when empty
+			@rmdir( trailingslashit( $bblocks_uploads['basedir'] ) . 'b-blocks' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- only when empty
 		}
 
 		foreach ( $bblocks_options as $bblocks_option ) {

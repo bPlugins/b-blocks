@@ -53,6 +53,8 @@ if( !class_exists('BBlocksEnqueueScripts') ){
 				'nonce'             => wp_create_nonce( 'bblocks_editor' ),
 				// Links from block settings to the bBlocks dashboard (any install folder, any admin path).
 				'adminUrl'          => admin_url(),
+				// QR Code: what the code holds until a link is set, as render.php does.
+				'homeUrl'           => home_url( '/' ),
 				// GIF block: the administrator's GIPHY key (Settings → Integration). The editor's browser sends it to GIPHY.
 				'giphyKey'          => get_option( 'bBlocksApiKeys', [] )['giphy']['key'] ?? '',
 			] );
@@ -83,6 +85,8 @@ if( !class_exists('BBlocksEnqueueScripts') ){
 			wp_add_inline_script( 'bblocks-model-viewer', 'self.ModelViewerElement = Object.assign( self.ModelViewerElement || {}, ' . wp_json_encode( [
 				'dracoDecoderLocation'   => B_BLOCKS_ASSETS . 'js/model-viewer/draco/',
 				'ktx2TranscoderLocation' => B_BLOCKS_ASSETS . 'js/model-viewer/basis/',
+				// Lottie textures are not used by the block and their loader is not shipped: set so the library's own CDN address is never used.
+				'lottieLoaderLocation'   => B_BLOCKS_ASSETS . 'js/model-viewer/',
 			] ) . ' );', 'before' );
 			wp_register_script( 'bblocks-aos', B_BLOCKS_ASSETS . 'js/aos.js', [], '2.3.4', true ); // Button
 			wp_register_script( 'bblocks-peekbox', B_BLOCKS_ASSETS . 'js/peekbox.umd.js', [], '1.1.1', true ); // Image Gallery (lightbox)

@@ -1571,7 +1571,7 @@ class BBlocksPerformance {
 					esc_attr( $do ),
 					esc_attr( $url ),
 					// The page the admin came from, so the redirect after confirming goes back there.
-					wp_nonce_field( 'bblocks_cache', '_wpnonce', false, false ) . '<input type="hidden" name="_wp_http_referer" value="' . esc_attr( wp_get_referer() ? wp_get_referer() : admin_url() ) . '">',
+					wp_nonce_field( 'bblocks_cache', '_wpnonce', false, false ) . '<input type="hidden" name="_wp_http_referer" value="' . esc_attr( wp_get_referer() ? wp_get_referer() : admin_url() ) . '">', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_nonce_field() returns safe HTML.
 					esc_html( 'never' === $do ? __( 'Never cache this page', 'b-blocks' ) : __( 'Allow caching this page', 'b-blocks' ) ),
 					esc_url( wp_get_referer() ? wp_get_referer() : admin_url() ),
 					esc_html__( 'Cancel', 'b-blocks' )
@@ -2019,7 +2019,7 @@ class BBlocksPerformance {
 				// Imported posts share a modified time: the ID keeps the order (and so the batches) stable.
 				'orderby'                => [ 'modified' => 'DESC', 'ID' => 'DESC' ],
 				'ignore_sticky_posts'    => true,
-				'suppress_filters'       => true,
+				'suppress_filters'       => true, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.SuppressFilters_suppress_filters -- the list must hold every public post, also the ones a query filter hides (a language plugin shows one language).
 				'no_found_rows'          => true,
 				'update_post_meta_cache' => false,
 				'update_post_term_cache' => false,
@@ -2300,7 +2300,7 @@ class BBlocksPerformance {
 
 			$id    = preg_match( '/\bid=["\']([^"\']+)/i', $attrs, $i ) ? ' id="' . esc_attr( $i[1] ) . '"' : '';
 			$media = preg_match( '/\bmedia=["\']([^"\']+)/i', $attrs, $md ) ? ' media="' . esc_attr( $md[1] ) . '"' : '';
-			$link  = '<link rel="stylesheet"' . $id . ' href="' . esc_url( $url . $name ) . '"' . $media . ' />';
+			$link  = '<link rel="stylesheet"' . $id . ' href="' . esc_url( $url . $name ) . '"' . $media . ' />'; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- replaces an enqueued stylesheet's own tag in the finished page.
 			$html  = substr_replace( $html, $link, $offset, strlen( $tag ) );
 		}
 		return $html;
@@ -2407,7 +2407,7 @@ class BBlocksPerformance {
 			$pos  = $r[0] + $r[1];
 		}
 		$html = $out . substr( $html, $pos );
-		$link = '<link rel="stylesheet" id="bblocks-blocks-css" href="' . esc_url( wp_get_upload_dir()['baseurl'] . '/b-blocks/css/' . $name ) . '" />' . "\n";
+		$link = '<link rel="stylesheet" id="bblocks-blocks-css" href="' . esc_url( wp_get_upload_dir()['baseurl'] . '/b-blocks/css/' . $name ) . '" />' . "\n"; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- one file in place of the block styles already enqueued in the finished page.
 		return substr_replace( $html, $link, stripos( $html, '</head>' ), 0 );
 	}
 

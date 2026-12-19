@@ -81,8 +81,8 @@ if (is_user_logged_in() && ! $b_form_is_lead){
  // as a typed "&quot;" as they are, and the browser would turn them into a quote that breaks the JSON (the
  // form would not show at all).
  ?>
- <div <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
- <?php echo get_block_wrapper_attributes(); ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $b_form_attrs, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_HEX_APOS ) ); ?>'<?php if ( $b_form_lead ) { echo " data-lead='" . esc_attr( $b_form_lead ) . "'"; } ?><?php if ( $b_form_auth ) { echo " data-auth='" . esc_attr( $b_form_auth ) . "'"; } ?>>
+ <div 
+ <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $b_form_attrs, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_HEX_APOS ) ); ?>'<?php if ( $b_form_lead ) { echo " data-lead='" . esc_attr( $b_form_lead ) . "'"; } ?><?php if ( $b_form_auth ) { echo " data-auth='" . esc_attr( $b_form_auth ) . "'"; } ?>>
 
  <div id='bFormPhpGetContent'>
    <?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InnerBlocks pre-rendered content, escaped by core block pipeline. ?>

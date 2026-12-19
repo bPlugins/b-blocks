@@ -82,13 +82,21 @@ jobs:
           cd b-blocks
           cp -R assets build includes languages vendor src \
             index.php plugin.php uninstall.php readme.txt \
-            package.json package-lock.json webpack.config.js babel.config.js .eslintrc.js composer.json composer.lock \
+            package.json package-lock.json webpack.config.js babel.config.js composer.json composer.lock \
             ../dist/b-blocks/
           cd ../dist
           rm -f b-blocks/vendor/enshrined/svg-sanitize/src/svg-scanner.php
           find b-blocks \( -name '*.map' -o -name '.DS_Store' \) -delete
           zip -r -q "b-blocks-$TAG.zip" b-blocks
           echo "Files in zip: $(unzip -l "b-blocks-$TAG.zip" | tail -1)"
+
+      # Reports only: its findings show on this run, and never stop the release.
+      - name: Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        continue-on-error: true
+        with:
+          build-dir: ./dist/b-blocks
+          slug: b-blocks
 
       - name: Keep the zip on this run
         uses: actions/upload-artifact@v6

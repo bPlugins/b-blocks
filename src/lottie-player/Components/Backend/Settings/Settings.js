@@ -50,17 +50,6 @@ const Settings = ({ attributes, setAttributes, animationIds = [] }) => {
 						</Notice>
 					</PanelBody>
 
-					<PanelBody title={__('Interactivity', 'b-blocks')} {...panelBodyIF}>
-						<Notice className='mt20' status='info' isDismissible={false}>
-							{__('Interactivity (Sync with scroll, Scroll relative to container, Scroll with offset, Sync animation with cursor position, Sync animation with cursor horizontal movement, Play animation on click and Play animation when visible), Container Selector and Offset (%) are Pro options.', 'b-blocks')}
-						</Notice>
-					</PanelBody>
-
-					<PanelBody title={__('Caption', 'b-blocks')} {...panelBodyIF}>
-						<Notice className='mt20' status='info' isDismissible={false}>
-							{__('Show Caption and Text are Pro options.', 'b-blocks')}
-						</Notice>
-					</PanelBody>
 				</>}
 
 				{'style' == tab.name && <>

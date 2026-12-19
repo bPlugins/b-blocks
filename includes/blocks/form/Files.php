@@ -65,7 +65,7 @@ if ( ! class_exists( 'BBlocksFormFiles' ) ) {
 					$path = self::stored_path( $file['path'] ?? '' );
 					if ( $path ) {
 						wp_delete_file( $path );
-						@rmdir( dirname( $path ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+						@rmdir( dirname( $path ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- only when empty
 					}
 				}
 			}

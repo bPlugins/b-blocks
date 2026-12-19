@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
+import { sanitizeURL } from '../../../../../bpl-tools/utils/common';
 import { formatTime } from './useAudioPlayer';
 import { PlayIcon, PauseIcon, StopIcon, PrevIcon, NextIcon, RestartIcon, RepeatIcon, DownloadIcon } from '../../utils/icon';
 
@@ -147,7 +148,7 @@ export const Timecode = ({ player, remaining = false, className = '' }) => {
 };
 
 export const DownloadLink = ({ url, className = '' }) => (
-	<a className={`${P}-download ${className}`.trim()} href={url} download aria-label={__('Download audio', 'b-blocks')}>
+	<a className={`${P}-download ${className}`.trim()} href={sanitizeURL(url, ['http:', 'https:']) || undefined} download aria-label={__('Download audio', 'b-blocks')}>
 		<DownloadIcon />
 		<span className='screen-reader-text'>{__('Download audio', 'b-blocks')}</span>
 	</a>

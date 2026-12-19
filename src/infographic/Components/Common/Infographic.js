@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { TITLE_TAGS, getActiveAnimation, getActiveItem, getDefaultItemId, getSegmentAngle, getSegmentWedges, getStaggerOrder, getVisibleItems, getWrapperClasses, isScrollTriggered, toMs, withUnit } from '../../utils/options';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
+import { sanitizeURL } from '../../../../../bpl-tools/utils/common';
 
 const SegmentIcon = ({ buttonIcon = {}, label }) => {
 	const { type = 'icon', icon = '', url = '' } = buttonIcon;
@@ -238,7 +239,7 @@ const Infographic = ({ attributes, isBackend = false, custom = {} }) => {
 				</span>;
 
 				return url && !isBackend ?
-					<a key={`${item?.id || index}${replayKey}${viewKey}`} href={url} title={linkTitle || undefined} aria-label={linkTitle || undefined} target={target ? '_blank' : '_self'} rel={`noreferrer noopener${nofollow ? ' nofollow' : ''}`} {...segmentProps}>{segmentInner}</a> :
+					<a key={`${item?.id || index}${replayKey}${viewKey}`} href={sanitizeURL(url, ['http:', 'https:', 'mailto:', 'tel:', 'sms:']) || undefined} title={linkTitle || undefined} aria-label={linkTitle || undefined} target={target ? '_blank' : '_self'} rel={`noreferrer noopener${nofollow ? ' nofollow' : ''}`} {...segmentProps}>{segmentInner}</a> :
 					<button key={`${item?.id || index}${replayKey}${viewKey}`} type='button' {...segmentProps}>{segmentInner}</button>;
 			})}
 		</div>

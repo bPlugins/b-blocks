@@ -15,7 +15,7 @@ $bgColor   = $attributes['bgColor'] ?? '';
 // Only a known alignment reaches the CSS. Anything else (such as a saved "red;}body{display:none}") is left out,
 // as the browser already ignored an invalid value.
 $qrStyles = "#$id .$prefix{ " . ( in_array( $qrAlign, [ 'left', 'center', 'right', 'justify', 'start', 'end' ], true ) ? "text-align: $qrAlign; " : '' ) . "}";
-$siteUrl = $url ? $url : 'https://bplugins.com';
+$siteUrl = $url ? $url : home_url( '/' );
 
 // Each value is encoded, so a link with its own ?a=1&b=2 reaches the QR code whole.
 $qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=' . absint( $dimension ) . 'x' . absint( $dimension ) . '&color=' . rawurlencode( str_replace( '#', '', $color ) ) . '&bgcolor=' . rawurlencode( str_replace( '#', '', $bgColor ) ) . '&ecc=L&qzone=1&data=' . rawurlencode( $siteUrl );

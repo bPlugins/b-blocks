@@ -11,14 +11,6 @@ import { layouts, effects, postsOrdersBy, postsOrders, subLayouts, contentHeight
 import { filterSelected } from '../../../utils/functions';
 import { Notice } from '@wordpress/components';
 
-const TickerOptions = () => {
-	return <PanelBody className='bPlPanelBody' title={__('Ticker Options', 'b-blocks')} initialOpen={false}>
-		<Notice status='info' isDismissible={false}>
-			{__('Direction, Speed, Interval, Height, Post Visible and Ticker Mouse Pause are Pro options.', 'b-blocks')}
-		</Notice>
-	</PanelBody>
-}
-
 const SliderOptions = ({ attributes, setAttributes }) => {
 	const { sliderIsLoop, sliderIsTouchMove, sliderIsAutoplay, sliderAutoplayOptions, sliderSpeed, sliderEffect, sliderIsPage, sliderIsPageClickable, sliderIsPageDynamic, sliderIsPrevNext } = attributes;
 
@@ -56,17 +48,6 @@ const SliderOptions = ({ attributes, setAttributes }) => {
 
 		<Label><strong>{__('Preview Next Button:', 'b-blocks')}</strong></Label>
 		<ToggleControl label={__('Show Preview Next Button', 'b-blocks')} checked={sliderIsPrevNext} onChange={val => setAttributes({ sliderIsPrevNext: val })} />
-	</PanelBody>
-}
-
-const Pagination = () => {
-
-	return <PanelBody className='bPlPanelBody' title={__('Pagination', 'b-blocks')} initialOpen={false}>
-
-		<Notice className='mt20' status='info' isDismissible={false}>
-			{__('Show Pagination, Previous Label, Next Label, Colors, Active & Hover Colors, Padding and Space Between are Pro options.', 'b-blocks')}
-		</Notice>
-
 	</PanelBody>
 }
 
@@ -210,11 +191,8 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 			</Notice>
 		</PanelBody>
 
-		{!isSlider && !isTicker && !isPostsPerPageAll ? <Pagination {...props} /> : ''}
-
 		{isSlider && <SliderOptions {...props} />}
 
-		{isTicker && <TickerOptions {...props} />}
 	</>
 }
 

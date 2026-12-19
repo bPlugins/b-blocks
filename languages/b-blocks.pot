@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T05:42:03+00:00\n"
+"POT-Creation-Date: 2026-12-17T11:16:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: b-blocks\n"
@@ -658,7 +658,7 @@ msgid "This entry could not be deleted."
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:798
+#: includes/blocks/form/ContactHandler.php:821
 #: build/admin-dashboard.js:231
 msgid "Yes"
 msgstr ""
@@ -820,7 +820,7 @@ msgid "Not connected"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:205
+#: build/admin-dashboard.js:206
 msgid "Loading integrations…"
 msgstr ""
 
@@ -2610,7 +2610,6 @@ msgid "Background:"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:203
 #: build/admin-dashboard.js:204
 #: build/cursor/settings.js:3
 #: build/cursor/settings.js:4
@@ -3135,17 +3134,17 @@ msgstr ""
 
 #: build/index.js:1
 #: build/audio-player/view.js:5
+msgid "Download audio"
+msgstr ""
+
+#: build/index.js:1
+#: build/audio-player/view.js:5
 msgid "Pause"
 msgstr ""
 
 #: build/index.js:1
 #: build/audio-player/view.js:5
 msgid "Play"
-msgstr ""
-
-#: build/index.js:1
-#: build/audio-player/view.js:5
-msgid "Download audio"
 msgstr ""
 
 #: build/index.js:1
@@ -3292,7 +3291,7 @@ msgid "Generate Content"
 msgstr ""
 
 #: build/index.js:1
-#: includes/Performance.php:1565
+#: includes/Performance.php:1577
 #: build/admin-dashboard.js:225
 #: build/b-blocks-ai/content-generate-ai.js:2
 msgid "Cancel"
@@ -3673,10 +3672,6 @@ msgid "Only administrators and editors can add custom CSS."
 msgstr ""
 
 #: build/index.js:1
-msgid "Content Type, Image and Title/Caption are Pro options."
-msgstr ""
-
-#: build/index.js:1
 msgid "Button"
 msgstr ""
 
@@ -3844,10 +3839,6 @@ msgid "Zoom In Right"
 msgstr ""
 
 #: build/index.js:1
-msgid "Popup"
-msgstr ""
-
-#: build/index.js:1
 msgid "Flat"
 msgstr ""
 
@@ -3929,10 +3920,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Show Description"
-msgstr ""
-
-#: build/index.js:1
-msgid "Open link in new tab and Link to: Image or Title are Pro options."
 msgstr ""
 
 #: build/index.js:1
@@ -4872,18 +4859,6 @@ msgid "Show expired content on expire, Hide box if value is 0, Hide Countdown on
 msgstr ""
 
 #: build/index.js:1
-msgid "Prefix & Suffix"
-msgstr ""
-
-#: build/index.js:1
-msgid "Prefix Suffix Direction, Prefix Text and Suffix Button Text are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "ID, Class and CSS are Pro options."
-msgstr ""
-
-#: build/index.js:1
 msgid "Countdown"
 msgstr ""
 
@@ -4936,10 +4911,6 @@ msgid "Box Background:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Countdown Settings"
-msgstr ""
-
-#: build/index.js:1
 msgid "Digit Color:"
 msgstr ""
 
@@ -4948,7 +4919,7 @@ msgid "Label Color:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Destination Date:"
+msgid "Countdown Settings"
 msgstr ""
 
 #: build/index.js:1
@@ -4956,23 +4927,7 @@ msgid "Size:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Typography and Color are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Suffix Button"
-msgstr ""
-
-#: build/index.js:1
-msgid "Typography, Colors and Padding are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Dismiss Button"
-msgstr ""
-
-#: build/index.js:1
-msgid "Countdown Dismissible and Color are Pro options."
+msgid "Destination Date:"
 msgstr ""
 
 #: build/index.js:1
@@ -6390,12 +6345,12 @@ msgid "Submit"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:416
+#: includes/blocks/form/ContactHandler.php:439
 msgid "Thanks for subscribing!"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:415
+#: includes/blocks/form/ContactHandler.php:438
 msgid "Thank you! Your message has been sent."
 msgstr ""
 
@@ -6729,41 +6684,25 @@ msgid "Used in notification emails as [form_title]."
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:783
+#: includes/blocks/form/ContactHandler.php:806
 #: includes/blocks/form/Entries.php:92
 msgid "Newsletter form"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:784
+#: includes/blocks/form/ContactHandler.php:807
 #: includes/blocks/form/Entries.php:93
 msgid "Custom form"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:785
+#: includes/blocks/form/ContactHandler.php:808
 #: includes/blocks/form/Entries.php:94
 msgid "Contact form"
 msgstr ""
 
 #: build/index.js:1
 msgid "Form Type: Multi-step is a Pro option."
-msgstr ""
-
-#: build/index.js:1
-msgid "Send an auto-reply, Subject and Message are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Webhook"
-msgstr ""
-
-#: build/index.js:1
-msgid "Send each submission to a URL, Webhook URL and Signing secret are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Spam Protection"
 msgstr ""
 
 #: build/index.js:1
@@ -6875,7 +6814,7 @@ msgid "The first Email field is used, and a field named name, first_name or last
 msgstr ""
 
 #: build/index.js:1
-msgid "Auto-reply"
+msgid "Spam Protection"
 msgstr ""
 
 #: build/index.js:1
@@ -7027,7 +6966,7 @@ msgid "Strong Password"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:436
+#: includes/blocks/form/ContactHandler.php:459
 #: includes/RegisterBlocks.php:199
 msgid "This field is required."
 msgstr ""
@@ -7339,18 +7278,6 @@ msgid "Label Position is a Pro option."
 msgstr ""
 
 #: build/index.js:1
-msgid "Default Offset, Move Slider On Click, Move Slider On Mouse Over, Auto Slide, Auto Slide Speed and Stop Slider On Mouse Over are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Presets"
-msgstr ""
-
-#: build/index.js:1
-msgid "Rectangle Stroke, Circle Small, Circle Big, Circle Outline, Circle Outline Line None, Capsule Fill, Capsule Stroke, Capsule Tiny Fill Big, Capsule Tiny Stroke Big, Capsule Tiny Fill Small and Capsule Tiny Stroke Small are Pro options."
-msgstr ""
-
-#: build/index.js:1
 msgid "Edit Before Image:"
 msgstr ""
 
@@ -7372,14 +7299,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Image Comparison in right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Divider"
-msgstr ""
-
-#: build/index.js:1
-msgid "Line Size, Line Color, Handler Color and Icon Color are Pro options."
 msgstr ""
 
 #: build/index.js:1
@@ -8155,6 +8074,10 @@ msgid "Start Angle, Direction and Sweep only move items left on auto spacing —
 msgstr ""
 
 #: build/index.js:1
+msgid "Divider"
+msgstr ""
+
+#: build/index.js:1
 msgid "Weight"
 msgstr ""
 
@@ -8379,14 +8302,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Option"
-msgstr ""
-
-#: build/index.js:1
-msgid "Show or Hide this field, Match all or any rules, Field, Operator, Value, Add rule and Remove rule are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Show/Hide Conditions"
 msgstr ""
 
 #: build/index.js:1
@@ -9736,18 +9651,6 @@ msgid "Enable Hover, Mode, Direction, Count, Speed, Interval, Renderer and Open 
 msgstr ""
 
 #: build/index.js:1
-msgid "Interactivity"
-msgstr ""
-
-#: build/index.js:1
-msgid "Interactivity (Sync with scroll, Scroll relative to container, Scroll with offset, Sync animation with cursor position, Sync animation with cursor horizontal movement, Play animation on click and Play animation when visible), Container Selector and Offset (%) are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Show Caption and Text are Pro options."
-msgstr ""
-
-#: build/index.js:1
 msgid "Player"
 msgstr ""
 
@@ -10230,7 +10133,7 @@ msgid "Page Load"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:185
+#: build/admin-dashboard.js:184
 #: build/admin-dashboard.js:188
 msgid "Loading..."
 msgstr ""
@@ -10403,19 +10306,11 @@ msgid "Some settings may change when sub layout will be changed."
 msgstr ""
 
 #: build/index.js:1
-msgid "Ticker Options"
-msgstr ""
-
-#: build/index.js:1
 msgid "Post Equal Height"
 msgstr ""
 
 #: build/index.js:1
 msgid "Slider Min Height:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Direction, Speed, Interval, Height, Post Visible and Ticker Mouse Pause are Pro options."
 msgstr ""
 
 #: build/index.js:1
@@ -10432,6 +10327,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Select Categories:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slider Options"
 msgstr ""
 
 #: build/index.js:1
@@ -10460,10 +10359,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Select Tags, Select Taxonomies for filter, Include Posts, Exclude Posts and Exclude Current Post are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Slider Options"
 msgstr ""
 
 #: build/index.js:1
@@ -10504,10 +10399,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Show Preview Next Button"
-msgstr ""
-
-#: build/index.js:1
-msgid "Show Pagination, Previous Label, Next Label, Colors, Active & Hover Colors, Padding and Space Between are Pro options."
 msgstr ""
 
 #: build/index.js:1
@@ -11258,39 +11149,11 @@ msgid "Effect: Cube, Coverflow, Flip and Cards are Pro options."
 msgstr ""
 
 #: build/index.js:1
-msgid "Free Mode"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable Free Mode and Sticky are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Keyboard Control"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable Keyboard Control is a Pro option."
-msgstr ""
-
-#: build/index.js:1
-msgid "Mousewheel"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable Slide on Mousewheel is a Pro option."
-msgstr ""
-
-#: build/index.js:1
 msgid "Show On Tablet and Show On Mobile are Pro options."
 msgstr ""
 
 #: build/index.js:1
 msgid "Show Previous/Next Buttons"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add New Slide"
 msgstr ""
 
 #: build/index.js:1
@@ -11307,6 +11170,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Slider in right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add New Slide"
 msgstr ""
 
 #: build/index.js:1
@@ -14355,44 +14222,6 @@ msgid "Rated"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:184
-msgid "Get Pro"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:184
-msgid "Required"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:188
-msgid "Blocks"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:185
-#: build/admin-dashboard.js:188
-msgid "Saved successfully!"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:185
-#: build/admin-dashboard.js:188
-msgid "Failed to save"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:185
-#: build/admin-dashboard.js:188
-msgid "Saving changes..."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:188
-msgid "View All"
-msgstr ""
-
-#: build/index.js:1
 #: build/admin-dashboard.js:185
 msgid "Search..."
 msgstr ""
@@ -14413,8 +14242,42 @@ msgid "No blocks found matching your search..."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:185
+#: build/admin-dashboard.js:184
 msgid "All Blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:184
+#: build/admin-dashboard.js:188
+msgid "Saved successfully!"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:184
+#: build/admin-dashboard.js:188
+msgid "Failed to save"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:184
+#: build/admin-dashboard.js:185
+#: build/admin-dashboard.js:188
+msgid "Saving changes..."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:185
+msgid "Required"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:188
+msgid "Blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:188
+msgid "View All"
 msgstr ""
 
 #: build/index.js:1
@@ -15112,6 +14975,10 @@ msgid "Hover Background Type"
 msgstr ""
 
 #: build/index.js:1
+msgid "Leave blank if you don't want to use/apply this option."
+msgstr ""
+
+#: build/index.js:1
 msgid "Border & Shadow"
 msgstr ""
 
@@ -15140,10 +15007,6 @@ msgid "Hide on Mobile"
 msgstr ""
 
 #: build/index.js:1
-msgid "Transform"
-msgstr ""
-
-#: build/index.js:1
 msgid "Visibility"
 msgstr ""
 
@@ -15153,10 +15016,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Overflow"
-msgstr ""
-
-#: build/index.js:1
-msgid "Leave blank if you don't want to use/apply this option."
 msgstr ""
 
 #. %s: Background control name, e.g. Background.
@@ -15242,66 +15101,6 @@ msgstr ""
 msgid "Video"
 msgstr ""
 
-#: build/index.js:1
-msgid "Skew Y (deg)"
-msgstr ""
-
-#: build/index.js:1
-msgid "Flip Horizontal"
-msgstr ""
-
-#: build/index.js:1
-msgid "Flip Vertical"
-msgstr ""
-
-#: build/index.js:1
-msgid "Rotate (deg)"
-msgstr ""
-
-#: build/index.js:1
-msgid "3D Rotate"
-msgstr ""
-
-#: build/index.js:1
-msgid "Rotate X (deg)"
-msgstr ""
-
-#: build/index.js:1
-msgid "Rotate Y (deg)"
-msgstr ""
-
-#: build/index.js:1
-msgid "Offset X"
-msgstr ""
-
-#: build/index.js:1
-msgid "Offset Y"
-msgstr ""
-
-#: build/index.js:1
-msgid "Keep Proportions"
-msgstr ""
-
-#: build/index.js:1
-msgid "Scale"
-msgstr ""
-
-#: build/index.js:1
-msgid "Scale X"
-msgstr ""
-
-#: build/index.js:1
-msgid "Scale Y"
-msgstr ""
-
-#: build/index.js:1
-msgid "Skew"
-msgstr ""
-
-#: build/index.js:1
-msgid "Skew X (deg)"
-msgstr ""
-
 #. %d: Button number.
 #. translators: %d: Button number.
 #: build/index.js:1
@@ -15371,10 +15170,6 @@ msgstr ""
 #: build/admin-dashboard.js:203
 #: build/cursor/settings.js:3
 msgid "Theme Colors"
-msgstr ""
-
-#: build/index.js:1
-msgid "Back to default"
 msgstr ""
 
 #: build/index.js:1
@@ -15573,38 +15368,6 @@ msgstr ""
 #. %s: Item label, e.g. Slide.
 #: build/index.js:1
 msgid "Add New %s"
-msgstr ""
-
-#: build/index.js:1
-msgid "Mask"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fit"
-msgstr ""
-
-#: build/index.js:1
-msgid "No-repeat"
-msgstr ""
-
-#: build/index.js:1
-msgid "Repeat-x"
-msgstr ""
-
-#: build/index.js:1
-msgid "Repeat-y"
-msgstr ""
-
-#: build/index.js:1
-msgid "Space"
-msgstr ""
-
-#: build/index.js:1
-msgid "Flower"
-msgstr ""
-
-#: build/index.js:1
-msgid "Sketch"
 msgstr ""
 
 #: build/index.js:1
@@ -16105,55 +15868,31 @@ msgstr ""
 msgid "You have reached the hourly limit for AI content. Please try again later."
 msgstr ""
 
-#: includes/ApiKeys.php:28
+#: includes/ApiKeys.php:26
 msgid "This does not look like a GIPHY API key."
 msgstr ""
 
 #: includes/ApiKeys.php:32
-msgid "This does not look like a Dropbox app key."
-msgstr ""
-
-#: includes/ApiKeys.php:37
-msgid "This does not look like a Google API key."
-msgstr ""
-
-#: includes/ApiKeys.php:40
-msgid "The OAuth client ID ends with .apps.googleusercontent.com."
-msgstr ""
-
-#: includes/ApiKeys.php:43
-msgid "The App ID is your Google Cloud project number (digits only)."
-msgstr ""
-
-#: includes/ApiKeys.php:49
-msgid "This does not look like a Box client ID."
-msgstr ""
-
-#: includes/ApiKeys.php:53
-msgid "Enter the Box client secret."
-msgstr ""
-
-#: includes/ApiKeys.php:60
 msgid "This does not look like a site key."
 msgstr ""
 
-#: includes/ApiKeys.php:65
+#: includes/ApiKeys.php:37
 msgid "Enter the secret key."
 msgstr ""
 
-#: includes/ApiKeys.php:68
+#: includes/ApiKeys.php:40
 msgid "This does not look like a secret key."
 msgstr ""
 
-#: includes/ApiKeys.php:104
+#: includes/ApiKeys.php:76
 msgid "Your session has expired. Reload the page and try again."
 msgstr ""
 
-#: includes/ApiKeys.php:108
+#: includes/ApiKeys.php:80
 msgid "You are not allowed to change these settings."
 msgstr ""
 
-#: includes/ApiKeys.php:116
+#: includes/ApiKeys.php:88
 msgid "Unknown service."
 msgstr ""
 
@@ -16322,26 +16061,26 @@ msgstr[1] ""
 
 #: includes/blocks/form/AuthGuard.php:85
 #: includes/blocks/form/FormHandler.php:19
-#: includes/blocks/form/FormHandler.php:57
-#: includes/blocks/form/FormHandler.php:97
+#: includes/blocks/form/FormHandler.php:50
+#: includes/blocks/form/FormHandler.php:68
 #: includes/RegisterBlocks.php:150
 msgid "Something went wrong."
 msgstr ""
 
 #: includes/blocks/form/AuthGuard.php:129
-#: includes/blocks/form/ContactHandler.php:321
+#: includes/blocks/form/ContactHandler.php:356
 #: includes/blocks/OptinRateLimit.php:57
 msgid "Too many requests. Please wait a moment and try again."
 msgstr ""
 
 #: includes/blocks/form/AuthGuard.php:145
-#: includes/blocks/form/ContactHandler.php:338
+#: includes/blocks/form/ContactHandler.php:373
 #: includes/RegisterBlocks.php:148
 msgid "Please complete the security check."
 msgstr ""
 
 #: includes/blocks/form/AuthGuard.php:181
-#: includes/blocks/form/ContactHandler.php:444
+#: includes/blocks/form/ContactHandler.php:467
 #: includes/RegisterBlocks.php:207
 msgid "This email domain is not allowed."
 msgstr ""
@@ -16351,99 +16090,99 @@ msgid "Too many accounts were created from your connection. Please try again lat
 msgstr ""
 
 #. translators: %d: minutes.
-#: includes/blocks/form/AuthGuard.php:201
+#: includes/blocks/form/AuthGuard.php:204
 #, php-format
 msgid "Too many failed login attempts. Please try again in %d minute."
 msgid_plural "Too many failed login attempts. Please try again in %d minutes."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/form/ContactHandler.php:314
+#: includes/blocks/form/ContactHandler.php:349
 msgid "Your message could not be sent. Please reload the page and try again."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:331
+#: includes/blocks/form/ContactHandler.php:366
 msgid "This form is no longer available."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:365
+#: includes/blocks/form/ContactHandler.php:400
 #: includes/RegisterBlocks.php:147
 msgid "Please check the highlighted fields."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:397
+#: includes/blocks/form/ContactHandler.php:420
 msgid "Your message could not be sent. Please try again later."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:437
+#: includes/blocks/form/ContactHandler.php:460
 #: includes/RegisterBlocks.php:200
 msgid "Please enter a valid value."
 msgstr ""
 
 #. translators: %s: minimum number of characters.
-#: includes/blocks/form/ContactHandler.php:439
+#: includes/blocks/form/ContactHandler.php:462
 #: includes/RegisterBlocks.php:202
 #, php-format
 msgid "Please enter at least %s characters."
 msgstr ""
 
 #. translators: %s: maximum number of characters.
-#: includes/blocks/form/ContactHandler.php:441
+#: includes/blocks/form/ContactHandler.php:464
 #: includes/RegisterBlocks.php:204
 #, php-format
 msgid "Please enter no more than %s characters."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:442
+#: includes/blocks/form/ContactHandler.php:465
 #: includes/RegisterBlocks.php:205
 msgid "Please match the requested format."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:443
+#: includes/blocks/form/ContactHandler.php:466
 #: includes/RegisterBlocks.php:206
 msgid "The values do not match."
 msgstr ""
 
 #. translators: %s: the lowest value allowed.
-#: includes/blocks/form/ContactHandler.php:446
+#: includes/blocks/form/ContactHandler.php:469
 #: includes/RegisterBlocks.php:209
 #, php-format
 msgid "The value must be %s or more."
 msgstr ""
 
 #. translators: %s: the highest value allowed.
-#: includes/blocks/form/ContactHandler.php:448
+#: includes/blocks/form/ContactHandler.php:471
 #: includes/RegisterBlocks.php:211
 #, php-format
 msgid "The value must be %s or less."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:449
+#: includes/blocks/form/ContactHandler.php:472
 #: includes/RegisterBlocks.php:212
 msgid "Please enter a valid step value."
 msgstr ""
 
 #. translators: %s: minimum number of options.
-#: includes/blocks/form/ContactHandler.php:451
+#: includes/blocks/form/ContactHandler.php:474
 #: includes/RegisterBlocks.php:214
 #, php-format
 msgid "Please select at least %s options."
 msgstr ""
 
 #. translators: %s: maximum number of options.
-#: includes/blocks/form/ContactHandler.php:453
+#: includes/blocks/form/ContactHandler.php:476
 #: includes/RegisterBlocks.php:216
 #, php-format
 msgid "Please select no more than %s options."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:471
+#: includes/blocks/form/ContactHandler.php:494
 #: includes/RegisterBlocks.php:155
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:805
-#: includes/blocks/form/ContactHandler.php:809
+#: includes/blocks/form/ContactHandler.php:828
+#: includes/blocks/form/ContactHandler.php:832
 msgid "New message from [form_title]"
 msgstr ""
 
@@ -16511,61 +16250,61 @@ msgstr ""
 msgid "Your web server does not apply the .htaccess file of wp-content/uploads/bblocks-forms/ (for example nginx). Anyone who knows or guesses a file address can open it. Ask your host to block that folder; for nginx:"
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:87
+#: includes/blocks/form/FormHandler.php:58
 msgid "User registration is turned off. Turn it on to allow user registration."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:118
+#: includes/blocks/form/FormHandler.php:87
 #: includes/RegisterBlocks.php:161
 msgid "Please accept the terms and conditions."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:178
+#: includes/blocks/form/FormHandler.php:136
 msgid "User registered successfully."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:222
+#: includes/blocks/form/FormHandler.php:180
 msgid "You have logged in successfully."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:232
+#: includes/blocks/form/FormHandler.php:186
 msgid "Invalid username."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:234
+#: includes/blocks/form/FormHandler.php:188
 msgid "Username already exists."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:238
+#: includes/blocks/form/FormHandler.php:192
 msgid "Invalid email address."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:240
+#: includes/blocks/form/FormHandler.php:194
 msgid "Email already exists."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:244
+#: includes/blocks/form/FormHandler.php:198
 msgid "Password is required."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:253
+#: includes/blocks/form/FormHandler.php:207
 msgid "Password must contain at least one lowercase letter."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:258
+#: includes/blocks/form/FormHandler.php:212
 msgid "Password must contain at least one number."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:263
+#: includes/blocks/form/FormHandler.php:217
 msgid "Password must contain at least one special character."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:268
+#: includes/blocks/form/FormHandler.php:222
 msgid "Password must contain at least one uppercase letter."
 msgstr ""
 
 #. translators: %d: minimum password length.
-#: includes/blocks/form/FormHandler.php:274
+#: includes/blocks/form/FormHandler.php:228
 #, php-format
 msgid "Password must be at least %d characters."
 msgstr ""
@@ -16678,8 +16417,8 @@ msgstr ""
 #: includes/blocks/woo-add-to-cart/WooAddToCart.php:885
 #: includes/blocks/woo-add-to-cart/WooAddToCart.php:1022
 #: includes/blocks/woo-add-to-cart/WooAddToCart.php:1025
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1061
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1064
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1063
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1066
 msgid "Could not add the product to the cart."
 msgstr ""
 
@@ -16693,7 +16432,7 @@ msgstr ""
 
 #: includes/blocks/woo-add-to-cart/WooAddToCart.php:931
 #: includes/blocks/woo-add-to-cart/WooAddToCart.php:1012
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1057
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1059
 msgid "This product cannot be added to the cart."
 msgstr ""
 
@@ -16713,11 +16452,11 @@ msgstr ""
 msgid "Please choose product options before adding this product to your cart."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1121
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1123
 msgid "Could not add the products to the cart."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1122
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1124
 msgid "Please choose the quantity of items you wish to add to your cart."
 msgstr ""
 
@@ -16865,38 +16604,38 @@ msgstr ""
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/Instagram.php:149
-#: includes/Instagram.php:157
-#: includes/Instagram.php:227
-#: includes/Instagram.php:428
+#: includes/Instagram.php:150
+#: includes/Instagram.php:158
+#: includes/Instagram.php:228
+#: includes/Instagram.php:429
 msgid "Invalid request."
 msgstr ""
 
-#: includes/Instagram.php:196
+#: includes/Instagram.php:197
 msgid "No access token provided"
 msgstr ""
 
-#: includes/Instagram.php:215
+#: includes/Instagram.php:216
 msgid "Instagram did not return an account for this token"
 msgstr ""
 
-#: includes/Instagram.php:220
+#: includes/Instagram.php:221
 msgid "Connected as"
 msgstr ""
 
-#: includes/Instagram.php:238
+#: includes/Instagram.php:239
 msgid "No Instagram account is connected. Add an access token under Dashboard → Settings → API Integrations."
 msgstr ""
 
-#: includes/Instagram.php:253
+#: includes/Instagram.php:254
 msgid "The Instagram feed is being refreshed. Please try again in a moment."
 msgstr ""
 
-#: includes/Instagram.php:313
+#: includes/Instagram.php:314
 msgid "Too many Instagram refreshes. Please wait a moment and try again."
 msgstr ""
 
-#: includes/Instagram.php:383
+#: includes/Instagram.php:384
 msgid "Instagram rejected the request."
 msgstr ""
 
@@ -16937,8 +16676,8 @@ msgid "Another page cache (advanced-cache.php)"
 msgstr ""
 
 #: includes/Performance.php:516
-#: includes/Performance.php:1536
-#: includes/Performance.php:1538
+#: includes/Performance.php:1548
+#: includes/Performance.php:1550
 #: includes/SiteScanner.php:46
 #: includes/Templates/Templates.php:380
 msgid "Invalid Request"
@@ -16952,326 +16691,326 @@ msgstr ""
 msgid "The settings could not be saved. Try again."
 msgstr ""
 
-#: includes/Performance.php:1314
+#: includes/Performance.php:1326
 msgid "search results"
 msgstr ""
 
-#: includes/Performance.php:1316
+#: includes/Performance.php:1328
 msgid "page not found"
 msgstr ""
 
-#: includes/Performance.php:1318
+#: includes/Performance.php:1330
 msgid "preview"
 msgstr ""
 
-#: includes/Performance.php:1320
-#: includes/Performance.php:1430
+#: includes/Performance.php:1332
+#: includes/Performance.php:1442
 msgid "excluded by its query parameters"
 msgstr ""
 
-#: includes/Performance.php:1328
-#: includes/Performance.php:1567
+#: includes/Performance.php:1340
+#: includes/Performance.php:1579
 msgid "bBlocks Cache"
 msgstr ""
 
 #. translators: 1: number of cached copies, 2: their size on disk, e.g. "1.20 MB".
-#: includes/Performance.php:1342
-#: includes/Performance.php:1626
+#: includes/Performance.php:1354
+#: includes/Performance.php:1638
 #, php-format
 msgid "%1$d pages cached · %2$s"
 msgstr ""
 
-#: includes/Performance.php:1357
-#: includes/Performance.php:1386
+#: includes/Performance.php:1369
+#: includes/Performance.php:1398
 msgid "Cache this page now"
 msgstr ""
 
-#: includes/Performance.php:1358
-#: includes/Performance.php:1386
+#: includes/Performance.php:1370
+#: includes/Performance.php:1398
 msgid "Clear this page"
 msgstr ""
 
-#: includes/Performance.php:1359
-#: includes/Performance.php:1386
-#: includes/Performance.php:1563
+#: includes/Performance.php:1371
+#: includes/Performance.php:1398
+#: includes/Performance.php:1575
 msgid "Never cache this page"
 msgstr ""
 
-#: includes/Performance.php:1360
-#: includes/Performance.php:1386
-#: includes/Performance.php:1563
+#: includes/Performance.php:1372
+#: includes/Performance.php:1398
+#: includes/Performance.php:1575
 msgid "Allow caching this page"
 msgstr ""
 
 #. translators: %s: a "Never cache these URLs" pattern, e.g. "/shop/*".
-#: includes/Performance.php:1376
+#: includes/Performance.php:1388
 #, php-format
 msgid "Excluded by \"%s\" — change it in Cache settings"
 msgstr ""
 
-#: includes/Performance.php:1399
+#: includes/Performance.php:1411
 msgid "Clear entire cache"
 msgstr ""
 
-#: includes/Performance.php:1405
+#: includes/Performance.php:1417
 msgid "Preload all pages now"
 msgstr ""
 
-#: includes/Performance.php:1411
+#: includes/Performance.php:1423
 msgid "Cache settings"
 msgstr ""
 
-#: includes/Performance.php:1434
+#: includes/Performance.php:1446
 msgid "password protected"
 msgstr ""
 
-#: includes/Performance.php:1436
-#: includes/Performance.php:1699
-#: includes/Performance.php:1735
-#: includes/Performance.php:1829
+#: includes/Performance.php:1448
+#: includes/Performance.php:1717
+#: includes/Performance.php:1753
+#: includes/Performance.php:1847
 msgid "not published"
 msgstr ""
 
-#: includes/Performance.php:1438
+#: includes/Performance.php:1450
 msgid "cart, checkout or account page"
 msgstr ""
 
-#: includes/Performance.php:1442
+#: includes/Performance.php:1454
 msgid "not built with bBlocks"
 msgstr ""
 
-#: includes/Performance.php:1442
+#: includes/Performance.php:1454
 msgid "only pages built with bBlocks are cached"
 msgstr ""
 
 #. translators: %s: the "Never cache these URLs" entry that matches this page, e.g. "/shop/*".
-#: includes/Performance.php:1467
+#: includes/Performance.php:1479
 #, php-format
 msgid "excluded by \"Never cache these URLs\" (%s)"
 msgstr ""
 
 #. translators: %s: why the page cannot be cached, e.g. "password protected".
-#: includes/Performance.php:1473
+#: includes/Performance.php:1485
 #, php-format
 msgid "This page: not cacheable — %s"
 msgstr ""
 
-#: includes/Performance.php:1485
-#: includes/Performance.php:1517
+#: includes/Performance.php:1497
+#: includes/Performance.php:1529
 msgid "desktop"
 msgstr ""
 
-#: includes/Performance.php:1487
+#: includes/Performance.php:1499
 msgid "desktop WebP"
 msgstr ""
 
-#: includes/Performance.php:1490
-#: includes/Performance.php:1519
+#: includes/Performance.php:1502
+#: includes/Performance.php:1531
 msgid "mobile"
 msgstr ""
 
-#: includes/Performance.php:1492
+#: includes/Performance.php:1504
 msgid "mobile WebP"
 msgstr ""
 
-#: includes/Performance.php:1506
+#: includes/Performance.php:1518
 msgid "This page: not cached"
 msgstr ""
 
-#: includes/Performance.php:1508
+#: includes/Performance.php:1520
 msgid "This page: cached · just now"
 msgstr ""
 
 #. translators: %s: how long ago the page was cached, e.g. "12 mins".
-#: includes/Performance.php:1511
+#: includes/Performance.php:1523
 #, php-format
 msgid "This page: cached · %s ago"
 msgstr ""
 
 #. translators: %s: the copies not built yet, e.g. "mobile, mobile WebP".
-#: includes/Performance.php:1515
-#: includes/Performance.php:1745
+#: includes/Performance.php:1527
+#: includes/Performance.php:1763
 #, php-format
 msgid "%s missing"
 msgstr ""
 
-#: includes/Performance.php:1522
+#: includes/Performance.php:1534
 msgid "WebP"
 msgstr ""
 
-#: includes/Performance.php:1557
-#: includes/Performance.php:1668
+#: includes/Performance.php:1569
+#: includes/Performance.php:1686
 msgid "Never cache this page? It is added to \"Never cache these URLs\" under Performance → Caching, and its cached copies are removed."
 msgstr ""
 
-#: includes/Performance.php:1557
+#: includes/Performance.php:1569
 msgid "Allow caching this page again? Its entry is removed from \"Never cache these URLs\" under Performance → Caching."
 msgstr ""
 
-#: includes/Performance.php:1656
+#: includes/Performance.php:1674
 msgid "Working…"
 msgstr ""
 
-#: includes/Performance.php:1657
+#: includes/Performance.php:1675
 msgid "Cache cleared"
 msgstr ""
 
-#: includes/Performance.php:1658
+#: includes/Performance.php:1676
 msgid "Page cleared from the cache"
 msgstr ""
 
-#: includes/Performance.php:1659
+#: includes/Performance.php:1677
 msgid "Page cached"
 msgstr ""
 
-#: includes/Performance.php:1660
+#: includes/Performance.php:1678
 msgid "Could not cache this page — it may be excluded"
 msgstr ""
 
-#: includes/Performance.php:1661
+#: includes/Performance.php:1679
 msgid "Something went wrong — try again"
 msgstr ""
 
-#: includes/Performance.php:1662
+#: includes/Performance.php:1680
 msgid "Your session expired — reload the page and try again"
 msgstr ""
 
-#: includes/Performance.php:1663
+#: includes/Performance.php:1681
 msgid "This page will not be cached any more"
 msgstr ""
 
-#: includes/Performance.php:1664
+#: includes/Performance.php:1682
 msgid "This page can be cached again"
 msgstr ""
 
 #. translators: 1: pages cached now, 2: pages that were cached already, 3: pages that could not be cached.
-#: includes/Performance.php:1666
+#: includes/Performance.php:1684
 #, php-format
 msgid "Preload: %1$d pages cached, %2$d already cached, %3$d failed"
 msgstr ""
 
-#: includes/Performance.php:1667
+#: includes/Performance.php:1685
 msgid "A preload is already running — try again in a few minutes"
 msgstr ""
 
-#: includes/Performance.php:1669
+#: includes/Performance.php:1687
 msgid "Allow caching this page again? Its entry is removed from \"Never cache these URLs\"."
 msgstr ""
 
-#: includes/Performance.php:1704
-#: includes/Performance.php:1749
+#: includes/Performance.php:1722
+#: includes/Performance.php:1767
 msgid "Not cacheable"
 msgstr ""
 
-#: includes/Performance.php:1708
-#: includes/Performance.php:1808
+#: includes/Performance.php:1726
+#: includes/Performance.php:1826
 msgid "Cache now"
 msgstr ""
 
-#: includes/Performance.php:1711
-#: includes/Performance.php:1809
+#: includes/Performance.php:1729
+#: includes/Performance.php:1827
 msgid "Clear cache"
 msgstr ""
 
-#: includes/Performance.php:1721
-#: includes/Performance.php:1725
+#: includes/Performance.php:1739
+#: includes/Performance.php:1743
 msgid "Cache"
 msgstr ""
 
-#: includes/Performance.php:1736
+#: includes/Performance.php:1754
 msgid "just now"
 msgstr ""
 
 #. translators: %s: how long ago, e.g. "12 mins".
-#: includes/Performance.php:1738
+#: includes/Performance.php:1756
 #: includes/SiteScanner.php:202
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-#: includes/Performance.php:1742
+#: includes/Performance.php:1760
 msgid "Cached"
 msgstr ""
 
 #. translators: %s: the copies not built yet, e.g. "mobile, mobile WebP".
-#: includes/Performance.php:1745
+#: includes/Performance.php:1763
 msgid "Partly cached"
 msgstr ""
 
-#: includes/Performance.php:1747
+#: includes/Performance.php:1765
 msgid "Not cached"
 msgstr ""
 
-#: includes/Performance.php:1756
+#: includes/Performance.php:1774
 msgid "The page cache is not running (Full-page cache is off, another page cache plugin is active, or WordPress is older than 6.9)."
 msgstr ""
 
-#: includes/Performance.php:1762
-#: includes/Performance.php:1781
+#: includes/Performance.php:1780
+#: includes/Performance.php:1799
 msgid "Not an address of this site."
 msgstr ""
 
-#: includes/Performance.php:1772
-#: includes/Performance.php:1874
+#: includes/Performance.php:1790
+#: includes/Performance.php:1892
 msgid "Cache cleared."
 msgstr ""
 
-#: includes/Performance.php:1776
+#: includes/Performance.php:1794
 msgid "Give a page address, or --all."
 msgstr ""
 
-#: includes/Performance.php:1784
-#: includes/Performance.php:1875
+#: includes/Performance.php:1802
+#: includes/Performance.php:1893
 msgid "This page was cleared from the cache."
 msgstr ""
 
-#: includes/Performance.php:1794
+#: includes/Performance.php:1812
 msgid "A preload is already running, or the page cache is not running."
 msgstr ""
 
 #. translators: 1: pages cached now, 2: pages that were cached already, 3: pages that could not be cached.
-#: includes/Performance.php:1797
-#: includes/Performance.php:1879
+#: includes/Performance.php:1815
+#: includes/Performance.php:1897
 #, php-format
 msgid "Preload: %1$d pages cached, %2$d already cached, %3$d failed."
 msgstr ""
 
 #. translators: 1: number of cached copies, 2: their size on disk, 3: number of consolidated stylesheets.
-#: includes/Performance.php:1804
+#: includes/Performance.php:1822
 #, php-format
 msgid "%1$d pages cached · %2$s · %3$d consolidated stylesheets"
 msgstr ""
 
-#: includes/Performance.php:1824
+#: includes/Performance.php:1842
 msgid "time ran out — select the rest again"
 msgstr ""
 
-#: includes/Performance.php:1843
+#: includes/Performance.php:1861
 msgid "could not be cached"
 msgstr ""
 
-#: includes/Performance.php:1876
+#: includes/Performance.php:1894
 msgid "Page cached."
 msgstr ""
 
-#: includes/Performance.php:1877
+#: includes/Performance.php:1895
 msgid "Could not cache this page — it may be excluded."
 msgstr ""
 
-#: includes/Performance.php:1880
+#: includes/Performance.php:1898
 msgid "A preload is already running — try again in a few minutes."
 msgstr ""
 
-#: includes/Performance.php:1881
+#: includes/Performance.php:1899
 msgid "This page will not be cached any more (\"Never cache these URLs\")."
 msgstr ""
 
-#: includes/Performance.php:1882
+#: includes/Performance.php:1900
 msgid "This page can be cached again."
 msgstr ""
 
 #. translators: %d: number of pages.
-#: includes/Performance.php:1891
+#: includes/Performance.php:1909
 #, php-format
 msgid "%d page cached"
 msgid_plural "%d pages cached"
@@ -17279,7 +17018,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of pages.
-#: includes/Performance.php:1891
+#: includes/Performance.php:1909
 #, php-format
 msgid "%d page cleared from the cache"
 msgid_plural "%d pages cleared from the cache"
@@ -17287,7 +17026,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of pages, 2: why the first of them could not be cached, e.g. "password protected".
-#: includes/Performance.php:1894
+#: includes/Performance.php:1912
 #, php-format
 msgid "%1$d not cacheable — %2$s"
 msgid_plural "%1$d not cacheable — first: %2$s"
@@ -17295,22 +17034,22 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: uploaded file name.
-#: includes/Performance.php:3260
+#: includes/Performance.php:3278
 #, php-format
 msgid "“%s” still has the name the camera or phone gave it. Rename it to say what the picture shows — for example “blue-ceramic-mug.jpg” — and upload it again. Search engines read filenames, and a clear name is easy to find in the media library later."
 msgstr ""
 
-#: includes/Performance.php:3391
-#: includes/Performance.php:3419
+#: includes/Performance.php:3409
+#: includes/Performance.php:3437
 msgid "Saved as a draft, not published: add alt text to these images first —"
 msgstr ""
 
-#: includes/Performance.php:3392
-#: includes/Performance.php:3419
+#: includes/Performance.php:3410
+#: includes/Performance.php:3437
 msgid "These images have no alt text yet —"
 msgstr ""
 
-#: includes/Performance.php:3405
+#: includes/Performance.php:3423
 msgid "Add alt text first"
 msgstr ""
 
@@ -17770,38 +17509,38 @@ msgstr ""
 msgid "The Template Library is not connected."
 msgstr ""
 
-#: includes/UploadFileTypes.php:84
+#: includes/UploadFileTypes.php:85
 msgid "You are not allowed to upload SVG files."
 msgstr ""
 
-#: includes/UploadFileTypes.php:90
+#: includes/UploadFileTypes.php:91
 msgid "The uploaded SVG could not be read."
 msgstr ""
 
 #. translators: %s: largest allowed size, e.g. "2 MB".
-#: includes/UploadFileTypes.php:96
+#: includes/UploadFileTypes.php:97
 #, php-format
 msgid "SVG files must be smaller than %s."
 msgstr ""
 
-#: includes/UploadFileTypes.php:102
+#: includes/UploadFileTypes.php:103
 msgid "This SVG file is empty or could not be read."
 msgstr ""
 
-#: includes/UploadFileTypes.php:107
+#: includes/UploadFileTypes.php:108
 msgid "Compressed SVG (.svgz) files cannot be sanitized. Please upload an uncompressed .svg file."
 msgstr ""
 
-#: includes/UploadFileTypes.php:113
+#: includes/UploadFileTypes.php:114
 msgid "SVG uploads are unavailable because the sanitizer is missing."
 msgstr ""
 
-#: includes/UploadFileTypes.php:124
-#: includes/UploadFileTypes.php:129
+#: includes/UploadFileTypes.php:125
+#: includes/UploadFileTypes.php:130
 msgid "This SVG file could not be sanitized."
 msgstr ""
 
-#: includes/UploadFileTypes.php:134
+#: includes/UploadFileTypes.php:135
 msgid "The sanitized SVG could not be saved."
 msgstr ""
 

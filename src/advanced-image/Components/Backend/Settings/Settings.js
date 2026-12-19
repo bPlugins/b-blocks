@@ -8,7 +8,7 @@ import { ToolbarGroup } from '@wordpress/components';
 import General from './General/General';
 import Style from './Style/Style';
 import { allTabs } from '../../../../utils/options';
-import Advanced from '../../../../../../bpl-tools/Advanced'
+import Advanced from '../../../../../../bpl-tools/Advanced/Free'
 
 const Settings = ({ attributes, setAttributes, updateObj, device }) => {
 	const { image } = attributes;

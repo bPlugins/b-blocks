@@ -36,5 +36,5 @@ if ( ! empty( $attributes['options']['isSchema'] ) ) {
 }
 
 ?>
-<div <?php echo get_block_wrapper_attributes(); ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>' data-crumbs='<?php echo esc_attr( wp_json_encode( $crumbs ) ); ?>' data-schema='<?php echo esc_attr( wp_json_encode( $schema ) ); ?>' ></div>
+<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes ) ); ?>' data-crumbs='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $crumbs ) ); ?>' data-schema='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $schema ) ); ?>' ></div>
 

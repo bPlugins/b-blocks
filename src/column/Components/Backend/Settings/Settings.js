@@ -6,7 +6,7 @@ import { TabPanel, ToolbarButton, ToolbarGroup } from '@wordpress/components';
 
 import { generalStyleTabs } from '../../../../utils/options';
 import General from './General/General';
-import Advanced from '../../../../../../bpl-tools/Advanced';
+import Advanced from '../../../../../../bpl-tools/Advanced/Free';
 
 const enabledAdvOptions = {
 	dimension: ['padding', 'margin', 'height', 'minHeight', 'maxHeight'],

@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { defaultCaption, migrate, P, splitColumns, wrapperClasses } from '../../utils/data';
 import { checkIcon, crossIcon } from '../../utils/icons';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
+import { sanitizeURL } from '../../../../../bpl-tools/utils/common';
 
 const ComparisonTable = ({ attributes, isBackend = false }) => {
 
@@ -17,7 +18,7 @@ const ComparisonTable = ({ attributes, isBackend = false }) => {
 
 		return (isBackend || !column.ctaUrl)
 			? <span className={`${P}-col__cta`} aria-hidden={isBackend ? 'true' : undefined}>{column.ctaLabel}</span>
-			: <a className={`${P}-col__cta`} href={column.ctaUrl} rel='noopener'>{column.ctaLabel}</a>;
+			: <a className={`${P}-col__cta`} href={sanitizeURL(column.ctaUrl, ['http:', 'https:', 'mailto:', 'tel:', 'sms:']) || undefined} rel='noopener'>{column.ctaLabel}</a>;
 	};
 
 

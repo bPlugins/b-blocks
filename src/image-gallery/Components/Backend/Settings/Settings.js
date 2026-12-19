@@ -5,7 +5,7 @@ import { BorderBoxControl, Flex, PanelBody, RangeControl, PanelRow, SelectContro
 
 import { Label, ColorControl, Device, BtnGroup, Typography, MediaEditControl, HelpPanel, Background, BoxControl, ShadowControl as BoxShadowControl } from '../../../../../../bpl-tools/Components';
 import { BorderControl, SpaceControl, ShadowControl } from '../../../../../../bpl-tools/Components/Deprecated';
-import Advanced from '../../../../../../bpl-tools/Advanced';
+import Advanced from '../../../../../../bpl-tools/Advanced/Free';
 import { tabController } from '../../../../../../bpl-tools/utils/functions';
 
 import { pluginSlug } from '../../../../utils/data';

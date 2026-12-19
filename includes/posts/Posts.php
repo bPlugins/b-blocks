@@ -125,7 +125,7 @@ class Posts{
 					case 'grid1': ?>
 						<div class='<?php echo esc_attr( $prefix ); ?>LayoutGrid1'>
 							<?php foreach ( range( 1, count( $posts ) ) as $item ) {
-								echo self::skeletonArticle( $prefix );
+								echo self::skeletonArticle( $prefix ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static HTML; the block's render.php also runs it through wp_kses().
 							} ?>
 						</div>
 					<?php break;
@@ -140,7 +140,7 @@ class Posts{
 						<div class='<?php echo esc_attr( $prefix ); ?>SliderSkeleton'>
 							<div class='swiper-wrapper'>
 								<?php foreach ( range( 1, 2 ) as $item ) {
-									echo self::skeletonArticle( $prefix );
+									echo self::skeletonArticle( $prefix ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static HTML; the block's render.php also runs it through wp_kses().
 								} ?>
 							</div>
 							<?php echo $sliderIsPage ? "<div class='swiper-pagination'></div>" : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static HTML literal, no user data. ?>
@@ -150,14 +150,14 @@ class Posts{
 					case 'ticker': ?>
 						<div class='<?php echo esc_attr( $prefix ); ?>LayoutTicker'>
 							<?php foreach ( range( 1, $tickerVisible ) as $item ) {
-								echo self::skeletonArticle( $prefix );
+								echo self::skeletonArticle( $prefix ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static HTML; the block's render.php also runs it through wp_kses().
 							} ?>
 						</div>
 					<?php break;
 					default: ?>
 						<div class='<?php echo esc_attr( $gridClass ); ?>'>
 							<?php foreach ( range( 1, count( $posts ) ) as $item ) {
-								echo self::skeletonArticle( $prefix );
+								echo self::skeletonArticle( $prefix ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static HTML; the block's render.php also runs it through wp_kses().
 							} ?>
 						</div>
 					<?php break;

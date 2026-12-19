@@ -141,7 +141,7 @@ Google Fonts API Terms: https://developers.google.com/fonts/terms
 Google Privacy Policy: https://policies.google.com/privacy
 
 **OpenAI API** (`https://api.openai.com`)
-Used by the AI Content Generator, only after an administrator enters their own OpenAI API key in **bBlocks → Settings → Integration**. When an editor asks it to generate content, your server sends the editor's prompt to OpenAI. When the key is saved, your server sends one short test request (the prompt "Say hi", with the chosen model) to OpenAI to check that the key works.
+Used by the AI Content Generator, only after an administrator enters their own OpenAI API key in **bBlocks → Settings → Integration**. When someone who can edit posts asks it to generate content, your server sends their prompt to OpenAI. When the key is saved, your server sends one short test request (the prompt "Say hi", with the chosen model) to OpenAI to check that the key works.
 OpenAI Terms of Use: https://openai.com/policies/terms-of-use/
 OpenAI Privacy Policy: https://openai.com/policies/privacy-policy/
 
@@ -180,12 +180,12 @@ Microsoft Services Agreement: https://www.microsoft.com/servicesagreement
 Microsoft Privacy Statement: https://www.microsoft.com/privacy/privacystatement
 
 **goQR.me QR Code API** (`https://api.qrserver.com`)
-Draws the QR Code block's image. The text or URL to encode and the size and colors set in the block are sent to the API, and the image loads in the visitor's browser and in the editor. Until you set your own URL, the block encodes https://bplugins.com as a demo value.
+Draws the QR Code block's image. The text or URL to encode and the size and colors set in the block are sent to the API, and the image loads in the visitor's browser and in the editor. Until you set your own URL, the block encodes your site's home page address.
 goQR.me API Terms of Service: https://goqr.me/legal/tos-api.html
 goQR.me Privacy Policy: https://goqr.me/privacy-safety-security/
 
 **GIPHY** (`https://api.giphy.com`, `https://media.giphy.com`)
-Used by the GIF block, only after an administrator enters their own GIPHY API key in **bBlocks → Settings → Integration**. When an editor opens the GIF picker, the editor's browser asks GIPHY for trending GIFs, and for search results when the editor searches; the key and the search words are sent to GIPHY. The GIF you choose then loads from GIPHY in visitors' browsers.
+Used by the GIF block, only after an administrator enters their own GIPHY API key in **bBlocks → Settings → Integration**. When someone who can edit posts opens the GIF picker, their browser asks GIPHY for trending GIFs, and for search results when they search; the key and the search words are sent to GIPHY. The GIF you choose then loads from GIPHY in visitors' browsers.
 GIPHY Terms of Service: https://giphy.com/terms
 GIPHY Privacy Policy: https://giphy.com/privacy
 
@@ -247,10 +247,10 @@ bBlocks bundles these open-source libraries. All of them are served from the plu
 
 == Source Code ==
 
-The JavaScript and CSS in the `build` folder are compiled. Their human-readable source ships with the plugin in the `src` folder, together with the build tools (`package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js`, `.eslintrc.js`, `composer.json` and `composer.lock`).
+The JavaScript and CSS in the `build` folder are compiled. Their human-readable source ships with the plugin in the `src` folder, together with the build tools (`package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js`, `composer.json` and `composer.lock`).
 
 * **Plugin source:** [github.com/bPlugins/b-blocks](https://github.com/bPlugins/b-blocks), tag [2.2.0](https://github.com/bPlugins/b-blocks/tree/2.2.0)
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.0.1](https://github.com/bPlugins/bpl-tools/tree/v3.0.1)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.1.0](https://github.com/bPlugins/bpl-tools/tree/v3.1.0)
 
 To build it yourself, with Node.js 18 or later:
 
@@ -263,7 +263,7 @@ To build it yourself, with Node.js 18 or later:
 
 1. 75+ blocks in one plugin, each can be turned on or off
 2. Ready-made templates and sections from the Template Library
-3. Slider block with image backgrounds, effects and Pro options
+3. Slider block with image backgrounds and effects
 4. Posts block: grid, slider and masonry layouts
 5. Advanced Tabs with icons and full style controls
 6. Pricing Table block
@@ -359,7 +359,7 @@ To build it yourself, with Node.js 18 or later:
 * Fixed: Every string uses the b-blocks text domain, so all of them can be translated.
 * Changed: The bBlocks admin menu no longer takes a fixed position near the top of the menu.
 * Changed: AJAX actions, transients and script and style handles use the bblocks prefix. The old form and product grid action names keep working for this release. Reload any dashboard or editor tab that was open during the update.
-* Changed: Block CSS and plugin scripts are added through the WordPress style and script queue instead of printed tags.
+* Changed: Block CSS and plugin scripts are added through the WordPress style and script queue instead of printed tags. Button and Testimonials styles no longer change the whole page, and smooth scrolling is on only on pages with a Table of Contents.
 * Changed: The Mailto block opens its own email chooser instead of MailtoUI.
 * Changed: The Dual Color Heading block has new default heading and separator icons, drawn for the plugin.
 * Changed: The GIF block searches GIPHY with the administrator's own API key from bBlocks → Settings → Integration; the built-in key is removed.
@@ -368,10 +368,10 @@ To build it yourself, with Node.js 18 or later:
 * Security: Every PHP file of the plugin stops when it is opened directly.
 * Security: Form fields are sanitized, News Ticker style values are checked, 3D model and Lottie uploads are checked by their content (other .json files are refused), template import copies images only from the bPlugins Template Library, and rate limits use the visitor's own connection address (filter `b_blocks_client_ip`).
 * Security: Each screen uses its own nonce, AI content is limited to users who can edit posts and to 30 requests per user per hour (filters `bblocks_ai_capability` and `bblocks_ai_hourly_limit`), and QR Code values are encoded.
-* Security: A form in a post whose author cannot post unfiltered HTML sends email only to the site's own addresses (filter `bblocks_form_any_recipient`).
-* Security: Post term links and the Table, Carousel and Media & Text output are escaped, the PDF viewer accepts only real toolbar colours, uploads with upper-case extensions are checked by their content too, the Register form, Add to Cart and the page cache read only the request values they use, and login lockouts and Template Library lists no longer store an entry for every value sent.
+* Security: A form (Contact, Newsletter, Custom or Register) in a post whose author cannot post unfiltered HTML sends email only to the site's own addresses (filter `bblocks_form_any_recipient`).
+* Security: The HTML block's code, post titles and excerpts, links typed in block settings, post term links and the Table, Carousel and Media & Text output are cleaned or escaped, the PDF viewer accepts only real toolbar colours, uploads with upper-case extensions are checked by their content too, the Register form, Add to Cart and the page cache read only the request values they use, and login lockouts and Template Library lists no longer store an entry for every value sent.
 * Fixed: The plugin header names the minimum WordPress (6.7) and PHP (7.4) versions, and the uninstall cleanup is no longer loaded on every page request.
-* Fixed: The Login and Register forms reset the captcha after a refused attempt, admin links work on sites in a subfolder, the Document Library uses the site's date format, template import also copies WebP images, and blocks saved by older versions no longer cause PHP warnings (Social Share, Navigation, Breadcrumb, Services, Posts and Document Library).
+* Fixed: The Login and Register forms reset the captcha after a refused attempt, admin links work on sites in a subfolder, the Document Library uses the site's date format, the QR Code block holds the site's own address until a link is set, template import also copies WebP images, and blocks saved by older versions no longer cause PHP warnings (Social Share, Navigation, Breadcrumb, Services, Posts and Document Library).
 * Fixed: Post-listing blocks show only public post types, and the Container block no longer breaks the editor with older saved settings. Editors and Authors now see WooCommerce block previews in the editor.
 * Removed: The promotional campaign banner and sale page.
 

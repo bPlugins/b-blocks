@@ -115,6 +115,28 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 		 * ================================================================= */
 
 		/**
+		 * Addresses set by an author who may not post unfiltered HTML (Author, Contributor; on a network, everyone
+		 * but super admins and site administrators) can only be this site's own, so such a form cannot make the
+		 * site mail anyone else. The post's author counts: only they and users who can edit others' posts can
+		 * change it. Templates need edit_theme_options. Filter: 'bblocks_form_any_recipient'.
+		 * Used by Contact & Lead forms (to, cc, bcc) and Register forms (the admin email, FormHandler.php).
+		 */
+		public static function limit_recipients( $email, $keys, $source ) {
+			$author = $source ? (int) get_post_field( 'post_author', $source ) : 0;
+			if ( apply_filters( 'bblocks_form_any_recipient', ! $source || user_can( $author, 'unfiltered_html' ) || user_can( $author, 'manage_options' ), $source ) ) {
+				return $email;
+			}
+
+			$host  = strtolower( preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) );
+			$admin = strtolower( (string) get_option( 'admin_email' ) );
+			foreach ( $keys as $key ) {
+				$email[ $key ] = implode( ',', array_filter( self::emails( $email[ $key ] ?? '' ), fn( $address ) => strtolower( $address ) === $admin || strtolower( substr( strrchr( $address, '@' ), 1 ) ) === $host ) );
+			}
+
+			return $email;
+		}
+
+		/**
 		 * The saved form block with this id, searched in: the post the editor saved it in, the page it
 		 * was shown on, synced patterns and template parts those reference, then every template part
 		 * and template of the active theme. The location found is cached; its content is always read
@@ -381,20 +403,8 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 			$actions = $attrs['formActions'] ?? [];
 			$email   = $actions['email'] ?? [];
 
-			// To, Cc and Bcc set by an author who may not post unfiltered HTML (Author, Contributor; on a network,
-			// everyone but super admins and site administrators) can only be this site's own addresses, so such a
-			// form cannot make the site mail anyone else. The post's author counts: only they and users who can
-			// edit others' posts can change it. Templates need edit_theme_options. Filter: 'bblocks_form_any_recipient'.
-			$source = $this->form_source;
-			$author = $source ? (int) get_post_field( 'post_author', $source ) : 0;
-			if ( ! apply_filters( 'bblocks_form_any_recipient', ! $source || user_can( $author, 'unfiltered_html' ) || user_can( $author, 'manage_options' ), $source ) ) {
-				$host  = strtolower( preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) );
-				$admin = strtolower( (string) get_option( 'admin_email' ) );
-				foreach ( [ 'to', 'cc', 'bcc' ] as $key ) {
-					$email[ $key ] = implode( ',', array_filter( self::emails( $email[ $key ] ?? '' ), fn( $address ) => strtolower( $address ) === $admin || strtolower( substr( strrchr( $address, '@' ), 1 ) ) === $host ) );
-				}
-				$actions['email'] = $email;
-			}
+			$email            = self::limit_recipients( $email, [ 'to', 'cc', 'bcc' ], $this->form_source );
+			$actions['email'] = $email;
 
 			// The entry is saved first: when the email then fails, the message is still not lost.
 			$entry_id = false !== ( $actions['saveEntry'] ?? true ) ? BBlocksFormEntries::save( $form_id, $values, $attrs, $context ) : 0;

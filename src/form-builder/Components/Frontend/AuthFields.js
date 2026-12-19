@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { sanitizeURL } from '../../../../../bpl-tools/utils/common';
 import { loadScript, loadRecaptcha, TURNSTILE_SRC } from '../../utils/captchaLoader';
 
 // Texts shown in the browser, translated by PHP (RegisterBlocks.php formText(), printed as
@@ -184,7 +185,7 @@ const AuthFields = ({ auth, formId, wrapperRef }) => {
 		{'turnstile' === captchaType && <div className='b-blocks-b-form-captcha' ref={widgetElRef} />}
 		{'recaptcha_v2' === captchaType && <div className='b-blocks-b-form-captcha is-recaptcha-v2' ref={v2ElRef} />}
 		{/* Login: "Forgot password?" (Account Options); WordPress' lost-password screen sends the email. */}
-		{forgot?.url && <a className='b-blocks-b-form-forgot' href={forgot.url} style={forgot.color ? { color: forgot.color } : undefined}>{forgot.text}</a>}
+		{forgot?.url && <a className='b-blocks-b-form-forgot' href={sanitizeURL(forgot.url) || undefined} style={forgot.color ? { color: forgot.color } : undefined}>{forgot.text}</a>}
 	</>, slot);
 };
 export default AuthFields;
