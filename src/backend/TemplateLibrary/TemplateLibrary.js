@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 
-import BPLTemplateLibrary from '../../../../bpl-tools/TemplateLibrary/Free';
+import BPLTemplateLibrary from '../../../../bpl-tools/TemplateLibrary';
 import { pluginIcon } from '../../utils/icons';
 import './TemplateLibrary.scss';
 
