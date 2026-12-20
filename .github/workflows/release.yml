@@ -92,6 +92,12 @@ jobs:
           zip -r -q "b-blocks-$TAG.zip" b-blocks
           echo "Files in zip: $(unzip -l "b-blocks-$TAG.zip" | tail -1)"
 
+      # Plugin Check needs more than WordPress's 256M cap for this build (see plugin-check.yml). wp-env merges this
+      # file into the .wp-env.json the action writes.
+      - name: Raise the WordPress memory limit for Plugin Check
+        run: |
+          echo '{ "config": { "WP_MEMORY_LIMIT": "1024M", "WP_MAX_MEMORY_LIMIT": "1024M" } }' > .wp-env.override.json
+
       # Reports only: its findings show on this run, and never stop the release.
       - name: Plugin Check
         uses: wordpress/plugin-check-action@v1

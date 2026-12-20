@@ -72,6 +72,13 @@ jobs:
           rm -f b-blocks/vendor/enshrined/svg-sanitize/src/svg-scanner.php
           find b-blocks \( -name '*.map' -o -name '.DS_Store' \) -delete
 
+      # Plugin Check ran out of memory at WordPress's 256M cap (WP_MAX_MEMORY_LIMIT) while scanning the full build.
+      # The action rewrites .wp-env.json in the workspace, but wp-env also merges .wp-env.override.json from the same
+      # folder, so the higher limits go there. They are written into the shared wp-config.php, which the CLI uses too.
+      - name: Raise the WordPress memory limit for Plugin Check
+        run: |
+          echo '{ "config": { "WP_MEMORY_LIMIT": "1024M", "WP_MAX_MEMORY_LIMIT": "1024M" } }' > .wp-env.override.json
+
       # An ERROR fails this run (warnings are listed only). The offloading code is ignored: its only hits are the
       # emoji check in includes/Performance.php and the captcha siteverify URLs in includes/blocks/form/Integrations.php,
       # which load nothing (explained to the review team). Check by hand that no other file hits it before a release.
