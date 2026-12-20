@@ -47,22 +47,26 @@ $secondaryColor: #FF7A00;
 }
 
 @for $i from 1 through 12 {
-	.columns-#{$i} {
+	:where([class*="wp-block-b-blocks-"]) .columns-#{$i},
+	:where([class*="wp-block-b-blocks-"]).columns-#{$i} {
 		grid-template-columns: repeat(#{$i}, 1fr);
 	}
 
-	.cols-#{$i} {
+	:where([class*="wp-block-b-blocks-"]) .cols-#{$i},
+	:where([class*="wp-block-b-blocks-"]).cols-#{$i} {
 		columns: #{$i};
 	}
 }
 
 @media only screen and (max-width: 1024px) {
 	@for $i from 1 through 12 {
-		.columns-tablet-#{$i} {
+		:where([class*="wp-block-b-blocks-"]) .columns-tablet-#{$i},
+		:where([class*="wp-block-b-blocks-"]).columns-tablet-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
 		}
 
-		.cols-tablet-#{$i} {
+		:where([class*="wp-block-b-blocks-"]) .cols-tablet-#{$i},
+		:where([class*="wp-block-b-blocks-"]).cols-tablet-#{$i} {
 			columns: #{$i};
 		}
 	}
@@ -70,11 +74,13 @@ $secondaryColor: #FF7A00;
 
 @media only screen and (max-width: 640px) {
 	@for $i from 1 through 12 {
-		.columns-mobile-#{$i} {
+		:where([class*="wp-block-b-blocks-"]) .columns-mobile-#{$i},
+		:where([class*="wp-block-b-blocks-"]).columns-mobile-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
 		}
 
-		.cols-mobile-#{$i} {
+		:where([class*="wp-block-b-blocks-"]) .cols-mobile-#{$i},
+		:where([class*="wp-block-b-blocks-"]).cols-mobile-#{$i} {
 			columns: #{$i};
 		}
 	}

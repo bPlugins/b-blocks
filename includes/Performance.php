@@ -645,7 +645,7 @@ class BBlocksPerformance {
 	private function request_cache_path() {
 		$c = $this->s['caching'];
 
-		if ( 'GET' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || is_admin() || wp_doing_ajax() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		if ( 'GET' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) || is_admin() || wp_doing_ajax() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 			return '';
 		}
 
@@ -1564,17 +1564,19 @@ class BBlocksPerformance {
 		if ( in_array( $do, [ 'never', 'allow' ], true ) && $url && ! $ajax && empty( $_POST['confirm'] ) ) {
 			wp_die(
 				sprintf(
-					'<form method="post" action="%1$s"><p>%2$s</p><p><code>%3$s</code></p><input type="hidden" name="action" value="bblocks_cache"><input type="hidden" name="do" value="%4$s"><input type="hidden" name="url" value="%5$s"><input type="hidden" name="confirm" value="1">%6$s<p><button type="submit" class="button button-primary">%7$s</button> <a class="button" href="%8$s">%9$s</a></p></form>',
+					'<form method="post" action="%1$s"><p>%2$s</p><p><code>%3$s</code></p><input type="hidden" name="action" value="bblocks_cache"><input type="hidden" name="do" value="%4$s"><input type="hidden" name="url" value="%5$s"><input type="hidden" name="confirm" value="1"><input type="hidden" name="_wpnonce" value="%6$s"><input type="hidden" name="_wp_http_referer" value="%10$s"><p><button type="submit" class="button button-primary">%7$s</button> <a class="button" href="%8$s">%9$s</a></p></form>',
 					esc_url( admin_url( 'admin-post.php' ) ),
 					esc_html( 'never' === $do ? __( 'Never cache this page? It is added to "Never cache these URLs" under Performance → Caching, and its cached copies are removed.', 'b-blocks' ) : __( 'Allow caching this page again? Its entry is removed from "Never cache these URLs" under Performance → Caching.', 'b-blocks' ) ),
 					esc_html( (string) wp_parse_url( $url, PHP_URL_PATH ) ),
 					esc_attr( $do ),
 					esc_attr( $url ),
-					// The page the admin came from, so the redirect after confirming goes back there.
-					wp_nonce_field( 'bblocks_cache', '_wpnonce', false, false ) . '<input type="hidden" name="_wp_http_referer" value="' . esc_attr( wp_get_referer() ? wp_get_referer() : admin_url() ) . '">', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_nonce_field() returns safe HTML.
+					// The same field wp_nonce_field( 'bblocks_cache' ) prints.
+					esc_attr( wp_create_nonce( 'bblocks_cache' ) ),
 					esc_html( 'never' === $do ? __( 'Never cache this page', 'b-blocks' ) : __( 'Allow caching this page', 'b-blocks' ) ),
 					esc_url( wp_get_referer() ? wp_get_referer() : admin_url() ),
-					esc_html__( 'Cancel', 'b-blocks' )
+					esc_html__( 'Cancel', 'b-blocks' ),
+					// The page the admin came from, so the redirect after confirming goes back there.
+					esc_attr( wp_get_referer() ? wp_get_referer() : admin_url() )
 				),
 				esc_html__( 'bBlocks Cache', 'b-blocks' ),
 				[ 'response' => 200 ]
@@ -2008,9 +2010,10 @@ class BBlocksPerformance {
 		$byUrl  = [];
 		$cursor = (int) get_transient( 'bblocks_preload_cursor' );
 		$batch  = 0;
-		$size   = 500;
 		foreach ( array_unique( [ 0, $cursor ] ) as $offset ) {
-			$found = new \WP_Query( [
+			// get_posts() runs the query without its filters: the list must hold every public post, also the ones a
+			// query filter hides (a language plugin shows one language).
+			$found = get_posts( [
 				'post_type'              => array_values( array_diff( get_post_types( [ 'public' => true ] ), [ 'attachment' ] ) ),
 				'post_status'            => 'publish',
 				'has_password'           => false,
@@ -2019,16 +2022,14 @@ class BBlocksPerformance {
 				// Imported posts share a modified time: the ID keeps the order (and so the batches) stable.
 				'orderby'                => [ 'modified' => 'DESC', 'ID' => 'DESC' ],
 				'ignore_sticky_posts'    => true,
-				'suppress_filters'       => true, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.SuppressFilters_suppress_filters -- the list must hold every public post, also the ones a query filter hides (a language plugin shows one language).
 				'no_found_rows'          => true,
 				'update_post_meta_cache' => false,
 				'update_post_term_cache' => false,
 			] );
 			if ( $offset === $cursor ) {
-				$batch = count( $found->posts );
-				$size  = max( 1, (int) $found->get( 'posts_per_page' ) );
+				$batch = count( $found );
 			}
-			foreach ( $found->posts as $post ) {
+			foreach ( $found as $post ) {
 				if ( 'all' === $c['cacheWhich'] || $this->uses_bblocks( $post ) ) {
 					$urls[]                          = get_permalink( $post );
 					$byUrl[ get_permalink( $post ) ] = $post;
@@ -2093,7 +2094,8 @@ class BBlocksPerformance {
 		update_option( self::FAILS, $fails, false );
 		// The batch the walk is on is done: the next one, or back to the start after the oldest.
 		if ( $ended ) {
-			set_transient( 'bblocks_preload_cursor', $batch < $size ? 0 : $cursor + $size, WEEK_IN_SECONDS );
+			// The walk moves on by the posts this batch held (a theme may change the page size) and starts again after an empty one.
+			set_transient( 'bblocks_preload_cursor', $batch ? $cursor + $batch : 0, WEEK_IN_SECONDS );
 		}
 		delete_transient( 'bblocks_preload_lock' );
 		return $counts;
@@ -2478,7 +2480,7 @@ class BBlocksPerformance {
 				return $tag;
 			}
 			$url  = html_entity_decode( $href[1] );
-			$path = $this->url_to_path( $url );
+			$path = $this->local_css_file( $url );
 			if ( ! $path || ! is_readable( $path ) || filesize( $path ) > 64 * KB_IN_BYTES ) {
 				return $tag;
 			}
@@ -2509,7 +2511,7 @@ class BBlocksPerformance {
 			if ( ! preg_match( '/rel=[\'"]stylesheet[\'"]/i', $tag ) || preg_match( '/media=[\'"]print[\'"]|onload=/i', $tag ) || ! preg_match( '/href=[\'"]([^\'"]+)/i', $tag, $href ) ) {
 				return $tag;
 			}
-			$path = $this->url_to_path( html_entity_decode( $href[1] ) );
+			$path = $this->local_css_file( html_entity_decode( $href[1] ) );
 			if ( ! $path || ! is_readable( $path ) || filesize( $path ) < $min ) {
 				return $tag;
 			}
@@ -3038,6 +3040,15 @@ class BBlocksPerformance {
 			}
 		}
 		return '';
+	}
+
+	/**
+	 * Local path of a stylesheet on this site, or ''. Only .css files: a <link> in post content could point at any
+	 * file (wp-config.php), and the callers read the file, one of them into the page.
+	 */
+	private function local_css_file( $url ) {
+		$path = $this->url_to_path( $url );
+		return $path && '.css' === strtolower( substr( $path, -4 ) ) ? $path : '';
 	}
 
 	/** Width/height of an image that lives on this site, or null. */
@@ -3652,7 +3663,7 @@ class BBlocksPerformance {
 		$timeout = (int) $this->s['assets']['delayTimeout'] * 1000;
 		// A click or tap that comes before the scripts have run (often the very first touch on a phone) would find no handler
 		// yet and be lost: it is held, and the first one is replayed on the same element once they have run.
-		$loader  = '<script data-bblocks-keep>(function(){var done=false,held=null,ev=["keydown","mousedown","mousemove","touchstart","scroll","wheel"];function hold(e){if(held===false||!e.isTrusted){return;}e.preventDefault();e.stopImmediatePropagation();if(!held){held=e.target;}run();}function run(){if(done){return;}done=true;ev.forEach(function(e){removeEventListener(e,run,{passive:true});});'
+		$loader  = '(function(){var done=false,held=null,ev=["keydown","mousedown","mousemove","touchstart","scroll","wheel"];function hold(e){if(held===false||!e.isTrusted){return;}e.preventDefault();e.stopImmediatePropagation();if(!held){held=e.target;}run();}function run(){if(done){return;}done=true;ev.forEach(function(e){removeEventListener(e,run,{passive:true});});'
 			// Same order the browser would have used: normal and inline scripts first, in document order,
 			// then the defer/async ones (e.g. block view scripts that need jQuery from the footer).
 			. 'var all=[].slice.call(document.querySelectorAll(\'script[type="bblocks/delay"]\')),late=function(s){return s.hasAttribute("data-bblocks-src")&&(s.hasAttribute("defer")||s.hasAttribute("async"));},list=all.filter(function(s){return !late(s);}).concat(all.filter(late)),dcl=[],wl=[],dAdd=document.addEventListener,wAdd=window.addEventListener,onload=window.onload;'
@@ -3665,7 +3676,9 @@ class BBlocksPerformance {
 			. 'list.forEach(function(s){var u=s.getAttribute("data-bblocks-src");if(u){var l=document.createElement("link");l.rel="preload";l.as="script";l.fetchPriority="low";l.href=u;if(s.hasAttribute("crossorigin")){l.crossOrigin=s.getAttribute("crossorigin");}if(s.integrity){l.integrity=s.integrity;}document.head.appendChild(l);}});'
 			. '(function next(){var old=list.shift();if(!old){finish();return;}var s=document.createElement("script");[].forEach.call(old.attributes,function(a){if(a.name==="type"){return;}s.setAttribute(a.name==="data-bblocks-src"?"src":a.name,a.value);});'
 			. 'cur=s;if(old.hasAttribute("data-bblocks-src")){s.async=false;s.onload=s.onerror=next;old.parentNode.replaceChild(s,old);}else{s.text=old.textContent;old.parentNode.replaceChild(s,old);next();}})();}'
-			. 'ev.forEach(function(e){addEventListener(e,run,{passive:true});});addEventListener("click",hold,true);setTimeout(run,' . $timeout . ');})();</script>';
+			. 'ev.forEach(function(e){addEventListener(e,run,{passive:true});});addEventListener("click",hold,true);setTimeout(run,' . $timeout . ');})();';
+		// Printed through WordPress, so filters that add attributes to inline scripts (a CSP nonce) apply to it too.
+		$loader = wp_get_inline_script_tag( $loader, [ 'data-bblocks-keep' => true ] );
 
 		$at = strripos( $html, '</body>' );
 		return false !== $at ? substr_replace( $html, $loader, $at, 0 ) : $html . $loader;
@@ -3744,7 +3757,7 @@ class BBlocksPerformance {
 			if ( ! preg_match( '#href=["\']([^"\']+)#i', $link, $href ) ) {
 				continue;
 			}
-			$path = $this->url_to_path( html_entity_decode( $href[1] ) );
+			$path = $this->local_css_file( html_entity_decode( $href[1] ) );
 			if ( ! $path || ! is_readable( $path ) || filesize( $path ) > 2 * MB_IN_BYTES ) {
 				continue;
 			}

@@ -90,11 +90,19 @@ class BBlocksFormHandler{
 		// Every field of the form is checked like a Contact & Lead form's field (required, length, pattern, choices,
 		// consent, dates, email domains, confirm email) before the account
 		// exists. Passwords are never returned, so they are never stored.
-		// check_fields() reads only the fields this saved form has, each by its name, and sanitizes and validates
-		// each one by its field type (ContactHandler::check_field()); everything else sent is ignored.
-		$checked = BBlocksFormContactHandler::$instance && ! empty( $block_data['block'] )
-			? BBlocksFormContactHandler::$instance->check_fields( $block_data['block'], $_POST, [ 'postId' => $payload['current_post_id'], 'pageId' => $payload['page_id'] ], true ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- check_fields() reads only this form's own field names, each unslashed and sanitized by its field type.
-			: [ 'values' => [], 'errors' => [] ];
+		// Only the fields this saved form has are read from the request, each by its name; check_fields() then
+		// sanitizes and validates each one by its field type (ContactHandler::check_field()). Choices are compared
+		// exactly with the saved ones, so the values are only unslashed here.
+		$checked = [ 'values' => [], 'errors' => [] ];
+		if ( BBlocksFormContactHandler::$instance && ! empty( $block_data['block'] ) ) {
+			$input = [];
+			foreach ( BBlocksFormContactHandler::$instance->field_names( $block_data['block'] ) as $key ) {
+				if ( isset( $_POST[ $key ] ) ) {
+					$input[ $key ] = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by field type in ContactHandler::check_field().
+				}
+			}
+			$checked = BBlocksFormContactHandler::$instance->check_fields( $block_data['block'], $input, [ 'postId' => $payload['current_post_id'], 'pageId' => $payload['page_id'] ] );
+		}
 		if ( $checked['errors'] ) {
 			wp_send_json_error( [ 'message' => reset( $checked['errors'] ), 'errors' => $checked['errors'], 'errorCode' => 'bb_fields' ] );
 		}

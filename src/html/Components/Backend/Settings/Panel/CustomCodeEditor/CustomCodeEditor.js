@@ -5,8 +5,6 @@ import "ace-builds/src-noconflict/ext-language_tools";
 import "ace-builds/src-noconflict/mode-css";
 import "ace-builds/src-noconflict/theme-monokai";
 import "ace-builds/src-noconflict/mode-html";
-import "ace-builds/src-noconflict/snippets/html";
-import "ace-builds/src-noconflict/snippets/html";
 
 export const CustomCodeEditor = (props) => {
 	const { value, onChange, height = "300px", width = "100%"} = props;
@@ -43,7 +41,7 @@ export const CustomCodeEditor = (props) => {
 				useWorker: false,
 					enableBasicAutocompletion: true,
 					enableLiveAutocompletion: false,
-					enableSnippets: true,
+					enableSnippets: false,
 					enableMobileMenu: true,
 					showLineNumbers: true,
 					tabSize: 2,

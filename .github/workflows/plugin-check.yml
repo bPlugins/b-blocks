@@ -1,0 +1,83 @@
+name: Plugin Check
+
+# Builds b-blocks the way release.yml does and runs WordPress Plugin Check on the result, on every push to main and
+# every pull request into it. Unlike the check in release.yml, a Plugin Check error fails this run, so a problem
+# shows before a version is tagged. Nothing is released or uploaded here.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugin-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out b-blocks
+        uses: actions/checkout@v6
+        with:
+          path: b-blocks
+
+      - name: Find the bpl-tools version named in readme.txt
+        id: bpl
+        working-directory: b-blocks
+        run: |
+          ref=$(grep -o -m1 'bpl-tools/tree/v[0-9][0-9.]*' readme.txt | sed 's#.*/tree/##')
+          if [ -z "$ref" ]; then echo "::error::readme.txt names no bpl-tools version"; exit 1; fi
+          echo "bpl-tools $ref"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+      - name: Check out bpl-tools next to b-blocks
+        uses: actions/checkout@v6
+        with:
+          repository: bPlugins/bpl-tools
+          ref: ${{ steps.bpl.outputs.ref }}
+          path: bpl-tools
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Install bpl-tools packages
+        working-directory: bpl-tools
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Install b-blocks packages
+        working-directory: b-blocks
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        working-directory: b-blocks
+        run: npm run build
+
+      - name: Copy the files that ship
+        run: |
+          mkdir -p dist/b-blocks
+          cd b-blocks
+          cp -R assets build includes languages vendor src \
+            index.php plugin.php uninstall.php readme.txt changelog.txt \
+            package.json package-lock.json webpack.config.js babel.config.js composer.json composer.lock \
+            ../dist/b-blocks/
+          cd ../dist
+          rm -f b-blocks/vendor/enshrined/svg-sanitize/src/svg-scanner.php
+          find b-blocks \( -name '*.map' -o -name '.DS_Store' \) -delete
+
+      # An ERROR fails this run (warnings are listed only). The offloading code is ignored: its only hits are the
+      # emoji check in includes/Performance.php and the captcha siteverify URLs in includes/blocks/form/Integrations.php,
+      # which load nothing (explained to the review team). Check by hand that no other file hits it before a release.
+      - name: Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ./dist/b-blocks
+          slug: b-blocks
+          ignore-codes: PluginCheck.CodeAnalysis.Offloading.OffloadedContent

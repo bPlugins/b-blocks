@@ -98,17 +98,4 @@
 			transform: rotate(var(--b-blocks-emoji-stack-separator-rotation)) translateY(-15px);
 		}
 	}
-
-	/* Full width alignment - matches section separator strategy */
-	.alignfull.wp-block-telex-emoji-stack-separator {
-		max-width: none;
-		width: 100vw;
-		margin-left: calc(50% - 50vw);
-		margin-right: calc(50% - 50vw);
-	}
-
-	.alignwide.wp-block-telex-emoji-stack-separator {
-		max-width: var(--wp--style--global--wide-size, 1280px);
-		width: 100%;
-	}
 }

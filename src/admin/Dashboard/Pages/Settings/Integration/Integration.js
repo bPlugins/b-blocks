@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
-import { Notice, SelectControl, __experimentalNumberControl as NumberControl } from '@wordpress/components';
+import { SelectControl, __experimentalNumberControl as NumberControl } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { useWPAjax } from '../../../../../../../bpl-tools/hooks';
 import { Button } from '../../../../../../../bpl-tools/Components';

@@ -81,11 +81,13 @@ jobs:
           mkdir -p dist/b-blocks
           cd b-blocks
           cp -R assets build includes languages vendor src \
-            index.php plugin.php uninstall.php readme.txt \
+            index.php plugin.php uninstall.php readme.txt changelog.txt \
             package.json package-lock.json webpack.config.js babel.config.js composer.json composer.lock \
             ../dist/b-blocks/
           cd ../dist
           rm -f b-blocks/vendor/enshrined/svg-sanitize/src/svg-scanner.php
+          # Top-level RTL copies no handle loads (the per-block *-rtl.css files are used and stay).
+          rm -f b-blocks/build/index-rtl.css b-blocks/build/admin-dashboard-rtl.css b-blocks/build/script-rtl.css b-blocks/build/template-library-rtl.css
           find b-blocks \( -name '*.map' -o -name '.DS_Store' \) -delete
           zip -r -q "b-blocks-$TAG.zip" b-blocks
           echo "Files in zip: $(unzip -l "b-blocks-$TAG.zip" | tail -1)"

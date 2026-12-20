@@ -44,17 +44,6 @@ if( !class_exists( 'BBlocksDashboard' ) ){
 
 			update_option( 'bBlocksDisabledBlocks', $data );
 			wp_send_json_success( $data );
-		
-			
-			// AI generated
-			// if ( isset( $_POST['data'] ) ) {
-			// 	$data = json_decode( stripslashes( $_POST['data'] ), true );
-			// 	update_option( 'bBlocksDisabledBlocks', $data );
-			// 	wp_send_json_success( $data );
-			// }
-		
-			// $db_data = get_option( 'bBlocksDisabledBlocks', [] );
-			// wp_send_json_success( $db_data );
 		}
 	
 		function adminEnqueueScripts( $hook ) {

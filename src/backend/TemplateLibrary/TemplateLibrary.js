@@ -1,10 +1,11 @@
 import { __ } from '@wordpress/i18n';
 
-import BPLTemplateLibrary from '../../../../bpl-tools/TemplateLibrary';
+import BPLTemplateLibrary from '../../../../bpl-tools/TemplateLibrary/Free';
 import { pluginIcon } from '../../utils/icons';
 import './TemplateLibrary.scss';
 
-// The shared bpl-tools library; the endpoints it calls are in includes/Templates/Templates.php.
+// The shared bpl-tools library, free version (TemplateLibrary/Free): no Pro filter, Pro styles or "Get Access"
+// button. The endpoints it calls are in includes/Templates/Templates.php, which sends no Pro templates.
 const TemplateLibrary = () => <BPLTemplateLibrary
 	prefix='bblocks'
 	// The class marks this plugin's library (TemplateLibrary.scss); other bPlugins plugins use the same modal.
@@ -12,11 +13,12 @@ const TemplateLibrary = () => <BPLTemplateLibrary
 	buttonLabel={__('Template Library', 'b-blocks')}
 	modalTitle={__('Templates Library', 'b-blocks')}
 	types={['pages', 'patterns']}
-	pricingUrl={window.bBlocksTemplateLibrary?.pricingUrl}
 	ajaxActionMain='bblocks_templates_main'
 	ajaxActionTemplates='bblocks_templates'
 	ajaxActionImport='bblocks_template_import'
 	ajaxActionCounts='bblocks_template_counts'
+	// The import sends only the template's ID: the PHP reads the markup from the library itself.
+	sendContent={false}
 	nonce={window.bBlocksTemplateLibrary?.nonce}
 	// Nothing is requested from the template server until an administrator connects (includes/EnqueueScripts.php).
 	consent={{

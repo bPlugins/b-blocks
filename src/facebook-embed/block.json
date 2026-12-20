@@ -205,13 +205,11 @@
     },
     "editorScript": [
         "file:../index.js",
-        "facebookEmbbed",
         "bblocks-aos"
     ],
     "style": "file:./view.css",
     "render": "file:./render.php",
     "viewScript": [
-        "file:./view.js",
-        "facebookEmbbed"
+        "file:./view.js"
     ]
 }

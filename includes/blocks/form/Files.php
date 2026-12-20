@@ -60,12 +60,16 @@ if ( ! class_exists( 'BBlocksFormFiles' ) ) {
 			if ( 'bb_form_entry' !== get_post_type( $post_id ) ) {
 				return;
 			}
+			// Local files only, so the direct filesystem class, never FTP credentials.
+			require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';
+			require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php';
+			$filesystem = new WP_Filesystem_Direct( null );
 			foreach ( (array) get_post_meta( $post_id, '_bb_fields', true ) as $item ) {
 				foreach ( (array) ( $item['files'] ?? [] ) as $file ) {
 					$path = self::stored_path( $file['path'] ?? '' );
 					if ( $path ) {
 						wp_delete_file( $path );
-						@rmdir( dirname( $path ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- only when empty
+						$filesystem->rmdir( dirname( $path ) ); // not recursive: the folder goes only when it is empty
 					}
 				}
 			}
@@ -136,15 +140,18 @@ if ( ! class_exists( 'BBlocksFormFiles' ) ) {
 			$uploads = wp_upload_dir( null, false );
 			$res     = wp_remote_get( trailingslashit( $uploads['baseurl'] ) . self::UPLOAD_DIR . '/' . $name, [ 'timeout' => 5, 'sslverify' => apply_filters( 'https_local_ssl_verify', false ), 'redirection' => 0 ] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook, as WordPress's own loopback requests.
 			wp_delete_file( $base . '/' . $name );
+			// The folder as this site names it (uploads can be moved), from the WordPress folder and from the site address.
+			$folder    = ltrim( str_replace( wp_normalize_path( ABSPATH ), '', wp_normalize_path( $base ) ), '/' ) . '/';
+			$folderUrl = trailingslashit( (string) wp_parse_url( trailingslashit( $uploads['baseurl'] ) . self::UPLOAD_DIR, PHP_URL_PATH ) );
 
 			if ( is_wp_error( $res ) ) {
 				$result['status']      = 'recommended';
 				$result['label']       = __( 'bBlocks could not check if form uploads are private', 'b-blocks' );
-				$result['description'] = '<p>' . esc_html__( 'This site could not request its own uploads folder. Make sure files in wp-content/uploads/bblocks-forms/ cannot be opened by their address.', 'b-blocks' ) . '</p>';
+				$result['description'] = '<p>' . esc_html( sprintf( /* translators: %s: the folder of form uploads, such as wp-content/uploads/bblocks-forms/ */ __( 'This site could not request its own uploads folder. Make sure files in %s cannot be opened by their address.', 'b-blocks' ), $folder ) ) . '</p>';
 			} elseif ( 200 === wp_remote_retrieve_response_code( $res ) && 'bblocks' === wp_remote_retrieve_body( $res ) ) {
 				$result['status']      = 'critical';
 				$result['label']       = __( 'Files sent with bBlocks forms can be opened by their address', 'b-blocks' );
-				$result['description'] = '<p>' . esc_html__( 'Your web server does not apply the .htaccess file of wp-content/uploads/bblocks-forms/ (for example nginx). Anyone who knows or guesses a file address can open it. Ask your host to block that folder; for nginx:', 'b-blocks' ) . '</p><pre>location ^~ /wp-content/uploads/bblocks-forms/ { deny all; }</pre>';
+				$result['description'] = '<p>' . esc_html( sprintf( /* translators: %s: the folder of form uploads, such as wp-content/uploads/bblocks-forms/ */ __( 'Your web server does not apply the .htaccess file of %s (for example nginx). Anyone who knows or guesses a file address can open it. Ask your host to block that folder; for nginx:', 'b-blocks' ), $folder ) ) . '</p><pre>' . esc_html( 'location ^~ ' . $folderUrl . ' { deny all; }' ) . '</pre>';
 			}
 			return $result;
 		}

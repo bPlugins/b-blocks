@@ -33,14 +33,19 @@ foreach ( (array) ( $attributes['items'] ?? [] ) as $item ) {
 	}
 }
 if ( $toLookUp ) {
+	// Cached only for a published page: the block renderer (REST) and previews render it with attributes from the
+	// request, and every new list of addresses there would add a stored entry.
+	$useCache = ! wp_is_serving_rest_request() && ! is_preview();
 	$cacheKey = 'bblocks_dl_ids_' . md5( implode( '|', array_keys( $toLookUp ) ) );
-	$linked   = get_transient( $cacheKey );
+	$linked   = $useCache ? get_transient( $cacheKey ) : false;
 	if ( ! is_array( $linked ) ) {
 		$linked = [];
 		foreach ( array_keys( $toLookUp ) as $url ) {
 			$linked[ $url ] = (int) attachment_url_to_postid( $url );
 		}
-		set_transient( $cacheKey, $linked, DAY_IN_SECONDS );
+		if ( $useCache ) {
+			set_transient( $cacheKey, $linked, DAY_IN_SECONDS );
+		}
 	}
 }
 

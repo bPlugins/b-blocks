@@ -20,7 +20,7 @@ $arrowAlign = in_array( $arrowAlign, array( 'start', 'center', 'end' ), true ) ?
 // links, colour. wp_kses_post keeps exactly what a post is allowed to hold
 // and strips the rest, matching how every other RichText in the plugin is
 // rendered.
-$date = isset( $attributes['date'] ) ? wp_kses_post( (string) $attributes['date'] ) : '';
+$date = isset( $attributes['date'] ) ? (string) $attributes['date'] : '';
 
 /**
  * The marker icon is an inline SVG from the bpl-tools icon library rather
@@ -89,7 +89,7 @@ $iconAllowed = array(
 	'polygon'  => $shapeAttr,
 );
 
-$icon = isset( $attributes['icon'] ) ? wp_kses( (string) $attributes['icon'], $iconAllowed ) : '';
+$icon = isset( $attributes['icon'] ) ? (string) $attributes['icon'] : '';
 
 $itemClasses = trim(
 	'b-blocks-timeline-item'
@@ -117,10 +117,10 @@ $itemClasses = trim(
 
 	<div class='b-blocks-timeline-marker' aria-hidden='true'>
 		<?php
-		// Sanitized with wp_kses against the icon allowlist above.
-		echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered by wp_kses above
+		// Filtered with wp_kses against the icon allowlist above.
+		echo wp_kses( $icon, $iconAllowed );
 		?>
 	</div>
 
-	<div class='b-blocks-timeline-date'><?php echo $date; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized with wp_kses_post above ?></div>
+	<div class='b-blocks-timeline-date'><?php echo wp_kses_post( $date ); ?></div>
 </div>

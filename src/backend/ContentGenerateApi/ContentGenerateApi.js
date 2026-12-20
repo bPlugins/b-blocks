@@ -185,7 +185,7 @@ const aiContentEditorControls = createHigherOrderComponent((BlockEdit) => {
                 });
             };
         }, [clientId, isModalOpen, isSelected])
-        const suggestion = ['Write a short description for', 'Create a product overview for', 'Generate a service intro for']
+        const suggestion = [__('Write a short description for', 'b-blocks'), __('Create a product overview for', 'b-blocks'), __('Generate a service intro for', 'b-blocks')]
         return <>
             {targetedEl && isSelected && <BlockControls>
                 <ToolbarGroup>
@@ -211,10 +211,10 @@ const aiContentEditorControls = createHigherOrderComponent((BlockEdit) => {
                                 <div className='bBlocksContentGenerateAiHeader'>
 
                                     {pluginIcon}
-                                    <h2>bBlocks Ai Content Generator</h2>
+                                    <h2>{__('bBlocks AI Content Generator', 'b-blocks')}</h2>
                                 </div>
                                 {bBlocksAiContentGenerator.hasApiKey ? '' : <div className='bBlocksContentGenerateWarning'>
-                                    <p>Please add your OpenAi Api Key. <a href={apiSettingsPage} target='_blank' rel='noreferrer'>Go to Settings</a></p>
+                                    <p>{__('Add your OpenAI API key.', 'b-blocks')} <a href={apiSettingsPage} target='_blank' rel='noreferrer'>{__('Go to Settings', 'b-blocks')}</a></p>
                                 </div>}
                                 <TextareaControl
                                     // label={__('Enter your prompt:')}
@@ -231,7 +231,7 @@ const aiContentEditorControls = createHigherOrderComponent((BlockEdit) => {
                                     </div>
                                 )}
 
-                                <p>Suggested Prompts</p>
+                                <p>{__('Suggested prompts', 'b-blocks')}</p>
                                 <div className='bBlocksContentGenerateAiSuggestions'>
                                     {suggestion.map((item, index) => <p key={index} onClick={() => setPrompt(item)}>{item}</p>)}
                                 </div>

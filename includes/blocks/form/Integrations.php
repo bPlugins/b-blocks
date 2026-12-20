@@ -212,7 +212,9 @@ if ( ! class_exists( 'BBlocksFormIntegrations' ) ) {
 		 * site owner why (a wrong key type, a domain missing from the key, low scores…).
 		 */
 		private static function captcha_refused( $type, $reason ) {
-			error_log( 'bBlocks form: ' . $type . ' check refused - ' . $reason ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			if ( defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
+				error_log( 'bBlocks form: ' . $type . ' check refused - ' . $reason ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			}
 			set_transient( 'bblocks_captcha_last_error', [ 'type' => $type, 'reason' => $reason, 'time' => time() ], DAY_IN_SECONDS );
 			return false;
 		}
@@ -362,7 +364,9 @@ if ( ! class_exists( 'BBlocksFormIntegrations' ) ) {
 			$done = is_wp_error( $res ) ? $res : sanitize_key( $res['status'] ?? $status );
 
 			if ( is_wp_error( $done ) ) {
-				error_log( 'bBlocks form: ' . self::label( $provider ) . ' subscribe failed - ' . $done->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				if ( defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
+					error_log( 'bBlocks form: ' . self::label( $provider ) . ' subscribe failed - ' . $done->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				}
 				$log( 'failed: ' . $done->get_error_message() );
 				return;
 			}

@@ -1,0 +1,468 @@
+=== bBlocks changelog ===
+
+The changes in 2.1.19 and later are in readme.txt.
+
+= 2.1.18 - 22 November 2026 =
+* Added: Advanced Search Block (Pro).
+* Added: New screenshots.
+* Fixed: Button Block link options (rel, referrer policy, download file name and tooltip position) now work on the front end.
+* Fixed: Password-protected Button Block no longer opens its link before the password is entered.
+* Fixed: Woo Add to Cart Block now shows the variation, quantity and add to cart form for variable products.
+
+= 2.1.17 - 19 November 2026 =
+* Added: 3D Viewer Block options: poster with show on click, progress bar, loading percentage, auto rotate, rotation speed and delay, camera angle, field of view, interaction hint, animation and variant selection, environment image, HDR skybox, exposure, shadow and AR.
+* Added: 3D Viewer Block fullscreen, zoom, screenshot and download buttons.
+* Added: 3D Viewer Block style options: viewer background, progress bar and poster colors, and button color, background, border, radius and shadow.
+* Security: Sanitized 3D Viewer Block model links.
+* Added: Document Embed Block (Pro).
+* Added: Document Library Block.
+* Added: Promotional campaign banner.
+
+= 2.1.16 - 09 November 2026 =
+* Added: Performance settings with Caching, Images, Assets, Fonts and Platform options.
+* Added: Site Scanner in the settings to check the site and turn on suggested fixes.
+* Added: Container Block Layout options for direction, justify content, align items, wrap, column gap and row gap, per device.
+* Improved: Container Block width, height and alignment options moved into the new Layout panel.
+* Fixed: Container Block width on tablet and mobile in the editor now matches the front end.
+* Security: Sanitized Accordion Block title and content.
+* Fixed: Accordion Block no longer breaks when its saved settings cannot be read.
+
+= 2.1.15 - 02 November 2026 =
+* Added: Woo Product Carousel Block (Pro).
+
+= 2.1.14 - 28 October 2026 =
+* Added: Woo Product Ratings Block.
+* Added: OpenAI model selection in the API Integrations settings.
+* Added: OpenAI Max Tokens option to control AI content generation length.
+* Fixed: AI content generator error in the iframed block editor.
+
+= 2.1.13 - 26 October 2026 =
+* Added: Woo Product Details Block.
+
+= 2.1.12 - 24 October 2026 =
+* Added: Woo Product Price Block.
+
+= 2.1.11 - 18 October 2026 =
+* Added: Woo Product Images Block.
+
+= 2.1.10 - 5 October 2026 =
+* Added: Add to Cart Button Block.
+
+= 2.1.9 - 1 October 2026 =
+* Added: Woo Product Grid Block.
+
+= 2.1.8 - 27 September, 2026 =
+* Security: Sanitized SVG output.
+* Security: Sanitized pricing feature titles in the admin dashboard.
+* Security: Fixed Instagram Feed cache bypass.
+* Security: Restricted SVG uploads to administrators and added sanitization.
+* Security: Removed eval() from the HTML code preview.
+* Improved: Optimized JavaScript build size.
+
+= 2.1.7 - 22 September, 2026 =
+* Added: Instagram Feed block.
+* Added : One Page Navigation Block (Pro).
+* Added : Advanced Option Motion Effects, Floating Effects and position.
+
+= 2.1.6 - 7 September 2026 =
+* Added: Code Highlight Block (Pro).
+
+= 2.1.5 - 7 September 2026 =
+* Added: Infographic Block.
+
+= 2.1.4 - 3 September 2026 =
+* Fixed: Container Layout issue
+* Added: Carousel block direction
+
+= 2.1.3 - 31 August 2026 =
+* Added: 2 new blocks
+	* Comparison Table
+	* Timeline
+
+= 2.1.2 - 24 August 2026 =
+* Added: 1 new blocks
+	* Google Map (Pro)
+
+= 2.1.1 - 02 August 2026 =
+* Added: 4 new blocks
+	* Hero Section
+	* File Download Card (Pro)
+	* Off-Canvas Drawer
+	* Audio Player
+
+= 2.1.0 - 26 July 2026 =
+* Added: 10 new blocks
+	* Media & Text Section
+	* Expand Content
+	* Process Steps
+	* Blockquote
+	* Divider
+	* Key Takeaways (Pro)
+	* Stat Cards (Pro)
+	* Interactive Checklist
+	* Article Card (Pro)
+	* Event Card (Pro)
+
+= 2.0.44 - 18 June 2026 =
+* Compatible apiVersion 3 Carousel Block.
+
+= 2.0.43 - 14 June 2026 =
+* Compatible apiVersion 3 Table of Content, Video Block & Chart Block.
+* Added Icon Size, Gap, and Unmarked Color settings to the Star Rating block.
+* Added Icon Box Alignment option.
+* Added Button Group layout option.
+* Fixed Table Block issues.
+* Added Flip Box direction option.
+* Fixed column width drag & drop issue.
+
+= 2.0.42 - 08 June 2026 =
+* Added Table Block.
+* Fix minor bug.
+
+= 2.0.41 - 16 May 2026 =
+* Minor bug fixed.
+* Added Template Library pattern counts & template page counts.
+* Fixed Template Library filter style issues.
+
+= 2.0.40 - 29 Apr 2026 =
+* Added New WhatsApp Chat Block.
+
+= 2.0.39 - 27 Apr 2026 =
+* Added Nested option for Table of Content Block.
+
+
+= 2.0.38 - 21 Apr 2026 =
+* Fixed Text Path Block issues.
+* Fixed Accordion Block border width.
+* Fixed Breadcrumb Block typography issues.
+* Fixed Facebook Page Block SDK.
+* Fixed Facebook Embed Block SDK.
+
+= 2.0.37 - 15 Apr 2026 =
+* Fixed Advanced Styles issue for Table of content block.
+
+= 2.0.36 - 01 Apr 2026 =
+* Advanced Tabs Block Migrate frontend dynamic content.
+
+= 2.0.35 - 29 Mar 2026 =
+* Added New Dashboard.
+
+= 2.0.34 - 6 Mar 2026 =
+* Added Stacked Cards Block (Pro).
+
+= 2.0.33 - 3 Mar 2026 =
+* Fixed Carousel Block issues.
+
+= 2.0.32 - 2 Mar 2026 =
+* Added Full Flexbox controls for Row block.
+
+= 2.0.31 - 28 Feb 2026 =
+* Added Carousel Block.
+
+= 2.0.30 - 19 Feb 2026 =
+* Added Advanced Tabs Block.
+* Added Breadcrumb Block.
+* Fixed Cards frontend issues.
+
+= 2.0.29 - 30 Jan 2026 =
+* Added Toggle Content Block.
+
+= 2.0.28 - 24 Jan 2026 =
+* Fixed Button Block player autoplay issue.
+
+= 2.0.27 - 23 Jan 2026 =
+* Added Text Path Block.
+
+= 2.0.26 - 17 Jan 2026 =
+* Added Scroll To Top Block.
+* Fixed Accordion Block issues.
+* Fixed Container issues.
+* Added Dual Color Heading alignment option.
+
+= 2.0.25 - 25 Dec 2025 =
+* Added List Block.
+* Fixed Template Library issues.
+
+= 2.0.24 - 19 Dec 2025 =
+* Added Form Block.
+
+= 2.0.23 - 10 Dec 2025 =
+* Added Facebook Page Block.
+* Added Facebook Embed Block.
+
+= 2.0.22 - 4 Dec 2025 =
+* Added Testimonials Block.
+* Fixed Slider fade effect autoplay issue.
+
+= 2.0.21 - 2 Dec 2025 =
+* Added Accordion Block.
+* Added Skill Bar Block.
+
+= 2.0.20 - 23 Nov 2025 =
+* Added News Ticker Block.
+* Added Emoji Stack Separator Block.
+
+= 2.0.19 - 30 Oct 2025 =
+* Added Ai Content Generator tool.
+* Added color option for star rating.
+
+= 2.0.18 - 21 Oct 2025 =
+* Added Image Scroller Block.
+
+= 2.0.17 - 16 Oct 2025 =
+* Added option pause on hover for logo slider.
+* Added Image Hotspot block (Pro).
+* Fixed slider width issue.
+* Fixed logo slider radius.
+
+= 2.0.16 - 7 Oct 2025 =
+* Added Content ticker block.
+* Fixed logo slider issues.
+* Add easing option for the logo slider block.
+
+= 2.0.15 - 29 Sep 2025 =
+* Added Logo Slider block (Pro).
+* Fixed icon box extra space issue.
+
+= 2.0.14 - 21 Sep 2025 =
+* Add Animation options for the Advanced Image block.
+
+= 2.0.13 - 21 Sep 2025 =
+* Added SVG Draw block.
+
+= 2.0.12 - 13 Sep 2025 =
+* Added Dual color heading block.
+* Fixed Advanced Image width issue.
+* Fixed Container Innerblock width issue.
+* Fixed Row last column width issue.
+
+= 2.0.11 - 7 Sep 2025 =
+* Added HTML Block.
+* Added Pricing page in the Dashboard.
+* More icon added on icon library
+
+= 2.0.10 - 1 Sep 2025 =
+* Add hover shadow and border-color options for the Button block.
+* Fixed icon box hover color.
+* Fixed Cursor canvas pointer-event
+* Fixed advanced gradient color
+
+= 2.0.9 - 30 Aug 2025 =
+* Added Table of Content block.
+* Added icon hover option in Team Members.
+* Added margin for star rating.
+
+= 2.0.8 - 25 Aug 2025 =
+* Added cursor shape and click effects.
+* Fixed Flipbox title margin and added ItemsPanel.
+* Fixed typography controls in Section Heading.
+* Added image remove/replace option in Image Gallery.
+* Added autoplay option to Button block.
+
+= 2.0.6 - 6 Aug 2025 =
+* Fixed issues in the Button Block.
+* Added advanced width and height controls.
+* Fixed animation duration and delay settings.
+
+= 2.0.5 - 23 Jul 2025 =
+* added advanced styles to the row and column block.
+
+= 2.0.4 - 21 Jul 2025 =
+* Fix Button Block popup issue.
+
+= 2.0.3 - 19 Jul 2025 =
+* Fix Typography issue.
+* Update SDK.
+
+= 2.0.2 - 17 Jul 2025 =
+* Fix Column Issue.
+* Change the default colors.
+
+= 2.0.1 - 14 Apr 2025 =
+* Sanitize input field.
+* Fix RichText issue.
+
+= 2.0.0 - 23 Mar 2025 =
+* Add Advanced Image and Navigation Block.
+* New Dashboard.
+
+= 1.9.9 - 27 Jan 2025 =
+* Update SDK.
+
+= 1.9.8 - 23 Nov 2024 =
+* Fix Templates issue.
+* Fix 3D Viewer zoom issue.
+
+= 1.9.7 - 20 Nov 2024 =
+* Improve templates library
+* Update Container Block
+
+= 1.9.6 - 22 Oct 2024 =
+* Add Container and Icon Box block
+
+= 1.9.5 - 10 Oct 2024 =
+* Update SDK.
+
+= 1.9.4 - 27 Aug 2024 =
+* Add new features to the Cards block.
+
+= 1.9.3 - 06 Jul 2024 =
+* Fix the Row block issue.
+
+= 1.9.2 - 22 May 2024 =
+* Update Posts and Alert Blocks
+
+= 1.9.1 - 20 May 2024 =
+* Update Lottie Player Block
+
+= 1.9.0 - 9 May 2024 =
+* Update Image Compare Block
+
+= 1.8.9 - 7 May 2024 =
+* Update Posts and Counter's blocks
+
+= 1.8.8 - 24 Apr 2024 =
+* Update Posts ( remove password filter ) and Slider blocks
+
+= 1.8.7 - 23 Mar 2024 =
+* Update Posts block (password filter)
+
+= 1.8.6 - 12 Mar 2024 =
+* Add Button Block
+
+= 1.8.5 - 20 Feb 2024 =
+* Update Chart Block
+* Add Upload Icon option in Flip Boxes block.
+
+= 1.8.4 - 17 Feb 2024 =
+* Fix Admin Menu
+
+= 1.8.3 - 3 Feb 2024 =
+* Update Slider Block
+
+= 1.8.2 - 25 Jan 2024 =
+* Update Posts and Countdown Block
+
+= 1.8.1 - 1 Jan 2024 =
+* Update Countdown Block
+
+= 1.8.0 - 20 Dec 2023 =
+* Add Star Rating Block
+* Add Template Library
+
+= 1.7.9 - 12 Dec 2023 =
+* Update Font Awesome Library
+* Update Posts Block
+
+= 1.7.8 =
+* Add Shape Divider block
+* Separate Block assets
+
+= 1.7.7 =
+* Update Blocks
+
+= 1.7.6 =
+* Fixed issue
+
+= 1.7.5 =
+* Fixed for FSE
+
+= 1.7.4 =
+* Update Posts
+
+= 1.7.3 =
+* Fix issue
+
+= 1.7.2 =
+* Assets load where block present
+
+= 1.7.1 =
+* Update Posts, Alert, Cards, Feature Boxes, Flip Boxes, Image Gallery, Info Box, Mail To, Row, Section Heading
+
+= 1.7.0 =
+* Reduce dependencies
+
+= 1.6.9 =
+* Add row-column block
+
+= 1.6.8 =
+* Add translate feature
+* Update Countdown block
+
+= 1.6.7 =
+* Update Posts, Image Comparison, Team Members and Social Share blocks
+
+= 1.6.6 =
+* Fix issue
+
+= 1.6.5 =
+* Add Services, Video blocks
+* Update Countdown, Lottie Player, Chart, Animated Text, Pricing Table, Social Share and Counters blocks
+
+= 1.6.4 =
+* Update Image Comparison blocks
+
+= 1.6.3 =
+* Update Slider and Flip Boxes blocks
+
+= 1.6.2 =
+* Update Posts blocks
+
+= 1.6.1 =
+* Update Slider and Team Members blocks
+
+= 1.6.0 =
+* Update Posts and Slider blocks
+
+= 1.5.9 =
+* Gradient Picker fixing
+* Update Chart, Posts, and Slider blocks
+
+= 1.5.8 =
+* Update Posts block
+
+= 1.5.7 =
+* Add Pricing Table block
+
+= 1.5.6 =
+* Add 3D Viewer, Animated Text, and Social Share blocks
+
+= 1.5.5 =
+* Performance Upgrade
+* Add Counters Block
+
+= 1.5.4 =
+* Update Posts, Slider, Section Heading, Image Gallery, Image Comparison, Team Members, Price Lists, Info Box, Lottie Player, Mail-To, Gif, QR Code blocks
+
+= 1.5.3 =
+* Add Chart Block
+* Update Cards, Feature Boxes, Flip Boxes blocks
+
+= 1.5.2 =
+* Add Alert Block
+* Update Button Group and Countdown
+
+= 1.5.1 =
+* Fix content & css issues
+
+= 1.5 =
+* Add Lottie Player Block
+* Update Posts, Slider, Section Heading, Image Gallery, Image Comparison, Flip Boxes, Team Members, Price Lists, Feature Boxes, Info Box, Button Group, Countdown, Cards, Mail To, GIF, and QR Code blocks
+
+= 1.4 =
+* Add Image Comparison, Team Members and Flip Boxes blocks
+* Update Posts Block
+
+= 1.3 =
+* Add Button Group and Countdown blocks
+
+= 1.2 =
+* Add Image Gallery and Info Box blocks
+* Responsive for the Price Lists and Feature Boxes
+
+= 1.1 =
+* Add Price Lists and Feature Boxes blocks
+* Compatible with PHP 5.4
+
+= 1.0 =
+* Initial Release.

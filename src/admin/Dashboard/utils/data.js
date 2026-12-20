@@ -55,7 +55,6 @@ export const dashboardInfo = (info) => {
             // Bundled: the dashboard loads no image from another site.
             logo: `${info?.dirUrl || ''}assets/images/b-blocks-logo.png`,
             thumbnail: `${info?.dirUrl || ''}assets/welcome-banner.svg`,
-            // proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
             // Opened in a new tab from the thumbnail: nothing loads from YouTube until the user goes there.
             video: 'https://www.youtube.com/watch?v=rdPWz1Ekkro'
         },
@@ -71,74 +70,11 @@ export const dashboardInfo = (info) => {
             plan_id: 21619
         },
         changelogs: changeLog,
-        proFeatures: [
-            '15 Premium Blocks',
-            'Pro features of Posts Block',
-            'Pro features of Countdown Block',
-            'Pro features of Slider Block',
-            'Pro features of Lottie Player Block',
-            'Pro features of Button Block',
-            'Pro features of Cards Block',
-            'Pro Document Embed Block',
-            'Pro features of Image Comparison Block',
-            'Premium Templates.',
-            'Priority Email Support.',
-            'Regular New Pro Blocks & Updates.'
-        ],
         startButton: {
             label: 'Start Now',
             url: `${info?.adminUrl || ''}post-new.php?post_type=page&title=bBlocks&content=<!-- wp:b-blocks/container /-->`
         }
     }
-}
-
-export const demoInfo = {
-    title: 'Live Overview',
-    description: 'Click on any section to view it live',
-    layout: 'list',
-    allInOneLink: 'https://apb.bplugins.com/all-demos-in-one-place/',
-    demos: [
-        {
-            icon: '',
-            title: 'Default',
-            description: '',
-            category: '',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/image-compare-default-theme/'
-        },
-        {
-            icon: '',
-            title: 'Slider',
-            description: '',
-            category: '',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/image-compare-slider/'
-        },
-        {
-            icon: '',
-            title: 'Auto Slider',
-            description: '',
-            category: '',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/image-compare-auto-slide/'
-        },
-        {
-            icon: '',
-            title: 'Move Slide on Mouse Over',
-            description: '',
-            category: '',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/image-compare-move-slider-on-mouse-over/'
-        },
-        {
-            icon: '',
-            title: 'Image Compare Handler',
-            description: '',
-            category: '',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/image-compare-slider-handler/'
-        },
-    ]
 }
 
 export const pricingInfo = {

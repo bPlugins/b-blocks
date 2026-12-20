@@ -293,13 +293,11 @@
     },
     "editorScript": [
         "file:../index.js",
-        "facebookPage",
         "bblocks-aos"
     ],
     "style": "file:./view.css",
     "render": "file:./render.php",
     "viewScript": [
-        "file:./view.js",
-        "facebookPage"
+        "file:./view.js"
     ]
 }

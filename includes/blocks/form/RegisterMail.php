@@ -35,7 +35,9 @@ if ( ! class_exists( 'BBlocksFormRegisterMail' ) ) {
 				try {
 					self::send_all( (int) $user_id, (array) $attributes );
 				} catch ( \Throwable $e ) {
-					error_log( 'bBlocks register email: ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+					if ( defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
+						error_log( 'bBlocks register email: ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+					}
 				}
 				ob_end_clean();
 			};
@@ -180,7 +182,9 @@ if ( ! class_exists( 'BBlocksFormRegisterMail' ) ) {
 				return false;
 			}
 			$failed = function ( $error ) use ( $which ) {
-				error_log( 'bBlocks register email (' . $which . ') failed - ' . $error->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				if ( defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
+					error_log( 'bBlocks register email (' . $which . ') failed - ' . $error->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				}
 			};
 			add_action( 'wp_mail_failed', $failed );
 			$sent = wp_mail( $mail['to'], $mail['subject'], $mail['message'], $mail['headers'] );
@@ -255,7 +259,9 @@ if ( ! class_exists( 'BBlocksFormRegisterMail' ) ) {
 			};
 			add_filter( 'wp_new_user_notification_email_admin', $adjust );
 			$failed = function ( $error ) {
-				error_log( 'bBlocks register email (admin) failed - ' . $error->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				if ( defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
+					error_log( 'bBlocks register email (admin) failed - ' . $error->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				}
 			};
 			add_action( 'wp_mail_failed', $failed );
 			wp_new_user_notification( $user->ID, null, 'admin' );

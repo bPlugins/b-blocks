@@ -17,34 +17,33 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-// bBlocks Pro already has everything in this plugin. While Pro is active (on this site or network-wide), or another
-// bBlocks copy is already loaded, load nothing, so no class or function is declared twice, and say so on the Plugins
-// screen. Plugins load in folder-name order, so this file runs before Pro's and b_blocks_fs() does not exist yet:
-// read the active plugin lists instead. This plugin never deactivates Pro; with Pro turned off it runs again.
-if (
-	function_exists( 'b_blocks_fs' ) || defined( 'B_BLOCKS_FILE' ) || (
-		file_exists( WP_PLUGIN_DIR . '/b-blocks-pro/plugin.php' ) && (
-			in_array( 'b-blocks-pro/plugin.php', (array) get_option( 'active_plugins', [] ), true ) ||
-			( is_multisite() && isset( ( (array) get_site_option( 'active_sitewide_plugins', [] ) )['b-blocks-pro/plugin.php'] ) )
-		)
-	)
-) {
-	add_action( 'all_admin_notices', function () {
-		$screen = get_current_screen();
-		if ( ! current_user_can( 'activate_plugins' ) || ! $screen || ! in_array( $screen->id, [ 'plugins', 'plugins-network' ], true ) ) {
-			return;
+/*
+ * bBlocks Pro contains everything this plugin does. While Pro is active this plugin stays idle, so
+ * the blocks and their settings are never loaded twice. It never deactivates Pro, or itself: the
+ * administrator decides which plugin to keep.
+ */
+$bblocks_pro_is_active = require __DIR__ . '/includes/pro-active.php';
+
+if ( function_exists( 'b_blocks_fs' ) || $bblocks_pro_is_active() ) {
+	add_action(
+		'admin_notices',
+		static function () {
+			global $pagenow;
+			if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) ) {
+				return;
+			}
+			printf(
+				'<div class="notice notice-info"><p>%s</p></div>',
+				esc_html__( 'bBlocks Pro is active, so the free bBlocks plugin is paused. Pro includes everything it does, so you can deactivate the free plugin.', 'b-blocks' )
+			);
 		}
-		?>
-		<div class="notice notice-info">
-			<p><?php esc_html_e( 'bBlocks is paused because bBlocks Pro is active and already includes all of its blocks and settings. You can deactivate bBlocks here: your content and settings stay.', 'b-blocks' ); ?></p>
-		</div>
-		<?php
-	} );
+	);
 } else {
 
 	define( 'B_BLOCKS_FILE', __FILE__ );
 
 	require_once plugin_dir_path( __FILE__ ) . 'includes/Constants.php';
+	require_once B_BLOCKS_DIR_PATH . 'includes/FInit.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/Sanitize.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/Settings.php';
 

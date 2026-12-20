@@ -20,8 +20,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Kept: the bBlocks blocks inside posts, the images imported from the Template Library (Media Library
  * items), the profile fields Register forms saved on users, and the .webp copies made next to images.
  *
- * Nothing is removed while the other bBlocks copy (free or Pro) is still installed: switching from bBlocks
- * to bBlocks Pro and deleting the free copy must not lose anything. On multisite each site follows its own
+ * Nothing is removed while another bBlocks copy (the other edition, or a second copy in another folder) is
+ * still installed: switching from bBlocks to bBlocks Pro and deleting the free copy, or deleting a stray copy,
+ * must not lose anything. On multisite each site follows its own
  * switch.
  *
  * @package bBlocks
@@ -34,9 +35,21 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 // WordPress includes this file inside uninstall_plugin(), so the database object has to be pulled in.
 global $wpdb;
 
-// The other bBlocks copy (free ⇄ Pro) shares this data: while its folder is installed, everything stays.
-$bblocks_other = 'b-blocks-pro/plugin.php' === WP_UNINSTALL_PLUGIN ? 'b-blocks/plugin.php' : 'b-blocks-pro/plugin.php';
-if ( file_exists( trailingslashit( WP_PLUGIN_DIR ) . $bblocks_other ) ) {
+// Unlike bBlocks Pro, do not run the Freemius uninstall hook here: for someone who skipped the opt-in it sends their
+// deactivation feedback to Freemius, and if they unticked "anonymous" in that form it opts them in. Free sends nothing
+// without an opt-in.
+
+// Every bBlocks copy shares this data: the other edition (free ⇄ Pro), and any second copy in another folder, such as
+// the b-blocks-<random>/ that WordPress makes from a zip without a b-blocks folder inside. While one is installed,
+// everything stays.
+$bblocks_others = array_filter(
+	get_plugins(),
+	function ( $data, $plugin ) {
+		return WP_UNINSTALL_PLUGIN !== $plugin && 'b-blocks' === $data['TextDomain'];
+	},
+	ARRAY_FILTER_USE_BOTH
+);
+if ( $bblocks_others ) {
 	return;
 }
 
@@ -92,6 +105,11 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 			[ trailingslashit( $bblocks_uploads['basedir'] ) . 'b-blocks/css', $bblocks_uploads_root ],
 			[ WP_CONTENT_DIR . '/cache/b-blocks', realpath( WP_CONTENT_DIR . '/cache' ) ],
 		];
+		// Local files only, so the direct filesystem class, never FTP credentials. Its rmdir() is not recursive here:
+		// a folder goes only when it is empty, after the loop below has emptied it.
+		require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';
+		require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php';
+		$bblocks_filesystem = new WP_Filesystem_Direct( null );
 		foreach ( $bblocks_folders as list( $bblocks_dir, $bblocks_root ) ) {
 			$bblocks_real = realpath( $bblocks_dir );
 			if ( ! $bblocks_real || ! $bblocks_root || 0 !== strpos( $bblocks_real, $bblocks_root . DIRECTORY_SEPARATOR ) || ! is_dir( $bblocks_real ) ) {
@@ -101,7 +119,7 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 				$bblocks_items = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $bblocks_real, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::CHILD_FIRST );
 				foreach ( $bblocks_items as $bblocks_item ) {
 					if ( $bblocks_item->isDir() && ! $bblocks_item->isLink() ) {
-						@rmdir( $bblocks_item->getPathname() ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+						$bblocks_filesystem->rmdir( $bblocks_item->getPathname() );
 					} else {
 						wp_delete_file( $bblocks_item->getPathname() );
 					}
@@ -109,10 +127,10 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 			} catch ( UnexpectedValueException $bblocks_error ) {
 				continue; // A folder that cannot be read is left as it is.
 			}
-			@rmdir( $bblocks_real ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+			$bblocks_filesystem->rmdir( $bblocks_real );
 		}
 		if ( is_dir( trailingslashit( $bblocks_uploads['basedir'] ) . 'b-blocks' ) ) {
-			@rmdir( trailingslashit( $bblocks_uploads['basedir'] ) . 'b-blocks' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- only when empty
+			$bblocks_filesystem->rmdir( trailingslashit( $bblocks_uploads['basedir'] ) . 'b-blocks' ); // only when empty
 		}
 
 		foreach ( $bblocks_options as $bblocks_option ) {
@@ -126,6 +144,7 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 		delete_metadata( 'user', 0, '_bblocks_pending', '', true );
 		delete_metadata( 'user', 0, 'bblocks_promo_banner_dismissed_permanent', '', true );
 		delete_metadata( 'user', 0, 'bblocks_google_fonts_notice_dismissed', '', true );
+		delete_metadata( 'user', 0, 'bblocks_template_favorites', '', true );
 
 		foreach ( $bblocks_cron as $bblocks_hook ) {
 			wp_unschedule_hook( $bblocks_hook );

@@ -1,9 +1,3 @@
-// The free plugin lists free templates only (includes/Templates/Templates.php), so the library's
-// All / Free / Pro filter has nothing to choose from.
-.bPlTemplatesModal:has(.bBlocksTemplateLibraryLogo) .sidebarAccess {
-	display: none;
-}
-
 // Keeps the logo where it was before the span wrapped it.
 .bBlocksTemplateLibraryLogo {
 	display: inline-flex;

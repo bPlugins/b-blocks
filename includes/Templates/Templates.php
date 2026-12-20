@@ -324,8 +324,71 @@ class Templates {
 		self::require_consent();
 
 		try {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- serialized block markup: kses strips HTML comments, which are the block delimiters. Gated by the nonce and capability checks above.
-			$content = wp_unslash( $_POST['original_content'] ?? '' );
+			// Only the template's ID comes from the request: the markup is read here from the template library, never
+			// taken from the browser. The library has no single-template route, so the template's position in the
+			// b-blocks list (the same list, cached for an hour, that the browser was shown) gives one page of one item.
+			$id    = absint( wp_unslash( $_POST['id'] ?? 0 ) );
+			$query = [
+				'type'     => 'pages' === sanitize_key( wp_unslash( $_POST['type'] ?? '' ) ) ? 'pages' : 'patterns',
+				'category' => 'all',
+				'plugin'   => 'b-blocks',
+				'keywords' => '',
+			];
+			$args  = [ 'timeout' => 20, 'user-agent' => 'bBlocks/' . B_BLOCKS_VERSION ];
+
+			$listKey = 'bblocks_tpl_counts_list_' . md5( wp_json_encode( $query ) );
+			$matches = get_transient( $listKey );
+			if ( ! is_array( $matches ) ) {
+				$matches = [];
+				$apiPage = 0;
+				do {
+					$response = wp_remote_get( self::api_base() . '/wp-json/gutenberg-templates/v1/blocks?' . http_build_query( $query + [
+						'start'  => $apiPage,
+						'end'    => $apiPage + 1,
+						'limit'  => 100,
+						'fields' => 'ID,category',
+					] ), $args );
+
+					if ( is_wp_error( $response ) ) {
+						wp_send_json_error( $response->get_error_message() );
+					}
+
+					$list  = json_decode( wp_remote_retrieve_body( $response ), true );
+					$batch = isset( $list['patterns'] ) && is_array( $list['patterns'] ) ? $list['patterns'] : [];
+					$total = isset( $list['count'] ) ? (int) $list['count'] : 0;
+					foreach ( $batch as $item ) {
+						$matches[] = in_array( 'pro', (array) ( $item['category'] ?? [] ), true ) ? 0 : absint( $item['ID'] ?? 0 );
+					}
+					$apiPage++;
+				} while ( 100 === count( $batch ) && count( $matches ) < $total && $apiPage < 20 );
+
+				if ( $matches ) {
+					set_transient( $listKey, $matches, HOUR_IN_SECONDS );
+				}
+			}
+
+			// A Pro template is stored as 0, so it is never found here.
+			$position = $id ? array_search( $id, $matches, true ) : false;
+			$content  = '';
+			if ( false !== $position ) {
+				$response = wp_remote_get( self::api_base() . '/wp-json/gutenberg-templates/v1/blocks?' . http_build_query( $query + [
+					'start'  => $position,
+					'end'    => $position + 1,
+					'limit'  => 1,
+					'fields' => 'ID,original_content',
+				] ), $args );
+				$page     = is_wp_error( $response ) ? [] : json_decode( wp_remote_retrieve_body( $response ), true );
+				$template = $page['patterns'][0] ?? [];
+				if ( $id === absint( $template['ID'] ?? 0 ) && is_string( $template['original_content'] ?? null ) ) {
+					$content = $template['original_content'];
+				}
+			}
+
+			if ( '' === $content ) {
+				// The library may have changed since the list was cached: the next try reads it again.
+				delete_transient( $listKey );
+				wp_send_json_error( __( 'This template could not be loaded from the Template Library. Close the library, open it again and import the template once more.', 'b-blocks' ) );
+			}
 
 			// Sideloading copies the template's images into the media library, so it is limited to
 			// users who may upload. Everyone else gets the markup with its original image URLs.
@@ -337,8 +400,10 @@ class Templates {
 	}
 
 	/**
-	 * Favorite template IDs, in the bblocksFavoritesTemplates option as { patterns: [...ids], pages: [...ids] }.
-	 * Saves when a favorites JSON payload is posted, then returns the current list.
+	 * Favorite template IDs of the current user, as { patterns: [...ids], pages: [...ids] }, in the user's
+	 * bblocks_template_favorites meta. Saves when a favorites JSON payload is posted, then returns the current list.
+	 * Until a user saves their own list, they see the site-wide list older versions kept (the bblocksFavoritesTemplates
+	 * option, which stays as it is): one user's change no longer replaces everyone else's.
 	 */
 	public function bblocks_template_favorites(){
 		$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
@@ -351,8 +416,8 @@ class Templates {
 			wp_send_json_error( 'Unauthorized' );
 		}
 
-		// Fixed for b-blocks: the component also posts a prefix, which must not pick another option.
-		$optionKey = 'bblocksFavoritesTemplates';
+		// Fixed for b-blocks: the component also posts a prefix, which must not pick another key.
+		$userId = get_current_user_id();
 
 		if ( isset( $_POST['favorites'] ) ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a JSON string; every decoded value is cast through absint() below.
@@ -363,10 +428,11 @@ class Templates {
 				'pages'    => array_values( array_unique( array_map( 'absint', (array) ( $raw['pages'] ?? [] ) ) ) ),
 			];
 
-			update_option( $optionKey, $favorites, false );
+			update_user_meta( $userId, 'bblocks_template_favorites', $favorites );
 		}
 
-		wp_send_json_success( get_option( $optionKey, [ 'patterns' => [], 'pages' => [] ] ) );
+		$favorites = get_user_meta( $userId, 'bblocks_template_favorites', true );
+		wp_send_json_success( is_array( $favorites ) ? $favorites : get_option( 'bblocksFavoritesTemplates', [ 'patterns' => [], 'pages' => [] ] ) );
 	}
 
 	/**

@@ -2127,10 +2127,10 @@ class WooProductGrid {
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified above.
-		$type     = sanitize_key( $_POST['type'] ?? '' );
+		$type     = sanitize_key( wp_unslash( $_POST['type'] ?? '' ) );
 		$search   = sanitize_text_field( wp_unslash( $_POST['search'] ?? '' ) );
-		$include  = self::intArray( (array) ( $_POST['include'] ?? [] ) );
-		$taxonomy = self::taxonomy( $_POST['taxonomy'] ?? 'product_cat' );
+		$include  = self::intArray( map_deep( (array) wp_unslash( $_POST['include'] ?? [] ), 'intval' ) );
+		$taxonomy = self::taxonomy( is_scalar( $_POST['taxonomy'] ?? null ) ? sanitize_key( wp_unslash( $_POST['taxonomy'] ) ) : '' );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		if ( 'taxonomies' === $type ) {

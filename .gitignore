@@ -14,3 +14,4 @@ workflow/
 bblocks-full-audit.md
 blocks-directory.txt
 .DS_Store
+make-zip.mjs

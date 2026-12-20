@@ -284,6 +284,27 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 		}
 
 		/**
+		 * The request names a saved form reads: each field's name and its "Other" answer. The Register form
+		 * (FormHandler.php) reads only these from $_POST.
+		 *
+		 * @param array $form The saved form block (parse_blocks() shape).
+		 * @return string[]
+		 */
+		public function field_names( $form ) {
+			$fields = [];
+			$this->collect_fields( $form['innerBlocks'] ?? [], $fields );
+			$names = [];
+			foreach ( $fields as $field ) {
+				$name = (string) ( $field['inputField']['name'] ?? '' );
+				if ( '' !== $name ) {
+					$names[] = $name;
+					$names[] = $name . '__other';
+				}
+			}
+			return $names;
+		}
+
+		/**
 		 * The field checks of a Register form (FormHandler.php), the same as a Contact & Lead form's: every field
 		 * at any depth. Passwords are never returned (check_field()), and a hidden field gets its saved or
 		 * server value, never the browser's static one.
@@ -291,24 +312,13 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 		 * @param array $form    The saved form block (parse_blocks() shape).
 		 * @param array $input   name => value sent by the browser (unslashed).
 		 * @param array $context postId / pageId of the page the form was sent from.
-		 * @param bool  $slashed $input is the slashed $_POST (the Register form).
 		 * @return array [ 'values' => name => [ name, label, type, value ], 'errors' => name => message ]
 		 */
-		public function check_fields( $form, $input, $context, $slashed = false ) {
+		public function check_fields( $form, $input, $context ) {
 			$fields = [];
 			$this->collect_fields( $form['innerBlocks'] ?? [], $fields );
-			// Only this form's own names are read from the request: each field, its "Other" answer. A request from
-			// the Register form ($slashed) is unslashed here, name by name.
-			$own = [];
-			foreach ( $fields as $field ) {
-				$name = (string) ( $field['inputField']['name'] ?? '' );
-				foreach ( '' === $name ? [] : [ $name, $name . '__other' ] as $key ) {
-					if ( isset( $input[ $key ] ) ) {
-						$own[ $key ] = $slashed ? wp_unslash( $input[ $key ] ) : $input[ $key ];
-					}
-				}
-			}
-			$input = $own;
+			// Only this form's own names are read: each field, its "Other" answer.
+			$input  = array_intersect_key( $input, array_flip( $this->field_names( $form ) ) );
 			$values = [];
 			$errors = [];
 			foreach ( $fields as $field ) {
@@ -869,7 +879,9 @@ if ( ! class_exists( 'BBlocksFormContactHandler' ) ) {
 			}
 
 			$failed = function ( $error ) {
-				error_log( 'bBlocks form: email failed - ' . $error->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				if ( defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
+					error_log( 'bBlocks form: email failed - ' . $error->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				}
 			};
 			add_action( 'wp_mail_failed', $failed );
 			$sent = wp_mail( $to, self::header_safe( wp_strip_all_tags( $subject ) ), $body, $headers );

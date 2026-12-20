@@ -63,8 +63,8 @@ class WooAddToCart {
 	public function keepFormHandlerOut() {
 		// Only compared, never output (sanitize_key() would lowercase it); the
 		// endpoint itself checks the nonce.
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$action = isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? wp_unslash( $_REQUEST['action'] ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$action = isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['action'] ) ) : '';
 		if ( ! wp_doing_ajax() || 'bBlocksWooAddToCart' !== $action ) {
 			return;
 		}
@@ -1013,7 +1013,7 @@ class WooAddToCart {
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in ajaxAddToCart().
-		$quantity = self::postedQuantity( $product, isset( $_POST['quantity'] ) ? wp_unslash( $_POST['quantity'] ) : 1 );
+		$quantity = self::postedQuantity( $product, isset( $_POST['quantity'] ) ? ( is_scalar( $_POST['quantity'] ) ? sanitize_text_field( wp_unslash( $_POST['quantity'] ) ) : 0 ) : 1 );
 		if ( is_string( $quantity ) ) {
 			return $quantity;
 		}
@@ -1045,11 +1045,11 @@ class WooAddToCart {
 		foreach ( array_keys( $product->get_variation_attributes() ) as $name ) {
 			$key = 'attribute_' . sanitize_title( $name );
 			if ( isset( $_POST[ $key ] ) && is_scalar( $_POST[ $key ] ) ) {
-				$attributes[ $key ] = wc_clean( wp_unslash( (string) $_POST[ $key ] ) );
+				$attributes[ $key ] = sanitize_text_field( wp_unslash( (string) $_POST[ $key ] ) );
 			}
 		}
 
-		$quantity = self::postedQuantity( $variation, isset( $_POST['quantity'] ) ? wp_unslash( $_POST['quantity'] ) : 1 );
+		$quantity = self::postedQuantity( $variation, isset( $_POST['quantity'] ) ? ( is_scalar( $_POST['quantity'] ) ? sanitize_text_field( wp_unslash( $_POST['quantity'] ) ) : 0 ) : 1 );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		if ( is_string( $quantity ) ) {
 			return $quantity;
@@ -1071,8 +1071,8 @@ class WooAddToCart {
 	 * @return true|string True when anything was added, or why not.
 	 */
 	protected static function addGrouped( $product ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- verified in ajaxAddToCart(); each id and quantity is sanitized below.
-		$posted   = isset( $_POST['quantity'] ) && is_array( $_POST['quantity'] ) ? wp_unslash( $_POST['quantity'] ) : [];
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in ajaxAddToCart().
+		$posted   = isset( $_POST['quantity'] ) && is_array( $_POST['quantity'] ) ? map_deep( wp_unslash( $_POST['quantity'] ), 'sanitize_text_field' ) : [];
 		$children = array_map( 'absint', $product->get_children() );
 		$added    = false;
 		$chosen   = false;

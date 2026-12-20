@@ -12,7 +12,6 @@ import { overviewBlocks } from './utils/blocks';
 import {
 	pricingInfo,
 	productInfo,
-	// demoInfo
 } from './utils/data';
 import Settings from './Pages/Settings/Settings';
 import CursorEffect from './Pages/CursorEffect/CursorEffect';

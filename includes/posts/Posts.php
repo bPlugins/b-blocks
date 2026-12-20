@@ -69,6 +69,7 @@ class Posts{
 	}
 
 	static function skeletonArticle( $prefix ){
+		$prefix = esc_attr( $prefix );
 		$articleEl = "<article class='". $prefix ."Article'>
 			<span class='". $prefix ."LoadingItem ". $prefix ."ElThumb'></span>
 			
@@ -119,13 +120,16 @@ class Posts{
 			min-height: $sliderHeight;
 		}";
 
+		// The tags skeletonArticle() prints, for wp_kses() where it is echoed.
+		$skeletonTags = [ 'article' => [ 'class' => [] ], 'div' => [ 'class' => [] ], 'span' => [ 'class' => [] ] ];
+
 		ob_start(); ?>
 			<div class='<?php echo esc_attr( $prefix ); ?>LoadingPlaceholder' id='<?php echo esc_attr( $placeholderId ); ?>'>
 				<?php switch ( $layout ) {
 					case 'grid1': ?>
 						<div class='<?php echo esc_attr( $prefix ); ?>LayoutGrid1'>
 							<?php foreach ( range( 1, count( $posts ) ) as $item ) {
-								echo self::skeletonArticle( $prefix ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static HTML; the block's render.php also runs it through wp_kses().
+								echo wp_kses( self::skeletonArticle( $prefix ), $skeletonTags );
 							} ?>
 						</div>
 					<?php break;
@@ -140,24 +144,24 @@ class Posts{
 						<div class='<?php echo esc_attr( $prefix ); ?>SliderSkeleton'>
 							<div class='swiper-wrapper'>
 								<?php foreach ( range( 1, 2 ) as $item ) {
-									echo self::skeletonArticle( $prefix ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static HTML; the block's render.php also runs it through wp_kses().
+									echo wp_kses( self::skeletonArticle( $prefix ), $skeletonTags );
 								} ?>
 							</div>
-							<?php echo $sliderIsPage ? "<div class='swiper-pagination'></div>" : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static HTML literal, no user data. ?>
-							<?php echo $sliderIsPrevNext ? "<div class='swiper-button-prev'></div><div class='swiper-button-next'></div>" : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static HTML literal, no user data. ?>
+							<?php if ( $sliderIsPage ) : ?><div class='swiper-pagination'></div><?php endif; ?>
+							<?php if ( $sliderIsPrevNext ) : ?><div class='swiper-button-prev'></div><div class='swiper-button-next'></div><?php endif; ?>
 						</div>
 					<?php break;
 					case 'ticker': ?>
 						<div class='<?php echo esc_attr( $prefix ); ?>LayoutTicker'>
 							<?php foreach ( range( 1, $tickerVisible ) as $item ) {
-								echo self::skeletonArticle( $prefix ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static HTML; the block's render.php also runs it through wp_kses().
+								echo wp_kses( self::skeletonArticle( $prefix ), $skeletonTags );
 							} ?>
 						</div>
 					<?php break;
 					default: ?>
 						<div class='<?php echo esc_attr( $gridClass ); ?>'>
 							<?php foreach ( range( 1, count( $posts ) ) as $item ) {
-								echo self::skeletonArticle( $prefix ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static HTML; the block's render.php also runs it through wp_kses().
+								echo wp_kses( self::skeletonArticle( $prefix ), $skeletonTags );
 							} ?>
 						</div>
 					<?php break;

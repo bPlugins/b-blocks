@@ -19,7 +19,6 @@ if( !class_exists('BBlocksEnqueueScripts') ){
 				'nonce'      => wp_create_nonce( 'bblocks_templates' ),
 				'granted'    => BBlocksSettings::templateConsent(),
 				'canGrant'   => current_user_can( 'manage_options' ),
-				'pricingUrl' => current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=b-blocks#/pricing' ) : 'https://bblockswp.com/pricing/',
 			] ) . ';', 'before' );
 
 			wp_enqueue_style( 'b-blocks-template-library-style', B_BLOCKS_BUILD . 'template-library.css', [], B_BLOCKS_VERSION );
