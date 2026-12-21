@@ -107,8 +107,11 @@ class BBlocksEnqueueScripts{
 
 	function enqueueScripts(){
 		// No dependencies on purpose: advanced.asset.php lists react only because the Mask shape SVGs are imported
-		// through svgr (getCSS uses their URL, never React), and React must not load on every page.
-		wp_enqueue_script( 'b-blocks-advanced-script', B_BLOCKS_BUILD . 'advanced.js', [], B_BLOCKS_VERSION, true );
+		// through svgr (getCSS uses their URL, never React), and React must not load on every page. The version comes
+		// from that file, so browsers fetch the script again only when it changes.
+		$asset_file = B_BLOCKS_DIR_PATH . 'build/advanced.asset.php';
+		$asset      = file_exists( $asset_file ) ? require $asset_file : [];
+		wp_enqueue_script( 'b-blocks-advanced-script', B_BLOCKS_BUILD . 'advanced.js', [], $asset['version'] ?? B_BLOCKS_VERSION, true );
 	}
 
 	// model-viewer is an ES module.

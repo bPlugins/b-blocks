@@ -235,20 +235,20 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 * DataTables 3.1.8 with Buttons 4.1.4, FixedHeader 5.1.2, Responsive 4.1.1 and Select 4.1.1 (MIT): https://github.com/DataTables/DataTables
 * pdfmake 0.3.16 (MIT), with PDFKit 0.21.0, linebreak 2.2.0, xmldoc 2.0.3, svg-to-pdfkit 0.2.0, fflate 0.8.4 (all MIT) and Roboto (SIL OFL 1.1): https://github.com/bpampuch/pdfmake
 * JSZip 3.10.2 (MIT or GPL-3.0-or-later), with pako 1.0.11 (MIT and Zlib), lie 3.3.0, readable-stream 2.3.8 and setimmediate 1.0.5 (MIT): https://github.com/Stuk/jszip
-* DOMPurify 3.5.1 (MPL-2.0 or Apache-2.0): https://github.com/cure53/DOMPurify
+* DOMPurify 3.5.2 (MPL-2.0 or Apache-2.0): https://github.com/cure53/DOMPurify
 * Ace 1.45.2 (BSD-3-Clause): https://github.com/ajaxorg/ace-builds
 * react-ace 15.0.0 (MIT): https://github.com/securingsincity/react-ace, with diff-match-patch 1.0.5 (Apache-2.0): https://github.com/JackuB/diff-match-patch
 * anime.js 3.2.2 (MIT). Kept on 3.2.2, the last 3.x release, because version 4 replaced the API the SVG Draw block uses to draw its lines: https://github.com/juliangarnier/anime
 * Immer 11.2.15 (MIT): https://github.com/immerjs/immer
 * React Router 7.18.8 (MIT): https://github.com/remix-run/react-router, with cookie 1.1.1 (MIT): https://github.com/jshttp/cookie and set-cookie-parser 2.7.3 (MIT): https://github.com/nfriedly/set-cookie-parser
-* react-hot-toast 2.6.1 (MIT): https://github.com/timolins/react-hot-toast, with goober 2.1.19 (MIT): https://github.com/cristianbote/goober
+* react-hot-toast 2.6.1 (MIT): https://github.com/timolins/react-hot-toast, with goober 2.2.0 (MIT): https://github.com/cristianbote/goober
 * react-inlinesvg 4.6.0 (MIT): https://github.com/gilbarbara/react-inlinesvg, with react-from-dom 0.7.5 (MIT): https://github.com/gilbarbara/react-from-dom
 * react-responsive-masonry 2.9.1 (MIT): https://github.com/cedricdelpoux/react-responsive-masonry
 * dnd kit core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 (MIT): https://github.com/clauderic/dnd-kit
 * select-pure 0.6.3 (MIT), used by a bpl-tools select control. Kept on 0.6.x until 2.x, a rewrite as a web component, is tested with that control: https://www.npmjs.com/package/select-pure
 * qrcode-generator 2.0.4 (MIT), for the Social Share WeChat QR code: https://github.com/kazuhikoarase/qrcode-generator
 * fast-equals 5.4.8 (MIT): https://github.com/planttheidea/fast-equals
-* prop-types 15.8.1 (MIT): https://github.com/facebook/prop-types
+* prop-types 15.8.1 (MIT): https://github.com/facebook/prop-types, with react-is 16.13.1 (MIT): https://github.com/facebook/react/tree/v16.13.1/packages/react-is and object-assign 4.1.1 (MIT): https://github.com/sindresorhus/object-assign
 * tslib 2.8.1 (0BSD): https://github.com/microsoft/tslib
 * @wordpress/icons 21.2.1 (GPL-2.0-or-later): https://github.com/WordPress/gutenberg/tree/trunk/packages/icons
 * Lucide icons (ISC): https://github.com/lucide-icons/lucide and Bootstrap Icons (MIT): https://github.com/twbs/icons, as SVG data in the bpl-tools icon library (bpl-tools does not record which release they come from)
@@ -266,8 +266,6 @@ To build it yourself, with Node.js 20 or later and npm 10 or later:
 2. In `bpl-tools`, run `git checkout v3.1.2`. It is used as it is: it needs no `npm install` of its own.
 3. In `b-blocks`, run `npm ci`, then `npm run build`.
 4. The compiled files are written to `build`.
-
-bBlocks' own changes to a few shared components (security fixes, and no Pro-only styles or buttons in this free plugin) are in `src/bpl-overrides`: the build uses those files in place of the matching `bpl-tools` files. Its README lists each file and why.
 
 == Screenshots ==
 
@@ -322,7 +320,6 @@ bBlocks' own changes to a few shared components (security fixes, and no Pro-only
 61. Instagram Feed block
 62. Facebook Embed and Facebook Page blocks
 63. WooCommerce Product Grid block
-64. WooCommerce Product Carousel block (Pro)
 65. WooCommerce single product blocks
 66. bBlocks dashboard
 67. Cursor and Click Effects with live playground

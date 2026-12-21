@@ -182,7 +182,7 @@ $thumb: 14px;
 		border: 2px solid currentColor;
 		border-top-color: transparent;
 		border-radius: 50%;
-		animation: bbApSpin 0.8s linear infinite;
+		animation: bBlocksAudioSpin 0.8s linear infinite;
 	}
 
 	// ------------------------------------------------------------------------
@@ -574,7 +574,7 @@ $thumb: 14px;
 	&.b-blocks-audio-player--style-vinyl.is-playing,
 	&.is-playing {
 		.b-blocks-audio-player-vinyl-disc {
-			animation: bbApSpinDisc 3s linear infinite !important;
+			animation: bBlocksAudioSpinDisc 3s linear infinite !important;
 		}
 
 		.b-blocks-audio-player-vinyl-arm {
@@ -786,13 +786,13 @@ $thumb: 14px;
 //============================================================================
 // MOTION
 // ============================================================================
-@keyframes bbApSpin {
+@keyframes bBlocksAudioSpin {
 	to {
 		transform: rotate(360deg);
 	}
 }
 
-@keyframes bbApSpinDisc {
+@keyframes bBlocksAudioSpinDisc {
 	to {
 		transform: rotate(360deg);
 	}

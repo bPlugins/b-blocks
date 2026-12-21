@@ -21,7 +21,7 @@ const Model = ({ attributes, setAttributes }) => {
 		{'upload' === sourceType && <>
 			<Label>{__('Upload:', 'b-blocks')}</Label>
 
-			<div className='editImageHolder'>
+			<div className='bPlEditImageHolder'>
 				<div className='mediaControl'>
 					<MediaUpload allowedTypes={['model/gltf-binary', 'model/gltf+json']} value={model?.id} onSelect={onModelSelect} render={({ open }) =>
 						!model.url ? <div className='btnControl'>

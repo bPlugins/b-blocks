@@ -81,8 +81,10 @@ class BBlocksCustomCursor{
 	}
 
 	public function bBlocksEnqueueBlockAssets() {
-		wp_register_script( 'bBlocks-cursor', B_BLOCKS_DIR_URL . 'build/cursor/cursor.js', array('react', 'react-dom', 'react-jsx-runtime', 'wp-util'), B_BLOCKS_VERSION, true);
-		wp_register_style( 'bBlocks-cursor', B_BLOCKS_DIR_URL . 'build/cursor/cursor.css', array(), B_BLOCKS_VERSION);
+		// Dependencies and version from the build's asset file; wp-util is added for wp.ajax.
+		$asset = $this->asset( 'cursor' );
+		wp_register_script( 'bBlocks-cursor', B_BLOCKS_DIR_URL . 'build/cursor/cursor.js', array_merge( $asset['dependencies'], array( 'wp-util' ) ), $asset['version'], true );
+		wp_register_style( 'bBlocks-cursor', B_BLOCKS_DIR_URL . 'build/cursor/cursor.css', array(), $asset['version'] );
 
 		$settings = get_option( 'bBlocks_custom_cursor_settings', [] );
 
@@ -102,10 +104,24 @@ class BBlocksCustomCursor{
 		}
 	}
 	
+	/**
+	 * The build's asset file for build/cursor/<name>.js: [ 'dependencies' => [...], 'version' => '...' ].
+	 */
+	private function asset( $name ) {
+		$file  = B_BLOCKS_DIR_PATH . 'build/cursor/' . $name . '.asset.php';
+		$asset = file_exists( $file ) ? require $file : array();
+
+		return array(
+			'dependencies' => isset( $asset['dependencies'] ) && is_array( $asset['dependencies'] ) ? $asset['dependencies'] : array(),
+			'version'      => isset( $asset['version'] ) ? $asset['version'] : B_BLOCKS_VERSION,
+		);
+	}
+
 	function bBlocksEnqueueBlockEditorAssets(){
-		wp_enqueue_script('bBlocks-cursor-settings', B_BLOCKS_DIR_URL . 'build/cursor/settings.js', array('wp-compose','wp-data','wp-editor','wp-plugins','wp-components','wp-i18n','react','react-dom','react-jsx-runtime'), B_BLOCKS_VERSION, true);
+		$asset = $this->asset( 'settings' );
+		wp_enqueue_script('bBlocks-cursor-settings', B_BLOCKS_DIR_URL . 'build/cursor/settings.js', $asset['dependencies'], $asset['version'], true);
 		wp_set_script_translations( 'bBlocks-cursor-settings', 'b-blocks', B_BLOCKS_DIR_PATH . 'languages' );
-		wp_enqueue_style("bBlocks-cursor-settings", B_BLOCKS_DIR_URL . 'build/cursor/settings.css', array(), B_BLOCKS_VERSION);
+		wp_enqueue_style("bBlocks-cursor-settings", B_BLOCKS_DIR_URL . 'build/cursor/settings.css', array(), $asset['version']);
 	}
 }
 new BBlocksCustomCursor();	

@@ -368,7 +368,7 @@
 
 // Scaled from the marker's own box, so the halo keeps the marker's shape
 // whatever the Shape setting made it.
-@keyframes bb-tl-marker-pulse {
+@keyframes bBlocksTimelineMarkerPulse {
 	0% {
 		opacity: 0.5;
 		transform: scale(1);

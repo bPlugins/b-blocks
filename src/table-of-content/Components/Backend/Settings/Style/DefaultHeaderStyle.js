@@ -84,8 +84,8 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
         </PanelBody>
 
         <PanelBody className='bPlPanelBody' title={__('List Item', 'b-blocks')} initialOpen={false}>
-            <div style={{ marginTop: '10px' }} className='panelPosition'>
-                <Device className='devicePosition' style={{ left: '60px', top: '0px' }} />
+            <div style={{ marginTop: '10px' }} className='bBlocksTocPanelPosition'>
+                <Device className='bBlocksTocDevicePosition' style={{ left: '60px', top: '0px' }} />
                 <BoxControl
                     label={__('Padding', 'b-blocks')}
                     values={boxList.padding[device]}
@@ -103,8 +103,8 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
                 />
             </div>
 
-            <div style={{ marginTop: '10px' }} className='panelPosition'>
-                <Device className='devicePosition' style={{ left: '80px', top: '0px' }} />
+            <div style={{ marginTop: '10px' }} className='bBlocksTocPanelPosition'>
+                <Device className='bBlocksTocDevicePosition' style={{ left: '80px', top: '0px' }} />
                 <RangeControl
                     label={__('Max Height', 'b-blocks')}
                     value={boxList.maxHeight[device]}
@@ -207,8 +207,8 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
                 }
             />
             <div style={{ marginTop: '10px' }}>
-                <div style={{ marginTop: '10px' }} className='panelPosition'>
-                    <Device className='devicePosition' />
+                <div style={{ marginTop: '10px' }} className='bBlocksTocPanelPosition'>
+                    <Device className='bBlocksTocDevicePosition' />
                     <RangeUnitControl
                         label={__('Size', 'b-blocks')}
                         value={markup.markupSize[device]}

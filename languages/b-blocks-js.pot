@@ -3,587 +3,17 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "X-Generator: babel-plugin-makepot\n"
 
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:102
-#. 1: site score out of 100, 2: letter grade.
-msgid "Site score %1$d out of 100, grade %2$s"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:111
-msgid "Site Scanner"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:112
-msgid ""
-"Checks the things that most often make a WordPress site slow, invisible to "
-"search engines, or inconsistent — and explains what each one means and how "
-"to fix it."
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:114
-#. 1: findings to look at, 2: passing checks.
-msgid "%1$d to look at · %2$d passing"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:116
-#. %s: time since the last scan, e.g. "3 mins ago".
-msgid "Last scanned %s"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:120
-msgid "Scanning…"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:120
-msgid "Scan Again"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:127
-msgid "Something went wrong — try again."
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:140
-msgid "Show findings"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:153
-msgid "Nothing to fix — nice work."
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:153
-msgid "Nothing here yet."
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:161
-msgid "Passing"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:161
-msgid "Needs attention"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:161
-msgid "Could be better"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:161
-msgid "Worth knowing"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:170
-msgid "How to fix:"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:174
-msgid "Could not turn it on — try again."
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:190
-msgid "Open the setting"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:195
-msgid "Restore"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:195
-msgid "Ignore this"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:27
-#. 1: site score out of 100, 2: letter grade.
-msgid "Scan complete: %1$d, grade %2$s"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:31
-#. %s: name of the setting that was switched on, e.g. "Full-page cache".
-msgid "%s is on."
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:40
-msgid "Could not load the site scan."
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:49
-msgid "Scanning the site…"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:75
-#. %d: number of findings to fix.
-msgid "To fix (%d)"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:78
-#. %d: number of passing checks.
-msgid "Passing (%d)"
-msgstr ""
-
-#: src/admin/Dashboard/Pages/Settings/SiteScanner/SiteScanner.js:80
-#. %d: number of ignored findings.
-msgid "Ignored (%d)"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:100
-msgid "75+ Custom Blocks"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:101
-msgid "Advanced Block Customization"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:102
-msgid "Pre-Designed Layouts & Themes"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:103
-msgid "Custom Icon Library"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:104
-msgid "Google Fonts Support"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:105
-msgid "Performance-Optimized"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:106
-msgid "Ready-made Patterns"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:107
-msgid "Advanced templates from Template Library"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:113
-msgid "Free"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:117
-msgid "Pro"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:126
-msgid "15 Premium Blocks"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:127
-msgid "Pro features of Posts Block"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:128
-msgid "Pro features of Countdown Block"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:129
-msgid "Pro features of Slider Block"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:130
-msgid "Pro features of Lottie Player Block"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:131
-msgid "Pro features of Button Block"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:132
-msgid "Pro features of Cards Block"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:133
-msgid "Pro features of Image Comparison Block"
-msgstr ""
-
-#: src/admin/Dashboard/utils/data.js:134
-msgid "Premium Templates"
-msgstr ""
-
-#: src/button/Components/Backend/Edit.js:36
-msgid "Button Text"
-msgstr ""
-
-#: src/expand-content/Components/Backend/Edit.js:11
-msgid "Section heading..."
-msgstr ""
-
-#: src/expand-content/Components/Backend/Edit.js:12
-msgid ""
-"Add the content that should always be visible here, then keep writing — "
-"anything past the preview height will be hidden behind a Show More button "
-"on the frontend."
-msgstr ""
-
-#: src/facebook-embed/Components/Backend/Edit.js:28
-msgid "Facebook Embed"
-msgstr ""
-
-#: src/facebook-embed/Components/Backend/Edit.js:28
-msgid "Enter the address of a Facebook post or video in the block settings."
-msgstr ""
-
-#: src/facebook-page/Components/Backend/Edit.js:30
-msgid "Facebook Page"
-msgstr ""
-
-#: src/facebook-page/Components/Backend/Edit.js:30
-msgid "Enter the address of a Facebook page in the block settings."
-msgstr ""
-
-#: src/form-builder/Components/Backend/CaptchaPreview.js:113
-msgid "Cloudflare Turnstile check appears here"
-msgstr ""
-
-#: src/form-builder/Components/Backend/CaptchaPreview.js:113
-msgid "Google reCAPTCHA checkbox appears here"
-msgstr ""
-
-#: src/form-builder/Components/Backend/CaptchaPreview.js:114
-msgid "Preview could not load"
-msgstr ""
-
-#: src/form-builder/Components/Backend/CaptchaPreview.js:128
-msgid "Captcha preview"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Edit.js:57
-msgid "Not registered yet?"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Edit.js:57
-msgid "Create an Account"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Edit.js:58
-msgid "Login completed successfully!"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Edit.js:63
-msgid "Already have an account?"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Edit.js:63
-msgid "Sign In"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Edit.js:64
-msgid "Registration completed successfully!"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Edit.js:72
-msgid "Send Message"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Edit.js:72
-msgid "Subscribe"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Edit.js:72
-msgid "Submit"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Edit.js:78
-msgid "Thanks for subscribing!"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Edit.js:81
-msgid "Thank you! Your message has been sent."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Edit.js:92
-msgid "Changing the form type replaces all fields of this form. Continue?"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:25
-msgid "Email Options"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:26
-msgid "User"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:26
-msgid "Admin"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:31
-msgid "Email Template Type"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:32
-msgid "WordPress Default"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:32
-msgid "Custom"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:35
-msgid ""
-"A short welcome to the new user with the username and links to log in and "
-"to set a new password. The password is never sent."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:36
-msgid ""
-"The WordPress new user notification with the username and email of the new "
-"user."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:39
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:57
-msgid "Send to"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:39
-msgid "Site admin email"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:42
-#. %s: the site admin email address.
-msgid ""
-"Separate several addresses with commas. Empty sends to the site admin email "
-"(%s)."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:43
-msgid "Separate several addresses with commas. Empty sends to the site admin email."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:48
-msgid "Email Subject"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:50
-msgid "Email Message"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:52
-msgid ""
-"Click a tag to add it to the message. Extra fields of the form can be used "
-"by their name, for example [company]. [password] is never sent: it shows "
-"(the password you chose)."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:56
-msgid "Email Content Type"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:56
-msgid "HTML"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:56
-msgid "Plain text"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/EmailOptionSettings.js:57
-msgid ""
-"Sent from the sender set in bBlocks, Settings, Forms, or the WordPress "
-"default sender."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:103
-msgid "Spam Protection"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:104
-msgid ""
-"A hidden trap field, a minimum fill time and a per-visitor limit always "
-"protect this form."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:105
-msgid "Extra check"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:106
-msgid "None"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:107
-msgid "Cloudflare Turnstile"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:108
-msgid "Google reCAPTCHA v3 (invisible score)"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:109
-msgid "Google reCAPTCHA v2 (checkbox)"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:112
-msgid "Checkbox theme"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:113
-msgid "Light"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:114
-msgid "Dark"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:116
-msgid "Checkbox size"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:116
-msgid ""
-"Forms narrower than the normal checkbox (phones, sidebars) always get the "
-"compact one."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:117
-#: src/lottie-player/Components/Backend/Settings/Settings.js:44
-#: src/news-ticker/edit.js:151
-#: src/news-ticker/edit.js:149
-#: src/svg-draw/utils/options.js:9
-msgid "Normal"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:118
-msgid "Compact"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:122
-msgid "Open Settings → Integration"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:122
-msgid ""
-"Add the site key and secret key first; until then the form is sent without "
-"this check."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:127
-#. 1: date and time, 2: the reason given by Google or Cloudflare.
-msgid "The last check that was refused (%1$s): %2$s"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:34
-msgid "Could not load the audiences."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:54
-msgid "Email Notification"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:55
-msgid "Email each submission"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:57
-msgid "Comma-separated. Empty sends to the site admin email."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:58
-msgid "CC"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:59
-msgid "BCC"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:60
-msgid "Subject"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:61
-msgid "Message"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:61
-msgid "HTML is allowed. Click a tag below to add it."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:65
-msgid "The reply-to address is the first email field of the form."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:69
-msgid "After Submit"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:70
-msgid "Save entries"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:70
-msgid "Keep every submission in bBlocks → Entries."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:71
-msgid "Success message"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:72
-msgid "Redirect after submit"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:73
-msgid "Redirect URL"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:76
-msgid "Email List"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:77
-msgid "Add the visitor to"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:78
-msgid "No email list"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:8
-msgid "Audience"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:83
-msgid "Mailchimp: add the API key first."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:86
-msgid ""
-"Only a site administrator can load the Mailchimp audiences. Paste the "
-"audience ID here, or ask an administrator to pick it."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:91
-msgid "Choose one"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:94
-msgid "Reload the list"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:98
-msgid "Only if the consent box is ticked"
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:98
-msgid ""
-"With a Consent field in the form, people who leave it unticked are not "
-"added."
-msgstr ""
-
-#: src/form-builder/Components/Backend/Settings/General/LeadSettings.js:99
-msgid ""
-"The first Email field is used, and a field named name, first_name or "
-"last_name fills the name."
-msgstr ""
-
 #: src/gif/Components/Backend/Edit.js:119
 msgid "Insert GIF"
 msgstr ""
 
 #: src/gif/Components/Backend/Edit.js:122
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:35
 msgid "Replace"
 msgstr ""
 
 #: src/gif/Components/Backend/Edit.js:123
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:36
 msgid "Remove"
 msgstr ""
 
@@ -596,7 +26,6 @@ msgid "Add your GIPHY API key in "
 msgstr ""
 
 #: src/gif/Components/Backend/Edit.js:141
-#: src/instagram/Components/Backend/Edit.js:60
 msgid "Dashboard → Settings → API Integrations"
 msgstr ""
 
@@ -609,7 +38,6 @@ msgid "Gif Settings"
 msgstr ""
 
 #: src/gif/Components/Backend/Edit.js:85
-#: src/lottie-player/Components/Backend/Settings/Settings.js:69
 #: src/td-viewer/Components/Backend/Settings/General/Model.js:44
 msgid "Width:"
 msgstr ""
@@ -635,606 +63,111 @@ msgstr ""
 msgid "GIF in right"
 msgstr ""
 
-#: src/instagram/Components/Backend/Edit.js:59
-msgid "Add your Instagram Access Token in "
+#: src/table-of-content/Components/Backend/Settings/Style/DefaultHeaderStyle.js:109
+msgid "Max Height"
 msgstr ""
 
-#: src/instagram/Components/Backend/Edit.js:61
-msgid " to load your feed."
+#: src/table-of-content/Components/Backend/Settings/Style/DefaultHeaderStyle.js:14
+msgid "Header"
 msgstr ""
 
-#: src/lottie-player/Components/Backend/Settings/Settings.js:29
-msgid "Lottie file url:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:31
-msgid "Enter lottie file url"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:32
-msgid "Support only .json or .lottie file!"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:34
-msgid "Show Controls"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:36
-msgid "Show Seek Bar"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:38
-#: src/posts/Components/Backend/Settings/General.js:22
-msgid "Enable Autoplay"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:40
-#: src/posts/Components/Backend/Settings/General.js:18
-msgid "Enable Loop"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:42
-msgid "Enable Hover"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:42
-msgid "Plays the animation while the pointer is over it."
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:44
-msgid "Mode:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:44
-msgid "Bounce"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:46
-msgid "Direction:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:46
-msgid "Forward"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:46
-msgid "Backward"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:48
-msgid "Count (Set 0 to infinite):"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:50
-msgid "Speed:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:52
-msgid "Interval (s):"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:54
-msgid "Renderer:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:54
-msgid "SVG"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:54
-msgid "Canvas"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:54
-msgid "Canvas can be faster for large or complex animations."
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:56
-msgid "Animation:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:56
-#: src/toggle-content/Components/Backend/Edit.js:46
-msgid "First"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:56
-msgid "This .lottie file holds several animations. Choose the one to play."
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:58
-msgid "Link the player:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:60
-msgid ""
-"If you want to link the player, enter the link here. Otherwise, leave as "
-"blank."
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:62
-msgid "Open link in a new tab"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:68
-msgid "Player"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:74
-msgid "Controls"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:75
-#: src/td-viewer/Components/Backend/Settings/General/Model.js:47
-msgid "Height:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:77
-msgid "Background Color:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:79
-msgid "Icons Color:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:81
-msgid "Icons Hover Color:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:83
-msgid "Icons Active Color:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:85
-msgid "Track Color:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:87
-msgid "Thumb Color:"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:95
-msgid "Player Alignment"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:96
-msgid "Player in left"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:97
-msgid "Player in center"
-msgstr ""
-
-#: src/lottie-player/Components/Backend/Settings/Settings.js:98
-msgid "Player in right"
-msgstr ""
-
-#: src/media-text-section/Components/Backend/Edit.js:111
-msgid "Select or Upload Video"
-msgstr ""
-
-#: src/media-text-section/Components/Backend/Edit.js:111
-msgid "Select or Upload Image"
-msgstr ""
-
-#: src/media-text-section/Components/Backend/Edit.js:112
-msgid "Click to open Media Library"
-msgstr ""
-
-#: src/media-text-section/Components/Backend/Edit.js:27
-msgid "Section heading…"
-msgstr ""
-
-#: src/media-text-section/Components/Backend/Edit.js:28
-msgid "Add your content here…"
-msgstr ""
-
-#: src/news-ticker/edit.js:150
-msgid "Small"
-msgstr ""
-
-#: src/news-ticker/edit.js:152
-msgid "Medium"
-msgstr ""
-
-#: src/news-ticker/edit.js:153
-msgid "Large"
-msgstr ""
-
-#: src/news-ticker/edit.js:154
-msgid "Extra Large"
-msgstr ""
-
-#: src/news-ticker/edit.js:172
-msgid "Ticker Settings"
-msgstr ""
-
-#: src/news-ticker/edit.js:174
-msgid "Ticker Heading Text"
-msgstr ""
-
-#: src/news-ticker/edit.js:177
-msgid "Customize the heading text that appears on the ticker label"
-msgstr ""
-
-#: src/news-ticker/edit.js:181
-msgid "Post Type"
-msgstr ""
-
-#: src/news-ticker/edit.js:189
-msgid "Scrolling Speed"
-msgstr ""
-
-#: src/news-ticker/edit.js:194
-msgid "Lower values are slower, higher values are faster"
-msgstr ""
-
-#: src/news-ticker/edit.js:197
-msgid "Enable Click to Post"
-msgstr ""
-
-#: src/news-ticker/edit.js:200
-msgid "Allow users to click on ticker items to visit the post"
-msgstr ""
-
-#: src/news-ticker/edit.js:204
-msgid "Color Settings"
-msgstr ""
-
-#: src/news-ticker/edit.js:209
+#: src/table-of-content/Components/Backend/Settings/Style/DefaultHeaderStyle.js:156
+#: src/table-of-content/Components/Backend/Settings/Style/ListSettings.js:150
+#: src/table-of-content/Components/Backend/Settings/Style/SlideSettings.js:154
+#: src/table-of-content/Components/Backend/Settings/Style/TimelineSettings.js:128
 msgid "Text Color"
 msgstr ""
 
-#: src/news-ticker/edit.js:214
+#: src/table-of-content/Components/Backend/Settings/Style/DefaultHeaderStyle.js:16
 msgid "Background Color"
 msgstr ""
 
-#: src/news-ticker/edit.js:218
-msgid "Typography"
+#: src/table-of-content/Components/Backend/Settings/Style/DefaultHeaderStyle.js:171
+msgid "Underline"
 msgstr ""
 
-#: src/news-ticker/edit.js:225
-msgid "Font Weight"
+#: src/table-of-content/Components/Backend/Settings/Style/DefaultHeaderStyle.js:196
+msgid "Color"
 msgstr ""
 
-#: src/news-ticker/edit.js:228
-msgid "Thin (100)"
+#: src/table-of-content/Components/Backend/Settings/Style/DefaultHeaderStyle.js:213
+#: src/table-of-content/Components/Backend/Settings/Style/TimelineSettings.js:161
+msgid "Size"
 msgstr ""
 
-#: src/news-ticker/edit.js:229
-msgid "Extra Light (200)"
+#: src/table-of-content/Components/Backend/Settings/Style/DefaultHeaderStyle.js:44
+msgid "Icon Color"
 msgstr ""
 
-#: src/news-ticker/edit.js:230
-msgid "Light (300)"
+#: src/table-of-content/Components/Backend/Settings/Style/DefaultHeaderStyle.js:58
+msgid "Separator Width"
 msgstr ""
 
-#: src/news-ticker/edit.js:231
-msgid "Normal (400)"
+#: src/table-of-content/Components/Backend/Settings/Style/DefaultHeaderStyle.js:70
+msgid "Separator Color"
 msgstr ""
 
-#: src/news-ticker/edit.js:232
-msgid "Medium (500)"
+#: src/table-of-content/Components/Backend/Settings/Style/DefaultHeaderStyle.js:86
+msgid "List Item"
 msgstr ""
 
-#: src/news-ticker/edit.js:233
-msgid "Semi Bold (600)"
+#: src/table-of-content/Components/Backend/Settings/Style/DefaultHeaderStyle.js:90
+msgid "Padding"
 msgstr ""
 
-#: src/news-ticker/edit.js:234
-msgid "Bold (700)"
+#: src/table-of-content/Components/Backend/Settings/Style/ListSettings.js:15
+msgid "List"
 msgstr ""
 
-#: src/news-ticker/edit.js:235
-msgid "Extra Bold (800)"
+#: src/table-of-content/Components/Backend/Settings/Style/ListSettings.js:167
+#: src/table-of-content/Components/Backend/Settings/Style/SlideSettings.js:171
+msgid "Bar Color"
 msgstr ""
 
-#: src/news-ticker/edit.js:236
-msgid "Black (900)"
+#: src/table-of-content/Components/Backend/Settings/Style/ListSettings.js:18
+#: src/table-of-content/Components/Backend/Settings/Style/SlideSettings.js:18
+#: src/table-of-content/Components/Backend/Settings/Style/TimelineSettings.js:14
+msgid "Title Color"
 msgstr ""
 
-#: src/news-ticker/edit.js:241
-msgid "Font Family"
+#: src/table-of-content/Components/Backend/Settings/Style/ListSettings.js:39
+#: src/table-of-content/Components/Backend/Settings/Style/SlideSettings.js:42
+#: src/table-of-content/Components/Backend/Settings/Style/TimelineSettings.js:35
+msgid "Space Top"
 msgstr ""
 
-#: src/news-ticker/edit.js:244
-msgid "Default"
+#: src/table-of-content/Components/Backend/Settings/Style/ListSettings.js:54
+#: src/table-of-content/Components/Backend/Settings/Style/SlideSettings.js:58
+#: src/table-of-content/Components/Backend/Settings/Style/TimelineSettings.js:50
+msgid "Space Bottom"
 msgstr ""
 
-#: src/news-ticker/edit.js:257
-msgid "Filter by Category"
+#: src/table-of-content/Components/Backend/Settings/Style/ListSettings.js:78
+#: src/table-of-content/Components/Backend/Settings/Style/SlideSettings.js:83
+#: src/table-of-content/Components/Backend/Settings/Style/TimelineSettings.js:74
+msgid "List Space Bottom"
 msgstr ""
 
-#: src/news-ticker/edit.js:259
-msgid "Select all entry of the following Category"
+#: src/table-of-content/Components/Backend/Settings/Style/ListSettings.js:93
+#: src/table-of-content/Components/Backend/Settings/Style/SlideSettings.js:97
+#: src/table-of-content/Components/Backend/Settings/Style/TimelineSettings.js:88
+msgid "List Font Size"
 msgstr ""
 
-#: src/news-ticker/edit.js:267
-msgid ""
-"All posts from selected categories will be shown. Individual post selection "
-"is disabled."
+#: src/table-of-content/Components/Backend/Settings/Style/SlideSettings.js:15
+msgid "Slide"
 msgstr ""
 
-#: src/news-ticker/edit.js:267
-msgid "Select categories to filter posts, then choose individual posts below."
+#: src/table-of-content/Components/Backend/Settings/Style/TimelineSettings.js:11
+msgid "Timeline"
 msgstr ""
 
-#: src/news-ticker/edit.js:283
-msgid "Select Pages"
+#: src/table-of-content/Components/Backend/Settings/Style/TimelineSettings.js:173
+msgid "Box Shadow"
 msgstr ""
 
-#: src/news-ticker/edit.js:283
-msgid "Select Posts"
-msgstr ""
-
-#: src/news-ticker/edit.js:291
-msgid "No pages found."
-msgstr ""
-
-#: src/news-ticker/edit.js:292
-msgid "No posts found for this post type and category selection."
-msgstr ""
-
-#: src/news-ticker/edit.js:310
-msgid "Preview"
-msgstr ""
-
-#: src/news-ticker/edit.js:312
-msgid "All posts from the selected categories will be displayed in the ticker."
-msgstr ""
-
-#: src/news-ticker/edit.js:319
-msgid "post found"
-msgstr ""
-
-#: src/news-ticker/edit.js:320
-msgid "posts found"
-msgstr ""
-
-#: src/news-ticker/edit.js:332
-msgid "News Ticker"
-msgstr ""
-
-#: src/news-ticker/edit.js:335
-msgid "Select pages from the sidebar to display in the ticker."
-msgstr ""
-
-#: src/news-ticker/edit.js:337
-msgid "Select categories from the sidebar to display all posts in the ticker."
-msgstr ""
-
-#: src/news-ticker/edit.js:338
-msgid "Select posts from the sidebar to display in the ticker."
-msgstr ""
-
-#: src/news-ticker/edit.js:344
-msgid "News:"
-msgstr ""
-
-#: src/news-ticker/edit.js:350
-msgid "(no title)"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:128
-msgid "Some settings may change when sub layout will be changed."
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:132
-msgid "Columns:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:139
-msgid "Column Gap:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:144
-msgid "Row Gap:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:148
-msgid "Post Equal Height"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:150
-msgid "Slider Min Height:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:152
-msgid "Content/Texts Height:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:155
-msgid "Posts Query"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:157
-msgid "Post Type:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:162
-msgid "Select Categories:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:17
-msgid "Slider Options"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:170
-msgid "Post Per Page:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:172
-msgid "To show all posts set -1"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:175
-msgid "Post Order By:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:180
-msgid "Post Order:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:185
-msgid "Post Offset:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:186
-msgid "`Post Offset` will not work if `Post Per Page` is -1"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:190
-msgid ""
-"Select Tags, Select Taxonomies for filter, Include Posts, Exclude Posts and "
-"Exclude Current Post are Pro options."
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:20
-msgid "Enable Touch Move"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:25
-msgid "Autoplay Delay (s):"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:27
-msgid "Smaller delay value will be autoplay faster"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:30
-msgid "Speed (s):"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:32
-msgid "Smaller speed & delay value will be slide faster"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:35
-msgid "Effect:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:38
-msgid "To work fade & creative effects properly, set single column per view"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:40
-msgid "Pagination:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:41
-msgid "Show Pagination"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:44
-msgid "Enable Pagination Clickable"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:46
-msgid "Enable Pagination Dynamic Bullets"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:49
-msgid "Preview Next Button:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:50
-msgid "Show Preview Next Button"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:68
-msgid "Layout"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:69
-msgid "Layout:"
-msgstr ""
-
-#: src/posts/Components/Backend/Settings/General.js:79
-msgid "Sub Layout:"
-msgstr ""
-
-#: src/row/Components/Backend/Edit.js:64
-msgid "Select a column layout"
-msgstr ""
-
-#: src/social-share/view.js:36
-msgid "Scan with WeChat to share this page"
-msgstr ""
-
-#: src/social-share/view.js:40
-msgid "QR code of this page"
-msgstr ""
-
-#: src/social-share/view.js:44
-msgid "Close"
-msgstr ""
-
-#: src/svg-draw/Components/Backend/Settings/General/General.js:28
-msgid "Icon"
-msgstr ""
-
-#: src/svg-draw/Components/Backend/Settings/General/General.js:30
-msgid "SVG Type"
-msgstr ""
-
-#: src/svg-draw/Components/Backend/Settings/General/General.js:40
-msgid "Icon Type"
-msgstr ""
-
-#: src/svg-draw/Components/Backend/Settings/General/General.js:40
-msgid "Upload"
-msgstr ""
-
-#: src/svg-draw/Components/Backend/Settings/General/General.js:40
-msgid "Library"
-msgstr ""
-
-#: src/svg-draw/Components/Backend/Settings/General/General.js:42
-msgid "Upload SVG"
-msgstr ""
-
-#: src/svg-draw/Components/Backend/Settings/General/General.js:48
-msgid "Icon Library"
-msgstr ""
-
-#: src/svg-draw/Components/Backend/Settings/General/General.js:54
-msgid "Options"
-msgstr ""
-
-#: src/svg-draw/Components/Backend/Settings/General/General.js:56
-msgid "Fill Duration"
-msgstr ""
-
-#: src/svg-draw/Components/Backend/Settings/General/General.js:59
-msgid "Delay"
-msgstr ""
-
-#: src/svg-draw/Components/Backend/Settings/General/General.js:62
-msgid "Direction"
-msgstr ""
-
-#: src/svg-draw/Components/Backend/Settings/General/General.js:64
-msgid "Repeat Drawing"
-msgstr ""
-
-#: src/svg-draw/Components/Backend/Settings/General/General.js:66
-msgid "Animation Easing"
-msgstr ""
-
-#: src/svg-draw/utils/options.js:10
-msgid "Hover"
-msgstr ""
-
-#: src/svg-draw/utils/options.js:4
-msgid "General"
-msgstr ""
-
-#: src/svg-draw/utils/options.js:5
-msgid "Style"
-msgstr ""
-
-#: src/svg-draw/utils/options.js:6
-msgid "Advanced"
+#: src/table-of-content/Components/Backend/Settings/Style/TimelineSettings.js:191
+msgid "Tree Color"
 msgstr ""
 
 #: src/td-viewer/Components/Backend/Settings/General/Model.js:11
@@ -1247,6 +180,10 @@ msgstr ""
 
 #: src/td-viewer/Components/Backend/Settings/General/Model.js:13
 msgid "Enter Model URL"
+msgstr ""
+
+#: src/td-viewer/Components/Backend/Settings/General/Model.js:47
+msgid "Height:"
 msgstr ""
 
 #: src/td-viewer/Components/Backend/Settings/General/Model.js:48
@@ -1269,90 +206,66 @@ msgstr ""
 msgid "Loading Type:"
 msgstr ""
 
-#: src/td-viewer/Components/Backend/Settings/Settings.js:32
-msgid "Edit 3D Model:"
+#: src/team-members/Components/Backend/Edit.js:100
+msgid "Please add a member first!"
 msgstr ""
 
-#: src/td-viewer/Components/Backend/Settings/Settings.js:34
-msgid "3D Model Alignment"
+#: src/team-members/Components/Backend/Edit.js:53
+msgid " Member Photo:"
 msgstr ""
 
-#: src/td-viewer/Components/Backend/Settings/Settings.js:35
-msgid "3D Model in left"
+#: src/team-members/Components/Backend/Edit.js:56
+msgid "Member name"
 msgstr ""
 
-#: src/td-viewer/Components/Backend/Settings/Settings.js:36
-msgid "3D Model in center"
+#: src/team-members/Components/Backend/Edit.js:58
+msgid "Member designation/title"
 msgstr ""
 
-#: src/td-viewer/Components/Backend/Settings/Settings.js:37
-msgid "3D Model in right"
+#: src/team-members/Components/Backend/Edit.js:62
+msgid "Biography of the member"
 msgstr ""
 
-#: src/team-members/Components/Backend/Settings/ItemSettings.js:15
-msgid "Background:"
+#: src/team-members/Components/Backend/Edit.js:75
+msgid "Link:"
 msgstr ""
 
-#: src/team-members/Components/Backend/Settings/ItemSettings.js:17
-msgid "Border:"
+#: src/team-members/Components/Backend/Edit.js:84
+msgid "Remove this link"
 msgstr ""
 
-#: src/team-members/Components/Backend/Settings/ItemSettings.js:19
-msgid "Shadow:"
+#: src/team-members/Components/Backend/Edit.js:88
+msgid "Add Social Link"
 msgstr ""
 
-#: src/team-members/Components/Backend/Settings/ItemSettings.js:21
-msgid "Photo:"
+#: ../bpl-tools/Admin/Header/Free.js:11
+msgid "Our Plugins"
 msgstr ""
 
-#: src/team-members/Components/Backend/Settings/ItemSettings.js:22
-msgid "Enter Image URL"
+#: ../bpl-tools/Admin/Header/Free.js:14
+msgid "Upgrade Pro"
 msgstr ""
 
-#: src/team-members/Components/Backend/Settings/ItemSettings.js:25
-msgid "Photo Border:"
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:22
+msgid "Image:"
 msgstr ""
 
-#: src/team-members/Components/Backend/Settings/ItemSettings.js:27
-msgid "Name Color:"
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:33
+msgid "Upload"
 msgstr ""
 
-#: src/team-members/Components/Backend/Settings/ItemSettings.js:29
-msgid "Designation/Title Color:"
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:60
+msgid "Alt Text (Alternative Text):"
 msgstr ""
 
-#: src/team-members/Components/Backend/Settings/ItemSettings.js:33
-msgid "Bio Color:"
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:65
+msgid "Select Size:"
 msgstr ""
 
-#: src/team-members/Components/Backend/Settings/ItemSettings.js:50
-msgid "Social Icon Colors:"
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:73
+msgid "Edit Image:"
 msgstr ""
 
-#: src/team-members/Components/Backend/Settings/ItemSettings.js:52
-msgid "Icon Border"
-msgstr ""
-
-#: src/team-members/Components/Backend/Settings/ItemSettings.js:54
-msgid "Icon Shadow"
-msgstr ""
-
-#: src/testimonials/Components/Backend/Edit.js:51
-msgid "Enter your name"
-msgstr ""
-
-#: src/testimonials/Components/Backend/Edit.js:53
-msgid "Enter your designation"
-msgstr ""
-
-#: src/testimonials/Components/Backend/Edit.js:86
-msgid "Enter your review"
-msgstr ""
-
-#: src/toggle-content/Components/Backend/Edit.js:54
-msgid "Toggle content"
-msgstr ""
-
-#: src/toggle-content/Components/Backend/Edit.js:69
-msgid "Second"
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:86
+msgid " Image:"
 msgstr ""

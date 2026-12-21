@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T11:03:14+00:00\n"
+"POT-Creation-Date: 2026-12-21T08:55:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: b-blocks\n"
@@ -287,6 +287,7 @@ msgstr ""
 #: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
 #: build/infographic/view.js:1
+#: build/infographic/view.js:2
 #: build/instagram/view.js:1
 msgid "None"
 msgstr ""
@@ -512,7 +513,7 @@ msgid "Entry"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/Entries.php:269
+#: includes/blocks/form/Entries.php:292
 #: build/admin-dashboard.js:62
 #: build/admin-dashboard.js:65
 msgid "Form"
@@ -574,7 +575,7 @@ msgid "Page %1$s of %2$s"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1889
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1886
 #: build/admin-dashboard.js:66
 #: build/audio-player/view.js:5
 msgid "Next"
@@ -606,7 +607,7 @@ msgid "The entries could not be deleted."
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/Entries.php:222
+#: includes/blocks/form/Entries.php:245
 #: build/admin-dashboard.js:61
 msgid "Form Submissions"
 msgstr ""
@@ -635,8 +636,9 @@ msgid "Status"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1014
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1011
 #: build/admin-dashboard.js:62
+#: build/template-library.js:3
 msgid "All"
 msgstr ""
 
@@ -692,13 +694,13 @@ msgid "The notification email for this entry could not be sent. Check the email 
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/Entries.php:276
+#: includes/blocks/form/Entries.php:299
 #: build/admin-dashboard.js:61
 msgid "IP address"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/Entries.php:276
+#: includes/blocks/form/Entries.php:299
 #: build/admin-dashboard.js:61
 msgid "Browser"
 msgstr ""
@@ -1636,7 +1638,7 @@ msgid "Unsaved changes"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 #: build/admin-dashboard.js:45
 #: build/cursor/settings.js:3
 msgid "Reset"
@@ -2133,12 +2135,14 @@ msgstr ""
 #: build/index.js:1
 #: build/admin-dashboard.js:15
 #: build/admin-dashboard.js:32
+#: build/template-library.js:3
 msgid "Free"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:15
 #: build/admin-dashboard.js:32
+#: build/template-library.js:3
 msgid "Pro"
 msgstr ""
 
@@ -2314,7 +2318,7 @@ msgid "Bounce"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Pulse"
 msgstr ""
 
@@ -2444,6 +2448,8 @@ msgid "Icon Position"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:4
 msgid "Color"
 msgstr ""
 
@@ -2472,7 +2478,7 @@ msgstr ""
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
 #: build/process-steps/view.js:4
-#: build/timeline-item/view.js:4
+#: build/timeline-item/view.js:3
 #: build/timeline/view.js:4
 msgid "General"
 msgstr ""
@@ -2482,7 +2488,7 @@ msgstr ""
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
 #: build/process-steps/view.js:4
-#: build/timeline-item/view.js:4
+#: build/timeline-item/view.js:3
 #: build/timeline/view.js:4
 msgid "Style"
 msgstr ""
@@ -2496,6 +2502,8 @@ msgid "Alert Settings"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:4
 msgid "Type:"
 msgstr ""
 
@@ -2614,6 +2622,7 @@ msgstr ""
 #: build/index.js:1
 #: build/admin-dashboard.js:34
 #: build/cursor/settings.js:3
+#: build/cursor/settings.js:4
 msgid "Color:"
 msgstr ""
 
@@ -2626,12 +2635,12 @@ msgid "Swing"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Wobble"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Flip"
 msgstr ""
 
@@ -3090,6 +3099,7 @@ msgstr ""
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
 #: build/process-steps/view.js:4
+#: build/timeline-item/view.js:3
 #: build/timeline-item/view.js:4
 #: build/timeline/view.js:4
 msgid "Left"
@@ -3100,6 +3110,7 @@ msgstr ""
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
 #: build/process-steps/view.js:4
+#: build/timeline-item/view.js:3
 #: build/timeline-item/view.js:4
 #: build/timeline/view.js:4
 msgid "Right"
@@ -3213,7 +3224,7 @@ msgstr ""
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
 #: build/process-steps/view.js:4
-#: build/timeline-item/view.js:4
+#: build/timeline-item/view.js:3
 #: build/timeline/view.js:4
 msgid "Advanced"
 msgstr ""
@@ -3365,7 +3376,6 @@ msgstr ""
 msgid "Template Library"
 msgstr ""
 
-#. translators: %s: The template server's host name.
 #: build/index.js:1
 #: build/template-library.js:4
 #: build/template-library.js:5
@@ -3497,55 +3507,6 @@ msgstr ""
 #: build/timeline-item/view.js:4
 #: build/timeline/view.js:4
 msgid "Rounded"
-msgstr ""
-
-#: build/index.js:1
-#: build/infographic/view.js:1
-#: build/process-steps/view.js:4
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
-msgid "Solid"
-msgstr ""
-
-#: build/index.js:1
-msgid "Gradient"
-msgstr ""
-
-#. %s: The template server's host name.
-#: build/index.js:1
-msgid "Templates load from %s."
-msgstr ""
-
-#: build/index.js:1
-msgid "Disconnect"
-msgstr ""
-
-#: build/index.js:1
-msgid "Search templates…"
-msgstr ""
-
-#: build/index.js:1
-msgid "Categories"
-msgstr ""
-
-#: build/index.js:1
-msgid "Remove from favorites"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add to favorites"
-msgstr ""
-
-#: build/index.js:1
-msgid "Import"
-msgstr ""
-
-#: build/index.js:1
-msgid "No Templates Found!!"
-msgstr ""
-
-#: build/index.js:1
-msgid "Could not save your choice. Please try again."
 msgstr ""
 
 #: build/index.js:1
@@ -5074,6 +5035,16 @@ msgid "Dashed"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:4
+#: build/infographic/view.js:1
+#: build/process-steps/view.js:4
+#: build/timeline-item/view.js:4
+#: build/timeline/view.js:4
+msgid "Solid"
+msgstr ""
+
+#: build/index.js:1
 msgid "Layout 1"
 msgstr ""
 
@@ -5606,7 +5577,7 @@ msgid "Spacing"
 msgstr ""
 
 #: build/index.js:1
-#: build/divider/view.js:8
+#: build/divider/view.js:9
 msgid "Section divider"
 msgstr ""
 
@@ -6774,19 +6745,19 @@ msgstr ""
 
 #: build/index.js:1
 #: includes/blocks/form/ContactHandler.php:820
-#: includes/blocks/form/Entries.php:91
+#: includes/blocks/form/Entries.php:114
 msgid "Newsletter form"
 msgstr ""
 
 #: build/index.js:1
 #: includes/blocks/form/ContactHandler.php:821
-#: includes/blocks/form/Entries.php:92
+#: includes/blocks/form/Entries.php:115
 msgid "Custom form"
 msgstr ""
 
 #: build/index.js:1
 #: includes/blocks/form/ContactHandler.php:822
-#: includes/blocks/form/Entries.php:93
+#: includes/blocks/form/Entries.php:116
 msgid "Contact form"
 msgstr ""
 
@@ -7493,6 +7464,11 @@ msgid "Give images categories (Images panel); visitors filter them with buttons 
 msgstr ""
 
 #: build/index.js:1
+#: build/template-library.js:3
+msgid "Categories"
+msgstr ""
+
+#: build/index.js:1
 msgid "No categories yet. Add the first one below."
 msgstr ""
 
@@ -7585,7 +7561,7 @@ msgid "Download button"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Zoom"
 msgstr ""
 
@@ -7818,13 +7794,13 @@ msgid "Scroll Duration (ms)"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:4
+#: build/timeline-item/view.js:3
 #: build/timeline/view.js:4
 msgid "Vertical"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:4
+#: build/timeline-item/view.js:3
 #: build/timeline/view.js:4
 msgid "Horizontal"
 msgstr ""
@@ -8319,17 +8295,17 @@ msgid "Slide Up"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Slide Sideways"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Grow"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 #: build/instagram/view.js:1
 msgid "Lift"
 msgstr ""
@@ -9208,7 +9184,7 @@ msgid "Off, it sits beside the profile above the grid."
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1005
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1002
 #: build/instagram/view.js:3
 #: build/template-library.js:4
 msgid "Load More"
@@ -11103,6 +11079,12 @@ msgid "Theme & Layout"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:4
+msgid "Gradient"
+msgstr ""
+
+#: build/index.js:1
 msgid "Customizable"
 msgstr ""
 
@@ -12426,7 +12408,7 @@ msgid "Distance From Marker"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:4
+#: build/timeline-item/view.js:3
 #: build/timeline/view.js:4
 msgid "Alternate"
 msgstr ""
@@ -14211,7 +14193,7 @@ msgid "Regular"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-grid/WooProductGrid.php:999
+#: includes/blocks/woo-product-grid/WooProductGrid.php:996
 msgid "Sale"
 msgstr ""
 
@@ -14307,7 +14289,7 @@ msgstr ""
 #. %s: average rating, e.g. 4.30.
 #. translators: %s: average rating, e.g. 4.30.
 #: build/index.js:1
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1794
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1791
 #: includes/blocks/woo-product-rating/WooProductRating.php:138
 #, php-format
 msgid "Rated %s out of 5"
@@ -14574,12 +14556,12 @@ msgid "Toggle navigation"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:8
+#: build/admin-dashboard.js:7
 msgid "Our Plugins"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:8
+#: build/admin-dashboard.js:7
 msgid "Upgrade Pro"
 msgstr ""
 
@@ -15247,7 +15229,7 @@ msgid "Button %d"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:32
+#: build/admin-dashboard.js:33
 #: build/cursor/settings.js:3
 msgid "Button Group"
 msgstr ""
@@ -15278,10 +15260,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Repeat Y"
-msgstr ""
-
-#: build/index.js:1
-msgid "Edit Content"
 msgstr ""
 
 #: build/index.js:1
@@ -15798,6 +15776,54 @@ msgid "Favorites"
 msgstr ""
 
 #: build/index.js:1
+#: build/template-library.js:3
+msgid "Search templates…"
+msgstr ""
+
+#. %s: The template server's host name.
+#. translators: %s: The template server's host name.
+#: build/index.js:1
+#: build/template-library.js:4
+#, js-format
+msgid "Templates load from %s."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:4
+msgid "Disconnect"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:4
+msgid "Remove from favorites"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:4
+msgid "Add to favorites"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:4
+msgid "Import"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:4
+msgid "Get Access"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:4
+msgid "No Templates Found!!"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:5
+msgid "Could not save your choice. Please try again."
+msgstr ""
+
+#: build/index.js:1
 msgid "Zoom Out Up"
 msgstr ""
 
@@ -16176,8 +16202,8 @@ msgstr ""
 
 #. translators: 1: a label (such as a type, a button text or a field name), 2: the text it goes with (such as a title, a product name or a value).
 #: includes/blocks/document-embed/DocumentEmbedHandler.php:71
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1809
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1811
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1806
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1808
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
@@ -16209,38 +16235,38 @@ msgid_plural "%d documents"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/form/AuthGuard.php:84
-#: includes/blocks/form/FormHandler.php:19
-#: includes/blocks/form/FormHandler.php:50
-#: includes/blocks/form/FormHandler.php:68
+#: includes/blocks/form/AuthGuard.php:82
+#: includes/blocks/form/FormHandler.php:17
+#: includes/blocks/form/FormHandler.php:48
+#: includes/blocks/form/FormHandler.php:66
 #: includes/RegisterBlocks.php:201
 msgid "Something went wrong."
 msgstr ""
 
-#: includes/blocks/form/AuthGuard.php:128
+#: includes/blocks/form/AuthGuard.php:126
 #: includes/blocks/form/ContactHandler.php:370
 #: includes/blocks/OptinRateLimit.php:56
 msgid "Too many requests. Please wait a moment and try again."
 msgstr ""
 
-#: includes/blocks/form/AuthGuard.php:144
+#: includes/blocks/form/AuthGuard.php:142
 #: includes/blocks/form/ContactHandler.php:387
 #: includes/RegisterBlocks.php:199
 msgid "Please complete the security check."
 msgstr ""
 
-#: includes/blocks/form/AuthGuard.php:180
+#: includes/blocks/form/AuthGuard.php:178
 #: includes/blocks/form/ContactHandler.php:481
 #: includes/RegisterBlocks.php:258
 msgid "This email domain is not allowed."
 msgstr ""
 
-#: includes/blocks/form/AuthGuard.php:186
+#: includes/blocks/form/AuthGuard.php:184
 msgid "Too many accounts were created from your connection. Please try again later."
 msgstr ""
 
 #. translators: %d: minutes.
-#: includes/blocks/form/AuthGuard.php:203
+#: includes/blocks/form/AuthGuard.php:201
 #, php-format
 msgid "Too many failed login attempts. Please try again in %d minute."
 msgid_plural "Too many failed login attempts. Please try again in %d minutes."
@@ -16336,34 +16362,34 @@ msgstr ""
 msgid "New message from [form_title]"
 msgstr ""
 
-#: includes/blocks/form/Entries.php:55
-#: includes/blocks/form/Entries.php:284
+#: includes/blocks/form/Entries.php:78
+#: includes/blocks/form/Entries.php:307
 msgid "Form Entries"
 msgstr ""
 
-#: includes/blocks/form/Entries.php:222
+#: includes/blocks/form/Entries.php:245
 msgid "Submissions"
 msgstr ""
 
-#: includes/blocks/form/Entries.php:229
+#: includes/blocks/form/Entries.php:252
 msgid "When you send a form made with bBlocks, the values you enter (for example your name, email address and message) are emailed to the site owner and may be stored on this site as a form entry. If the site owner turned it on, your IP address and browser are stored with the entry. Entries are kept until the site owner deletes them, or for the retention period set by the site owner."
 msgstr ""
 
-#: includes/blocks/form/Entries.php:238
-#: includes/blocks/form/Entries.php:246
+#: includes/blocks/form/Entries.php:261
+#: includes/blocks/form/Entries.php:269
 msgid "bBlocks Form Entries"
 msgstr ""
 
-#: includes/blocks/form/Entries.php:270
+#: includes/blocks/form/Entries.php:293
 msgid "Submitted"
 msgstr ""
 
-#: includes/blocks/form/Entries.php:445
-#: includes/blocks/form/Entries.php:458
+#: includes/blocks/form/Entries.php:468
+#: includes/blocks/form/Entries.php:481
 msgid "Entry not found."
 msgstr ""
 
-#: includes/blocks/form/Entries.php:488
+#: includes/blocks/form/Entries.php:511
 msgid "The From address is not a valid email address."
 msgstr ""
 
@@ -16404,61 +16430,61 @@ msgstr ""
 msgid "Your web server does not apply the .htaccess file of %s (for example nginx). Anyone who knows or guesses a file address can open it. Ask your host to block that folder; for nginx:"
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:58
+#: includes/blocks/form/FormHandler.php:56
 msgid "User registration is turned off. Turn it on to allow user registration."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:87
+#: includes/blocks/form/FormHandler.php:85
 #: includes/RegisterBlocks.php:212
 msgid "Please accept the terms and conditions."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:144
+#: includes/blocks/form/FormHandler.php:142
 msgid "User registered successfully."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:188
+#: includes/blocks/form/FormHandler.php:186
 msgid "You have logged in successfully."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:194
+#: includes/blocks/form/FormHandler.php:192
 msgid "Invalid username."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:196
+#: includes/blocks/form/FormHandler.php:194
 msgid "Username already exists."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:200
+#: includes/blocks/form/FormHandler.php:198
 msgid "Invalid email address."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:202
+#: includes/blocks/form/FormHandler.php:200
 msgid "Email already exists."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:206
+#: includes/blocks/form/FormHandler.php:204
 msgid "Password is required."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:215
+#: includes/blocks/form/FormHandler.php:213
 msgid "Password must contain at least one lowercase letter."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:220
+#: includes/blocks/form/FormHandler.php:218
 msgid "Password must contain at least one number."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:225
+#: includes/blocks/form/FormHandler.php:223
 msgid "Password must contain at least one special character."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:230
+#: includes/blocks/form/FormHandler.php:228
 msgid "Password must contain at least one uppercase letter."
 msgstr ""
 
 #. translators: %d: minimum password length.
-#: includes/blocks/form/FormHandler.php:236
+#: includes/blocks/form/FormHandler.php:234
 #, php-format
 msgid "Password must be at least %d characters."
 msgstr ""
@@ -16614,126 +16640,126 @@ msgstr ""
 msgid "Please choose the quantity of items you wish to add to your cart."
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:958
+#: includes/blocks/woo-product-grid/WooProductGrid.php:955
 msgid "Sold"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:962
+#: includes/blocks/woo-product-grid/WooProductGrid.php:959
 msgid "Visit Product"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:991
+#: includes/blocks/woo-product-grid/WooProductGrid.php:988
 msgid "Buy Now"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:992
+#: includes/blocks/woo-product-grid/WooProductGrid.php:989
 msgid "Select options"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:993
+#: includes/blocks/woo-product-grid/WooProductGrid.php:990
 msgid "View products"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:994
+#: includes/blocks/woo-product-grid/WooProductGrid.php:991
 msgid "Buy now"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:995
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1572
+#: includes/blocks/woo-product-grid/WooProductGrid.php:992
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1569
 msgid "Read more"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1221
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1218
 msgid "No products found."
 msgstr ""
 
 #. translators: %s: largest amount saved, with currency.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1686
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1683
 #, php-format
 msgid "Save up to %s"
 msgstr ""
 
 #. translators: %s: the amount or discount saved, e.g. $15.00, 45% or up to 60%.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1688
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1685
 #, php-format
 msgid "Save %s"
 msgstr ""
 
 #. translators: %d: largest percentage off.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1691
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1688
 #, php-format
 msgid "Up to -%d%%"
 msgstr ""
 
 #. translators: %d: percentage off.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1693
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1690
 #, php-format
 msgid "-%d%%"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1797
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1794
 msgid "Not yet rated"
 msgstr ""
 
 #. translators: %d: percentage of stock sold.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1804
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1801
 #, php-format
 msgid "%d%% sold"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1881
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1878
 msgid "Products"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1882
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1879
 msgid "Filter products"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1883
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1880
 msgid "Product pagination"
 msgstr ""
 
 #. translators: %d: page number.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1885
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1882
 #, php-format
 msgid "Go to page %d"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1886
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1883
 msgid "Previous page"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1887
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1884
 msgid "Next page"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1888
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1885
 msgid "Prev"
 msgstr ""
 
 #. translators: %d: number of products shown.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1891
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1888
 #, php-format
 msgid "Showing %d products."
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1892
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1889
 msgid "Products could not be loaded. Please refresh the page and try again."
 msgstr ""
 
 #. translators: %1$s: term name, %2$s: parent term name.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1959
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1956
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:2126
+#: includes/blocks/woo-product-grid/WooProductGrid.php:2123
 #: includes/Performance.php:504
 #: includes/SiteScanner.php:49
 msgid "Unauthorized"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:2183
+#: includes/blocks/woo-product-grid/WooProductGrid.php:2180
 msgid "Unsupported search type."
 msgstr ""
 
@@ -17538,142 +17564,142 @@ msgid "Update WordPress from Dashboard → Updates. Take a backup first."
 msgstr ""
 
 #. translators: %s: WordPress version number.
-#: includes/SiteScanner.php:389
+#: includes/SiteScanner.php:386
 #, php-format
 msgid "WordPress %s is up to date"
 msgstr ""
 
 #. translators: 1: available WordPress version, 2: installed version.
-#: includes/SiteScanner.php:391
+#: includes/SiteScanner.php:388
 #, php-format
 msgid "WordPress %1$s is available (this site runs %2$s)"
 msgstr ""
 
-#: includes/SiteScanner.php:398
+#: includes/SiteScanner.php:395
 msgid "Error messages on the page"
 msgstr ""
 
-#: includes/SiteScanner.php:399
+#: includes/SiteScanner.php:396
 msgid "With WP_DEBUG_DISPLAY on, every PHP warning is printed into the page for visitors to see. It breaks layouts and reveals file paths that help attackers."
 msgstr ""
 
-#: includes/SiteScanner.php:400
+#: includes/SiteScanner.php:397
 msgid "Set define( 'WP_DEBUG_DISPLAY', false ); in wp-config.php on live sites, and use WP_DEBUG_LOG to keep errors in a log file instead."
 msgstr ""
 
-#: includes/SiteScanner.php:404
+#: includes/SiteScanner.php:401
 msgid "Hidden from visitors"
 msgstr ""
 
-#: includes/SiteScanner.php:404
+#: includes/SiteScanner.php:401
 msgid "PHP errors are shown on the page"
 msgstr ""
 
-#: includes/SiteScanner.php:410
+#: includes/SiteScanner.php:407
 msgid "HTTPS"
 msgstr ""
 
-#: includes/SiteScanner.php:411
+#: includes/SiteScanner.php:408
 msgid "Without HTTPS, browsers mark the site \"Not secure\", logins and form entries travel unencrypted, and search engines rank it lower."
 msgstr ""
 
-#: includes/SiteScanner.php:412
+#: includes/SiteScanner.php:409
 msgid "Ask your host for a free SSL certificate (most offer Let's Encrypt), then change both addresses under Settings → General to start with https://."
 msgstr ""
 
-#: includes/SiteScanner.php:416
+#: includes/SiteScanner.php:413
 msgid "Local site"
 msgstr ""
 
-#: includes/SiteScanner.php:425
+#: includes/SiteScanner.php:422
 msgid "Search engine visibility"
 msgstr ""
 
-#: includes/SiteScanner.php:426
+#: includes/SiteScanner.php:423
 msgid "\"Discourage search engines from indexing this site\" is ticked, so Google and others are asked to leave the whole site out of their results. It is often left on by accident when a site goes live."
 msgstr ""
 
-#: includes/SiteScanner.php:427
+#: includes/SiteScanner.php:424
 msgid "Untick \"Search engine visibility\" under Settings → Reading."
 msgstr ""
 
-#: includes/SiteScanner.php:435
+#: includes/SiteScanner.php:432
 msgid "Visible to search engines"
 msgstr ""
 
-#: includes/SiteScanner.php:435
+#: includes/SiteScanner.php:432
 msgid "Search engines are asked not to index this site"
 msgstr ""
 
-#: includes/SiteScanner.php:441
+#: includes/SiteScanner.php:438
 msgid "Readable permalinks"
 msgstr ""
 
-#: includes/SiteScanner.php:442
+#: includes/SiteScanner.php:439
 msgid "Plain addresses such as ?p=123 tell visitors and search engines nothing about the page. An address with the page name in it is easier to share and reads better in search results."
 msgstr ""
 
-#: includes/SiteScanner.php:443
+#: includes/SiteScanner.php:440
 msgid "Choose \"Post name\" under Settings → Permalinks."
 msgstr ""
 
-#: includes/SiteScanner.php:451
+#: includes/SiteScanner.php:448
 msgid "Readable addresses"
 msgstr ""
 
-#: includes/SiteScanner.php:451
+#: includes/SiteScanner.php:448
 msgid "Plain addresses such as ?p=123"
 msgstr ""
 
-#: includes/SiteScanner.php:457
+#: includes/SiteScanner.php:454
 msgid "Site icon"
 msgstr ""
 
-#: includes/SiteScanner.php:458
+#: includes/SiteScanner.php:455
 msgid "The site icon is the small image shown on browser tabs, bookmarks and phone home screens. Without one the site shows a blank page glyph, which looks unfinished next to other tabs."
 msgstr ""
 
-#: includes/SiteScanner.php:459
+#: includes/SiteScanner.php:456
 msgid "Appearance → Customize → Site Identity, or Settings → General on newer themes. A square image of at least 512×512 works everywhere."
 msgstr ""
 
-#: includes/SiteScanner.php:467
+#: includes/SiteScanner.php:464
 msgid "Site icon set"
 msgstr ""
 
-#: includes/SiteScanner.php:467
+#: includes/SiteScanner.php:464
 msgid "No site icon set"
 msgstr ""
 
-#: includes/SiteScanner.php:473
+#: includes/SiteScanner.php:470
 msgid "Site tagline"
 msgstr ""
 
-#: includes/SiteScanner.php:474
+#: includes/SiteScanner.php:471
 msgid "Many themes and search results show the tagline next to the site name. Left empty or as the WordPress default, it either says nothing or looks unfinished."
 msgstr ""
 
-#: includes/SiteScanner.php:475
+#: includes/SiteScanner.php:472
 msgid "Write a short description of the site under Settings → General → Tagline."
 msgstr ""
 
-#: includes/SiteScanner.php:486
+#: includes/SiteScanner.php:483
 msgid "No tagline"
 msgstr ""
 
-#: includes/SiteScanner.php:486
+#: includes/SiteScanner.php:483
 msgid "Still the WordPress default"
 msgstr ""
 
-#: includes/SiteScanner.php:494
+#: includes/SiteScanner.php:491
 msgid "Site language"
 msgstr ""
 
-#: includes/SiteScanner.php:495
+#: includes/SiteScanner.php:492
 msgid "The site language sets the lang attribute that screen readers use to pick the right pronunciation, and tells search engines which audience the site is for."
 msgstr ""
 
-#: includes/SiteScanner.php:496
+#: includes/SiteScanner.php:493
 msgid "Change it under Settings → General → Site Language if it is not the language the content is written in."
 msgstr ""
 

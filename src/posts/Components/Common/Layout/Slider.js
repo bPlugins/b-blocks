@@ -4,6 +4,8 @@ import { Autoplay, EffectFade, EffectCreative, Navigation, Pagination } from 'sw
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import 'swiper/css/effect-fade';
+import 'swiper/css/effect-creative';
 
 import SubLayout from '../SubLayout/SubLayout';
 import { setSliderHeight } from '../../../utils/configs';

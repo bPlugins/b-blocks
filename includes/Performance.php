@@ -3022,8 +3022,8 @@ class BBlocksPerformance {
 	private function url_to_path( $url ) {
 		$uploads = wp_get_upload_dir();
 		$bare    = preg_replace( '#^https?:#', '', strtok( $url, '?' ) );
-		// Each folder from the WordPress function that gives its URL; the plugins folder is the one this plugin is in.
-		foreach ( [ $uploads['baseurl'] => $uploads['basedir'], plugins_url() => dirname( untrailingslashit( B_BLOCKS_DIR_PATH ) ), get_theme_root_uri() => get_theme_root(), untrailingslashit( includes_url() ) => ABSPATH . WPINC ] as $base => $dir ) {
+		// Each folder paired with the WordPress function that gives its URL (plugins_url() is built from WP_PLUGIN_DIR).
+		foreach ( [ $uploads['baseurl'] => $uploads['basedir'], plugins_url() => WP_PLUGIN_DIR, get_theme_root_uri() => get_theme_root(), untrailingslashit( includes_url() ) => ABSPATH . WPINC ] as $base => $dir ) {
 			$base = preg_replace( '#^https?:#', '', $base );
 			if ( 0 === strpos( $bare, $base . '/' ) ) {
 				$path = $dir . rawurldecode( substr( $bare, strlen( $base ) ) );

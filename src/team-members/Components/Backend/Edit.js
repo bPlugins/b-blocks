@@ -97,7 +97,7 @@ const Edit = props => {
 				})}
 			</div>
 
-			{!members.length && <h3 className='addItemFirst'>{__('Please add a member first!', 'b-blocks')}</h3>}
+			{!members.length && <h3 className='bBlocksAddItemFirst'>{__('Please add a member first!', 'b-blocks')}</h3>}
 		</div>
 	</>
 };

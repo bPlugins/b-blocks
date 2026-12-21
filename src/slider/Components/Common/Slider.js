@@ -5,7 +5,11 @@ import { sanitizeHTML, sanitizeURL } from '../../../../../bpl-tools/utils/common
 
 import { prefix } from '../../utils/data';
 
-import 'swiper/css/bundle';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import 'swiper/css/effect-fade';
+import 'swiper/css/effect-creative';
 
 const Slider = ({ attributes, initialSlide = 0, isBackend = false, device = 'desktop' }) => {
 	const { slides = [], columns, columnGap, isLoop, isTouchMove, speed, isAutoplay, autoplayOptions = {}, effect, isPage, isPageClickable, isPageDynamic, isPrevNext, isTitle, isDesc, isBtn, linkTarget } = attributes;

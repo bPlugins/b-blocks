@@ -167,12 +167,12 @@
 		}
 
 		.bBlocks-interactive-checklist-checkbox:checked + .bBlocks-interactive-checklist-box::after {
-			animation: bb-cl-pop 0.25s ease;
+			animation: bBlocksChecklistPop 0.25s ease;
 		}
 	}
 }
 
-@keyframes bb-cl-pop {
+@keyframes bBlocksChecklistPop {
 	0% { transform: scale(0.4); }
 	60% { transform: scale(1.15); }
 	100% { transform: scale(1); }

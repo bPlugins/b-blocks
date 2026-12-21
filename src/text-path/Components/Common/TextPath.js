@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
+import { sanitizeColor } from '../../../utils/functions';
+
 function clamp(n, min, max) {
 	return Math.max(min, Math.min(max, n));
 }
@@ -182,7 +184,7 @@ const TextPath = ({
 						id={pathId}
 						d={generatePathD()}
 						fill="none"
-						stroke={path.color}
+						stroke={sanitizeColor(path.color)}
 						strokeWidth={path.thickness}
 						strokeLinecap="round"
 						style={{ transition: "stroke 0.3s ease" }}
@@ -194,8 +196,8 @@ const TextPath = ({
 					<g transform={`translate(${iconA.x}, ${iconA.y})`}>
 						<g
 							transform={`translate(${-iconSize / 2}, ${-iconSize / 2})`}
-							fill={path.color}
-							stroke={path.color}
+							fill={sanitizeColor(path.color)}
+							stroke={sanitizeColor(path.color)}
 						>
 							{renderIcon()}
 						</g>
@@ -206,8 +208,8 @@ const TextPath = ({
 					<g transform={`translate(${iconB.x}, ${iconB.y})`}>
 						<g
 							transform={`translate(${-iconSize / 2}, ${-iconSize / 2})`}
-							fill={path.color}
-							stroke={path.color}
+							fill={sanitizeColor(path.color)}
+							stroke={sanitizeColor(path.color)}
 						>
 							{renderIcon()}
 						</g>

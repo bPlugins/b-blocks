@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
+import { sanitizeColor } from '../../../utils/functions';
 
 const ScrollToTop = (props) => {
   const { attributes, doc = document, win = window, isBackend = false } = props;
@@ -50,14 +51,14 @@ const ScrollToTop = (props) => {
       {scrollType === 'progress' && <svg viewBox="0 0 100 100" >
         <circle
           cx="50" cy="50" r={radius}
-          fill={config.bg}
-          stroke={config.bgColor}
+          fill={sanitizeColor(config.bg)}
+          stroke={sanitizeColor(config.bgColor)}
           strokeWidth={config.strokeWidth}
         />
         <circle
           cx="50" cy="50" r={radius}
           fill="transparent"
-          stroke={config.color}
+          stroke={sanitizeColor(config.color)}
           strokeWidth={config.strokeWidth}
           strokeDasharray={circumference}
           strokeDashoffset={svgOffset}

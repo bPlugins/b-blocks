@@ -6,6 +6,9 @@ import { setGoogleFonts } from '../../bpl-tools/utils/googleFonts';
 // the blocks' Typography controls link administrators to the setting.
 setGoogleFonts({ enabled: Boolean(window.bBlocksGoogleFonts), settingsUrl: window.bBlocksGoogleFontsUrl || '' });
 
+// Before the blocks: no bBlocks edit component sees a colour that loads a URL (WordPress.org review SEC-4).
+import './backend/cleanColors';
+
 import './container';
 import './row';
 import './column';

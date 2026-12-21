@@ -38,7 +38,7 @@ const Style = ( { attributes, id, isBackend = false } ) => {
 	// switches it on, `none` switches it off, and a colour or a speed on
 	// their own just adjust whatever the Timeline already decided.
 	const pulseRules = [
-		'on' === pulse.show ? 'animation-name: bb-tl-marker-pulse;' : '',
+		'on' === pulse.show ? 'animation-name: bBlocksTimelineMarkerPulse;' : '',
 		'off' === pulse.show ? 'animation-name: none;' : '',
 		'off' === pulse.show ? '' : getBackgroundCSS( pulse.bg, true, true, false ),
 		'off' === pulse.show ? '' : isValidCSS( 'animation-duration', pulse.speed ? `${ pulse.speed }ms` : '' )

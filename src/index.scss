@@ -15,9 +15,21 @@ $contentColor: #485781;
 
 $gradient: linear-gradient(135deg, #0040E3, #18D4FD);
 
-// For the modals of bBlocks controls, which open inside the settings sidebar: only while it shows a bBlocks panel.
-body:has(.bPlPanelBody) .interface-navigable-region.interface-interface-skeleton__sidebar,
-body:has(.bPlPanelBody) .interface-navigable-region.interface-interface-skeleton__secondary-sidebar {
+// bBlocks block icons (utils/blocksIcon.js): the inserter, block card, toolbar and List View. Only this plugin's
+// own class, so other plugins' icons keep their colours.
+svg.bBlocksBlockIcon {
+	fill: $primaryColor !important;
+}
+
+.block-editor-autocompleters__block.is-selected svg.bBlocksBlockIcon,
+.block-editor-list-view-leaf.is-selected svg.bBlocksBlockIcon {
+	fill: #fff !important;
+}
+
+// For the modals of bBlocks controls, which open inside the settings sidebar: only while the sidebar shows a
+// bBlocks block (its block card carries the bBlocks icon).
+body:has(.block-editor-block-inspector .block-editor-block-card svg.bBlocksBlockIcon) .interface-navigable-region.interface-interface-skeleton__sidebar,
+body:has(.block-editor-block-inspector .block-editor-block-card svg.bBlocksBlockIcon) .interface-navigable-region.interface-interface-skeleton__secondary-sidebar {
 	z-index: auto;
 }
 
@@ -62,7 +74,7 @@ body:has(.bPlPanelBody) .interface-navigable-region.interface-interface-skeleton
 	}
 }
 
-.addItemFirst {
+.bBlocksAddItemFirst {
 	text-align: center;
 	margin: 0;
 }

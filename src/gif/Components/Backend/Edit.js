@@ -110,7 +110,7 @@ const Edit = props => {
 			}} />
 
 			<div className={prefix}>
-				<figure className='editImageHolder'>
+				<figure className='bPlEditImageHolder'>
 					{gif && <img src={gif?.images?.original?.url} alt={gif?.title} />}
 
 					<div className='mediaControl'>

@@ -32,15 +32,6 @@
 			color: var(--bbe-muted);
 		}
 
-		.bBlocksEntries__pro {
-			margin-left: 6px;
-			padding: 1px 6px;
-			border-radius: 4px;
-			background: var(--bbe-primary);
-			color: #fff;
-			font-size: 11px;
-		}
-
 		.bBlocksEntries__toolbar {
 			display: grid;
 			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);

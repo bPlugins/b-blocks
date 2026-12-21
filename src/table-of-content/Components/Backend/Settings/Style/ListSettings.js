@@ -33,8 +33,8 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
 				}
 			/>
 
-			<div style={{ marginTop: '10px' }} className='panelPosition'>
-				<Device className='devicePosition' style={{ left: '110px' }} />
+			<div style={{ marginTop: '10px' }} className='bBlocksTocPanelPosition'>
+				<Device className='bBlocksTocDevicePosition' style={{ left: '110px' }} />
 				<RangeUnitControl
 					label={__('Space Top', 'b-blocks')}
 					value={slideTitle.space[device]}
@@ -48,8 +48,8 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
 				/>
 			</div>
 
-			<div style={{ marginTop: '10px' }} className='panelPosition'>
-				<Device className='devicePosition' style={{ left: '110px' }} />
+			<div style={{ marginTop: '10px' }} className='bBlocksTocPanelPosition'>
+				<Device className='bBlocksTocDevicePosition' style={{ left: '110px' }} />
 				<RangeUnitControl
 					label={__('Space Bottom', 'b-blocks')}
 					value={slideTitle.spaceBottom[device]}
@@ -72,8 +72,8 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
 			>
 				<strong style={{ marginBottom: '15px', color: 'gray' }}>List Item</strong>
 
-				<div style={{ marginTop: '10px' }} className='panelPosition'>
-					<Device className='devicePosition' style={{ left: '110px' }} />
+				<div style={{ marginTop: '10px' }} className='bBlocksTocPanelPosition'>
+					<Device className='bBlocksTocDevicePosition' style={{ left: '110px' }} />
 					<RangeUnitControl
 						label={__('List Space Bottom', 'b-blocks')}
 						value={slideList.space[device]}
@@ -87,8 +87,8 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
 					/>
 				</div>
 
-				<div style={{ marginTop: '10px' }} className='panelPosition'>
-					<Device className='devicePosition' style={{ left: '110px' }} />
+				<div style={{ marginTop: '10px' }} className='bBlocksTocPanelPosition'>
+					<Device className='bBlocksTocDevicePosition' style={{ left: '110px' }} />
 					<RangeUnitControl
 						label={__('List Font Size', 'b-blocks')}
 						value={slideList.fontSize[device]}

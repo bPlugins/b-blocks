@@ -371,7 +371,7 @@ const Style = ( { attributes, id, isBackend = false } ) => {
 			${ marker.pulse?.show && ! isClipped ? `
 				${ markerSl }::after{
 					${ pulsePaint }
-					animation-name: bb-tl-marker-pulse;
+					animation-name: bBlocksTimelineMarkerPulse;
 					${ isValidCSS( 'animation-duration', marker.pulse.speed ? `${ marker.pulse.speed }ms` : '' ) }
 				}
 			` : '' }

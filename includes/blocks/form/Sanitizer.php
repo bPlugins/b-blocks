@@ -38,22 +38,6 @@ class BBlocksSanitizer {
 	}
 
 
-	public static function sanitize_array( $array_data ) {
-		$array_data = is_array( $array_data ) ? $array_data : json_decode( stripslashes( $array_data ) );
-		$boolean = [ 'true', 'false', '1', '0' ];
-		if ( is_array( $array_data ) ) {
-			foreach ( $array_data as $key => &$value ) {
-				if ( is_array( $value ) ) {
-					$value = self::sanitize_array( $value );
-				} else {
-					$value = in_array( $value, $boolean, true ) || is_bool( $value ) ? self::checkbox( $value ) : sanitize_text_field( $value );
-				}
-			}
-		}
-		return $array_data;
-	}
-
-
 	public static function checkbox( $boolean ) {
 		return (bool) filter_var( sanitize_text_field( $boolean ), FILTER_VALIDATE_BOOLEAN );
 	}

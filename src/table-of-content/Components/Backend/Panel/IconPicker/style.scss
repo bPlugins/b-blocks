@@ -16,6 +16,22 @@ $primaryColor: #146ef5;
       border: 1px solid #ccc;
 
       .single-icon-admin-panel {
+        width: 100%;
+        padding: 4px 0;
+        transition: background 0.2s ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+
+        &:hover {
+          background: #ebebeb;
+        }
+
+        &:first-child {
+          border-right: 1px solid #ccc;
+        }
+
         &.selectIcon {
           background: $primaryColor;
 

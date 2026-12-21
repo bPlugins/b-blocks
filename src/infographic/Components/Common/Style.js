@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 
 import { generateCSS } from '../../../../../bpl-tools/Advanced/generateCSS';
 import { mobileBreakpoint, tabBreakpoint } from '../../../../../bpl-tools/utils/data';
+import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
+import { sanitizeColor } from '../../../utils/functions';
 import { getBackgroundCSS, getBorderBoxCSS, getBoxCSS, getMultiShadowCSS, getTypoCSS, isValidCSS } from '../../../../../bpl-tools/utils/getCSS';
 
 import { prefix } from '../../utils/data';
@@ -63,7 +65,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 	// so an older disc arrives without newer keys. Falling back to 0 would erase
 	// the border, hence the declared defaults.
 	// Emitted as authored, so em and rem survive rather than being read as px.
-	const borderWidth = (disc, fallback) => withUnit(disc.borderWidth ?? fallback);
+	const borderWidth = (disc, fallback) => withUnit(sanitizeCSSValue(disc.borderWidth ?? fallback));
 
 	const innerWidth = borderWidth(innerDisc, RING_DEFAULTS.innerWidth);
 	// The outer border is the ring the segments ride, so it also feeds the radius.
@@ -80,8 +82,8 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		return body ? `${selector}{ ${body} }` : '';
 	};
 
-	const innerColor = innerDisc.borderColor || RING_DEFAULTS.innerColor;
-	const outerColor = outerDisc.borderColor || RING_DEFAULTS.outerColor;
+	const innerColor = sanitizeColor(innerDisc.borderColor, RING_DEFAULTS.innerColor);
+	const outerColor = sanitizeColor(outerDisc.borderColor, RING_DEFAULTS.outerColor);
 
 	// Every diameter is set directly per breakpoint, so resizing one moves
 	// nothing else.
@@ -275,7 +277,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		${rule(centerSl,
 		transitionCSS(innerDisc.transition, ['background', 'box-shadow']),
 		getBackgroundCSS(innerDisc.background),
-		`border: ${innerWidth} ${innerDisc.borderStyle || 'solid'} ${innerColor};`,
+		`border: ${innerWidth} ${sanitizeCSSValue(innerDisc.borderStyle) || 'solid'} ${innerColor};`,
 		isValidCSS('box-shadow', getMultiShadowCSS(innerDisc.shadow?.normal))
 	)}
 		${rule(`${centerSl}:hover`, isValidCSS('box-shadow', getMultiShadowCSS(innerDisc.shadow?.hover)))}
@@ -288,7 +290,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		${rule(circleSl,
 		transitionCSS(outerDisc.transition, ['background', 'border-color', 'box-shadow']),
 		getBackgroundCSS(outerDisc.background),
-		`border: ${outerWidth} ${outerDisc.borderStyle || 'solid'} ${outerColor};`,
+		`border: ${outerWidth} ${sanitizeCSSValue(outerDisc.borderStyle) || 'solid'} ${outerColor};`,
 		isValidCSS('box-shadow', getMultiShadowCSS(outerDisc.shadow?.normal))
 	)}
 		${rule(`${circleSl}:hover`, isValidCSS('box-shadow', getMultiShadowCSS(outerDisc.shadow?.hover)))}

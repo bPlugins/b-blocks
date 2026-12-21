@@ -50,6 +50,36 @@ if ( ! function_exists( 'b_blocks_fs' ) ) {
 	b_blocks_fs()->add_filter( 'deactivate_on_activation', '__return_false' );
 	// Activation stays on the Plugins screen; the bBlocks dashboard still offers the opt-in when it is opened.
 	b_blocks_fs()->add_filter( 'redirect_on_activation', '__return_false' );
+	// Skip is remembered across reactivation. Freemius' own activation hook (priority 10) clears the "skipped" state
+	// when the same version is activated again, so the opt-in screen and its notice came back after every
+	// deactivate + activate. Priority 5 notes whether the site (or the network) had skipped; priority 20 skips again.
+	// skip_connection() only writes the SDK's local state: nothing is sent to Freemius.
+	$bblocks_fs_activate_hook = 'activate_' . plugin_basename( B_BLOCKS_FILE );
+	$bblocks_fs_skipped       = '';
+	add_action(
+		$bblocks_fs_activate_hook,
+		static function () use ( &$bblocks_fs_skipped ) {
+			if ( b_blocks_fs()->is_registered() ) {
+				return;
+			}
+			if ( b_blocks_fs()->is_network_anonymous() ) {
+				$bblocks_fs_skipped = 'network';
+			} elseif ( b_blocks_fs()->is_anonymous() ) {
+				$bblocks_fs_skipped = 'site';
+			}
+		},
+		5
+	);
+	add_action(
+		$bblocks_fs_activate_hook,
+		static function () use ( &$bblocks_fs_skipped ) {
+			if ( '' === $bblocks_fs_skipped || b_blocks_fs()->is_registered() || b_blocks_fs()->is_anonymous() ) {
+				return;
+			}
+			b_blocks_fs()->skip_connection( 'network' === $bblocks_fs_skipped );
+		},
+		20
+	);
 	// No "why are you deactivating?" dialog on the Plugins screen.
 	b_blocks_fs()->add_filter( 'show_deactivation_feedback_form', '__return_false' );
 	// bBlocks' Freemius notices show only on bBlocks' own screens and on the Plugins screen. The filter belongs to this

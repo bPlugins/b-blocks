@@ -84,64 +84,6 @@ class BBlocksFormHelper {
 		}, $inner_blocks);
 	}
 
-	public static function sort_fields( $blocks, $custom_fields ) {
-    
-		$fields = [];
-		foreach ( $blocks as $block ) {
-			$name = $block['attributes']['inputField']['name'] ?? null;
-			$inputType = $block['attributes']['inputField']['type'] ?? null;
-
-			if ( $name && isset( $custom_fields[ $name ] ) ) {
-				$fields[] = [
-					'name' => $name,
-					'inputType' => $inputType,
-					'value' => $custom_fields[ $name ]
-				];
-			}
-		}
-
-		return $fields;
-	}
-
-  	public static function generate_schema( $fields ) {
-		$schema = [];
-      foreach ( $fields as $field ) {
-        if ( isset( $field['name'] ) ) {
-          $name = $field['name'];
-          $input_type = $field['inputType'] ?? 'text';
-
-          switch ( $input_type ) {
-            case 'text':
-              $schema[ $name ] = 'string';
-              break;
-            case 'email':
-              $schema[ $name ] = 'email';
-              break;
-            case 'password':
-              $schema[ $name ] = 'string';
-              break;
-            case 'number':
-              $schema[ $name ] = 'number';
-              break;
-            case 'url':
-              $schema[ $name ] = 'url';
-              break;
-            case 'boolean':
-              $schema[ $name ] = 'boolean';
-              break;
-            case 'textarea':
-              $schema[ $name ] = 'textarea';
-              break;
-            default:
-              $schema[ $name ] = 'string';
-              break;
-          }
-        }
-      }
-
-      return $schema;
-	}
-
   	/**
 	 * The rules of the form's password field (the one named "password", else the first password field), at any
 	 * depth (fields can sit in a Row), with the block's defaults filled in.

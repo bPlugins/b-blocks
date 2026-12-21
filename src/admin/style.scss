@@ -17,9 +17,12 @@
 // V4 Welcome hero + Getting Started (ported from Pricing Table, retokenized to bBlocks)
 @import './Dashboard/welcome-v4.scss';
 
-// Header gutter — give the logo a left/right margin. The welcome-v4 header rule
-// is scoped to a stale #apbDashboard wrapper and never matches, so apply it on
-// this dashboard's real mount.
+// bBlocks block icons on the Blocks page (src/index.scss colours them in the editor).
+#bBlocksDashboard svg.bBlocksBlockIcon {
+	fill: #146EF5;
+}
+
+// Header gutter — give the logo a left/right margin on this dashboard's mount.
 #bBlocksDashboard .bPlDashboardHeader {
 	padding-left: 20px !important;
 	padding-right: 20px !important;
