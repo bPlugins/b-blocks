@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useBlockProps } from '@wordpress/block-editor';
-import { withSelect } from '@wordpress/data';
+import { useSelect, withSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
 import { Notice } from '../../../../../bpl-tools/Components';
@@ -18,7 +18,7 @@ const Edit = (props) => {
 
 	const updateObj = updateAttributes(attributes, setAttributes);
 
-	const nonce = window.bBlocksCursorDataConfig?.nonce;
+	const nonce = window.bBlocksGlobal?.nonce;
 	const { data, isLoading } = useWPAjax('bblocks_api_keys', { _wpnonce: nonce }, true);
 	const [instagramKey, setInstagramKey] = useState('');
 
@@ -30,9 +30,16 @@ const Edit = (props) => {
 	// sharing the original's scoped CSS. render.php builds the frontend id from it.
 	const uniqueId = clientId.slice(0, 12);
 
+	// Kept as saved (rewriting it on every load marked the post as changed); a new one only when it is empty or a
+	// duplicated block carries the same one.
+	const isTaken = useSelect(select => {
+		const { getBlocksByName, getBlockAttributes } = select('core/block-editor');
+		return !!blockId && getBlocksByName('b-blocks/instagram').some(id => id !== clientId && getBlockAttributes(id)?.blockId === blockId);
+	}, [blockId, clientId]);
+
 	useEffect(() => {
-		blockId !== uniqueId && setAttributes({ blockId: uniqueId });
-	}, [uniqueId]);
+		(!blockId || isTaken) && setAttributes({ blockId: uniqueId });
+	}, [blockId, isTaken, uniqueId]);
 
 	// The editor id is not ours to choose: useBlockProps applies its own after
 	// spreading, dropping anything passed in.

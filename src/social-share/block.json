@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/social-share",
+	"version": "2.2.0",
 	"title": "Social Share",
 	"description": "Share your website/website-page link.",
 	"category": "bBlocks",

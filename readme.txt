@@ -26,7 +26,7 @@ https://www.youtube.com/watch?v=Ml4UehEwI-s
 - **Layout presets and templates**: many blocks include presets, and the Template Library offers ready-made patterns and pages.
 - **Icon library**: Font Awesome, Bootstrap and custom icons.
 - **Google Fonts**: use any Google Font in a block's Typography settings once an administrator turns on Load Google Fonts in bBlocks → Settings → Privacy & Data.
-- **Performance-focused**: small CSS and JS files, and a block's scripts load only on pages that use it.
+- **Performance-focused**: each block's own scripts and styles load only on pages that use it. One small shared stylesheet and script (for the Advanced tab settings) load on every page.
 - **Works with your theme**: classic and block (FSE) themes, core blocks, synced patterns and reusable blocks.
 
 ## Available Blocks
@@ -141,12 +141,12 @@ Google Fonts API Terms: https://developers.google.com/fonts/terms
 Google Privacy Policy: https://policies.google.com/privacy
 
 **OpenAI API** (`https://api.openai.com`)
-Used by the AI Content Generator, only after an administrator adds their own API key in **bBlocks → Settings → Integration**. Your server sends the prompt when someone generates content, and one test request when the key is saved.
+Used by the AI Content Generator, only after an administrator adds their own API key in **bBlocks → Settings → Integration**. Your server sends the prompt when a user who can edit posts (Contributors and up) generates content, and one test request when the key is saved.
 OpenAI Terms of Use: https://openai.com/policies/terms-of-use/
 OpenAI Privacy Policy: https://openai.com/policies/privacy-policy/
 
 **Google reCAPTCHA** (`https://www.google.com/recaptcha`) **and Cloudflare Turnstile** (`https://challenges.cloudflare.com`)
-Spam checks for the Form block, only after an administrator adds their own keys and turns one on for a form. The service's script loads on that form's page and in its editor preview. On submit, your server sends the check token and the visitor's IP address.
+Spam checks for the Form block, only after an administrator adds their own keys and turns one on for a form. The service's script loads on that form's page, and in the editor preview for users who can edit posts. On submit, your server sends the check token and the visitor's IP address.
 Google Terms of Service: https://policies.google.com/terms
 Google Privacy Policy: https://policies.google.com/privacy
 Cloudflare Terms of Use: https://www.cloudflare.com/website-terms/
@@ -154,7 +154,7 @@ Cloudflare Privacy Policy: https://www.cloudflare.com/privacypolicy/
 Turnstile Privacy Addendum: https://www.cloudflare.com/turnstile-privacy-policy/
 
 **Mailchimp** (`https://<dc>.api.mailchimp.com`)
-Only after an administrator adds their own API key and connects a form to a list. On submit, your server sends the visitor's email address and name (if the form has a consent box, only when it is ticked). It also loads your lists in the editor and checks the key once when it is saved.
+Only after an administrator adds their own API key and connects a form to a list. On submit, your server sends the visitor's email address and name (if the form has a consent box, only when it is ticked). It also loads your lists in the editor (for administrators only) and checks the key once when it is saved.
 Mailchimp Terms of Use: https://mailchimp.com/legal/terms/
 Intuit (Mailchimp) Privacy Statement: https://www.intuit.com/privacy/statement/
 
@@ -164,7 +164,7 @@ Meta Platform Terms: https://developers.facebook.com/terms/
 Instagram Privacy Policy: https://privacycenter.instagram.com/policy/
 
 **Facebook** (`https://connect.facebook.net`, `https://www.facebook.com`)
-The Facebook Page and Facebook Embed blocks show Facebook content in an iframe and load Facebook's SDK, only on pages (and in the editor) that use them. Facebook receives the visitor's IP address and may set cookies. Until you set your own page or post, the blocks show the bPlugins Facebook page.
+The Facebook Page and Facebook Embed blocks show Facebook content in an iframe and load Facebook's SDK, only on pages (and in the editor) that use them. Facebook receives the visitor's IP address and may set cookies. New blocks start empty until you enter a page, post or video address; a block added before 2.2.0 that never got its own address keeps showing the bPlugins Facebook page it was created with.
 Meta Terms of Service: https://www.facebook.com/terms.php
 Meta Privacy Policy: https://www.facebook.com/privacy/policy/
 
@@ -180,12 +180,12 @@ Box Terms of Service: https://www.box.com/legal/termsofservice
 Box Privacy Notice: https://www.box.com/legal/privacypolicy
 
 **goQR.me QR Code API** (`https://api.qrserver.com`)
-Draws the QR Code block's image. The text or URL to encode, with the size and colors, is sent to the API. By default the block encodes your home page address.
+Draws the QR Code block's image: visitors' browsers load the QR image from goQR, which receives the text or URL to encode, the size and colors, and the visitor's IP address. By default the block encodes your home page address.
 goQR.me API Terms of Service: https://goqr.me/legal/tos-api.html
 goQR.me Privacy Policy: https://goqr.me/privacy-safety-security/
 
 **GIPHY** (`https://api.giphy.com`, `https://media.giphy.com`)
-Used by the GIF block, only after an administrator adds their own API key. The editor asks GIPHY for trending GIFs and search results (the key and search words are sent). The chosen GIF loads from GIPHY for visitors.
+Used by the GIF block, only after an administrator adds their own API key. The GIPHY key is sent to the browsers of users who open the editor, and the editor asks GIPHY for trending GIFs and search results (the key and search words are sent). The chosen GIF loads from GIPHY for visitors.
 GIPHY Terms of Service: https://giphy.com/terms
 GIPHY Privacy Policy: https://giphy.com/privacy
 
@@ -200,7 +200,7 @@ Freemius Terms of Service: https://freemius.com/terms/
 Freemius Privacy Policy: https://freemius.com/privacy/
 
 **Social Share block**
-The share buttons are plain links: a network receives the page address and title only when a visitor clicks its button. The WeChat button shows a QR code from Google Charts (`https://chart.apis.google.com`), also only on click.
+The share buttons are plain links: a network receives the page address and title only when a visitor clicks its button. The WeChat button draws a QR code of the page in the visitor's browser and sends nothing.
 Google Terms of Service: https://policies.google.com/terms
 Google Privacy Policy: https://policies.google.com/privacy
 
@@ -211,7 +211,7 @@ Privacy Policy: https://bplugins.com/privacy-policy/
 
 == Third-party libraries ==
 
-All libraries are bundled in the plugin (no CDN). Each file in `assets` names its library, version and licence at the top.
+All libraries are bundled in the plugin (no CDN). The list below gives the version and licence of each one. Most files in `assets` also name them at the top.
 
 **In `assets` and `vendor`**
 
@@ -220,12 +220,10 @@ All libraries are bundled in the plugin (no CDN). Each file in `assets` names it
 * model-viewer 4.4.0 (Apache-2.0), with three.js (MIT): https://github.com/google/model-viewer
 * Draco and Basis Universal decoders from three.js 0.187.0 (Apache-2.0): https://github.com/mrdoob/three.js/tree/dev/examples/jsm/libs
 * PDF.js 6.5.438 legacy viewer (Apache-2.0), with OpenJPEG (BSD-2-Clause), PDFium JBIG2 (BSD-3-Clause) and qcms (MIT): https://github.com/mozilla/pdf.js
-* dotLottie player 1.4.0 (MIT, modified), with lottie-web 5.10.0 (MIT), Lit 2 (BSD-3-Clause) and fflate (MIT). Kept on 1.4.0 because its successor, dotlottie-wc, is a different player with a new element and options, so the Lottie Player block has to be rebuilt for it: https://github.com/dotlottie/player-component
-* AOS 2.3.4 (MIT): https://github.com/michalsnik/aos
-* textillate.js 0.4.1 (MIT), with Lettering.js 0.6.1 (WTFPL): https://github.com/jschr/textillate
+* dotLottie player 1.4.0 (MIT, modified: After Effects expressions in animation files never run), with lottie-web 5.10.0 (MIT), Lit 2 (BSD-3-Clause) and fflate (MIT). Kept on 1.4.0 because its successor, dotlottie-wc, is a different player with a new element and options, so the Lottie Player block has to be rebuilt for it: https://github.com/dotlottie/player-component
 * Animate.css 4.1.1 (MIT): https://github.com/animate-css/animate.css
-* jQuery Easy Ticker 3.2.1 (MIT): https://github.com/vaakash/jquery-easy-ticker
-* goodshare.js 6.2.1 (MIT, modified): https://github.com/koddr/goodshare.js
+* jQuery Easy Ticker 3.2.1 (MIT, modified: adds the gap option the Posts ticker uses). Kept on this build because 3.5.0 has no gap option: https://github.com/vaakash/jquery-easy-ticker
+* goodshare.js 6.3.0 (MIT). Changed for bBlocks: the share-count requests are removed, so a share button contacts no network until it is clicked. https://github.com/koddr/goodshare.js
 * Font Awesome Free 6.7.2 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT). Kept on 6.7.2, the last 6.x release, because saved blocks store Font Awesome 6 icon classes and version 7 changes how those icons look: https://github.com/FortAwesome/Font-Awesome
 * PeekBox 1.1.1 (MIT): https://github.com/bPlugins/peekbox
 * svg-sanitize 1.1.1 (GPL-2.0-or-later): https://github.com/darylldoyle/svg-sanitizer
@@ -234,37 +232,42 @@ All libraries are bundled in the plugin (no CDN). Each file in `assets` names it
 **Compiled into `build`** (npm packages)
 
 * Swiper 14.5.0 (MIT): https://github.com/nolimits4web/swiper
-* DataTables 2.3.8 with Buttons, FixedHeader, Responsive and Select (MIT): https://github.com/DataTables/DataTables
-* pdfmake 0.3.11 (MIT), with PDFKit (MIT) and Roboto (SIL OFL 1.1): https://github.com/bpampuch/pdfmake
-* JSZip 3.10.1 (MIT or GPL-3.0-or-later): https://github.com/Stuk/jszip
+* DataTables 3.1.8 with Buttons 4.1.4, FixedHeader 5.1.2, Responsive 4.1.1 and Select 4.1.1 (MIT): https://github.com/DataTables/DataTables
+* pdfmake 0.3.16 (MIT), with PDFKit 0.21.0, linebreak 2.2.0, xmldoc 2.0.3, svg-to-pdfkit 0.2.0, fflate 0.8.4 (all MIT) and Roboto (SIL OFL 1.1): https://github.com/bpampuch/pdfmake
+* JSZip 3.10.2 (MIT or GPL-3.0-or-later), with pako 1.0.11 (MIT and Zlib), lie 3.3.0, readable-stream 2.3.8 and setimmediate 1.0.5 (MIT): https://github.com/Stuk/jszip
 * DOMPurify 3.5.1 (MPL-2.0 or Apache-2.0): https://github.com/cure53/DOMPurify
 * Ace 1.45.2 (BSD-3-Clause): https://github.com/ajaxorg/ace-builds
 * react-ace 15.0.0 (MIT): https://github.com/securingsincity/react-ace, with diff-match-patch 1.0.5 (Apache-2.0): https://github.com/JackuB/diff-match-patch
 * anime.js 3.2.2 (MIT). Kept on 3.2.2, the last 3.x release, because version 4 replaced the API the SVG Draw block uses to draw its lines: https://github.com/juliangarnier/anime
 * Immer 11.2.15 (MIT): https://github.com/immerjs/immer
 * React Router 7.18.8 (MIT): https://github.com/remix-run/react-router, with cookie 1.1.1 (MIT): https://github.com/jshttp/cookie and set-cookie-parser 2.7.3 (MIT): https://github.com/nfriedly/set-cookie-parser
-* react-hot-toast 2.6.0 (MIT): https://github.com/timolins/react-hot-toast, with goober 2.1.19 (MIT): https://github.com/cristianbote/goober
-* react-inlinesvg 4.4.1 (MIT): https://github.com/gilbarbara/react-inlinesvg, with react-from-dom 0.7.5 (MIT): https://github.com/gilbarbara/react-from-dom
-* react-responsive-masonry 2.7.2 (MIT): https://github.com/cedricdelpoux/react-responsive-masonry
+* react-hot-toast 2.6.1 (MIT): https://github.com/timolins/react-hot-toast, with goober 2.1.19 (MIT): https://github.com/cristianbote/goober
+* react-inlinesvg 4.6.0 (MIT): https://github.com/gilbarbara/react-inlinesvg, with react-from-dom 0.7.5 (MIT): https://github.com/gilbarbara/react-from-dom
+* react-responsive-masonry 2.9.1 (MIT): https://github.com/cedricdelpoux/react-responsive-masonry
 * dnd kit core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 (MIT): https://github.com/clauderic/dnd-kit
-* select-pure 0.6.3 (MIT): https://www.npmjs.com/package/select-pure
+* select-pure 0.6.3 (MIT), used by a bpl-tools select control. Kept on 0.6.x until 2.x, a rewrite as a web component, is tested with that control: https://www.npmjs.com/package/select-pure
+* qrcode-generator 2.0.4 (MIT), for the Social Share WeChat QR code: https://github.com/kazuhikoarase/qrcode-generator
 * fast-equals 5.4.8 (MIT): https://github.com/planttheidea/fast-equals
 * prop-types 15.8.1 (MIT): https://github.com/facebook/prop-types
-* @wordpress/icons 13.1.0 (GPL-2.0-or-later): https://github.com/WordPress/gutenberg/tree/trunk/packages/icons
+* tslib 2.8.1 (0BSD): https://github.com/microsoft/tslib
+* @wordpress/icons 21.2.1 (GPL-2.0-or-later): https://github.com/WordPress/gutenberg/tree/trunk/packages/icons
+* Lucide icons (ISC): https://github.com/lucide-icons/lucide and Bootstrap Icons (MIT): https://github.com/twbs/icons, as SVG data in the bpl-tools icon library (bpl-tools does not record which release they come from)
 
 == Source Code ==
 
 The `build` folder is compiled. Its source ships in `src`, with the build files (`package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js`, `composer.json`, `composer.lock`).
 
 * **Plugin source:** [github.com/bPlugins/b-blocks](https://github.com/bPlugins/b-blocks), tag [2.2.0](https://github.com/bPlugins/b-blocks/tree/2.2.0)
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), tag [v3.1.1](https://github.com/bPlugins/bpl-tools/tree/v3.1.1)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), tag [v3.1.2](https://github.com/bPlugins/bpl-tools/tree/v3.1.2)
 
 To build it yourself, with Node.js 20 or later and npm 10 or later:
 
-1. Put the `b-blocks` plugin folder and the `bpl-tools` folder (at the version above) side by side in the same parent folder.
-2. In `bpl-tools`, run `npm install`.
-3. In `b-blocks`, run `npm install`, then `npm run build`.
+1. Clone `b-blocks` and `bpl-tools` side by side in the same parent folder.
+2. In `bpl-tools`, run `git checkout v3.1.2`. It is used as it is: it needs no `npm install` of its own.
+3. In `b-blocks`, run `npm ci`, then `npm run build`.
 4. The compiled files are written to `build`.
+
+bBlocks' own changes to a few shared components (security fixes, and no Pro-only styles or buttons in this free plugin) are in `src/bpl-overrides`: the build uses those files in place of the matching `bpl-tools` files. Its README lists each file and why.
 
 == Screenshots ==
 
@@ -335,25 +338,19 @@ To build it yourself, with Node.js 20 or later and npm 10 or later:
 == Changelog ==
 
 = 2.2.0 - 20 December 2026 =
-* Changed: Every feature in the free plugin works without a licence. No block, option or filter checks for Pro any more (all bundled blocks register, and the Posts query filter works for everyone), and Pro-only blocks and code are removed from the free plugin.
-* Changed: Nothing contacts an outside server until an administrator opts in. Google Fonts load only after Load Google Fonts is turned on in Settings → Privacy & Data, the Template Library connects only after an administrator clicks Connect, and Freemius usage tracking starts only after opt-in.
-* Removed: GSAP. The Custom Cursor animation is now built into the plugin.
-* Changed: Updated the bundled libraries: Chart.js 4.6.3, Swiper 14.5.0, Plyr 3.8.5, model-viewer 4.4.0, PDF.js 6.5.438 (replaces dFlip and its old three.js), svg-sanitize 1.1.1, AOS 2.3.4, Animate.css 4.1.1 and Font Awesome 6.7.2.
+* Changed: Every feature in the free plugin works without a licence. Pro-only blocks and code are removed from the free plugin, and the Template Library lists only templates it can import.
+* Changed: Nothing contacts an outside server until an administrator opts in (Google Fonts, Template Library, Freemius usage tracking). The readme's External Services section lists every service, what is sent and when.
+* Changed: Updated the bundled libraries (Chart.js 4.6.3, Swiper 14.5.0, Plyr 3.8.5, model-viewer 4.4.0, PDF.js 6.5.438, svg-sanitize 1.1.1, Animate.css 4.1.1, Font Awesome 6.7.2, DataTables 3.1.8). GSAP, dFlip and its old three.js are gone.
+* Changed: Entrance animations (Button, Advanced → Animation) and Animated Text use bBlocks' own code in place of AOS and textillate.js; saved effects play the same. Free blocks no longer apply saved Motion, Floating, Position, Transform, Mask or video background settings (Pro features).
+* Changed: Form entries, form fields and request names use the bblocks_ prefix. Entries saved by older versions move to the new names once, on the first page load after the update.
 * Removed: Fancybox. The Image Gallery lightbox now uses PeekBox (MIT). Custom CSS that targets `.fancybox__*` must target `.peekbox` now.
-* Changed: The Freemius SDK (2.13.5) is in `vendor/freemius` and loads through its own loader, which uses one copy when several plugins bundle it.
-* Changed: Default block images, the 3D Viewer's Draco and KTX2 decoders and the video player's icons ship with the plugin, so nothing loads from imgur.com, gstatic.com or cdn.plyr.io.
-* Improved: The readme's External Services section lists every service the plugin can contact (including Mailchimp, QR Server, Instagram, reCAPTCHA, Turnstile, Facebook and the Google and Microsoft document viewers), what is sent and when, with terms and privacy links. Share buttons never request share counts.
-* Fixed: WordPress core admin files are loaded with require_once, and only when WordPress has not loaded them already.
-* Security: People who register through the Form block always get the site's default role from Settings → General. A form can no longer give a higher role.
-* Security: Every setting registered with register_setting() has a sanitize callback.
-* Changed: Performance page caching uses the WordPress 6.9 output buffer instead of an open ob_start(), and is turned off on older WordPress versions.
-* Fixed: Every string uses the b-blocks text domain.
-* Changed: The bBlocks admin menu no longer takes a high position in the admin menu.
-* Security: Block style values are checked before they are written into the page CSS, and Custom CSS is saved only for users allowed to post unfiltered HTML.
-* Security: Every PHP file of the plugin, including the block render files, stops when it is opened directly.
-* Fixed: The plugin header names the minimum WordPress (6.7) and PHP (7.4) versions, and activation prints nothing and contacts no server.
-* Changed: While bBlocks Pro is active, the free plugin stays idle and says so on the Plugins screen. It never deactivates Pro.
-* Security: More hardening from a full code review: a nonce per screen, escaped output, sanitized input and rate limits.
+* Changed: Default block images, the 3D Viewer's decoders and the video player's icons ship with the plugin, so nothing loads from imgur.com, gstatic.com or cdn.plyr.io.
+* Security: Custom CSS (the old field and Advanced → Custom CSS) is saved and printed only for posts by users allowed to post unfiltered HTML, and block style values (including shadows, overlays, transforms and masks) are checked before they go into the page CSS.
+* Security: Register forms always give the site's default role, Lottie animation files can no longer run script (expressions are off), and a full code review added nonces per screen, escaped output, sanitized input, rate limits and direct-access guards.
+* Fixed: The shadow settings of WhatsApp Chat and Team Members now apply on the page.
+* Changed: While bBlocks Pro is active, the free plugin stays idle and its notice on the Plugins screen can be hidden. Activation stays on the Plugins screen, and bBlocks' Freemius notices show only on bBlocks screens and the Plugins screen.
+* Changed: Performance features start off on new installs, page caching needs WordPress 6.9 or later, cached headers and footers are used only for logged-out visitors, and the cache now lives in the uploads folder (uploads/b-blocks/cache).
+* Changed: New Facebook Page and Embed blocks start empty, the WeChat share button shows a QR code drawn in the browser, and the custom cursor loads only on pages that use it.
 
 = 2.1.19 - 3 December 2026 =
 * Added: Contact, Newsletter, Multi-step (Pro) and Custom forms to the Form block, with ready-made templates.

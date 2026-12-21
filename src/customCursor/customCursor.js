@@ -10,8 +10,10 @@ import "./style.scss";
 import { isSet } from './utils/common';
 
 const CustomCursor = ({ cursorInfo }) => {
-  const { data, isLoading } = useWPAjax('bBlocks_get_cursor_data_settings', { nonce: window.bBlocksCursorDataConfig?.nonce });
-  const [cursorData, setCursorData] = useState(null);
+  // The site-wide settings come with the page (cursor.php); the request is only a fallback for older cached pages.
+  const inlineSettings = window.bBlocksCursorDataConfig?.settings;
+  const { data, isLoading } = useWPAjax('bBlocks_get_cursor_data_settings', { nonce: window.bBlocksCursorDataConfig?.nonce }, undefined !== inlineSettings);
+  const [cursorData, setCursorData] = useState(inlineSettings ?? null);
   const isCursorVisible = useCursorVisibility();
   const [state, setState] = useState(cursorInfo);
 

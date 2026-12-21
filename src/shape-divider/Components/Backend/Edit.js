@@ -4,6 +4,7 @@ import { Button } from '@wordpress/components';
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import Shape from '../Common/Shape';
+import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 const innerBlocksTemplate = [
 	['core/heading', { content: 'Creative Shape Divider', textAlign: "center", style: { typography: { fontSize: "52px" } }, textColor: 'white' }],
@@ -47,6 +48,8 @@ const innerBlocksTemplate = [
 const Edit = props => {
 	const { attributes, setAttributes, clientId } = props;
 
+	useInnerTemplate(clientId, innerBlocksTemplate);
+
 	return <>
 
 		<Settings attributes={attributes} setAttributes={setAttributes} />
@@ -57,7 +60,7 @@ const Edit = props => {
 			<Shape attributes={attributes} />
 
 			<div className='shapeContent'>
-				<InnerBlocks template={innerBlocksTemplate} renderAppender={() => <Inserter rootClientId={clientId} isAppender renderToggle={({ onToggle, disabled }) => <Button onClick={onToggle} disabled={disabled} icon='plus-alt'> </Button>} />}/>
+				<InnerBlocks renderAppender={() => <Inserter rootClientId={clientId} isAppender renderToggle={({ onToggle, disabled }) => <Button onClick={onToggle} disabled={disabled} icon='plus-alt'> </Button>} />}/>
 			</div>
 		</div>
 

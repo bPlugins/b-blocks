@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/td-viewer",
+	"version": "2.2.0",
 	"title": "3D Viewer",
 	"description": "Display interactive 3D models on the web",
 	"category": "bBlocks",

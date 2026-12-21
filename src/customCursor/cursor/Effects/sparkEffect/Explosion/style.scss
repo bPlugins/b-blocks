@@ -12,10 +12,10 @@ $duration:var(--b-blocks-explosion-transition-duration, 1.5s);
   height: 2px;
   background: linear-gradient(90deg, $color, transparent);
   transform-origin: left;
-  animation: explosionGrow $duration cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation: bBlocksCursorExplosionGrow $duration cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
-@keyframes explosionGrow {
+@keyframes bBlocksCursorExplosionGrow {
   0% {
     width: 0;
     opacity: 1;

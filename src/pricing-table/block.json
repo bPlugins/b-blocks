@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/pricing-table",
+	"version": "2.2.0",
 	"title": "Pricing Table",
 	"description": "Display product prices as a table.",
 	"category": "bBlocks",

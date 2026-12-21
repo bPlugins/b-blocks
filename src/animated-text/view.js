@@ -1,10 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
-const $ = jQuery;
 
 import './style.scss';
 import Style from './Components/Common/Style';
-import { textillateConfig } from './utils/config';
+import { animateText } from './utils/animateText';
 import { prefix } from './utils/data';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 
@@ -26,23 +25,28 @@ document.addEventListener('DOMContentLoaded', () => {
 	});
 });
 
-const AnimatedText = ({ attributes, id }) => {
+const AnimatedText = ({ attributes }) => {
 	const { loop, animateIn, inEffect, inSequence, outEffect, outSequence, content } = attributes;
 
-	const contentSl = `#${id} .content`;
+	const contentRef = useRef(null);
 
 	useEffect(() => {
+		const el = contentRef.current;
+		let stop = () => {};
+
 		const intersectionObserver = new IntersectionObserver((entries) => {
 			if (entries[0].intersectionRatio <= 0) return;
 
-			$(contentSl).textillate(textillateConfig(attributes));
+			stop = animateText(el, content, attributes);
 
-			intersectionObserver.unobserve(entries[0].target); // Remove if use multiple
+			intersectionObserver.unobserve(el);
 		});
-		intersectionObserver.observe(document.querySelector(contentSl));
-	}, [loop, animateIn, inEffect, inSequence, outEffect, outSequence]);
+		intersectionObserver.observe(el);
+
+		return () => { intersectionObserver.disconnect(); stop(); };
+	}, [loop, animateIn, inEffect, inSequence, outEffect, outSequence, content]);
 
 	return <div className={prefix}>
-		<p className='content'>{content}</p>
+		<p className='content' ref={contentRef}>{content}</p>
 	</div>
 }

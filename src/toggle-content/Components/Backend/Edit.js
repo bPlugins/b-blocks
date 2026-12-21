@@ -5,6 +5,7 @@ import { withSelect } from '@wordpress/data';
 import Settings from './Settings/Settings';
 import { updateAttributes } from '../../../../../bpl-tools/utils/functions';
 import style from '../Common/Style';
+import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 const TEMPLATE = [
 	["b-blocks/container", { className: "b-blocks-toggle-content__panel b-blocks-toggle-content__panel--a", lock: { remove: true, move: true } }, []],
@@ -13,6 +14,8 @@ const TEMPLATE = [
 
 const Edit = ({ attributes, setAttributes, className, device, clientId }) => {
 	const { label, toggle } = attributes;
+
+	useInnerTemplate(clientId, TEMPLATE);
 
 	const [isA, setIsA] = useState(true);
 
@@ -70,7 +73,7 @@ const Edit = ({ attributes, setAttributes, className, device, clientId }) => {
 					</div>
 
 					<div className="b-blocks-toggle-content__content">
-						<InnerBlocks template={TEMPLATE}
+						<InnerBlocks
 							// templateLock={true}
 							renderAppender={false} />
 					</div>

@@ -10,6 +10,7 @@ import { trackProgress } from '../Common/progress';
 import Settings from './Settings/Settings';
 import { getTimelineClasses, withTimelineDefaults } from '../../utils/functions';
 import { allowedBlocks, template } from '../../utils/options';
+import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 const Edit = (props) => {
 	const { attributes, setAttributes, clientId, device } = props;
@@ -56,11 +57,12 @@ const Edit = (props) => {
 		return trackProgress(itemsRef.current);
 	}, [connector.line.progress, entrySignature]);
 
+	useInnerTemplate(clientId, template);
+
 	const innerBlocksProps = useInnerBlocksProps(
 		{ className: 'b-blocks-timeline-items' },
 		{
 			allowedBlocks,
-			template,
 			templateLock: false,
 			orientation: 'vertical',
 			renderAppender: InnerBlocks.ButtonBlockAppender

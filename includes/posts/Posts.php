@@ -105,7 +105,7 @@ class Posts{
 		$layout = $attributes['layout'] ?? null;
 		$sliderIsPage = $attributes['sliderIsPage'] ?? null;
 		$sliderIsPrevNext = $attributes['sliderIsPrevNext'] ?? null;
-		$tickerVisible = $attributes['tickerVisible'] ?? null;
+		$tickerVisible = min( max( 1, absint( $attributes['tickerVisible'] ?? 3 ) ), 50 ); // range() below: 1 to 50 rows
 		$posts = self::getPosts( $attributes );
 
 		// A key missing from a block saved by an older version gets the block's default (block.json).

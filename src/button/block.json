@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/button",
+	"version": "2.2.0",
 	"title": "Button",
 	"description": "Implement multi-functional button.",
 	"category": "bBlocks",
@@ -206,12 +207,12 @@
 	"style": [
 		"file:./view.css",
 		"bblocks-font-awesome",
-		"bblocks-aos"
+		"bblocks-reveal"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"bblocks-aos",
+		"bblocks-reveal",
 		"wp-util"
 	]
 }

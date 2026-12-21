@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/service",
+	"version": "2.2.0",
 	"title": "Service",
 	"description": "Service item for services section.",
 	"parent": [

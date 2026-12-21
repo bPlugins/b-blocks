@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/media-text-section",
+	"version": "2.2.0",
 	"title": "Media & Text Section",
 	"description": "A two-panel image/video beside rich content section with sticky media, image effects, per-panel styling, and responsive stacking.",
 	"category": "bBlocks",

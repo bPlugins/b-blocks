@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, AlignmentToolbar, BlockControls } from '@wordpress/block-editor';
-import { TabPanel, PanelBody, TextControl, ToggleControl, SelectControl, __experimentalUnitControl as UnitControl, Notice } from '@wordpress/components';
+import { TabPanel, PanelBody, TextControl, ToggleControl, SelectControl, RangeControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
 import { Label, ColorControl, HelpPanel, InlineMediaUpload } from '../../../../../../bpl-tools/Components';
 
@@ -12,7 +12,7 @@ import { pluginSlug } from '../../../../utils/data';
 import { generalStyleTabs } from '../../../../utils/options';
 
 const Settings = ({ attributes, setAttributes, animationIds = [] }) => {
-	const { playerAlign, file, isControls, isAutoplay, isLoop, link, width, background, controlsHeight, controlsBG, controlsIconColor, controlsIconHoverColor, controlsIconActiveColor, controlsTrackColor, controlsThumbColor, activeAnimationId = '', isSeeker = true } = attributes;
+	const { playerAlign, file, isControls, isAutoplay, isLoop, isHover = false, mode = 'normal', direction = 1, count = 0, speed = 1, intermission = 0, renderer = '', link, isLinkInNewTab = false, width, background, controlsHeight, controlsBG, controlsIconColor, controlsIconHoverColor, controlsIconActiveColor, controlsTrackColor, controlsThumbColor, activeAnimationId = '', isSeeker = true } = attributes;
 
 	const panelBodyIF = {
 		className: 'bPlPanelBody',
@@ -39,15 +39,27 @@ const Settings = ({ attributes, setAttributes, animationIds = [] }) => {
 
 						<ToggleControl className='mt10' label={__('Enable Loop', 'b-blocks')} checked={isLoop} onChange={val => setAttributes({ isLoop: val })} />
 
+						<ToggleControl className='mt10' label={__('Enable Hover', 'b-blocks')} checked={isHover} onChange={val => setAttributes({ isHover: val })} help={__('Plays the animation while the pointer is over it.', 'b-blocks')} />
+
+						<SelectControl className='mt20' label={__('Mode:', 'b-blocks')} labelPosition='edge' value={mode} onChange={val => setAttributes({ mode: val })} options={[{ label: __('Normal', 'b-blocks'), value: 'normal' }, { label: __('Bounce', 'b-blocks'), value: 'bounce' }]} />
+
+						<SelectControl className='mt20' label={__('Direction:', 'b-blocks')} labelPosition='edge' value={direction} onChange={val => setAttributes({ direction: parseInt(val) })} options={[{ label: __('Forward', 'b-blocks'), value: 1 }, { label: __('Backward', 'b-blocks'), value: -1 }]} />
+
+						<RangeControl className='mt20' label={__('Count (Set 0 to infinite):', 'b-blocks')} value={count} onChange={val => setAttributes({ count: val })} min={0} max={50} step={1} />
+
+						<RangeControl className='mt20' label={__('Speed:', 'b-blocks')} value={speed} onChange={val => setAttributes({ speed: val })} min={0.01} max={20} step={.01} />
+
+						<RangeControl className='mt20' label={__('Interval (s):', 'b-blocks')} value={intermission} onChange={val => setAttributes({ intermission: val })} min={0} max={20} step={.01} />
+
+						<SelectControl className='mt20' label={__('Renderer:', 'b-blocks')} labelPosition='edge' value={renderer} onChange={val => setAttributes({ renderer: val })} options={[{ label: __('SVG', 'b-blocks'), value: '' }, { label: __('Canvas', 'b-blocks'), value: 'canvas' }]} help={__('Canvas can be faster for large or complex animations.', 'b-blocks')} />
+
 						{1 < animationIds.length && <SelectControl className='mt20' label={__('Animation:', 'b-blocks')} value={activeAnimationId} onChange={val => setAttributes({ activeAnimationId: val })} options={[{ label: __('First', 'b-blocks'), value: '' }, ...animationIds.map(animationId => ({ label: animationId, value: animationId }))]} help={__('This .lottie file holds several animations. Choose the one to play.', 'b-blocks')} />}
 
 						<Label>{__('Link the player:', 'b-blocks')}</Label>
 						<TextControl value={link} onChange={val => setAttributes({ link: val })} />
 						<small>{__('If you want to link the player, enter the link here. Otherwise, leave as blank.', 'b-blocks')}</small>
 
-						<Notice className='mt20' status='info' isDismissible={false}>
-							{__('Enable Hover, Mode, Direction, Count, Speed, Interval, Renderer and Open link in a new tab are Pro options.', 'b-blocks')}
-						</Notice>
+						{link && <ToggleControl className='mt20' label={__('Open link in a new tab', 'b-blocks')} checked={isLinkInNewTab} onChange={val => setAttributes({ isLinkInNewTab: val })} />}
 					</PanelBody>
 
 				</>}

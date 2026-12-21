@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/table-row",
-	"version": "1.0.0",
+	"version": "2.2.0",
 	"title": "Table Row",
 	"category": "bBlocks",
 	"description": "Make responsive and feature-rich tables on the go with B Blocks Table, offering styling, typography, and layout options tailored for modern web design.",

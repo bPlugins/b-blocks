@@ -29,7 +29,9 @@ const Edit = (props) => {
 
     // updateBlockAttributes, not setAttributes: with several blocks selected (e.g. right after a
     // duplicate) setAttributes would write this block's clientId into all of them.
+    // Only once: writing it on every load marked the post as changed.
     useEffect(() => {
+        if (attributes.clientId) return;
         __unstableMarkNextChangeAsNotPersistent();
         updateBlockAttributes(clientId, { clientId })
     }, [clientId])

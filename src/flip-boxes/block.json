@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/flip-boxes",
+	"version": "2.2.0",
 	"title": "Flip Boxes",
 	"description": "Display Flip boxes section.",
 	"category": "bBlocks",

@@ -25,17 +25,34 @@ if (!defined('ABSPATH')) {
 $bblocks_pro_is_active = require __DIR__ . '/includes/pro-active.php';
 
 if ( function_exists( 'b_blocks_fs' ) || $bblocks_pro_is_active() ) {
+	// On the Plugins screen only, until this user hides it ("Don't show again" keeps it hidden; uninstall.php
+	// deletes the user meta).
 	add_action(
 		'admin_notices',
 		static function () {
 			global $pagenow;
-			if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) ) {
+			if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) || get_user_meta( get_current_user_id(), 'bblocks_pro_paused_dismissed', true ) ) {
 				return;
 			}
+			$dismiss = wp_nonce_url( admin_url( 'admin-post.php?action=bblocks_dismiss_pro_paused' ), 'bblocks_dismiss_pro_paused' );
 			printf(
-				'<div class="notice notice-info"><p>%s</p></div>',
-				esc_html__( 'bBlocks Pro is active, so the free bBlocks plugin is paused. Pro includes everything it does, so you can deactivate the free plugin.', 'b-blocks' )
+				'<div class="notice notice-info is-dismissible"><p>%1$s <a href="%2$s">%3$s</a></p></div>',
+				esc_html__( 'bBlocks Pro is active, so the free bBlocks plugin is paused. Pro includes everything it does, so you can deactivate the free plugin.', 'b-blocks' ),
+				esc_url( $dismiss ),
+				esc_html__( "Don't show again", 'b-blocks' )
 			);
+		}
+	);
+	add_action(
+		'admin_post_bblocks_dismiss_pro_paused',
+		static function () {
+			check_admin_referer( 'bblocks_dismiss_pro_paused' );
+			if ( ! current_user_can( 'activate_plugins' ) ) {
+				wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'b-blocks' ), 403 );
+			}
+			update_user_meta( get_current_user_id(), 'bblocks_pro_paused_dismissed', 1 );
+			wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'plugins.php' ) );
+			exit;
 		}
 	);
 } else {

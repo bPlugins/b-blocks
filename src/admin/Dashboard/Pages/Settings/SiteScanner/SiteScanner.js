@@ -139,7 +139,7 @@ const SiteScanner = ({ nonce }) => {
 
 			<div className='bBlocksSiteScanner__pills' role='group' aria-label={__('Show findings', 'b-blocks')}>
 				{pills.map((p) => (
-					<button key={p.id} type='button' className={`bBlocksSiteScanner__pill${active === p.id ? ' isActive' : ''}`} aria-pressed={active === p.id} onClick={() => setFilter(p.id)}>
+					<button key={p.id} type='button' className={`bBlocksSiteScanner__pill${active === p.id ? ' bBlocksIsActive' : ''}`} aria-pressed={active === p.id} onClick={() => setFilter(p.id)}>
 						{p.label}
 					</button>
 				))}

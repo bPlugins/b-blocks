@@ -2,6 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/instagram",
+	"version": "2.2.0",
 	"title": "Instagram Feed",
 	"category": "bBlocks",
 	"description": "Show an Instagram feed as a responsive gallery, with profile header, captions and a lightbox.",

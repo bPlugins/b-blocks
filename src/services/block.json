@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/services",
+	"version": "2.2.0",
 	"title": "Services",
 	"description": "Services section for web page.",
 	"category": "bBlocks",

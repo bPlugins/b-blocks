@@ -17,12 +17,12 @@ $color: var(--b-blocks-simple-color, #ff6b6b);
       height: 2px;
       background: $color;
       transform-origin: left;
-      animation: sparkGrow $duration $timingFunction forwards;
+      animation: bBlocksCursorSparkGrow $duration $timingFunction forwards;
     }
   }
 }
 
-@keyframes sparkGrow {
+@keyframes bBlocksCursorSparkGrow {
   0% {
     width: 0;
     opacity: 1;

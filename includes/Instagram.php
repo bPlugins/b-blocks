@@ -203,7 +203,8 @@ class BBlocksInstagram {
 		), [ 'timeout' => 10 ] );
 
 		if ( is_wp_error( $res ) ) {
-			return [ 'valid' => false, 'message' => 'Connection failed: ' . $res->get_error_message() ];
+			/* translators: %s: the error message of the connection. */
+			return [ 'valid' => false, 'message' => sprintf( __( 'Connection failed: %s', 'b-blocks' ), $res->get_error_message() ) ];
 		}
 
 		$body = json_decode( wp_remote_retrieve_body( $res ), true );
@@ -236,7 +237,8 @@ class BBlocksInstagram {
 		$token = $account ? $this->token_for( $account ) : '';
 
 		if ( '' === $token ) {
-			wp_send_json_error( __( 'No Instagram account is connected. Add an access token under Dashboard → Settings → API Integrations.', 'b-blocks' ) );
+			// Visitors get a general message; the steps are for people who can edit the page.
+			wp_send_json_error( current_user_can( 'edit_posts' ) ? __( 'No Instagram account is connected. Add an access token under Dashboard → Settings → API Integrations.', 'b-blocks' ) : __( 'The Instagram feed is not available right now.', 'b-blocks' ) );
 		}
 
 		$privileged = current_user_can( 'edit_posts' );
@@ -270,7 +272,11 @@ class BBlocksInstagram {
 		delete_transient( $lock );
 
 		if ( is_wp_error( $payload ) ) {
-			wp_send_json_error( $payload->get_error_message() );
+			// Instagram's own error text (English, may name the token or account) only for people who can edit the page.
+			wp_send_json_error( current_user_can( 'edit_posts' )
+				/* translators: %s: the error message from Instagram. */
+				? sprintf( __( 'Instagram could not load the feed: %s', 'b-blocks' ), $payload->get_error_message() )
+				: __( 'The Instagram feed is not available right now.', 'b-blocks' ) );
 		}
 
 		if ( $minutes ) {

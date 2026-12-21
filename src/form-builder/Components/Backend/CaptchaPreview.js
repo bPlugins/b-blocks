@@ -74,7 +74,7 @@ const CaptchaPreview = ({ formSpam = {} }) => {
 		let gone = false;
 		let id = null;
 		const ready = loadScript(TURNSTILE_SRC, doc).then(() => {
-			if (!gone) id = win.turnstile.render(holder, { sitekey: siteKey, action: 'bb_form' });
+			if (!gone) id = win.turnstile.render(holder, { sitekey: siteKey, action: 'bblocks_form' });
 		});
 		Promise.race([ready.then(() => true), new Promise((resolve) => win.setTimeout(() => resolve(false), 10000))])
 			.then((ok) => { if (!ok && !gone) setFailed(true); }, () => { if (!gone) setFailed(true); });

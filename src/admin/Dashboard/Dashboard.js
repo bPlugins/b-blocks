@@ -76,7 +76,7 @@ const Dashboard = (props) => {
 				<Route path='welcome' element={<>
 					<FreeWelcome {...props} description={props?.tagline} />
 
-					<div className='bp3dExtraRow'>
+					<div className='bBlocksExtraRow'>
 						<FreeBlocksCard {...props} allBlocks={overviewBlocks} seeAllLink='#/blocks' visibleCount={9} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
 					</div>
 				</>} />

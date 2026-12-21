@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/video",
+	"version": "2.2.0",
 	"title": "Video",
 	"description": "A Simple, accessible, Easy to Use & fully Customizable video player.",
 	"icon": "video-alt2",

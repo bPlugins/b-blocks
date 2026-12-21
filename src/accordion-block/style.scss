@@ -1,4 +1,4 @@
-.accordion-block {
+:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).accordion-block {
 	margin: 0;
 	padding: 0;
 
@@ -75,7 +75,7 @@
 }
 
 /* Modern Theme */
-.accordion-theme-modern {
+:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).accordion-theme-modern {
 	.accordion-item {
 		background: #ffffff;
 		border-radius: 12px;
@@ -125,7 +125,7 @@
 }
 
 /* Classic Theme */
-.accordion-theme-classic {
+:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).accordion-theme-classic {
 	.accordion-item {
 		border: 2px solid #dee2e6;
 		border-radius: 8px;
@@ -171,7 +171,7 @@
 }
 
 /* Minimal Theme */
-.accordion-theme-minimal {
+:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).accordion-theme-minimal {
 	.accordion-item {
 		border-bottom: 1px solid #e9ecef;
 		background: transparent;
@@ -217,7 +217,7 @@
 }
 
 /* Custom Theme */
-.accordion-theme-custom {
+:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).accordion-theme-custom {
 	.accordion-item {
 		background: var(--bBlocks-accordion-content-bg, #ffffff);
 		border: var(--bBlocks-accordion-borderWidth, 1px) solid var(--bBlocks-accordion-border-color, #dee2e6);
@@ -260,7 +260,7 @@
 }
 
 /* Empty state */
-.accordion-empty {
+:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).accordion-empty {
 	text-align: center;
 	padding: 40px 20px;
 	background: #f8f9fa;

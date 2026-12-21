@@ -14,16 +14,24 @@ class RegisterBlocks
 		add_filter( 'block_categories_all', [$this, 'registerCategories'] );
 		add_filter( 'block_type_metadata', [$this, 'demoFiles'] );
 		add_filter( 'content_save_pre', [$this, 'customCSS'] );
+		// do_blocks() runs on the_content at priority 9: note whose post content is rendering around it.
+		add_filter( 'the_content', [$this, 'contentStart'], 8 );
+		add_filter( 'the_content', [$this, 'contentEnd'], 10 );
+		add_filter( 'render_block_data', [$this, 'customCSSRender'] );
 	}
 
+	/** Authors of the post contents rendering now (a stack: post content can render another post's content). */
+	private $contentAuthors = [];
+
 	/**
-	 * Custom CSS (the addCSS field of the Button, Countdown and PDF Embed blocks) goes onto the page as it is written.
-	 * Like core's own HTML filter, only users who may post unfiltered HTML (administrators and editors) keep it:
-	 * for anyone else it is taken out when the post is saved. Content that is already saved is not changed.
+	 * Custom CSS (the addCSS field of the Button, Countdown and PDF Embed blocks, and Advanced → Custom CSS of every
+	 * block with Advanced settings) goes onto the page as it is written. Like core's own HTML filter, only users who
+	 * may post unfiltered HTML (administrators and editors) keep it: for anyone else it is taken out when the post is
+	 * saved. Content saved before that rule is handled when it renders (customCSSRender).
 	 */
 	function customCSS( $content )
 	{
-		if ( ! is_string( $content ) || false === strpos( $content, 'addCSS' ) || current_user_can( 'unfiltered_html' ) ) {
+		if ( ! is_string( $content ) || ( false === strpos( $content, 'addCSS' ) && false === strpos( $content, '"css"' ) ) || current_user_can( 'unfiltered_html' ) ) {
 			return $content;
 		}
 
@@ -36,9 +44,15 @@ class RegisterBlocks
 	private function removeCustomCSS( $blocks, &$changed )
 	{
 		foreach ( $blocks as $i => $block ) {
-			if ( ! empty( $block['attrs']['addCSS'] ) && 0 === strpos( (string) $block['blockName'], 'b-blocks/' ) ) {
-				unset( $blocks[ $i ]['attrs']['addCSS'] );
-				$changed = true;
+			if ( 0 === strpos( (string) $block['blockName'], 'b-blocks/' ) ) {
+				if ( ! empty( $block['attrs']['addCSS'] ) ) {
+					unset( $blocks[ $i ]['attrs']['addCSS'] );
+					$changed = true;
+				}
+				if ( ! empty( $block['attrs']['advanced']['css'] ) ) {
+					unset( $blocks[ $i ]['attrs']['advanced']['css'] );
+					$changed = true;
+				}
 			}
 
 			if ( ! empty( $block['innerBlocks'] ) ) {
@@ -47,6 +61,43 @@ class RegisterBlocks
 		}
 
 		return $blocks;
+	}
+
+	function contentStart( $content )
+	{
+		$postId                 = get_the_ID();
+		// null: the_content run on text that is not a post (a widget, a theme option); its blocks are left alone.
+		$this->contentAuthors[] = $postId ? (int) get_post_field( 'post_author', $postId ) : null;
+		return $content;
+	}
+
+	function contentEnd( $content )
+	{
+		array_pop( $this->contentAuthors );
+		return $content;
+	}
+
+	/**
+	 * Custom CSS in a post's content that was saved before customCSS() took it out: while that post's content renders,
+	 * the CSS is left out of the block unless the post's author may post unfiltered HTML. The saved post is not
+	 * changed, and blocks outside post content (template parts, widgets) are not touched.
+	 */
+	function customCSSRender( $block )
+	{
+		if ( ! $this->contentAuthors || 0 !== strpos( (string) ( $block['blockName'] ?? '' ), 'b-blocks/' ) || ( empty( $block['attrs']['addCSS'] ) && empty( $block['attrs']['advanced']['css'] ) ) ) {
+			return $block;
+		}
+
+		$author = end( $this->contentAuthors );
+		if ( null === $author || Sanitize::authorCanUnfilteredHtml( $author ) ) {
+			return $block;
+		}
+
+		unset( $block['attrs']['addCSS'] );
+		if ( isset( $block['attrs']['advanced'] ) && is_array( $block['attrs']['advanced'] ) ) {
+			unset( $block['attrs']['advanced']['css'] );
+		}
+		return $block;
 	}
 
 	function registerBlocks()

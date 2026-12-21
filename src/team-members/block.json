@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/team-members",
+	"version": "2.2.0",
 	"title": "Team Members",
 	"description": "Display Team members section.",
 	"category": "bBlocks",

@@ -50,7 +50,7 @@ const Style = ({ attributes, id }) => {
 			${isValidCSS('color', normal.color)}
 			${getBorderBoxCSS(normal.border)}
 			${isValidCSS('border-radius', getBoxCSS(normal.radius))}
-			${getShadowCSS(normal.shadow)}
+			${Object.keys(normal.shadow || {}).length ? isValidCSS('box-shadow', getShadowCSS(normal.shadow)) : ''}
 			transition: all ${sanitizeCSSValue(hover.transition)}s ease-in-out;
 		}
 		${waBtn}:hover{
@@ -58,7 +58,7 @@ const Style = ({ attributes, id }) => {
 			${getBorderBoxCSS(hover.border)}
 			${isValidCSS('color', hover.color)}
 			${isValidCSS('border-radius', getBoxCSS(hover.radius))}
-			${getShadowCSS(hover.shadow)}
+			${Object.keys(hover.shadow || {}).length ? isValidCSS('box-shadow', getShadowCSS(hover.shadow)) : ''}
 		}
 
 		${waBtnText}{

@@ -128,7 +128,7 @@ const AuthFields = ({ auth, formId, wrapperRef }) => {
 			// If Google's script is blocked or never answers, the submit goes on without a token after 10 seconds
 			// and the server's captcha message is shown, instead of the button waiting forever.
 			Promise.race([
-				loadRecaptcha().then(() => window.grecaptcha.execute(captcha.siteKey, { action: 'bb_auth' })),
+				loadRecaptcha().then(() => window.grecaptcha.execute(captcha.siteKey, { action: 'bblocks_auth' })),
 				new Promise((resolve) => setTimeout(() => resolve(''), 10000))
 			])
 				.catch(() => '')
@@ -152,7 +152,7 @@ const AuthFields = ({ auth, formId, wrapperRef }) => {
 		let gone = false;
 		loadScript(TURNSTILE_SRC).then(() => {
 			if (gone || !widgetElRef.current || !window.turnstile) return;
-			widgetIdRef.current = window.turnstile.render(widgetElRef.current, { sitekey: captcha.siteKey, action: 'bb_auth' });
+			widgetIdRef.current = window.turnstile.render(widgetElRef.current, { sitekey: captcha.siteKey, action: 'bblocks_auth' });
 		}).catch(() => {});
 		return () => {
 			gone = true;
@@ -177,10 +177,10 @@ const AuthFields = ({ auth, formId, wrapperRef }) => {
 
 	return createPortal(<>
 		{honeypot && <div className='b-blocks-b-form-hp' aria-hidden='true'>
-			<label>{text.leaveEmpty}<input type='text' name='bb_website_url' tabIndex={-1} autoComplete='off' defaultValue='' /></label>
+			<label>{text.leaveEmpty}<input type='text' name='bblocks_website_url' tabIndex={-1} autoComplete='off' defaultValue='' /></label>
 		</div>}
-		{tokenUrl && <input type='hidden' name='bb_token' value={token} />}
-		{'recaptcha' === captchaType && <input type='hidden' name='bb_captcha' ref={recaptchaInputRef} defaultValue='' />}
+		{tokenUrl && <input type='hidden' name='bblocks_token' value={token} />}
+		{'recaptcha' === captchaType && <input type='hidden' name='bblocks_captcha' ref={recaptchaInputRef} defaultValue='' />}
 		{'recaptcha' === captchaType && <RecaptchaNote />}
 		{'turnstile' === captchaType && <div className='b-blocks-b-form-captcha' ref={widgetElRef} />}
 		{'recaptcha_v2' === captchaType && <div className='b-blocks-b-form-captcha is-recaptcha-v2' ref={v2ElRef} />}

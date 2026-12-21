@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/qr-code",
+	"version": "2.2.0",
 	"title": "QR Code",
 	"description": "Show QR Code in posts and pages.",
 	"category": "bBlocks",

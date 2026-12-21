@@ -9,7 +9,7 @@ $id     = empty( $attributes['blockId'] ) ? wp_unique_id( "$prefix-" ) : "$prefi
 ?>
 <div
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
-	<?php echo get_block_wrapper_attributes([ 'class' => 'free' ]); ?>
+	<?php echo get_block_wrapper_attributes([ 'class' => 'bBlocksFree' ]); ?>
 	id='<?php echo esc_attr( $id ); ?>'
 	data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes ) ); ?>'
 ></div>

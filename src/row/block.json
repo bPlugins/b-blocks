@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/row",
+	"version": "2.2.0",
 	"title": "Row",
 	"description": "Implement row and column layout.",
 	"category": "bBlocks",

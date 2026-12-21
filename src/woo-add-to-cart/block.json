@@ -2,6 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/woo-add-to-cart",
+	"version": "2.2.0",
 	"title": "Woo Add to Cart",
 	"category": "bBlocks",
 	"description": "WooCommerce Add to Cart for a chosen product, or for the product in context on the Single Product page — simple, variable, grouped and external products, with optional quantity and inline or stacked layout.",

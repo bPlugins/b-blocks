@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/posts",
+	"version": "2.2.0",
 	"title": "Posts",
 	"description": "Display blog posts.",
 	"category": "bBlocks",

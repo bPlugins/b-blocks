@@ -9,20 +9,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 class UploadFileTypes
 {
 	function __construct() {
-		add_filter( 'upload_mimes', [$this, 'uploadMimes'] );
+		// Late, so the list already holds what other plugins allow (see $othersAllowJson).
+		add_filter( 'upload_mimes', [$this, 'uploadMimes'], 99 );
 		add_filter( 'wp_check_filetype_and_ext', [$this, 'wpCheckFiletypeAndExt'], 10, 5 );
 		add_action( 'wp_ajax_b-blocks-enable-svg-mime-type', [$this, 'enableSvgMimeType'] );
 		add_filter( 'wp_handle_upload_prefilter', [$this, 'sanitizeSvgUpload'] );
+		// The REST API (POST /wp/v2/media with the file as the request body) and media_handle_sideload() use this one.
+		add_filter( 'wp_handle_sideload_prefilter', [$this, 'sanitizeSvgUpload'] );
 	}
+
+	/** True when another plugin already allows .json uploads: then its rules decide about JSON that is not Lottie. */
+	private $othersAllowJson = false;
 
 	private function svgTransientKey() {
 		return 'b_blocks_svg_' . get_current_user_id();
 	}
 	//Allow some additional file types for upload
 	function uploadMimes($mimes) {
+		$this->othersAllowJson = isset( $mimes['json'] );
 		$mimes['glb'] = 'model/gltf-binary'; // 3D Viewer
-		$mimes['gltf'] = 'model/gltf-binary'; // 3D Viewer
-		$mimes['json'] = 'application/json'; // Lottie Player
+		$mimes['gltf'] = 'model/gltf+json'; // 3D Viewer (text glTF)
+		$mimes['json'] = $mimes['json'] ?? 'application/json'; // Lottie Player
 		$mimes['lottie'] = 'application/json'; // Lottie Player
 		if (current_user_can('manage_options') && get_transient($this->svgTransientKey()) === 'true') {
 			$mimes['svg'] = 'image/svg+xml';
@@ -58,10 +65,16 @@ class UploadFileTypes
 			( 'json' === $ext && isset( $json['v'], $json['layers'] ) && is_array( $json['layers'] ) ) ||
 			( 'lottie' === $ext && "PK\x03\x04" === substr( $content, 0, 4 ) )
 		) {
-			// 3D Viewer picks models by model/gltf-binary, Lottie Player animations by application/json.
-			$type = in_array( $ext, [ 'glb', 'gltf' ], true ) ? 'model/gltf-binary' : 'application/json';
+			// 3D Viewer picks models by model/gltf-binary and model/gltf+json, Lottie Player animations by application/json.
+			$type = 'glb' === $ext ? 'model/gltf-binary' : ( 'gltf' === $ext ? 'model/gltf+json' : 'application/json' );
 			$proper_filename = '';
 			return compact('ext', 'type', 'proper_filename');
+		}
+
+		// JSON that is not a Lottie animation: refused only when bBlocks alone allows .json; when another plugin allows
+		// it too, that plugin's check stands.
+		if ( 'json' === $ext && $this->othersAllowJson ) {
+			return $data;
 		}
 
 		return [ 'ext' => false, 'type' => false, 'proper_filename' => false ];

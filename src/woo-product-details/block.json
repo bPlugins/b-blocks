@@ -2,6 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/woo-product-details",
+	"version": "2.2.0",
 	"title": "Woo Product Details",
 	"category": "bBlocks",
 	"description": "The WooCommerce description, additional information and reviews of the product in context, in tabs.",

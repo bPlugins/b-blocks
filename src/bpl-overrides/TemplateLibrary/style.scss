@@ -1,0 +1,1131 @@
+// Override of bpl-tools v3.1.2 TemplateLibrary/style.scss. Why: TRL-4 - without the Pro badge, Pro filter and Pro colour rules (.templateProBadge, .sidebarAccess). Remove when bpl-tools ships a free build of it.
+// Themeable color system — plugins override the --bpl-template-* CSS
+// variables from their own stylesheet (see README "Theming").
+// The hex/triplet values below are the shared defaults.
+$primaryColor: var(--bpl-template-primary-color, #146ef5);
+$primaryColorRGB: var(--bpl-template-primary-color-rgb, 20, 110, 245);
+$primaryDark: var(--bpl-template-primary-dark-color, #0b53c7);
+$inkColor: #0f1729;
+$mutedColor: #64748b;
+$lineColor: #e6e9f2;
+$bgColor: #f6f8fc;
+
+$greanColor: #15803d;
+$greanBG: #16a34a;
+$orangeColor: #b45309;
+
+// Prefixes
+.bPlSpinner {
+	width: 24px !important;
+	height: 24px !important;
+	margin: 0 !important;
+	color: $primaryColor !important;
+
+	* {
+		stroke-width: 2.5px !important;
+	}
+}
+
+.bPlPlaceCenter {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+// Editor's Toolbar Button
+.bPlTemplatesButton {
+	width: max-content;
+	font-size: 13px;
+	line-height: 120%;
+	font-weight: 500;
+	color: $primaryColor;
+	background-color: #0000;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	padding: 6px 15px;
+	margin: 0 5px;
+	border: 1px solid $primaryColor;
+	border-radius: 4px;
+	transition: all 0.3s ease-in-out;
+	cursor: pointer;
+
+	svg,
+	img {
+		width: 24px;
+		height: 24px;
+	}
+}
+
+// Modal
+.bPlTemplatesModal {
+	width: 100%;
+	height: 100dvh;
+	backdrop-filter: blur(4px);
+	background: #0f17298c;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 9999;
+	padding: 20px;
+
+	::-webkit-scrollbar {
+		width: 9px;
+		height: 9px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: #cdd3e3;
+		border-radius: 20px;
+		border: 2px solid transparent;
+		background-clip: content-box;
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+		background: #aeb6cc;
+		background-clip: content-box;
+	}
+
+	.modalContainer {
+		width: 90vw;
+		height: 90vh;
+		border-radius: 16px;
+		box-shadow: 0 24px 70px rgba(15, 23, 41, 0.35);
+		background: #fff;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		animation: bPlTemplatesSlideUp 0.3s ease-out;
+
+		@keyframes bPlTemplatesSlideUp {
+			from {
+				transform: translateY(20px);
+				opacity: 0;
+			}
+
+			to {
+				transform: translateY(0);
+				opacity: 1;
+			}
+		}
+	}
+
+	.modalHeader {
+		flex: 0 0 auto;
+		display: flex;
+		align-items: center;
+		gap: 18px;
+		border-bottom: 1px solid $lineColor;
+		padding: 13px 18px;
+
+		.modalHeaderBrand {
+			align-items: center;
+			color: #0f1729;
+			display: inline-flex;
+			font-size: 17px;
+			font-weight: 700;
+			gap: 9px;
+			line-height: 1;
+			margin-right: auto;
+
+			svg {
+				width: 26px;
+				height: 26px;
+				fill: currentColor;
+			}
+		}
+
+		/* Segmented Patterns / Pages control */
+		.modalHeaderTypes {
+			margin: 0 auto;
+
+			.components-tab-panel__tabs {
+				display: inline-flex;
+				gap: 4px;
+				padding: 4px;
+				background: $bgColor;
+				border-radius: 10px;
+			}
+
+			.components-tab-panel__tabs-item,
+			button {
+				height: 45px !important;
+				border: 0;
+				background: transparent;
+				padding: 7px 22px;
+				border-radius: 7px;
+				font-size: 13px;
+				font-weight: 600;
+				color: $mutedColor;
+				cursor: pointer;
+				box-shadow: none;
+				transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+
+				&:focus {
+					outline: none;
+					box-shadow: none;
+				}
+
+				&:hover {
+					color: $inkColor;
+				}
+
+				&.activeTab {
+					background: #fff;
+					color: $primaryColor;
+					box-shadow: 0 1px 3px rgba(15, 23, 41, 0.12);
+				}
+			}
+
+			.components-tab-panel__tab-content {
+				display: none;
+			}
+		}
+
+		.modalHeaderClose {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 34px;
+			height: 34px;
+			font-size: 18px;
+			color: $mutedColor;
+			background: $bgColor;
+			border-radius: 8px;
+			margin-left: auto;
+			cursor: pointer;
+			transition: background 0.15s ease, color 0.15s ease;
+
+			svg {
+				width: 16px;
+				height: 16px;
+			}
+
+			&:hover {
+				background: #e9edf6;
+				color: $inkColor;
+			}
+		}
+	}
+
+	.modalBody {
+		flex: 1 1 auto;
+		min-height: 0;
+		display: flex;
+		overflow: hidden;
+		position: relative;
+
+		/* Mobile-only sidebar toggle bar + overlay backdrop (hidden on desktop) */
+		.sidebarToggle {
+			display: none;
+			align-items: center;
+			gap: 8px;
+			flex: 0 0 auto;
+			padding: 11px 16px;
+			border: 0;
+			border-bottom: 1px solid $lineColor;
+			background: #fff;
+			font-size: 13px;
+			font-weight: 600;
+			color: $inkColor;
+			cursor: pointer;
+
+			svg {
+				width: 15px;
+				height: 15px;
+				fill: currentColor;
+			}
+		}
+
+		.sidebarBackdrop {
+			display: none;
+			position: absolute;
+			inset: 0;
+			z-index: 5;
+			background: rgba(15, 23, 41, 0.35);
+		}
+	}
+}
+
+// ModalSidebar
+.bPlTemplatesModal {
+	.modalBodySidebar {
+		flex: 0 0 248px;
+		display: flex;
+		flex-direction: column;
+		padding: 16px;
+		border-right: 1px solid $lineColor;
+		background: #fcfdff;
+		overflow: hidden;
+
+		// Where the templates come from, and the way to disconnect
+		.sidebarService {
+			flex: none;
+			margin-top: 12px;
+			padding-top: 12px;
+			border-top: 1px solid $lineColor;
+			font-size: 11px;
+			line-height: 1.5;
+			color: $mutedColor;
+
+			button {
+				margin-left: 6px;
+				padding: 0;
+				border: 0;
+				background: none;
+				color: $primaryColor;
+				font-size: 11px;
+				text-decoration: underline;
+				cursor: pointer;
+
+				&:disabled {
+					cursor: default;
+					opacity: 0.6;
+				}
+			}
+		}
+
+		.sidebarSearch {
+			position: relative;
+			display: flex;
+			align-items: center;
+			margin-bottom: 16px;
+
+			input {
+				width: 100%;
+				height: 38px;
+				border: 1px solid $lineColor;
+				border-radius: 9px;
+				padding: 0 12px 0 36px;
+				font-size: 13px;
+				background: #fff;
+				transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+				&:focus {
+					outline: none;
+					border-color: $primaryColor;
+					box-shadow: 0 0 0 3px rgba($primaryColorRGB, 0.16);
+				}
+			}
+
+			.searchIconWrapper {
+				position: absolute;
+				left: 12px;
+				top: 50%;
+				transform: translateY(-50%);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 15px;
+				height: 15px;
+				color: $mutedColor;
+				cursor: pointer;
+
+				svg {
+					width: 15px;
+					height: 15px;
+				}
+			}
+		}
+
+		.sidebarHeading {
+			font-size: 11px;
+			font-weight: 700;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: #9aa3b5;
+			margin: 0 0 8px 4px;
+		}
+
+		.sidebarCategories {
+			min-height: 100px;
+			flex: 1;
+			list-style: none;
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			overflow-y: auto;
+			padding-right: 4px;
+
+			button {
+				width: 100%;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 8px;
+				text-align: left;
+				border: 0;
+				background: transparent;
+				padding: 9px 12px;
+				border-radius: 8px;
+				font-size: 13px;
+				font-weight: 500;
+				color: $mutedColor;
+				cursor: pointer;
+				transition: background 0.13s ease, color 0.13s ease;
+
+				.catLabel {
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+				}
+
+				.catCount {
+					flex: 0 0 auto;
+					padding: 1px 7px;
+					font-size: 11px;
+					font-weight: 700;
+					color: $mutedColor;
+					background: $bgColor;
+					border-radius: 20px;
+				}
+
+				&:hover {
+					background: $bgColor;
+					color: $inkColor;
+				}
+
+				&.active {
+					background: rgba($primaryColorRGB, 0.1);
+					color: $primaryDark;
+					font-weight: 600;
+
+					.catCount {
+						color: $primaryDark;
+						background: rgba($primaryColorRGB, 0.16);
+					}
+				}
+			}
+		}
+	}
+}
+
+// Modal Canvas
+.bPlTemplatesModal {
+	.modalBodyCanvas {
+		flex: 1 1 auto;
+		min-width: 0;
+		position: relative;
+		padding: 18px;
+		overflow-y: auto;
+		overflow-x: hidden;
+		background: $bgColor;
+		display: flex;
+		flex-direction: column;
+
+		.bPlPlaceCenter {
+			flex: 1;
+		}
+
+		.modalBodyBottom {
+			display: flex;
+			justify-content: center;
+			gap: 20px;
+			padding: 20px 0;
+			margin-top: auto;
+
+			.templatesLoadMore {
+				padding: 10px 24px;
+				border: 1px solid $primaryColor;
+				background: white;
+				color: $primaryColor;
+				font-size: 13px;
+				font-weight: 600;
+				border-radius: 6px;
+				cursor: pointer;
+				transition: all 0.2s;
+
+				&:hover {
+					background: $primaryColor;
+					color: white;
+				}
+			}
+		}
+
+		.templatesNotFound {
+			flex: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 15px;
+			font-weight: 500;
+			color: $mutedColor;
+		}
+
+		// Shown until the site is connected to the template server
+		.templatesConsent {
+			width: 100%;
+			max-width: 560px;
+			margin: auto;
+			border: 1px solid $lineColor;
+			border-radius: 16px;
+			background: #fff;
+			box-shadow: 0 1px 2px rgba(15, 23, 41, 0.04), 0 16px 40px -16px rgba(15, 23, 41, 0.16);
+			overflow: hidden;
+			color: $inkColor;
+
+			svg {
+				flex-shrink: 0;
+				width: 16px;
+				height: 16px;
+			}
+
+			p {
+				margin: 0;
+				font-size: 13px;
+				line-height: 1.6;
+				color: $mutedColor;
+			}
+
+			.templatesConsentHead {
+				padding: 32px 36px 24px;
+				text-align: center;
+				background: linear-gradient(180deg, rgba($primaryColorRGB, 0.07) 0%, rgba($primaryColorRGB, 0) 100%);
+
+				h2 {
+					margin: 0 0 6px;
+					font-size: 20px;
+					font-weight: 700;
+					line-height: 1.3;
+					letter-spacing: -0.01em;
+					color: $inkColor;
+				}
+
+				p {
+					max-width: 420px;
+					margin: 0 auto;
+					font-size: 13.5px;
+				}
+			}
+
+			.templatesConsentBadge {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 52px;
+				height: 52px;
+				margin-bottom: 14px;
+				border-radius: 14px;
+				background: linear-gradient(135deg, $primaryColor, $primaryDark);
+				box-shadow: 0 0 0 6px rgba($primaryColorRGB, 0.08), 0 8px 18px -6px rgba($primaryColorRGB, 0.5);
+				color: #fff;
+
+				svg {
+					width: 24px;
+					height: 24px;
+				}
+			}
+
+			.templatesConsentBody {
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				padding: 0 28px;
+			}
+
+			.templatesConsentList {
+				border: 1px solid $lineColor;
+				border-radius: 12px;
+
+				h3 {
+					margin: 0;
+					padding: 12px 16px 10px;
+					font-size: 11px;
+					font-weight: 700;
+					line-height: 1.4;
+					letter-spacing: 0.06em;
+					text-transform: uppercase;
+					color: $mutedColor;
+				}
+
+				ul {
+					margin: 0;
+					padding: 0;
+					list-style: none;
+				}
+
+				li {
+					display: flex;
+					align-items: center;
+					gap: 12px;
+					margin: 0;
+					padding: 9px 16px;
+					border-top: 1px solid $lineColor;
+				}
+			}
+
+			.templatesConsentItemIcon {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				flex-shrink: 0;
+				width: 30px;
+				height: 30px;
+				border-radius: 8px;
+				background: rgba($primaryColorRGB, 0.08);
+				color: $primaryColor;
+			}
+
+			.templatesConsentItemText {
+				display: flex;
+				flex-direction: column;
+				min-width: 0;
+			}
+
+			.templatesConsentItemLabel {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 4px 8px;
+				font-size: 13px;
+				font-weight: 500;
+				line-height: 1.45;
+				color: $inkColor;
+			}
+
+			.templatesConsentItemNote {
+				font-size: 12px;
+				line-height: 1.45;
+				color: $mutedColor;
+			}
+
+			.templatesConsentTag {
+				padding: 1px 8px;
+				border-radius: 999px;
+				background: rgba(180, 83, 9, 0.1);
+				color: $orangeColor;
+				font-size: 11px;
+				font-weight: 600;
+				line-height: 1.6;
+				white-space: nowrap;
+			}
+
+			.templatesConsentNever {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				padding: 11px 16px;
+				border: 1px solid rgba(21, 128, 61, 0.18);
+				border-radius: 12px;
+				background: rgba(21, 128, 61, 0.06);
+				color: $greanColor;
+				line-height: 1.45;
+
+				svg {
+					width: 18px;
+					height: 18px;
+				}
+
+				strong {
+					font-weight: 600;
+				}
+			}
+
+			.templatesConsentActions {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 10px;
+				padding: 24px 28px 26px;
+				text-align: center;
+			}
+
+			.templatesConsentBtn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 8px;
+				width: 100%;
+				max-width: 260px;
+				min-height: 44px;
+				padding: 0 28px;
+				border: 0;
+				border-radius: 10px;
+				background: $primaryColor;
+				box-shadow: 0 6px 16px -6px rgba($primaryColorRGB, 0.6);
+				color: #fff;
+				font-size: 14px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
+
+				&:hover:not(:disabled) {
+					background: $primaryDark;
+					box-shadow: 0 10px 22px -8px rgba($primaryColorRGB, 0.7);
+					transform: translateY(-1px);
+				}
+
+				&:focus-visible {
+					outline: 2px solid $primaryColor;
+					outline-offset: 3px;
+				}
+
+				&:disabled {
+					cursor: default;
+					opacity: 0.75;
+				}
+
+				.bPlSpinner {
+					margin: 0;
+				}
+			}
+
+			.templatesConsentNote {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				font-size: 12px;
+
+				&.isLocked {
+					padding: 10px 14px;
+					border-radius: 8px;
+					background: rgba(180, 83, 9, 0.08);
+					color: $orangeColor;
+				}
+			}
+
+			.templatesConsentError {
+				width: 100%;
+				padding: 10px 14px;
+				border: 1px solid rgba(204, 24, 24, 0.25);
+				border-radius: 8px;
+				background: rgba(204, 24, 24, 0.06);
+				box-sizing: border-box;
+				color: #cc1818;
+			}
+
+			.templatesConsentLinks {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				gap: 10px;
+				padding: 12px 28px;
+				border-top: 1px solid $lineColor;
+				background: $bgColor;
+				font-size: 12px;
+
+				a {
+					color: $mutedColor;
+					text-decoration: none;
+
+					&:hover,
+					&:focus {
+						color: $primaryColor;
+						text-decoration: underline;
+					}
+				}
+			}
+
+			@media (max-width: 600px) {
+				.templatesConsentHead {
+					padding: 26px 20px 20px;
+				}
+
+				.templatesConsentBody {
+					padding: 0 16px;
+				}
+
+				.templatesConsentActions {
+					padding: 20px 16px 22px;
+				}
+			}
+		}
+	}
+}
+
+// Templates Gallery
+.bPlTemplatesGallery {
+	width: 100%;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px;
+	justify-content: center;
+
+	.template {
+		display: flex;
+		flex-direction: column;
+		position: relative;
+		background: #fff;
+		border: 1px solid $lineColor;
+		border-radius: 12px;
+		overflow: hidden;
+		transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+		min-width: 450px;
+		max-width: 688px;
+		flex: 1 1 450px;
+		aspect-ratio: 16/9;
+
+		.templatePreview {
+			flex: 1;
+			position: relative;
+			overflow: hidden;
+			background: #fff;
+			border-bottom: 1px solid $lineColor;
+		}
+
+		.templateMedia {
+			width: 100%;
+			height: 100%;
+			overflow: hidden;
+			container-type: size;
+
+			.block-editor-block-preview__container,
+			>div {
+				pointer-events: none;
+			}
+
+			/* Media keeps its natural height; when taller than the preview area it scrolls to the bottom on card hover. */
+			.templateThumbnail,
+			.block-editor-block-preview__container {
+				width: 100%;
+				max-width: 100%;
+				height: auto;
+				display: block;
+				transform: translateY(0);
+				transition: transform 0.75s ease;
+				will-change: transform;
+			}
+		}
+
+		/* Top-right actions: Preview link + Favorite — revealed on card hover */
+		.templateActions {
+			position: absolute;
+			top: 10px;
+			right: 10px;
+			z-index: 3;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+
+			// .templatePreviewBtn {
+			// 	display: inline-flex;
+			// 	align-items: center;
+			// 	gap: 5px;
+			// 	padding: 5px 12px;
+			// 	font-size: 12px;
+			// 	font-weight: 600;
+			// 	text-decoration: none;
+			// 	color: #fff;
+			// 	background: linear-gradient(135deg, $primaryColor, $primaryDark);
+			// 	border-radius: 5px;
+			// 	box-shadow: 0 2px 8px rgba(15, 23, 41, 0.18);
+			// 	opacity: 0;
+			// 	cursor: pointer;
+			// 	transition: opacity 0.15s ease, filter 0.15s ease, transform 0.15s ease;
+
+			// 	svg {
+			// 		width: 1em;
+			// 		height: 1em;
+			// 		fill: currentColor;
+			// 	}
+
+			// 	&:hover {
+			// 		filter: brightness(1.1)
+			// 	}
+			// }
+
+			.templatePreviewBtn,
+			.templateFavoriteBtn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 30px;
+				height: 30px;
+				padding: 0;
+				border: 0;
+				border-radius: 50%;
+				background: rgba(255, 255, 255, 0.92);
+				color: $mutedColor;
+				cursor: pointer;
+				opacity: 0;
+				box-shadow: 0 2px 8px rgba(15, 23, 41, 0.18);
+				transition: opacity 0.15s ease, color 0.15s ease, transform 0.15s ease;
+
+				svg {
+					width: 16px;
+					height: 16px;
+					fill: currentColor;
+				}
+
+				&:hover {
+					color: #ef4444;
+					transform: scale(1.1);
+				}
+
+				&.isFav {
+					opacity: 1;
+					color: #ef4444;
+				}
+			}
+
+			.templatePreviewBtn {
+				color: $primaryColor;
+
+				&:hover {
+					opacity: 1;
+					color: $primaryDark;
+				}
+			}
+		}
+
+		/* Bottom bar: title left, import button right */
+		.templateFooter {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			padding: 8px 14px;
+
+			.templateTitle {
+				flex: 1;
+				min-width: 0;
+				font-size: 13px;
+				font-weight: 600;
+				color: $inkColor;
+				text-align: left;
+				white-space: nowrap;
+				text-decoration: none;
+				display: flex;
+				align-items: center;
+				justify-content: start;
+				gap: 8px;
+
+				span {
+					overflow: hidden;
+					text-overflow: ellipsis;
+				}
+
+				svg {
+					flex: 0 0 auto;
+					width: 1em;
+					height: 1em;
+				}
+			}
+
+			.templateImportBtn {
+				flex: 0 0 auto;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 5px;
+				padding: 5px 12px;
+				font-size: 12px;
+				font-weight: 600;
+				text-decoration: none;
+				color: #fff;
+				background: $greanBG;
+				border-radius: 5px;
+				cursor: pointer;
+				transition: filter 0.13s ease;
+
+				svg {
+					width: 1em;
+					height: 1em;
+					fill: currentColor;
+				}
+
+				&:hover {
+					filter: brightness(1.08);
+				}
+
+				&.disabled {
+					pointer-events: none;
+					opacity: 0.6;
+				}
+
+				.bPlSpinner {
+					width: 14px !important;
+					height: 14px !important;
+					color: #fff !important;
+				}
+			}
+		}
+
+		&:hover {
+			transform: translateY(-3px);
+			border-color: rgba($primaryColorRGB, 0.5);
+			box-shadow: 0 12px 28px rgba(15, 23, 41, 0.14);
+
+			/* Reveal the Preview link & Favorite toggle — no overlay */
+			.templateActions {
+
+				.templatePreviewBtn,
+				.templateFavoriteBtn {
+					opacity: 1;
+				}
+			}
+
+			/* min() keeps short media in place (positive offset clamped to 0); tall media slides up to reveal the bottom. */
+			.templateMedia {
+
+				.templateThumbnail,
+				.block-editor-block-preview__container {
+					transform: translateY(min(0px, calc(100cqh - 100%)));
+					transition: transform 2.5s ease-in-out;
+				}
+			}
+		}
+
+		&.isPages {
+			.templatePreview {
+				height: 360px;
+			}
+		}
+	}
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+	.bPlTemplatesModal {
+		.modalContainer {
+			width: 92vw;
+			height: 80vh;
+		}
+	}
+}
+
+@media (max-width: 1024px) {
+	.bPlTemplatesModal {
+		padding: 15px;
+
+		.modalContainer {
+			width: 94vw;
+			height: 82vh;
+		}
+
+		.modalBodySidebar {
+			flex-basis: 240px;
+			padding: 15px;
+		}
+
+		.modalBodyCanvas {
+			padding: 20px;
+		}
+	}
+}
+
+@media (max-width: 768px) {
+	.bPlTemplatesModal {
+		padding: 10px;
+
+		.modalContainer {
+			width: 96vw;
+			height: 85vh;
+			border-radius: 10px;
+		}
+
+		.modalHeader {
+			padding: 15px 20px;
+			gap: 10px;
+
+			.modalHeaderBrand {
+				font-size: 14px;
+			}
+
+			.modalHeaderTypes {
+				flex: 1;
+
+				.components-tab-panel__tabs {
+					button {
+						height: 40px !important;
+						font-size: 12px;
+					}
+				}
+			}
+
+			.modalHeaderClose {
+				width: 28px;
+				height: 28px;
+			}
+		}
+
+		.modalBody {
+			flex-direction: column;
+			gap: 0;
+
+			.sidebarToggle {
+				display: inline-flex;
+			}
+
+			.sidebarBackdrop {
+				display: block;
+			}
+		}
+
+		.modalBodySidebar {
+			position: absolute;
+			top: 0;
+			left: 0;
+			bottom: 0;
+			z-index: 6;
+			flex-basis: auto;
+			width: 260px;
+			max-width: 82%;
+			border-right: 1px solid $lineColor;
+			box-shadow: 8px 0 28px rgba(15, 23, 41, 0.22);
+			transform: translateX(-100%);
+			transition: transform 0.25s ease;
+
+			&.isOpen {
+				transform: translateX(0);
+			}
+		}
+
+		.modalBodyCanvas {
+			flex: 1;
+			padding: 12px;
+			overflow-y: auto;
+
+			.modalBodyBottom {
+				padding: 12px 0;
+				margin-top: auto;
+			}
+
+			.templatesNotFound {
+				font-size: 16px;
+			}
+		}
+	}
+
+	.bPlTemplatesGallery {
+		gap: 12px;
+
+		.template {
+			min-width: 100%;
+			flex-basis: 100%;
+
+			.templatePreview {
+				aspect-ratio: 4 / 3;
+			}
+		}
+	}
+}
+
+@media (max-width: 576px) {
+	.bPlTemplatesModal {
+		.modalHeader {
+			.modalHeaderBrand {
+				font-size: 12px;
+			}
+
+			.modalHeaderTypes {
+
+				.components-tab-panel__tabs-item,
+				button {
+					height: 36px !important;
+					font-size: 11px;
+					padding: 5px 12px;
+				}
+			}
+		}
+	}
+}

@@ -5,6 +5,7 @@ import { useBlockProps, InnerBlocks } from '@wordpress/block-editor';
 import Settings from './Settings/Settings';
 import { updateAttributes } from '../../../../../bpl-tools/utils/functions';
 import Style from '../Common/Style';
+import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 const TEMPLATE = [
 	['core/heading', { level: 3, placeholder: __('Section heading...', 'b-blocks') }],
@@ -18,6 +19,8 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 
 	const id = `block-${clientId}`;
 
+	useInnerTemplate(clientId, TEMPLATE);
+
 	const updateObj = updateAttributes(attributes, setAttributes);
 
 	return <>
@@ -30,7 +33,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 
 				<div className='b-blocks-expand-content-wrapper'>
 					<div className={`b-blocks-expand-content-innerBlocks ${editorExpanded ? '' : 'is-clamped'}`}>
-						<InnerBlocks template={TEMPLATE} templateLock={false} />
+						<InnerBlocks templateLock={false} />
 					</div>
 
 					<div className='b-blocks-expand-content-toggle-button-container'>

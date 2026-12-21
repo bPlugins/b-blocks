@@ -2,6 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/carousel-slide",
+	"version": "2.2.0",
 	"title": "Carousel Slide",
 	"category": "bBlocks",
 	"description": "Individual slide for a carousel. Add images, text, buttons, videos — anything you need.",

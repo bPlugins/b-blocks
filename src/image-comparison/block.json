@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/image-comparison",
+	"version": "2.2.0",
 	"title": "Image Comparison",
 	"description": "Compare between two images.",
 	"category": "bBlocks",
@@ -316,7 +317,7 @@
 			"preview": true
 		}
 	},
-	"editorScript":[ "file:../index.js","bblocks-aos"],
+	"editorScript":[ "file:../index.js","bblocks-reveal"],
 	"style": "file:./view.css",
 	"render": "file:./render.php",
 	"viewScript": [

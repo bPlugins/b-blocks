@@ -3,7 +3,7 @@ export const prefix = 'bBlocksWooProductGrid';
 export const wrapperClass = 'b-blocks-woo-product-grid';
 
 export const queryAction = 'bblocks_wpg_query';
-export const cartAction = 'bb_wpg_add_to_cart';
+export const cartAction = 'bblocks_wpg_add_to_cart';
 export const searchAction = 'bblocks_wpg_search';
 
 export const contentElements = {

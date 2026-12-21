@@ -2,6 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/woo-product-images",
+	"version": "2.2.0",
 	"title": "Woo Product Images",
 	"category": "bBlocks",
 	"description": "A WooCommerce product's image gallery: the main image, a thumbnail slider on any side, arrows and zoom on hover. Follows the chosen variation.",

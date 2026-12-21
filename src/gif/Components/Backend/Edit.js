@@ -13,7 +13,7 @@ import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
 const Edit = props => {
 	const { attributes: { gif, gifAlign, gifWidth }, setAttributes, clientId } = props;
 
-	useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set & Update clientId to cId
+	useEffect(() => { clientId && !props.attributes.cId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set cId once: writing it on every load marked the post as changed
 
 	const blockRef = useRef(null);
 

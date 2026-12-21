@@ -13,11 +13,9 @@ const Edit = props => {
 	const buttonEl = useRef(null);
 
 	useEffect(() => {
-		window['AOS']?.init();
-	}, []);
-
-	useEffect(() => {
 		const btnClassList = buttonEl.current?.classList;
+		// Editor preview of the entrance effect (front end: assets/js/bblocks-reveal.js).
+		buttonEl.current.style.transitionDuration = `${(Number(animationDuration) || 0.4) * 1000}ms`;
 
 		btnClassList.remove('aos-init');
 		btnClassList.remove('aos-animate');

@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/animated-text",
+	"version": "2.2.0",
 	"title": "Animated Text",
 	"description": "Apply animation on any text.",
 	"category": "bBlocks",
@@ -100,8 +101,5 @@
 		"bblocks-animate"
 	],
 	"render": "file:./render.php",
-	"viewScript": [
-		"file:./view.js",
-		"bblocks-textillate"
-	]
+	"viewScript": "file:./view.js"
 }

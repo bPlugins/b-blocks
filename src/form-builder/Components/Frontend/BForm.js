@@ -171,7 +171,7 @@ const BForm = ({ children, attributes, isFrontend = false }) => {
 			if (bad && !firstBad) firstBad = control;
 		});
 		// Terms and Conditions (no field message of its own: the error box says it).
-		const terms = formEl.querySelector('input[name="bb_terms"]');
+		const terms = formEl.querySelector('input[name="bblocks_terms"]');
 		const termsBad = !!terms && !terms.checked;
 		if (terms) {
 			if (termsBad) {
@@ -237,7 +237,7 @@ const BForm = ({ children, attributes, isFrontend = false }) => {
 			{(termsConditions.show && form.formType === 'register') && (
 				<div className="b-blocks-b-form-termsConditionWrapper">
 					<label className="b-blocks-b-form-checkbox-container">
-						<input type="checkbox" name="bb_terms" value="1" required aria-label={`${DEFAULT_TEXTS[termsConditions.label.first] || termsConditions.label.first} ${DEFAULT_TEXTS[termsConditions.label.second] || termsConditions.label.second}`.trim()} />
+						<input type="checkbox" name="bblocks_terms" value="1" required aria-label={`${DEFAULT_TEXTS[termsConditions.label.first] || termsConditions.label.first} ${DEFAULT_TEXTS[termsConditions.label.second] || termsConditions.label.second}`.trim()} />
 						<span className="b-blocks-b-form-checkmark"></span>
 					</label>
 					<label className="b-blocks-b-blocks-termsConditionWrapper-first">{DEFAULT_TEXTS[termsConditions.label.first] || termsConditions.label.first}</label>

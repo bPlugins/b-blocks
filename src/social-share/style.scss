@@ -38,3 +38,23 @@
 		}
 	}
 }
+// WeChat QR dialog (view.js), added to <body>.
+.bBlocksSocialShareWeChat {
+	padding: 20px;
+	border: 0;
+	border-radius: 8px;
+	text-align: center;
+
+	&::backdrop {
+		background: rgba(0, 0, 0, 0.5);
+	}
+
+	p {
+		margin: 0 0 12px;
+	}
+
+	img {
+		display: block;
+		margin: 0 auto 12px;
+	}
+}

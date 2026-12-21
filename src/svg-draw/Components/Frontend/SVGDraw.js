@@ -16,7 +16,8 @@ const SVGDraw = ({ attributes }) => {
 		anime({
 			targets: svgRef.current?.querySelectorAll('svg path'),
 			strokeDashoffset: [anime.setDashoffset, 0],
-			easing: ['linear', 'easeInOutElastic', 'easeInQuad'].includes(easing) ? easing : 'linear',
+			// Any easing of anime.js 3 (the list in utils/options.js); an unknown name falls back to linear.
+			easing: /^(linear|ease(In|Out|InOut)(Quad|Cubic|Quart|Quint|Sine|Expo|Circ|Back|Elastic|Bounce))$/.test(easing) ? easing : 'linear',
 			duration,
 			delay: (el, i) => i * Number(delay),
 			loop: repeat,

@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/woo-product-price",
-	"version": "1.0.0",
+	"version": "2.2.0",
 	"title": "Woo Product Price",
 	"category": "bBlocks",
 	"description": "The WooCommerce price of the product in context — sale and regular prices in either order, ranges for variable and grouped products, with an optional prefix and suffix.",

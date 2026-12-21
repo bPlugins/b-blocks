@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/cards",
+	"version": "2.2.0",
 	"title": "Cards",
 	"description": "Provide cards to display anything.",
 	"category": "bBlocks",

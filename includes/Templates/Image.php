@@ -35,7 +35,7 @@ class Image {
 
       // // Extract normal and image links.
       foreach ( $all_links as $key => $link ) {
-        if ( $this->ast_block_templates_is_valid_image( $link ) && in_array( strtolower( (string) wp_parse_url( $link, PHP_URL_HOST ) ), $allowed_hosts, true ) ) {
+        if ( $this->bblocks_is_valid_image( $link ) && in_array( strtolower( (string) wp_parse_url( $link, PHP_URL_HOST ) ), $allowed_hosts, true ) ) {
 
           // Get all image links.
           // Avoid *-150x, *-300x and *-1024x images.
@@ -92,14 +92,6 @@ class Image {
 	 */
 	private function get_saved_image( $attachment ) {
 
-		// if ( apply_filters( 'ast_block_templates_image_importer_skip_image', false, $attachment ) ) {
-		// 	Helper::instance()->ast_block_templates_log( 'BATCH - SKIP Image - {from filter} - ' . $attachment['url'] . ' - Filter name `ast_block_templates_image_importer_skip_image`.' );
-		// 	return array(
-		// 		'status'     => true,
-		// 		'attachment' => $attachment,
-		// 	);
-		// }
-
 		global $wpdb;
 
 		// 1. Is already imported in Batch Import Process?
@@ -112,8 +104,7 @@ class Image {
 			// To check it exist in attachment.
 			$filename = basename( $attachment['url'] );
 
-			$post_id = $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s", '%/' . $filename . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			// Helper::instance()->ast_block_templates_log( 'BATCH - SKIP Image {already imported from xml} - ' . $attachment['url'] );
+			$post_id = $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s", '%/' . $wpdb->esc_like( $filename ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		}
 
 		if ( $post_id ) {
@@ -144,9 +135,7 @@ class Image {
 	 */
 	public function import( $attachment ) {
 
-		// Helper::instance()->ast_block_templates_log( 'Source - ' . $attachment['url'] );
 		$saved_image = $this->get_saved_image( $attachment );
-		// Helper::instance()->ast_block_templates_log( 'Log - ' . wp_json_encode( $saved_image['attachment'] ) );
 
 		if ( $saved_image['status'] ) {
 			return $saved_image['attachment'];
@@ -155,10 +144,6 @@ class Image {
 		// Extract the file name and extension from the URL.
 		$filename = basename( $attachment['url'] );
 
-		if ( isset( $attachment['engine'] ) && 'unsplash' === $attachment['engine'] ) {
-			$filename = 'unsplash-photo-' . $attachment['id'] . '.jpg';
-		}
-
 		$file_content = wp_remote_retrieve_body(
 			wp_safe_remote_get(
 				$attachment['url'],
@@ -166,6 +151,9 @@ class Image {
 					'timeout'   => '60',
 					// Names only the plugin: WordPress's default User-Agent carries the site address.
 					'user-agent' => 'bBlocks/' . B_BLOCKS_VERSION,
+					// An image is at most 10 MB, and a redirect is not followed: it could lead off the allowed hosts.
+					'limit_response_size' => 10 * MB_IN_BYTES,
+					'redirection'         => 0,
 				)
 			)
 		);
@@ -173,7 +161,6 @@ class Image {
 		// Empty file content?
 		if ( empty( $file_content ) ) {
 
-			// Helper::instance()->ast_block_templates_log( 'BATCH - FAIL Image {Error: Failed wp_remote_retrieve_body} - ' . $attachment['url'] );
 			return $attachment;
 		}
 
@@ -188,14 +175,11 @@ class Image {
 			return $attachment;
 		}
 
-		// Helper::instance()->ast_block_templates_log( $filename );
-		// Helper::instance()->ast_block_templates_log( wp_json_encode( $upload ) );
 
 		$post = array(
 			'post_title' => $filename,
 			'guid'       => $upload['url'],
 		);
-		// Helper::instance()->ast_block_templates_log( wp_json_encode( $post ) );
 
 		$info = wp_check_filetype( $upload['file'] );
 		if ( $info ) {
@@ -222,7 +206,6 @@ class Image {
 			'url' => $upload['url'],
 		);
 
-		// Helper::instance()->ast_block_templates_log( 'BATCH - SUCCESS Image {Imported} - ' . $new_attachment['url'] );
 
 		$this->already_imported_ids[] = $post_id;
 
@@ -241,7 +224,7 @@ class Image {
 		return self::$instance;
 	}
 
-  public function ast_block_templates_is_valid_image( $link = '' ) {
+  public function bblocks_is_valid_image( $link = '' ) {
 		return preg_match( '/^((https?:\/\/)|(www\.))([a-z0-9-].?)+(:[0-9]+)?\/[\w\-]+\.(jpg|png|gif|jpeg|webp)\/?$/i', $link );
 	}
 }

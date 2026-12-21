@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/button-group",
+	"version": "2.2.0",
 	"title": "Button Group",
 	"description": "Display Dual Button.",
 	"category": "bBlocks",

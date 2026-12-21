@@ -2,7 +2,7 @@
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
     "name": "b-blocks/facebook-page",
-    "version": "1.0.0",
+    "version": "2.2.0",
     "title": "Facebook Page",
     "category": "bBlocks",
     "description": "The Facebook Page Block allows you to embed your Social Media on your WordPress website.",
@@ -293,7 +293,7 @@
     },
     "editorScript": [
         "file:../index.js",
-        "bblocks-aos"
+        "bblocks-reveal"
     ],
     "style": "file:./view.css",
     "render": "file:./render.php",

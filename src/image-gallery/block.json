@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/image-gallery",
-	"version": "1.0.0",
+	"version": "2.2.0",
 	"title": "Image Gallery",
 	"category": "bBlocks",
 	"description": "Display Multiple Images as Gallery.",

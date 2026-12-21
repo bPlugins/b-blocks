@@ -11,10 +11,10 @@ $color : var(--b-blocks-starburst-color, #ff9a8b);
       height: 3px;
       background: linear-gradient(90deg, $color, transparent);
       transform-origin: left;
-      // animation: starburstGrow 1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-      animation: starburstGrow $duration cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+      // animation: bBlocksCursorStarburstGrow 1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+      animation: bBlocksCursorStarburstGrow $duration cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
     }
-    @keyframes starburstGrow {
+    @keyframes bBlocksCursorStarburstGrow {
       0% {
         width: 0;
         opacity: 1;

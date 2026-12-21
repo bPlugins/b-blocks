@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/slider",
+	"version": "2.2.0",
 	"title": "Slider",
 	"description": "Display image and content slider.",
 	"category": "bBlocks",

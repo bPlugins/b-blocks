@@ -12,6 +12,7 @@ class Utils{
 	static function allowedInnerHTML() {
 		global $allowedposttags;
 		return wp_parse_args( [
+			// Inner blocks print their own CSS in a <style> element. No iframe srcdoc: a whole nested document.
 			'style' => [],
 			'input' => [
                 'accept'       => true,
@@ -47,7 +48,6 @@ class Utils{
 				'referrerpolicy' => true,
 				'sandbox' => true,
 				'src' => true,
-				'srcdoc' => true,
 				'width' => true,
 				'aria-controls' => true,
 				'aria-current' => true,

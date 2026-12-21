@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/svg-draw",
-	"version": "1.0.0",
+	"version": "2.2.0",
 	"title": "SVG Draw",
 	"category": "bBlocks",
 	"description": "Add animated SVG drawings to your content with customizable paths, timing, and effects.",
@@ -326,7 +326,7 @@
 	},
 	"editorScript": [
 		"file:../index.js",
-		"bblocks-aos",
+		"bblocks-reveal",
 		"wp-util",
 		"wp-api"
 	],

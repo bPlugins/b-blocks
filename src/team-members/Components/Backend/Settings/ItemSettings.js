@@ -51,7 +51,7 @@ const ItemSettings = ({ attributes, index, updateMember }) => {
 
                             <BorderControl label={__('Icon Border','b-blocks')} value={iconStyle?.hover?.border} onChange={val=>updateMember(index, 'iconStyle', val, 'hover', 'border' )}/>
 
-                            <ShadowControl  label={__('Icon Shadow','b-blocks')} value={iconStyle?.hover?.border} onChange={val=>updateMember(index, 'iconStyle', val, 'hover', 'shadow' )} />
+                            <ShadowControl  label={__('Icon Shadow','b-blocks')} value={iconStyle?.hover?.shadow} onChange={val=>updateMember(index, 'iconStyle', val, 'hover', 'shadow' )} />
                         </>
                     }
                 </>

@@ -29,7 +29,7 @@ const Settings = props => {
 		</InspectorControls>
 
 		<BlockControls>
-			<MediaEditControl label={__('Edit 3D Model:', 'b-blocks')} icon='edit' types={['model/gltf-binary']} value={model} onChange={onModelSelect} />
+			<MediaEditControl label={__('Edit 3D Model:', 'b-blocks')} icon='edit' types={['model/gltf-binary', 'model/gltf+json']} value={model} onChange={onModelSelect} />
 
 			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('3D Model Alignment', 'b-blocks')} alignmentControls={[
 				{ title: __('3D Model in left', 'b-blocks'), align: 'left', icon: 'align-left' },

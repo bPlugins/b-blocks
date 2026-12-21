@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/counters",
+	"version": "2.2.0",
 	"title": "Counters",
 	"description": "Display Number as animated counter.",
 	"category": "bBlocks",

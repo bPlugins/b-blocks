@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/star-rating",
+	"version": "2.2.0",
 	"title": "Star Rating",
 	"description": "Gutenberg editing with easy-to-use, responsive star-rating more.",
 	"category": "bBlocks",

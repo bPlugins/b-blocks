@@ -12,7 +12,7 @@ const EmailOptionSettings = ({ attributes, updateObj }) => {
 
     // Administrators as suggestions for the admin recipient, and the address used when it is empty.
     const { admins, siteEmail } = useSelect((select) => ({
-        admins: (select('core').getUsers({ roles: 'administrator', context: 'edit', per_page: 20 }) || []).filter((user) => user.email),
+        admins: (select('core').getEntityRecords('root', 'user', { roles: 'administrator', context: 'edit', per_page: 20 }) || []).filter((user) => user.email),
         siteEmail: select('core').getEntityRecord('root', 'site')?.email || ''
     }), []);
 

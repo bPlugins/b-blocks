@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/navigation",
-	"version": "1.0.0",
+	"version": "2.2.0",
 	"title": "bBlocks Navigation",
 	"category": "bBlocks",
 	"description": "Display navigation in your website with stunning & organized appearance.",
@@ -322,7 +322,7 @@
 	"editorScript": [
 		"file:../index.js",
 		"lodash",
-		"bblocks-aos"
+		"bblocks-reveal"
 	],
 	"style": "file:./view.css",
 	"render": "file:./render.php",

@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/html",
-	"version": "1.0.0",
+	"version": "2.2.0",
 	"title": "HTML",
 	"category": "bBlocks",
 	"description": "Use the HTML block to add and preview HTML code in your posts or pages, enhancing your website's content and functionality.",
@@ -281,7 +281,7 @@
 	},
 	"editorScript": [
 		"file:../index.js",
-		"bblocks-aos"
+		"bblocks-reveal"
 	],
 	"style": "file:./view.css",
 	"render": "file:./render.php",

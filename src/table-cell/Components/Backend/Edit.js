@@ -4,15 +4,17 @@ import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import { withSelect } from '@wordpress/data';
 import { updateAttributes } from '../../../../../bpl-tools/utils/functions';
+import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, device, innerBlocks, parentClientId } = props;
+
+	useInnerTemplate(clientId, [['core/paragraph', { placeholder: 'Type / to choose a block' }]]);
 
 	const { settings, tagName: Tag = 'td',className } = attributes;
 	const innerBlocksProps = useInnerBlocksProps(
 		useBlockProps({ tagName: Tag, className }),
 		{
-			template: [["core/paragraph", { placeholder: "Type / to choose a block" }]],
 			templateLock: false,
 			renderAppender: innerBlocks?.length > 0 ? undefined : InnerBlocks.ButtonBlockAppender,
 			__experimentalDirectInsert: false,

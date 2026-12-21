@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/gif",
+	"version": "2.2.0",
 	"title": "Gif Image",
 	"description": "Embed gif image.",
 	"category": "bBlocks",

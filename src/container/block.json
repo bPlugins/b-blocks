@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/container",
+	"version": "2.2.0",
 	"title": "Container",
 	"description": "A versatile block for grouping and styling multiple blocks.",
 	"category": "bBlocks",
@@ -300,11 +301,11 @@
 	"editorScript": "file:../index.js",
 	"style": [
 		"file:./view.css",
-		"bblocks-aos"
+		"bblocks-reveal"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"bblocks-aos"
+		"bblocks-reveal"
 	]
 }

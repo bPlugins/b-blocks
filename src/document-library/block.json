@@ -2,6 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/document-library",
+	"version": "2.2.0",
 	"title": "Document Library",
 	"category": "bBlocks",
 	"description": "A searchable, filterable grid or list of documents to view and download.",

@@ -22,7 +22,8 @@ const TableContents = ({ attributes, setAttributes, id }) => {
 
 
     useEffect(() => {
-        if (savedElements) {
+        // Only when the list changed: writing the same headings again marks the post as changed.
+        if (savedElements && JSON.stringify(savedElements) !== JSON.stringify(attributes.headings)) {
             setAttributes({ headings: savedElements });
         }
     }, [savedElements]);

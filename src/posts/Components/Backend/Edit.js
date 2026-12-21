@@ -36,7 +36,8 @@ const Edit = props => {
 	</>
 }
 export default withSelect((select, { attributes }) => {
-	const { getUsers, getEntityRecords, getTaxonomies, getMedia, getComments } = select('core');
+	// getEntityRecords/getEntityRecord: getUsers, getTaxonomies, getMedia and getComments are deprecated.
+	const { getEntityRecords, getEntityRecord } = select('core');
 
 	const { selectedCategories = [], isPostsPerPageAll, postsPerPage, postsOrderBy, postsOrder, postsOffset = 0 } = attributes;
 	const { postType } = attributes;
@@ -57,16 +58,17 @@ export default withSelect((select, { attributes }) => {
 	}
 
 	// Arranged Posts
-	const getTaxonomy = slug => getEntityRecords('taxonomy', slug, { per_page: -1 });
+	const getTaxonomy = slug => getEntityRecords('taxonomy', slug, { per_page: -1, context: 'view' });
 
 	const imageBySize = (id, size) => {
-		const media = getMedia(id);
+		const media = getEntityRecord('postType', 'attachment', id, { context: 'view' });
 		const mediaUrl = media?.media_details?.sizes?.[size]?.source_url || media?.source_url;
 		return { url: mediaUrl?.replace(/<[^>]+>/g, ''), alt: media?.alt_text }
 	};
-	const commentsById = id => getComments({ per_page: -1 })?.filter(({ post }) => id === post);
+	// View context: the edit context needs moderate_comments, so Authors and Contributors got an error.
+	const commentsById = id => getEntityRecords('root', 'comment', { per_page: -1, context: 'view' })?.filter(({ post }) => id === post);
 
-	const taxOfPostType = getTaxonomies({ per_page: -1 })?.filter(tax => tax.types.includes(postType) && tax.slug !== 'category')?.map(({ name, slug, rest_base }) => ({ name, slug, rest_base }));
+	const taxOfPostType = getEntityRecords('root', 'taxonomy', { per_page: -1 })?.filter(tax => tax.types.includes(postType) && tax.slug !== 'category')?.map(({ name, slug, rest_base }) => ({ name, slug, rest_base }));
 
 	const arrangedPosts = (posts) => {
 		return posts?.map(post => {
@@ -86,7 +88,8 @@ export default withSelect((select, { attributes }) => {
 			const plainContent = content?.raw?.replace(/(<([^>]+)>)/gi, '');
 			const categoriesLink = categories?.length ? getTaxonomy('category')?.filter(c => categories?.includes(c.id))?.map(c => `<a href='${c.link}' rel='category tag'>${c.name}</a>`) : [];
 
-			const authorInfo = getUsers({ who: 'authors' })?.map(({ id, name, link }) => ({ id, name, link }))?.find(a => a.id === author);
+			// View context: the edit context needs list_users, so Editors, Authors and Contributors got a 403.
+			const authorInfo = getEntityRecords('root', 'user', { who: 'authors', per_page: -1, context: 'view' })?.map(({ id, name, link }) => ({ id, name, link }))?.find(a => a.id === author);
 
 			return {
 				id,
@@ -125,6 +128,6 @@ export default withSelect((select, { attributes }) => {
 
 		taxOfPostType,
 
-		media: id => getMedia(id)
+		media: id => getEntityRecord('postType', 'attachment', id, { context: 'view' })
 	};
 })(Edit);

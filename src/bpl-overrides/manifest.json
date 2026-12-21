@@ -1,0 +1,17 @@
+{
+	"upstream": "v3.1.2",
+	"files": {
+		"Advanced/generateCSS.js": "4fbe7d4efac2e4719212bd39ee706b1557d644af75912a5ef6e3898e582c3a12",
+		"Components/Notice/index.js": "6c279c1e7cf3c6d9615ee6b1a83b5e323955817f32d8239be32077f00fd7c04e",
+		"Components/Notice/style.scss": "a6ba46e8e99f757f9d86e06e9cabe8db20a81ea05dbff536597fcde8bb423a87",
+		"Components/SolidBackground/SolidBackground.js": "095e658bc11d709dfedcabfe98d6d3461addd07d1d974905fc267e11e0e17fa8",
+		"Components/SolidBackground/style.css": "bd2fc291572d25fb2eadc90c262ee5a7ca60b9b570f5df6ff7824cbacad77506",
+		"Components/Utility/BBlocksAds.js": "f4aadea517438d90ffee158ea5243fa9f93e15f84d700b1114462e0f10565d6a",
+		"Components/style.scss": "dd805de52397dfe07e8c94cf368f616d6cc321b5d3dc0f6f1a1625db8f5b4b5d",
+		"TemplateLibrary/Components/Sidebar.js": "137f16bd4058e583f95d040c5a15b79d135764b333338cbe6411a2897b39af5f",
+		"TemplateLibrary/Components/Templates.js": "fd6679206bcb98054380214cd4381daa1c9d5087eb1f7dcb97c5e50b73b75adc",
+		"TemplateLibrary/index.js": "b8a18d55a274d95a0a15ff7206e5e8f466063c021fcabcd27c690be4cbd48456",
+		"TemplateLibrary/style.scss": "dd43bd71439b2c407261bba08ff507f1a231864d7babb2c33d616bdfb2d8a6b1",
+		"utils/getCSS.js": "e1176a9eab84838c1c4430f73c96e2275ef4b3f9edc850fc538f23e8c07d88bd"
+	}
+}

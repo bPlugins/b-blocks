@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/dual-color-heading",
-	"version": "1.0.0",
+	"version": "2.2.0",
 	"title": "Dual Color Heading",
 	"category": "bBlocks",
 	"description": "Highlight content heading with different colors.",
@@ -309,15 +309,15 @@
 	},
 	"editorScript": [
 		"file:../index.js",
-		"bblocks-aos"
+		"bblocks-reveal"
 	],
 	"style": [
 		"file:./view.css",
-		"bblocks-aos"
+		"bblocks-reveal"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"bblocks-aos"
+		"bblocks-reveal"
 	]
 }

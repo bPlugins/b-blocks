@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * (Settings → Forms, Privacy, Performance, Site Scanner, Integration API keys, Instagram, Custom Cursor,
  * the blocks turned off, Template Library favorites, download counts, login protection), the Custom Cursor
  * and missing-alt post meta, the bBlocks user meta, the scheduled events, the bBlocks transients, the page
- * cache folder (wp-content/cache/b-blocks, with the local font files) and the saved CSS files
+ * cache folder (uploads/b-blocks/cache, with the local font files, and the old wp-content/cache/b-blocks) and the saved CSS files
  * (uploads/b-blocks/css).
  * Kept: the bBlocks blocks inside posts, the images imported from the Template Library (Media Library
  * items), the profile fields Register forms saved on users, and the .webp copies made next to images.
@@ -57,7 +57,7 @@ $bblocks_options = [
 	'bBlocksForms', 'bBlocksSettings', 'bBlocksAuthGuard', 'bBlocksAuthGuardVersion', 'bBlocksApiKeys',
 	'bBlocksDisabledBlocks', 'bBlocksPerformance', 'bBlocksPerformancePreloadFails', 'bBlocksPerformanceHFVersion',
 	'bBlocksPerformanceWebpUsed', 'bBlocksSiteScan', 'bBlocksSiteScanIgnored', 'b_blocks_instagram', 'bBlocksUtils', 'bblocks_instagram_cache_version',
-	'bBlocks_custom_cursor_settings', 'bblocksFavoritesTemplates', 'b_blocks_de_download_counts',
+	'bBlocks_custom_cursor_settings', 'bblocksFavoritesTemplates', 'b_blocks_de_download_counts', 'bblocks_form_entries_renamed',
 ];
 
 $bblocks_transients = [
@@ -90,7 +90,7 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 		// Entries, in batches. Their files go with the private uploads folder below (the plugin is not loaded,
 		// so Files.php does not remove them one by one).
 		do {
-			$bblocks_ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s LIMIT 200", 'bb_form_entry' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$bblocks_ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( %s, %s ) LIMIT 200", 'bblocks_form_entry', 'bb_form_entry' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			foreach ( $bblocks_ids as $bblocks_id ) {
 				wp_delete_post( (int) $bblocks_id, true );
 			}
@@ -103,6 +103,8 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 		$bblocks_folders      = [
 			[ trailingslashit( $bblocks_uploads['basedir'] ) . 'bblocks-forms', $bblocks_uploads_root ],
 			[ trailingslashit( $bblocks_uploads['basedir'] ) . 'b-blocks/css', $bblocks_uploads_root ],
+			[ trailingslashit( $bblocks_uploads['basedir'] ) . 'b-blocks/cache', $bblocks_uploads_root ],
+			// Where the page cache was before 2.2.0.
 			[ WP_CONTENT_DIR . '/cache/b-blocks', realpath( WP_CONTENT_DIR . '/cache' ) ],
 		];
 		// Local files only, so the direct filesystem class, never FTP credentials. Its rmdir() is not recursive here:
@@ -145,6 +147,7 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 		delete_metadata( 'user', 0, 'bblocks_promo_banner_dismissed_permanent', '', true );
 		delete_metadata( 'user', 0, 'bblocks_google_fonts_notice_dismissed', '', true );
 		delete_metadata( 'user', 0, 'bblocks_template_favorites', '', true );
+		delete_metadata( 'user', 0, 'bblocks_pro_paused_dismissed', '', true );
 
 		foreach ( $bblocks_cron as $bblocks_hook ) {
 			wp_unschedule_hook( $bblocks_hook );
@@ -154,12 +157,9 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 			$bblocks_like = $wpdb->esc_like( $bblocks_prefix ) . '%';
 			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", '_transient_' . $bblocks_like, '_transient_timeout_' . $bblocks_like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		}
-		// With a persistent object cache (Redis, Memcached) transients live there, not in the options table, and
-		// their names (hashed IPs, addresses, form ids) cannot be listed: the cache's transient group is emptied
-		// instead. Transients are disposable caches by definition.
-		if ( wp_using_ext_object_cache() && function_exists( 'wp_cache_supports' ) && wp_cache_supports( 'flush_group' ) ) {
-			wp_cache_flush_group( 'transient' );
-		}
+		// With a persistent object cache (Redis, Memcached) transients live there and their names (hashed IPs,
+		// addresses, form ids) cannot be listed. They are left to expire: emptying the cache's whole transient group
+		// would also delete every other plugin's transients.
 	}
 
 	if ( $bblocks_site ) {

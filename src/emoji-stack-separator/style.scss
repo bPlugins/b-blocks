@@ -48,20 +48,20 @@
 
 	/* Animation Styles */
 	.b-blocks-emoji-stack-separator-animation-bounce .b-blocks-emoji-stack-item:hover {
-		animation: emoji-bounce 0.6s ease;
+		animation: bBlocksEmojiBounce 0.6s ease;
 	}
 
 	.b-blocks-emoji-stack-separator-animation-rotate .b-blocks-emoji-stack-item:hover {
-		animation: emoji-rotate 0.6s ease;
+		animation: bBlocksEmojiRotate 0.6s ease;
 	}
 
 	.b-blocks-emoji-stack-separator-animation-wave .b-blocks-emoji-stack-container:hover .b-blocks-emoji-stack-item {
-		animation: emoji-wave 0.8s ease;
+		animation: bBlocksEmojiWave 0.8s ease;
 		animation-delay: calc(var(--b-blocks-emoji-stack-separator-index) * 0.05s);
 	}
 
 	/* Keyframe Animations */
-	@keyframes emoji-bounce {
+	@keyframes bBlocksEmojiBounce {
 
 		0%,
 		100% {
@@ -73,7 +73,7 @@
 		}
 	}
 
-	@keyframes emoji-rotate {
+	@keyframes bBlocksEmojiRotate {
 		0% {
 			transform: rotate(var(--b-blocks-emoji-stack-separator-rotation));
 		}
@@ -87,7 +87,7 @@
 		}
 	}
 
-	@keyframes emoji-wave {
+	@keyframes bBlocksEmojiWave {
 
 		0%,
 		100% {

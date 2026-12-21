@@ -25,7 +25,7 @@ $secondaryColor: #FF7A00;
 	}
 }
 
-.mailtoui-modal {
+:where(.wp-block-b-blocks-mailto) .mailtoui-modal {
 	--bblocks-mailto-primary: #{$primaryColor};
 	--bblocks-mailto-secondary: #{$secondaryColor};
 	box-sizing: border-box;
@@ -190,7 +190,7 @@ $secondaryColor: #FF7A00;
 }
 
 // The page behind does not scroll while the chooser is open.
-html:has(.mailtoui-modal[open]) {
+html:has(.wp-block-b-blocks-mailto .mailtoui-modal[open]) {
 	overflow: hidden;
 }
 

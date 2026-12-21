@@ -11,7 +11,6 @@ const Edit = props => {
 	const innerBlocksProps = useInnerBlocksProps(
 		useBlockProps({ tagName: 'tfoot' }),
 		{
-			template: [],
 			templateLock: false,
 			renderAppender: false,
 			allowedBlocks: ['b-blocks/table-row']

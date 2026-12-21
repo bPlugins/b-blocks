@@ -5,14 +5,14 @@
  * Replace them with your own styles or remove the file completely.
  */
 
-.news-ticker-wrapper {
+:where(.wp-block-b-blocks-news-ticker) .news-ticker-wrapper {
 	display: flex;
 	align-items: center;
 	width: 100%;
 	min-height: 50px;
 }
 
-.news-ticker-label {
+:where(.wp-block-b-blocks-news-ticker) .news-ticker-label {
 	background: rgba(0, 0, 0, 0.2);
 	padding: 0 20px;
 	font-weight: 600;
@@ -26,7 +26,7 @@
 	align-items: center;
 }
 
-.news-ticker-content {
+:where(.wp-block-b-blocks-news-ticker) .news-ticker-content {
 	flex: 1;
 	overflow: hidden;
 	position: relative;
@@ -35,25 +35,25 @@
 	align-items: center;
 }
 
-.news-ticker-items {
+:where(.wp-block-b-blocks-news-ticker) .news-ticker-items {
 	display: flex;
 	align-items: center;
 	white-space: nowrap;
-	animation: ticker-scroll var(--ticker-speed, 50s) linear infinite;
+	animation: bBlocksTickerScroll var(--ticker-speed, 50s) linear infinite;
 	padding-left: 100%;
 }
 
-.news-ticker-items:hover {
+:where(.wp-block-b-blocks-news-ticker) .news-ticker-items:hover {
 	animation-play-state: paused;
 }
 
-.news-ticker-item {
+:where(.wp-block-b-blocks-news-ticker) .news-ticker-item {
 	padding: 0 40px;
 	position: relative;
 	transition: opacity 0.3s ease;
 }
 
-.news-ticker-item::after {
+:where(.wp-block-b-blocks-news-ticker) .news-ticker-item::after {
 	content: '•';
 	position: absolute;
 	right: 15px;
@@ -61,29 +61,29 @@
 	font-size: 18px;
 }
 
-.news-ticker-item:last-child::after {
+:where(.wp-block-b-blocks-news-ticker) .news-ticker-item:last-child::after {
 	display: none;
 }
 
-.news-ticker-item a {
+:where(.wp-block-b-blocks-news-ticker) .news-ticker-item a {
 	color: inherit;
 	text-decoration: none;
 	transition: opacity 0.3s ease;
 }
 
-.news-ticker-item a:hover {
+:where(.wp-block-b-blocks-news-ticker) .news-ticker-item a:hover {
 	opacity: 0.8;
 }
 
-.news-ticker-item.no-click {
+:where(.wp-block-b-blocks-news-ticker) .news-ticker-item.no-click {
 	cursor: default;
 }
 
-.news-ticker-item.no-click a {
+:where(.wp-block-b-blocks-news-ticker) .news-ticker-item.no-click a {
 	pointer-events: none;
 }
 
-@keyframes ticker-scroll {
+@keyframes bBlocksTickerScroll {
 	0% {
 		transform: translateX(0);
 	}

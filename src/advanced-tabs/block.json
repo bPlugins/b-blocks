@@ -2,6 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/advanced-tabs",
+	"version": "2.2.0",
 	"title": "Advanced Tabs",
 	"category": "bBlocks",
 	"description": "Display content in responsive, customizable tabs with support for nested blocks and flexible layouts.",

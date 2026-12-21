@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { useBlockProps } from '@wordpress/block-editor';
-const $ = jQuery;
 
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
-import { textillateConfig } from '../../utils/config';
+import { animateText } from '../../utils/animateText';
 import { prefix } from '../../utils/data';
 
 const Edit = props => {
@@ -17,7 +16,7 @@ const Edit = props => {
 
 	useEffect(() => {
 		if (contentRef.current) {
-			$(contentRef.current).textillate(textillateConfig(attributes));
+			return animateText(contentRef.current, content, attributes);
 		}
 	}, [loop, animateIn, inEffect, inSequence, outEffect, outSequence, content]);
 
@@ -28,7 +27,7 @@ const Edit = props => {
 			<Style attributes={attributes} id={id} />
 
 			<div className={prefix}>
-				<p className='content' ref={contentRef}>{content}</p>
+				<p className='content' ref={contentRef} />
 			</div>
 		</div>
 	</>;

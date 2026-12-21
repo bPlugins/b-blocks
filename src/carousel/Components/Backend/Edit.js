@@ -17,6 +17,7 @@ import { A11y, Autoplay, Navigation, Pagination } from 'swiper/modules';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import Swiper from 'swiper';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
+import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, device } = props;
@@ -41,10 +42,11 @@ const Edit = props => {
 		[CHILD_TAB_BLOCK, {}],
 	];
 
+	useInnerTemplate(clientId, TEMPLATE);
+
 	const innerBlocksProps = useInnerBlocksProps(
 		{ className: 'swiper-wrapper' },
 		{
-			template: TEMPLATE,
 			templateLock: false,
 			renderAppender: false,
 		}
@@ -137,8 +139,9 @@ const Edit = props => {
 		};
 	}, [clientId, innerBlockCount, slideView, space, JSON.stringify(options), JSON.stringify(autoplay), JSON.stringify(pagination), isVertical, customHeight, layout?.direction, layout?.slideView[device], swiperInstanceRef?.current]);
 
+	// Only once: writing it on every load marked the post as changed.
 	useEffect(() => {
-		setAttributes({ clientId })
+		!attributes.clientId && setAttributes({ clientId })
 	}, [])
 
 	const updateObj = updateAttributes(attributes, setAttributes);

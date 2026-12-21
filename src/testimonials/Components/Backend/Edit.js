@@ -21,7 +21,7 @@ const Edit = props => {
 	const { attributes, setAttributes, clientId, isSelected, selectBlock } = props;
 	const { items, elements, textLength } = attributes;
 
-	useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set & Update clientId to cId
+	useEffect(() => { clientId && !props.attributes.cId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set cId once: writing it on every load marked the post as changed
 
 	useEffect(() => tabController(), [isSelected]);
 	const [activeIndex, setActiveIndex] = useState(0);

@@ -28,13 +28,13 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const RenderLottiePlayer = ({ attributes }) => {
-	const { link } = attributes;
+	const { link, isLinkInNewTab = false } = attributes;
 
 	const lottieEl = useRef(null);
 
 	return <div className={prefix}>
 		{link ?
-			<a href={sanitizeURL(link)} target='_self' rel='noreferrer'>
+			<a href={sanitizeURL(link)} target={isLinkInNewTab ? '_blank' : '_self'} rel='noreferrer'>
 				<DotLottiePlayer ref={lottieEl} attributes={attributes} />
 			</a> :
 			<DotLottiePlayer ref={lottieEl} attributes={attributes} />}

@@ -48,6 +48,25 @@ if ( ! function_exists( 'b_blocks_fs' ) ) {
 	b_blocks_fs()->add_filter( 'show_trial', '__return_false' );
 	// This plugin never deactivates another plugin: turns off the SDK's "deactivate the other version on activation".
 	b_blocks_fs()->add_filter( 'deactivate_on_activation', '__return_false' );
+	// Activation stays on the Plugins screen; the bBlocks dashboard still offers the opt-in when it is opened.
+	b_blocks_fs()->add_filter( 'redirect_on_activation', '__return_false' );
+	// No "why are you deactivating?" dialog on the Plugins screen.
+	b_blocks_fs()->add_filter( 'show_deactivation_feedback_form', '__return_false' );
+	// bBlocks' Freemius notices show only on bBlocks' own screens and on the Plugins screen. The filter belongs to this
+	// plugin's notice manager, so other plugins' Freemius notices are not affected.
+	b_blocks_fs()->add_filter(
+		'show_admin_notice',
+		static function ( $show ) {
+			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+			if ( ! $screen ) {
+				return $show;
+			}
+			// parent_base is the menu slug (screen IDs of sub-pages use the translated menu title); base 'plugins' also
+			// covers the network Plugins screen.
+			$own = 'b-blocks' === $screen->parent_base || 'plugins' === $screen->base;
+			return $own ? $show : false;
+		}
+	);
 	// Signal that SDK was initiated.
 	do_action( 'b_blocks_fs_loaded' );
 }

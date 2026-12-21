@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/countdown",
+	"version": "2.2.0",
 	"title": "Countdown",
 	"description": "Display events date into a timer.",
 	"category": "bBlocks",

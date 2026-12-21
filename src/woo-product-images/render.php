@@ -26,7 +26,7 @@ $json = wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSO
 ?>
 <div
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped. ?>
-	<?php echo get_block_wrapper_attributes([ 'class' => 'free' ]); ?>
+	<?php echo get_block_wrapper_attributes([ 'class' => 'bBlocksFree' ]); ?>
 	id='<?php echo esc_attr( $id ); ?>'
 	data-attributes='<?php echo esc_attr( $json ); ?>'
 >

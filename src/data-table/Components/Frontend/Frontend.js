@@ -1,15 +1,15 @@
 import { useEffect, useRef } from 'react';
 
-// DataTables core — DOM sourcing, no jQuery required in DT 2.x
+// DataTables core — DOM sourcing, no jQuery required
 import DataTable from 'datatables.net';
 
-// Extensions self-register against the DataTable global when imported
+// Extensions self-register against the DataTable global when imported. Import each package by its name only:
+// a path such as 'datatables.net-buttons/js/dataTables.buttons' resolves to the CommonJS file, which loads a
+// second copy of DataTables, and the copy imported above never gets Buttons. Buttons 4 has the copy, CSV,
+// Excel, PDF, print and column visibility buttons in its main file.
 import 'datatables.net-responsive';
 import 'datatables.net-fixedheader';
-import 'datatables.net-buttons/js/dataTables.buttons';
-import 'datatables.net-buttons/js/buttons.html5';
-import 'datatables.net-buttons/js/buttons.colVis';
-import 'datatables.net-buttons/js/buttons.print';
+import 'datatables.net-buttons';
 import 'datatables.net-select';
 
 

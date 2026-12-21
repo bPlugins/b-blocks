@@ -2,6 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/toggle-content",
+	"version": "2.2.0",
 	"title": "Toggle Content",
 	"category": "bBlocks",
 	"description": "A clean toggle switch lets users click to switch between two content sections below the heading.",
@@ -179,7 +180,7 @@
 	},
 	"editorScript": [
 		"file:../index.js",
-		"bblocks-aos"
+		"bblocks-reveal"
 	],
 	"style": "file:./view.css",
 	"render": "file:./render.php",

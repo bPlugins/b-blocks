@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/icon-box",
+	"version": "2.2.0",
 	"title": "Icon Box",
 	"description": "Display awesome icon in a box.",
 	"category": "bBlocks",

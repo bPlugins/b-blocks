@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/lottie-player",
+	"version": "2.2.0",
 	"title": "Lottie Player",
 	"description": "Lottie player for display lottie files.",
 	"category": "bBlocks",

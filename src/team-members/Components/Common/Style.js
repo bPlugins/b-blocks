@@ -1,4 +1,4 @@
-import { getBackgroundCSS, getBorderCSS, getColorsCSS, getMultiShadowCSS, getSeparatorCSS, getSpaceCSS, getTypoCSS } from '../../../../../bpl-tools/utils/getCSS';
+import { getBackgroundCSS, getBorderCSS, getColorsCSS, getMultiShadowCSS, getSeparatorCSS, getSpaceCSS, getTypoCSS, isValidCSS } from '../../../../../bpl-tools/utils/getCSS';
 
 import { prefix } from '../../utils/data';
 import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
@@ -88,13 +88,13 @@ const Style = ({ attributes, id }) => {
 				${memberSocialSl} li a{
 					${getColorsCSS(socialIconColors)}
 					${getBorderCSS(iconStyle?.normal?.border)}
-					${getMultiShadowCSS(iconStyle?.normal?.shadow)}
+					${isValidCSS('box-shadow', getMultiShadowCSS(iconStyle?.normal?.shadow))}
 					transition:all 0.2s ease-in-out;
 				}
 				${memberSocialSl} li a:hover{
 					${getColorsCSS(iconStyle?.hover?.socialIconColors)}
 					${getBorderCSS(iconStyle?.hover?.border)}
-					${getMultiShadowCSS(iconStyle?.hover?.shadow)}
+					${isValidCSS('box-shadow', getMultiShadowCSS(iconStyle?.hover?.shadow))}
 				}
 				${memberSocialSl} li.isSelected{
 					border: 2px solid ${sanitizeCSSValue(socialIconColors?.bg)};

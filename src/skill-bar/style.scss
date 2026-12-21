@@ -236,12 +236,12 @@
 				transparent
 			);
 			background-size: 20px 20px;
-			animation: move-stripes 1s linear infinite;
+			animation: bBlocksSkillBarStripes 1s linear infinite;
 		}
 	}
 }
 
-@keyframes move-stripes {
+@keyframes bBlocksSkillBarStripes {
 	0% {
 		background-position: 0 0;
 	}
@@ -250,7 +250,7 @@
 	}
 }
 
-.skill-bar-block.is-visible {
+:where(.wp-block-b-blocks-skill-bar).skill-bar-block.is-visible {
 	.b-blocks-skill-bar-skill-bar-fill {
 		width: var(--b-blocks-skill-bar-skill-percentage, 0%);
 	}

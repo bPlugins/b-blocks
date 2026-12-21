@@ -15,9 +15,9 @@ $contentColor: #485781;
 
 $gradient: linear-gradient(135deg, #0040E3, #18D4FD);
 
-// For Modal
-.interface-navigable-region.interface-interface-skeleton__sidebar,
-.interface-navigable-region.interface-interface-skeleton__secondary-sidebar {
+// For the modals of bBlocks controls, which open inside the settings sidebar: only while it shows a bBlocks panel.
+body:has(.bPlPanelBody) .interface-navigable-region.interface-interface-skeleton__sidebar,
+body:has(.bPlPanelBody) .interface-navigable-region.interface-interface-skeleton__secondary-sidebar {
 	z-index: auto;
 }
 
@@ -88,28 +88,8 @@ $gradient: linear-gradient(135deg, #0040E3, #18D4FD);
 	outline: 0;
 }
 
-// Font Size Picker
-.components-font-size-picker__controls {
-	display: grid;
-	grid-template-columns: 1.7fr 1fr 1fr;
-	margin-bottom: 0;
-
-	.components-font-size-picker__number-container {
-		margin-right: 8px;
-
-		.components-font-size-picker__number {
-			margin: 0;
-		}
-	}
-}
-
-
 // Older Codes
 // Modal
-.modal-backdrop {
-	z-index: -1 !important;
-}
-
 .b_blocks_close_modal_btn {
 	color: $primaryColor !important;
 

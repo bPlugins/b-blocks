@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     fbEmbedEls.forEach((fbEmbedEl) => {
         const attributes = JSON.parse(fbEmbedEl.dataset.attributes);
         const facebookKey = fbEmbedEl.dataset.facebookkey;
-        if (!facebookKey) return;
+        if (!facebookKey || !attributes?.facebook?.url?.[attributes?.facebook?.type || 'post']) return;
         createRoot(fbEmbedEl).render(
             <>
                 <Style attributes={attributes} id={fbEmbedEl.id} />

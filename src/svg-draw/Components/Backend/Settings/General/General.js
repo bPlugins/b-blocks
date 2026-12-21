@@ -1,4 +1,4 @@
-import { __experimentalNumberControl as NumberControl, SelectControl, TextareaControl, PanelBody, ToggleControl, Notice } from '@wordpress/components';
+import { __experimentalNumberControl as NumberControl, SelectControl, TextareaControl, PanelBody, ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 import { BButtonGroup, IconLibrary, MediaArea } from '../../../../../../../bpl-tools/Components';
@@ -64,10 +64,6 @@ const General = (props) => {
             <ToggleControl label={__('Repeat Drawing', 'b-blocks')} checked={options.repeat} value={options.repeat} onChange={(value) => setAttributes({ options: updateData(options, value, 'repeat') })} />
 
             <SelectControl className='mt10' label={__('Animation Easing', 'b-blocks')} labelPosition='edge' options={easingOptions} value={options.easing} onChange={(value) => setAttributes({ options: updateData(options, value, 'easing') })} />
-
-            <Notice className='mt20' status='info' isDismissible={false}>
-                {__('Animation Easing: every easing except Linear, EaseInOutElastic and EaseInQuad is a Pro option.', 'b-blocks')}
-            </Notice>
         </PanelBody>
     </>
 };

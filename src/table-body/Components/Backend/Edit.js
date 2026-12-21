@@ -4,14 +4,16 @@ import { withSelect } from '@wordpress/data';
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import { updateAttributes } from '../../../../../bpl-tools/utils/functions';
+import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, device, parentClientId } = props;
+
+	useInnerTemplate(clientId, [['b-blocks/table-row', {}], ['b-blocks/table-row', {}], ['b-blocks/table-row', {}]]);
 	
 	const innerBlocksProps = useInnerBlocksProps(
 		useBlockProps({ tagName: 'tbody' }),
 		{
-			template: [["b-blocks/table-row", {}], ["b-blocks/table-row", {}], ["b-blocks/table-row", {}]],
 			templateLock: false,
 			renderAppender: false,
 			allowedBlocks: ['b-blocks/table-row']

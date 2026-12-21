@@ -12,6 +12,7 @@ import { toFixed, updateChildWidth } from '../../utils/functions';
 import { colOptions } from '../../utils/options';
 import { style } from '../Common/Style';
 import Settings from './Settings/Settings';
+import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 let defaultLayout = { desktop: [33.33, 33.33, 33.34], tablet: [50, 50, 50], mobile: [100, 100, 100] };
 
@@ -49,6 +50,8 @@ const Edit = props => {
 		});
 	}
 
+	useInnerTemplate(clientId, columns ? generateTemplate(columns) : []);
+
 	const updateObj = updateAttributes(attributes, setAttributes);
 
 	return <>
@@ -71,7 +74,7 @@ const Edit = props => {
 			</div> :
 				<div>
 					<div className={`${rowPrefix} has-${columns}-columns ${!isSelected ? 'notSelected' : ''}`}>
-						<InnerBlocks allowedBlocks={['b-blocks/column']} template={generateTemplate(columns)} renderAppender={() => columns < 12 && isSelected ? <InnerBlocks.DefaultBlockAppender /> : null} />
+						<InnerBlocks allowedBlocks={['b-blocks/column']} renderAppender={() => columns < 12 && isSelected ? <InnerBlocks.DefaultBlockAppender /> : null} />
 					</div>
 				</div>
 			}

@@ -13,6 +13,7 @@ import { Button } from '../../../../../bpl-tools/Components';
 import { buildDtConfig } from '../../utils/datatables';
 
 import { tableIcon } from '../../../utils/blocksIcon';
+import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, device, innerBlocks } = props;
@@ -92,12 +93,8 @@ const Edit = props => {
 			if (dt?.responsive) loads.push(import('datatables.net-responsive'))
 			if (dt?.fixedHeader) loads.push(import('datatables.net-fixedheader'))
 			if (dt?.buttons?.enabled) {
-				loads.push(import('datatables.net-buttons/js/dataTables.buttons'))
-				if (dt.buttons.csv || dt.buttons.excel || dt.buttons.pdf) {
-					loads.push(import('datatables.net-buttons/js/buttons.html5'))
-				}
-				if (dt.buttons.print) loads.push(import('datatables.net-buttons/js/buttons.print'))
-				if (dt.buttons.colvis) loads.push(import('datatables.net-buttons/js/buttons.colVis'))
+				// The package name only (see Frontend.js): its main file has every button type.
+				loads.push(import('datatables.net-buttons'))
 				if (dt.buttons.excel) { jsZipIdx = loads.length; loads.push(import('jszip')) }
 				if (dt.buttons.pdf) {
 					pdfMakeIdx = loads.length; loads.push(import('pdfmake/build/pdfmake'))
@@ -114,7 +111,10 @@ const Edit = props => {
 			if (pdfMakeIdx >= 0) {
 				const pdfMake = results[pdfMakeIdx].default
 				const pdfFonts = results[pdfFontsIdx]
-				pdfMake.vfs = pdfFonts?.pdfMake?.vfs ?? pdfFonts?.default?.pdfMake?.vfs ?? pdfFonts?.default ?? pdfFonts
+				const vfs = pdfFonts?.pdfMake?.vfs ?? pdfFonts?.default?.pdfMake?.vfs ?? pdfFonts?.default ?? pdfFonts
+				// pdfmake 0.3 reads fonts only through addVirtualFileSystem (vfs_fonts calls it by itself only when
+				// pdfmake loaded first, which these parallel imports do not promise); pdfMake.vfs is for 0.2.
+				pdfMake.addVirtualFileSystem ? pdfMake.addVirtualFileSystem(vfs) : (pdfMake.vfs = vfs)
 				DataTable.Buttons.pdfMake(pdfMake)
 			}
 
@@ -160,12 +160,13 @@ const Edit = props => {
 		options.isEnableFooter ? ['b-blocks/table-footer', {}, [['b-blocks/table-row', {}, generateCells('td', 'b-blocks-table-footer-cell')]]] : null,
 	].filter(Boolean);
 
+	useInnerTemplate(clientId, TEMPLATE);
+
 	const blockProps = useBlockProps();
 
 	const innerBlocksProps = useInnerBlocksProps(
 		{ tagName: 'table', className: 'b-blocks-table-main-container' },
 		{
-			template: TEMPLATE,
 			templateLock: false,
 			renderAppender: false,
 			allowedBlocks: ['b-blocks/table-body', 'b-blocks/table-head', 'b-blocks/table-footer'],

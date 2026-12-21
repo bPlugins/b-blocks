@@ -10,7 +10,7 @@ const Model = ({ attributes, setAttributes }) => {
 
 	return <PanelBody className='bPlPanelBody' title={__('3D Model Settings', 'b-blocks')}>
 		<Label className=''>{__('Model:', 'b-blocks')}</Label>
-		<InlineDetailMediaUpload types={['model/gltf-binary']} value={model} onChange={val => setAttributes({ model: val, animationName: '', variantName: '' })} placeholder={__('Enter Model URL', 'b-blocks')} />
+		<InlineDetailMediaUpload types={['model/gltf-binary', 'model/gltf+json']} value={model} onChange={val => setAttributes({ model: val, animationName: '', variantName: '' })} placeholder={__('Enter Model URL', 'b-blocks')} />
 
 		{/* <PanelRow>
 			<Label className='mb5'>{__('Source Type:', 'b-blocks')}</Label>
@@ -23,7 +23,7 @@ const Model = ({ attributes, setAttributes }) => {
 
 			<div className='editImageHolder'>
 				<div className='mediaControl'>
-					<MediaUpload allowedTypes={['model/gltf-binary']} value={model?.id} onSelect={onModelSelect} render={({ open }) =>
+					<MediaUpload allowedTypes={['model/gltf-binary', 'model/gltf+json']} value={model?.id} onSelect={onModelSelect} render={({ open }) =>
 						!model.url ? <div className='btnControl'>
 							<Button icon='upload' onClick={open}>{__('Upload', 'b-blocks')}</Button>
 						</div> : <div className='btnControl'>

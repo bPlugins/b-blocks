@@ -12,7 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * AJAX action used by src/admin/Dashboard/Pages/Settings/Performance/Performance.js) and runs
  * every feature they switch on: page cache, image, asset, font and platform optimizations.
  *
- * Files written by this class live in wp-content/cache/b-blocks/ (pages/, css/, fonts/).
+ * Files written by this class live in the uploads folder: b-blocks/cache/ (pages/, css/, fonts/) and b-blocks/css/.
+ * Before 2.2.0 the cache was wp-content/cache/b-blocks/; nothing reads that folder any more (uninstall removes it).
  */
 class BBlocksPerformance {
 
@@ -436,31 +437,15 @@ class BBlocksPerformance {
 		return $s;
 	}
 
-	/**
-	 * A fresh install (gets the on-by-default options), as opposed to a site that ran bBlocks before
-	 * (keeps everything off until its owner saves the Performance screen). Read from the install data
-	 * Missing or odd data counts as an existing install — the side where nothing changes.
-	 */
-	public static function is_new_install( $fs ) {
-		if ( ! is_array( $fs ) || empty( $fs['install_timestamp'] ) ) {
-			return false;
-		}
-		if ( ! empty( $fs['plugin_last_version'] ) || ! empty( $fs['plugin_upgrade_mode'] ) ) {
-			return false;
-		}
-		return time() - (int) $fs['install_timestamp'] < DAY_IN_SECONDS;
-	}
-
 	/** Saved settings, each tab filled in with defaults for keys it does not have yet. */
 	public static function settings() {
 		$stored = get_option( self::OPTION, null );
 
-		// First run on this site: decide once which defaults it gets, and keep that decision, so a
-		// new install is not reclassified as "existing" a day later.
+		// First run on this site: every feature starts off, on new and existing installs alike, until the
+		// site's owner turns features on (or applies the recommended settings) on the Performance screen.
 		if ( ! is_array( $stored ) ) {
-			$accounts = get_option( 'fs_accounts', [] );
-			$stored   = self::is_new_install( $accounts['plugin_data']['b-blocks'] ?? null ) ? self::defaults() : self::all_off();
-			update_option( self::OPTION, $stored, true );
+			$stored = self::all_off();
+			update_option( self::OPTION, $stored, false );
 		}
 
 		// Same rules as a save: missing keys get defaults, and a value stored by other code ("false", an array…) gets its proper type.
@@ -530,7 +515,7 @@ class BBlocksPerformance {
 			$this->s = self::sanitize( $raw );
 			// update_option() is also false when nothing changed; only a value that is not stored now (read from the database,
 			// not this request's startup copy) is a failed save.
-			if ( ! update_option( self::OPTION, $this->s, true ) ) {
+			if ( ! update_option( self::OPTION, $this->s, false ) ) {
 				wp_cache_delete( 'alloptions', 'options' );
 				wp_cache_delete( self::OPTION, 'options' );
 				if ( self::settings() !== $this->s ) {
@@ -580,7 +565,7 @@ class BBlocksPerformance {
 		$s[ $group ][ $key ] = true;
 
 		$perf    = ( new \ReflectionClass( self::class ) )->newInstanceWithoutConstructor();
-		$written = update_option( self::OPTION, self::sanitize( $s ), true );
+		$written = update_option( self::OPTION, self::sanitize( $s ), false );
 
 		// Judge by what is stored now: update_option() is also false when this is stored already (switched on in another
 		// tab), and a filter can change or refuse what gets stored.
@@ -605,12 +590,13 @@ class BBlocksPerformance {
 	 * Page cache
 	 * ===================================================================== */
 
+	// In the uploads folder, the one place WordPress gives plugins for files they write.
 	private static function cache_dir() {
-		return WP_CONTENT_DIR . '/cache/b-blocks/';
+		return wp_get_upload_dir()['basedir'] . '/b-blocks/cache/';
 	}
 
 	private static function cache_url() {
-		return content_url( '/cache/b-blocks/' );
+		return wp_get_upload_dir()['baseurl'] . '/b-blocks/cache/';
 	}
 
 	private function request_host() {
@@ -1617,7 +1603,7 @@ class BBlocksPerformance {
 				} ) );
 				$s['caching']['neverCache'] = implode( ', ', 'never' === $do ? array_merge( $other, [ $entry ] ) : $other );
 				$this->s = self::sanitize( $s );
-				update_option( self::OPTION, $this->s, true );
+				update_option( self::OPTION, $this->s, false );
 				$this->schedule_preload();
 				$this->purge_url( $url );
 				// Done only if the page really is (not) excluded now — "Allow" cannot lift a wider pattern.
@@ -2549,7 +2535,11 @@ class BBlocksPerformance {
 				}
 			}
 		}
-		// Logged-out visitors share one copy; a logged-in user only ever gets their own.
+		// Logged-in users always get a fresh header and footer (admin bar, account links): only logged-out visitors,
+		// who all see the same one, share a cached copy.
+		if ( is_user_logged_in() ) {
+			return '';
+		}
 		// bblocks_hf2_: the styles are kept as style-engine rules (older bbhf_ / bbhf2_ copies are ignored and expire).
 		return 'bblocks_hf2_' . md5( wp_json_encode( [ $attrs, get_stylesheet(), get_locale(), get_current_user_id(), is_ssl(), get_option( self::HF_VERSION, 0 ) ] ) );
 	}
@@ -3028,11 +3018,12 @@ class BBlocksPerformance {
 		return '';
 	}
 
-	/** Local file behind a URL on this site (uploads, wp-content, core), or ''. */
+	/** Local file behind a URL on this site (uploads, plugins, themes, wp-includes), or ''. */
 	private function url_to_path( $url ) {
 		$uploads = wp_get_upload_dir();
 		$bare    = preg_replace( '#^https?:#', '', strtok( $url, '?' ) );
-		foreach ( [ $uploads['baseurl'] => $uploads['basedir'], content_url() => WP_CONTENT_DIR, site_url() => untrailingslashit( ABSPATH ) ] as $base => $dir ) {
+		// Each folder from the WordPress function that gives its URL; the plugins folder is the one this plugin is in.
+		foreach ( [ $uploads['baseurl'] => $uploads['basedir'], plugins_url() => dirname( untrailingslashit( B_BLOCKS_DIR_PATH ) ), get_theme_root_uri() => get_theme_root(), untrailingslashit( includes_url() ) => ABSPATH . WPINC ] as $base => $dir ) {
 			$base = preg_replace( '#^https?:#', '', $base );
 			if ( 0 === strpos( $bare, $base . '/' ) ) {
 				$path = $dir . rawurldecode( substr( $bare, strlen( $base ) ) );

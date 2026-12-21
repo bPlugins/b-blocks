@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/chart",
+	"version": "2.2.0",
 	"title": "Chart",
 	"description": "Graphical representation for data visualization.",
 	"category": "bBlocks",

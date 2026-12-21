@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/infographic",
-	"version": "1.0.0",
+	"version": "2.2.0",
 	"title": "Infographic Block",
 	"category": "bBlocks",
 	"description": "Build a circular infographic. Segment circles sit evenly around two decorative rings and reveal their title, divider, text and image inside the center disc on click or hover.",

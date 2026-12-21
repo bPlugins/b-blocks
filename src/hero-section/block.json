@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/hero-section",
-	"version": "2.0.71",
+	"version": "2.2.0",
 	"title": "Hero Section",
 	"category": "bBlocks",
 	"description": "Landing-page hero with an eyebrow, headline, sub-headline, and a CTA button.",

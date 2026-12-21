@@ -4,6 +4,7 @@ import { createHigherOrderComponent } from '@wordpress/compose';
 import { dispatch, select } from '@wordpress/data';
 
 import { prefix } from '../../utils/data';
+import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 const withInspectorControls = createHigherOrderComponent((BlockEdit) => {
 	return (props) => {
@@ -109,6 +110,8 @@ const withInspectorControls = createHigherOrderComponent((BlockEdit) => {
 wp.hooks.addFilter('editor.BlockEdit', 'b-blocks/navigation', withInspectorControls);
 
 const Navigation = ({ attributes, clientId }) => {
+	useInnerTemplate(clientId, [['core/navigation', { className: 'bPl-navigation' }]]);
+
 	const { layout, hamburger } = attributes;
 	const { orientation, isWrapMultipleLine } = layout;
 	const { displayMenu } = hamburger;
@@ -140,7 +143,6 @@ const Navigation = ({ attributes, clientId }) => {
 		<InnerBlocks
 			templateLock={false}
 			ref={navRef}
-			template={[['core/navigation', { className: 'bPl-navigation' }]]}
 			allowedBlocks={['core/navigation']}
 			renderAppender={select('core/block-editor').getBlock(clientId)?.innerBlocks.length < 1 ? InnerBlocks.ButtonBlockAppender : false}
 		/>

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
 
 const CN = 'bBlocks-interactive-checklist';
-const STORAGE = 'bb_checklist_';
+const STORAGE = 'bblocks_checklist_';
 const TAGS = [ 'h2', 'h3', 'h4' ];
 
 const readState = ( key ) => {

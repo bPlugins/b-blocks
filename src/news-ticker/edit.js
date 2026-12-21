@@ -54,8 +54,8 @@ export default function Edit( { attributes, setAttributes } ) {
 				return [];
 			}
 
-			const { getTaxonomies } = select(wp.coreData.store );
-			const allTaxonomies = getTaxonomies( { per_page: -1 } ) || [];
+			const { getEntityRecords } = select(wp.coreData.store );
+			const allTaxonomies = getEntityRecords( 'root', 'taxonomy', { per_page: -1 } ) || [];
 			return allTaxonomies.filter(
 				( taxonomy ) =>
 					taxonomy.types.includes( postType ) &&
@@ -76,6 +76,8 @@ export default function Edit( { attributes, setAttributes } ) {
 			
 			return getEntityRecords( 'taxonomy', primaryTaxonomy.slug, {
 				per_page: -1,
+				// The edit context needs edit_terms, which Authors and Contributors do not have.
+				context: 'view',
 			} ) || [];
 		},
 		[ postType, taxonomies ]

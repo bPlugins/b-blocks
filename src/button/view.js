@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { sanitizeHTML } from '../../../bpl-tools/utils/common';
@@ -28,10 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const RenderButton = ({ attributes }) => {
 	const { text } = attributes;
-
-	useEffect(() => {
-		window['AOS']?.init();
-	}, []);
 
 	return <Button attributes={attributes}>
 		{text && <span className='btnText' dangerouslySetInnerHTML={{ __html: sanitizeHTML(text) }} />}

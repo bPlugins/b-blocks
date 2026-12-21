@@ -71,8 +71,9 @@ class BBlocksApiKeys{
     function bBlocksApiKeys(){
         $nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce']?? null ) ) ;
 
-        // From the dashboard's Integrations screen (Dashboard.php) or a block in the editor (cursor.php's nonce).
-        if( !wp_verify_nonce( $nonce, 'bblocks_dashboard' ) && !wp_verify_nonce( $nonce, 'bblocks_cursor' ) ){
+        // From the dashboard's Integrations screen (Dashboard.php) or a block in the editor (bBlocksGlobal.nonce,
+        // EnqueueScripts.php). Not the cursor's nonce: that one is also printed on the public site.
+        if( !wp_verify_nonce( $nonce, 'bblocks_dashboard' ) && !wp_verify_nonce( $nonce, 'bblocks_editor' ) ){
             wp_send_json_error( [ 'message' => __( 'Your session has expired. Reload the page and try again.', 'b-blocks' ) ] );
         }
 

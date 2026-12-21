@@ -197,11 +197,11 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 }
 
 export default withSelect((select, { attributes }) => {
-	const { getPostTypes, getTaxonomies, getEntityRecords } = select('core');
+	const { getPostTypes, getEntityRecords } = select('core');
 	const { getDeviceType, getCurrentPostType, getCurrentPostId } = select('core/editor');
 
 	const { postType } = attributes;
-	const taxonomies = getTaxonomies({ per_page: -1 });
+	const taxonomies = getEntityRecords('root', 'taxonomy', { per_page: -1 });
 
 	return {
 		device: getDeviceType()?.toLowerCase(),
@@ -214,6 +214,6 @@ export default withSelect((select, { attributes }) => {
 
 		allTaxonomies: 'post' === postType ? taxonomies?.filter(tax => tax.types.includes('post')).filter(tax => tax.slug !== 'category' && tax.slug !== 'post_tag') : taxonomies?.filter(tax => tax.types.includes(postType)),
 
-		getTaxonomy: slug => getEntityRecords('taxonomy', slug, { per_page: -1 })
+		getTaxonomy: slug => getEntityRecords('taxonomy', slug, { per_page: -1, context: 'view' })
 	}
 })(General);

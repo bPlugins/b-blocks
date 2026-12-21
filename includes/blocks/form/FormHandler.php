@@ -8,8 +8,6 @@ require_once B_BLOCKS_DIR_PATH . 'includes/blocks/form/Sanitizer.php';
 class BBlocksFormHandler{
 	function __construct(){
 		add_action('wp_ajax_nopriv_bblocks_form_submit', [$this, 'b_form_submit']);
-		// The old action name, for pages cached with the form script of 2.1.x: remove in a later release (AuthGuard.php keeps the same pair).
-		add_action('wp_ajax_nopriv_b_form_submit', [$this, 'b_form_submit']);
 	}
 
 	function b_form_submit(){
@@ -83,8 +81,8 @@ class BBlocksFormHandler{
 		}
 
 		// Terms and Conditions: required on the server too when the form shows the checkbox.
-		if ( ! empty( $block_data['attributes']['termsConditions']['show'] ) && empty( $_POST['bb_terms'] ) ) {
-			wp_send_json_error( [ 'message' => __( 'Please accept the terms and conditions.', 'b-blocks' ), 'errorCode' => 'bb_terms' ] );
+		if ( ! empty( $block_data['attributes']['termsConditions']['show'] ) && empty( $_POST['bblocks_terms'] ) ) {
+			wp_send_json_error( [ 'message' => __( 'Please accept the terms and conditions.', 'b-blocks' ), 'errorCode' => 'bblocks_terms' ] );
 		}
 
 		// Every field of the form is checked like a Contact & Lead form's field (required, length, pattern, choices,
@@ -104,7 +102,7 @@ class BBlocksFormHandler{
 			$checked = BBlocksFormContactHandler::$instance->check_fields( $block_data['block'], $input, [ 'postId' => $payload['current_post_id'], 'pageId' => $payload['page_id'] ] );
 		}
 		if ( $checked['errors'] ) {
-			wp_send_json_error( [ 'message' => reset( $checked['errors'] ), 'errors' => $checked['errors'], 'errorCode' => 'bb_fields' ] );
+			wp_send_json_error( [ 'message' => reset( $checked['errors'] ), 'errors' => $checked['errors'], 'errorCode' => 'bblocks_fields' ] );
 		}
 		// WordPress hashes the password slashed, as wp-login.php and the REST API send it, so the same password
 		// works on every login screen. wp_create_user() slashes the username and email itself.

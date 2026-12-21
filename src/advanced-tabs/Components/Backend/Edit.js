@@ -10,6 +10,7 @@ import { addTab } from '../../utils/functions';
 import '../../editor.scss';
 import style from '../Common/Style';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
+import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 const Edit = (props) => {
 	const { attributes, setAttributes, clientId, device } = props;
@@ -59,6 +60,8 @@ const Edit = (props) => {
 		[CHILD_TAB_BLOCK, { className: `b-blocks-advanced-tabs-panel b-blocks-advanced-tabs-panel-3 b-blocks-advanced-tabs-parent-${attributes.clientId}`, lock: { remove: true, move: true } }]
 	]
 
+	useInnerTemplate(clientId, tabLists.length > 0 ? TEMPLATE : []);
+
 	const updateObj = updateAttributes(attributes, setAttributes);
 
 
@@ -89,8 +92,9 @@ const Edit = (props) => {
 	}, [tabContentRef, activeTabId]);
 
 
+	// Only once: writing it on every load marked the post as changed.
 	useEffect(() => {
-		setAttributes({
+		!attributes.clientId && setAttributes({
 			clientId: clientId.slice(0, 12)
 		})
 	}, []);
@@ -150,7 +154,6 @@ const Edit = (props) => {
 						<div className="b-blocks-advanced-tabs-contents" ref={tabContentRef}>
 							<InnerBlocks
 								templateLock={false}
-								template={tabLists.length > 0 ? TEMPLATE : []}
 								// template={(tabs || []).map((item, index) => [
 								// 	CHILD_TAB_BLOCK,
 								// 	{

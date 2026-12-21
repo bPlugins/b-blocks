@@ -123,7 +123,7 @@ $primaryColor: #146EF5;
 	}
 
 	/* KEYFRAMES */
-	@keyframes bntTooltipsVertical {
+	@keyframes bBlocksButtonTooltipVertical {
 		to {
 			opacity: 0.9;
 			transform: translate(-50%, 0);
@@ -135,6 +135,6 @@ $primaryColor: #146EF5;
 	[tooltip]:not([tooltip-pos]):hover::after,
 	[tooltip][tooltip-pos^='top']:hover::before,
 	[tooltip][tooltip-pos^='top']:hover::after {
-		animation: bntTooltipsVertical 300ms ease-out forwards;
+		animation: bBlocksButtonTooltipVertical 300ms ease-out forwards;
 	}
 }

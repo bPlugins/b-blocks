@@ -34,8 +34,8 @@ const LeadSettings = ({ attributes, updateObj, setAttributes, clientId }) => {
 			.catch((e) => { setLists([]); setListError(e?.message || __('Could not load the audiences.', 'b-blocks')); });
 	};
 	useEffect(() => {
-		if (provider && status?.[provider]) loadLists();
-	}, [provider, status?.[provider]]);
+		if (provider && status?.[provider] && status?.canManage) loadLists();
+	}, [provider, status?.[provider], status?.canManage]);
 	const setList = (key, val) => updateObj('formActions', val, 'list', key);
 
 	// Field names of this form, offered as [tags] for the subject and body.
@@ -82,7 +82,11 @@ const LeadSettings = ({ attributes, updateObj, setAttributes, clientId }) => {
 				{status && !status[provider] && <Notice status='warning' isDismissible={false}>
 					{`${__('Mailchimp: add the API key first.', 'b-blocks')}`} {status.canManage && <a href={settingsUrl(provider)} target='_blank' rel='noreferrer'>{__('Open Settings → Integration', 'b-blocks')}</a>}
 				</Notice>}
-				{status?.[provider] && <>
+				{status?.[provider] && !status.canManage && <>
+					<Notice status='info' isDismissible={false}>{__('Only a site administrator can load the Mailchimp audiences. Paste the audience ID here, or ask an administrator to pick it.', 'b-blocks')}</Notice>
+					<TextControl label={`${providers[provider].list} ID`} value={list.listId || ''} onChange={(val) => setList('listId', val)} />
+				</>}
+				{status?.[provider] && status.canManage && <>
 					{null === lists ? <Spinner /> : <>
 						{lists.length > 0 && <SelectControl label={providers[provider].list} value={list.listId || ''} onChange={(val) => setList('listId', val)} options={[{ label: __('Choose one', 'b-blocks'), value: '' }, ...lists.map((l) => ({ label: l.name, value: l.id }))]} />}
 						{listError && <Notice status='error' isDismissible={false}>{listError}</Notice>}

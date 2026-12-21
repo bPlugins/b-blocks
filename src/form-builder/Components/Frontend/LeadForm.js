@@ -18,7 +18,7 @@ const text = {
 };
 
 const ERROR_CLASS = 'b-blocks-input-field-error-container';
-const HONEYPOT = 'bb_website_url';
+const HONEYPOT = 'bblocks_website_url';
 // The server rejects a submit made sooner than this after the token was issued (time trap).
 const MIN_AGE = 3200;
 // Tokens are valid for 2 hours on the server; renew a little earlier.
@@ -82,7 +82,7 @@ const LeadForm = ({ children, attributes, isFrontend = false, lead = {}, editorC
 			if (gone || !widgetElRef.current || !window.turnstile) return;
 			widgetIdRef.current = window.turnstile.render(widgetElRef.current, {
 				sitekey: siteKey,
-				action: 'bb_form',
+				action: 'bblocks_form',
 				callback: (t) => { turnstileTokenRef.current = t; },
 				'expired-callback': () => { turnstileTokenRef.current = ''; },
 				'error-callback': () => { turnstileTokenRef.current = ''; }
@@ -147,7 +147,7 @@ const LeadForm = ({ children, attributes, isFrontend = false, lead = {}, editorC
 			// Google's script can be blocked (ad blockers, privacy settings) or never answer: after 10 seconds
 			// without a token the visitor is told so, instead of a generic error or an endless spinner.
 			const token = await Promise.race([
-				loadRecaptcha().then(() => window.grecaptcha.execute(siteKey, { action: 'bb_form' })),
+				loadRecaptcha().then(() => window.grecaptcha.execute(siteKey, { action: 'bblocks_form' })),
 				wait(10000).then(() => '')
 			]).catch(() => '');
 			if (!token) throw new Error('captcha');

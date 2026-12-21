@@ -74,9 +74,6 @@ class WooProductGrid {
 	public function __construct() {
 		add_action( 'wp_ajax_bblocks_wpg_query', [ $this, 'ajaxQuery' ] );
 		add_action( 'wp_ajax_nopriv_bblocks_wpg_query', [ $this, 'ajaxQuery' ] );
-		// The old action name, for pages cached with the grid script of 2.1.x: remove in a later release.
-		add_action( 'wp_ajax_bb_wpg_query', [ $this, 'ajaxQuery' ] );
-		add_action( 'wp_ajax_nopriv_bb_wpg_query', [ $this, 'ajaxQuery' ] );
 
 		add_action( 'wp_ajax_bblocks_wpg_search', [ $this, 'ajaxSearch' ] );
 	}

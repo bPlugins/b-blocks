@@ -1,0 +1,64 @@
+/*
+ * bBlocks scroll reveal (GPL-2.0-or-later), with assets/js/bblocks-reveal.js.
+ * Entrance effects for the Button block and the Advanced → Animation setting. They keep the effect names saved
+ * in data-aos (fade-up, zoom-in, flip-left, ...), so existing blocks need no change. An element starts in its
+ * effect's "before" state and moves to its normal state when the script adds .aos-animate.
+ */
+[data-aos] {
+	transition-property: opacity, transform;
+	transition-duration: 0.4s;
+	transition-timing-function: ease;
+}
+
+[data-aos^="fade"],
+[data-aos^="zoom"] {
+	opacity: 0;
+}
+
+[data-aos^="flip"] {
+	backface-visibility: hidden;
+}
+
+/* Before states */
+[data-aos="fade-up"] { transform: translate3d(0, 100px, 0); }
+[data-aos="fade-down"] { transform: translate3d(0, -100px, 0); }
+[data-aos="fade-left"] { transform: translate3d(100px, 0, 0); }
+[data-aos="fade-right"] { transform: translate3d(-100px, 0, 0); }
+[data-aos="fade-up-left"] { transform: translate3d(100px, 100px, 0); }
+[data-aos="fade-up-right"] { transform: translate3d(-100px, 100px, 0); }
+[data-aos="fade-down-left"] { transform: translate3d(100px, -100px, 0); }
+[data-aos="fade-down-right"] { transform: translate3d(-100px, -100px, 0); }
+
+[data-aos="zoom-in"] { transform: scale(0.6); }
+[data-aos="zoom-in-up"] { transform: translate3d(0, 100px, 0) scale(0.6); }
+[data-aos="zoom-in-down"] { transform: translate3d(0, -100px, 0) scale(0.6); }
+[data-aos="zoom-in-left"] { transform: translate3d(100px, 0, 0) scale(0.6); }
+[data-aos="zoom-in-right"] { transform: translate3d(-100px, 0, 0) scale(0.6); }
+[data-aos="zoom-out"] { transform: scale(1.2); }
+[data-aos="zoom-out-up"] { transform: translate3d(0, 100px, 0) scale(1.2); }
+[data-aos="zoom-out-down"] { transform: translate3d(0, -100px, 0) scale(1.2); }
+[data-aos="zoom-out-left"] { transform: translate3d(100px, 0, 0) scale(1.2); }
+[data-aos="zoom-out-right"] { transform: translate3d(-100px, 0, 0) scale(1.2); }
+
+[data-aos="flip-left"] { transform: perspective(2500px) rotateY(-100deg); }
+[data-aos="flip-right"] { transform: perspective(2500px) rotateY(100deg); }
+[data-aos="flip-up"] { transform: perspective(2500px) rotateX(-100deg); }
+[data-aos="flip-down"] { transform: perspective(2500px) rotateX(100deg); }
+
+/* Shown */
+[data-aos].aos-animate {
+	opacity: 1;
+	transform: none;
+}
+
+[data-aos^="flip"].aos-animate {
+	transform: perspective(2500px) rotateX(0) rotateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-aos] {
+		transition: none !important;
+		transform: none !important;
+		opacity: 1 !important;
+	}
+}

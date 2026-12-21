@@ -1,0 +1,927 @@
+// Override of bpl-tools v3.1.2 Components/style.scss. Why: STD-7a - its full-width, editor-width, spacing-utility and
+// toolbar-icon rules applied to the whole editor and admin (core blocks, other plugins). Here they apply only to bBlocks
+// blocks and bBlocks / bpl-tools UI. Everything else is unchanged. Remove when bpl-tools ships the scoping.
+$primaryColor: #146EF5;
+$primaryColor100: #e7f0fe;
+$primaryColor200: #b6d2fc;
+$primaryColor300: #85b4fa;
+$primaryColor400: #5495f8;
+$primaryColor500: #2377f6;
+$primaryColor600: #095edc;
+$primaryColor700: #0749ab;
+$primaryColor800: #05347a;
+$primaryColor900: #031f49;
+$primaryColor1000: #010a18;
+$secondaryColor: #FF7A00;
+$titleColor: #070127;
+$contentColor: #485781;
+
+// Block Icon Color
+svg.bPlBlockIcon {
+	fill: $primaryColor !important;
+}
+
+.block-editor-autocompleters__block.is-selected svg.bPlBlockIcon,
+.block-editor-list-view-leaf.is-selected svg.bPlBlockIcon {
+	fill: #fff !important;
+}
+
+// Block Align
+.edit-post-visual-editor .editor-styles-wrapper:has([data-type^='b-blocks/']) {
+	max-width: inherit !important;
+}
+
+.block-editor-block-list__block[data-align='full'][data-type^='b-blocks/'],
+.wp-block[data-align='full'][data-type^='b-blocks/'] {
+	max-width: 100% !important;
+}
+
+// .block-editor-block-list__block[data-align='wide']{
+// 	max-width: 1400px !important;
+// 	width: 100% !important;
+// 	margin: 0 auto;
+// }
+// .wp-block[data-align='wide']{
+// 	max-width: 100% !important;
+// 	width: 100% !important;
+
+// 	@media screen and (max-width: 1440px){
+// 		width: 92%!important;
+// 	}
+// 	@media screen and (max-width: 1366px){
+// 		width: 94%!important;
+// 	}
+// 	@media screen and (max-width: 992px){
+// 		width: 96%!important;
+// 	}
+// 	@media screen and (max-width: 768px){
+// 		width: 98%!important;
+// 	}
+// 	@media screen and (max-width: 576px){
+// 		width: 100%!important;
+// 	}
+// }
+
+// .wp-block[data-align='full'] {
+// 	display: contents;
+// }
+
+// .block-editor-block-list__block[data-align='wide']{
+// 	max-width: 100%!important;
+// 	width: 100%!important;
+// }
+
+// .wp-block[data-align='wide']{
+// 	max-width: 100%!important;
+// 	width: 94%!important;
+// }
+
+// @media screen and (max-width: 992px){
+// 	.wp-block[data-align='wide'] {
+// 		width: 96%!important;
+// 	}
+// }
+
+// @media screen and (max-width: 768px){
+// 	.wp-block[data-align='wide'] {
+// 		width: 98%!important;
+// 	}
+// }
+
+// @media screen and (max-width: 576px){
+// 	.wp-block[data-align='wide'] {
+// 		width: 100%!important;
+// 	}
+// }
+
+// .block-editor-block-list__block[data-align='center'] {
+// 	max-width: 100%!important;
+// 	width: 100%!important;
+// }
+
+// Common CSS: inside bBlocks / bpl-tools UI only (an element or ancestor with a bPl* or bBlocks* class, or the block
+// settings sidebar while it shows a bBlocks panel).
+$bplScope: ':is([class*="bPl"], [class*="bBlocks"], .block-editor-block-inspector:has(.bPlPanelBody))';
+$bplSelf: ':is([class*="bPl"], [class*="bBlocks"])';
+
+@each $prop, $prefix in (gap: gap, margin-top: mt, margin-bottom: mb, margin-left: ml, margin-right: mr) {
+	$values: if($prefix ==gap, (0, 3, 5, 10, 15, 20, 35), (0, 3, 5, 10, 15, 20, 30, 35));
+
+	@each $value in $values {
+		#{$bplScope} .#{$prefix}#{$value},
+		.#{$prefix}#{$value}#{$bplSelf} {
+			#{$prop}: #{$value}px !important;
+		}
+	}
+}
+
+
+// Editing
+.bPlNowEditing {
+	outline: 2px solid $primaryColor;
+}
+
+// Inspector Panel Info
+.bPlInspectorInfo {
+	padding: 6px;
+
+	a {
+		text-decoration: none;
+		font-weight: 700;
+	}
+
+	.onSale {
+		font-size: 16px;
+		color: #007fff;
+		padding: 5px;
+
+		* {
+			color: inherit;
+		}
+
+		strong {
+			font-weight: bold;
+		}
+	}
+}
+
+// Tab Panel
+.bPlTabPanel {
+	.components-tab-panel__tabs {
+		display: flex;
+		justify-content: space-between;
+
+		button {
+			// font-size: 16px;
+			color: $primaryColor;
+			width: 50%;
+			border-bottom: 3px solid #0000;
+
+			&:hover,
+			&:focus {
+				color: $primaryColor;
+				box-shadow: none;
+
+				&::before {
+					background: none;
+				}
+			}
+		}
+
+		.activeTab {
+			font-weight: bold;
+			background-color: rgba($primaryColor, 0.15);
+			border-bottom: 3px solid $secondaryColor;
+		}
+	}
+
+	&.bPlAutoTab {
+		.components-tab-panel__tabs {
+			button {
+				width: auto;
+			}
+		}
+	}
+
+	&.small,
+	&.mini {
+
+		.components-tab-panel__tabs {
+			button {
+				&:hover {
+					background-color: $secondaryColor;
+					color: #fff;
+				}
+
+				height: 30px !important;
+				text-transform: capitalize;
+				justify-content: center;
+				border-bottom: 0px;
+				border: 1px solid $primaryColor;
+				white-space: nowrap;
+
+				&:focus {
+					color: $primaryColor;
+					background-color: rgba($primaryColor, 0.15);
+				}
+			}
+
+			.activeTab,
+			.activeTab:focus {
+				color: #fff;
+				background-color: $primaryColor;
+			}
+		}
+	}
+
+	&.mini {
+		.components-tab-panel__tabs {
+			button {
+				height: 25px;
+				font-size: 12px;
+				padding: 3px;
+			}
+		}
+	}
+}
+
+#{$bplScope} .components-button.has-icon .dashicon {
+	margin: 0;
+}
+
+// Toolbar
+.bPlToolbar {
+	.dashicon {
+		font-size: 23px;
+	}
+}
+
+// Dropdown
+.bPlDropdown {
+	.dashicon {
+		margin-right: 0 !important;
+	}
+}
+
+.bPlDropdownPopover {
+	min-width: 280px;
+	height: auto;
+	box-sizing: border-box;
+	z-index: 9999;
+
+	.components-popover__content {
+		min-width: 280px;
+		margin-right: -35px !important;
+		margin-top: -8px;
+		border: none;
+		box-sizing: border-box;
+		box-shadow: 0 3px 15px 0 $primaryColor400;
+		border-radius: 5px;
+	}
+
+	.dashicon {
+		margin-right: 0 !important;
+	}
+}
+
+// Panel Body
+.bPlPanelBody,
+.bPlDropdownPopover .components-popover__content {
+	label {
+		font-size: 13px !important;
+		font-weight: 400 !important;
+		text-transform: unset !important;
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.helpTooltip {
+		width: 1.5em;
+		max-width: 20px;
+		height: 1.5em;
+		max-height: 20px;
+		cursor: help;
+	}
+
+	.components-notice {
+		margin: 0;
+
+		&.is-dismissible {
+			position: relative;
+			padding-right: 36px;
+
+			.components-notice__dismiss {
+				position: absolute;
+				top: 0;
+				right: 0;
+			}
+		}
+
+		.components-notice__content {
+			margin: 0;
+		}
+	}
+
+	hr {
+		border-bottom: 1px solid #f0f0f0;
+		border-top: none;
+		margin: 20px 0;
+	}
+
+	&.components-panel__body .components-base-control__field {
+		padding: 0;
+	}
+
+	.components-input-control__input,
+	.components-select-control__input {
+		height: 36px !important;
+		min-height: 36px !important;
+	}
+
+	// Unit Control
+	.components-unit-control-wrapper .components-input-control__input {
+		height: 32px !important;
+		min-height: 32px !important;
+	}
+
+	.components-unit-control-wrapper .components-unit-control__select,
+	.components-input-control__suffix .components-unit-control__unit-label {
+		width: 25px !important;
+		height: 32px !important;
+		font-size: 11px !important;
+		text-align: center;
+		color: #fff !important;
+		background-color: $primaryColor !important;
+		height: 100%;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0 !important;
+	}
+
+	// Checkbox Control
+	.components-checkbox-control {
+		.components-base-control__field {
+			display: flex;
+
+			.components-checkbox-control__input[type='checkbox'] {
+				border-radius: 4px;
+				border-color: $primaryColor;
+
+				&:checked {
+					background-color: $secondaryColor;
+					border-color: $primaryColor;
+				}
+
+				&:focus {
+					box-shadow:
+						0 0 0 2px #fff,
+						0 0 0 3.5px $primaryColor;
+				}
+			}
+
+			label {
+				margin-right: 0;
+			}
+		}
+	}
+
+	// Select Control
+	.components-base-control.css-wdf2ti-Wrapper {
+		margin-bottom: 0 !important;
+	}
+
+	// Toggle Control
+	.components-toggle-control {
+		label {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 4px;
+			margin-bottom: 3px;
+		}
+	}
+
+	.components-form-toggle {
+		.components-form-toggle__track {
+			border: 1px solid $primaryColor700;
+		}
+
+		&.is-checked .components-form-toggle__track {
+			background-color: $primaryColor;
+		}
+
+		.components-form-toggle__input:focus+.components-form-toggle__track {
+			box-shadow:
+				0 0 0 2px #fff,
+				0 0 0 3.5px $primaryColor800;
+		}
+
+		.components-form-toggle__thumb {
+			background-color: $primaryColor;
+			border-color: $primaryColor;
+		}
+
+		&.is-checked .components-form-toggle__thumb {
+			background-color: #fff;
+		}
+	}
+
+	// Range Control
+	.components-range-control__root {
+		align-items: center !important;
+
+		.css-19yq0mf-BeforeIconWrapper {
+			margin: 0 !important;
+		}
+
+		>span {
+			margin-top: 0;
+		}
+	}
+
+	.components-range-control__wrapper {
+		.components-range-control__track {
+			background-color: $primaryColor;
+		}
+
+		.css-5p7d2w-ThumbWrapper,
+		.components-range-control__thumb-wrapper {
+			width: 14px;
+			height: 14px;
+			margin-top: 8px;
+
+			>* {
+				background-color: $secondaryColor;
+				border: 1px solid $secondaryColor;
+
+				&::before {
+					background-color: $secondaryColor;
+				}
+			}
+		}
+
+		.components-range-control__tooltip {
+			background-color: $primaryColor;
+		}
+	}
+
+	// Radio Control
+	.components-radio-control__option {
+		margin-right: 15px;
+		margin-bottom: 0;
+
+		&:last-child {
+			margin-right: 0;
+		}
+
+		.components-radio-control__input[type='radio'] {
+			border: 1px solid $primaryColor;
+
+			&:checked {
+				background-color: $primaryColor;
+				border-color: $primaryColor;
+			}
+
+			&:focus {
+				box-shadow:
+					0 0 0 2px #fff,
+					0 0 0 3.5px $primaryColor;
+			}
+		}
+
+		label {
+			margin-right: 0;
+			margin-bottom: 1px;
+		}
+	}
+
+	// Gradient Control
+	.components-circular-option-picker {
+		.components-circular-option-picker__swatches {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-right: 0;
+
+			.components-circular-option-picker__option-wrapper {
+				margin: 0 !important;
+			}
+		}
+
+		.components-custom-gradient-picker {
+			.components-custom-gradient-picker__gradient-bar {
+				margin-top: 5px;
+				margin-bottom: 5px;
+			}
+
+			.components-custom-gradient-picker__ui-line {
+				margin-bottom: 0;
+			}
+		}
+	}
+
+	// Input Control
+	.components-input-control {
+		height: auto;
+	}
+
+	// Date Picker
+	.components-datetime {
+		.components-datetime__time-field {
+
+			input,
+			select {
+				&:focus {
+					border-color: $primaryColor;
+					box-shadow: none;
+					outline: 1px solid $secondaryColor !important;
+				}
+			}
+
+			select {
+				&:hover {
+					color: $primaryColor;
+				}
+			}
+		}
+
+		.components-button {
+			color: $primaryColor;
+			border: 1px solid $secondaryColor;
+			box-shadow: none;
+			padding: 6px 10.5px;
+
+			&:hover {
+				color: $primaryColor;
+			}
+
+			&.is-primary {
+				color: #fff;
+				background-color: $primaryColor;
+
+				&:hover {
+					background-color: $secondaryColor !important;
+				}
+
+				&:focus {
+					outline: 1px solid $secondaryColor !important;
+				}
+			}
+		}
+
+		.components-datetime__timezone {
+			text-decoration: none;
+		}
+
+		.components-datetime__date {
+			.DayPickerNavigation_button__horizontalDefault:focus {
+				border-color: $primaryColor;
+				box-shadow: 0 0 0 1px $primaryColor;
+			}
+
+			.CalendarDay__default {
+				&:hover {
+					background-color: rgba($primaryColor, 0.15);
+				}
+			}
+
+			.CalendarDay:focus {
+				box-shadow:
+					inset 0 0 0 2px $primaryColor,
+					inset 0 0 0 3px #fff;
+			}
+
+			.CalendarDay__selected {
+				background-color: $primaryColor;
+
+				&:hover {
+					background-color: $primaryColor;
+				}
+			}
+		}
+
+		.components-datetime__buttons {
+			button {
+				text-decoration: none;
+			}
+		}
+	}
+
+	// Others
+	.components-base-control {
+		margin-bottom: 0 !important;
+
+		.components-base-control__field {
+			.components-toggle-group-control {
+				padding: 0 !important;
+				border-width: 1px !important;
+				border-color: $primaryColor !important;
+
+				&::before {
+					background: $primaryColor;
+				}
+
+				.components-toggle-group-control-option-base {
+
+					&[aria-pressed="true"],
+					&[aria-checked="true"] {
+						svg {
+							fill: #fff !important;
+						}
+
+						.dashicon {
+							color: #fff !important;
+						}
+
+						>* {
+							color: #fff !important;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// Custom Components
+	// Labels
+	.bPlLabel,
+	.components-unit-control-wrapper label,
+	.components-input-control__label,
+	.components-number-control label,
+	.components-form-token-field__label {
+		// font-size: 14px;
+		// font-style: italic;
+		// font-weight: 500;
+		display: flex !important;
+		align-items: center;
+		gap: 6px;
+		padding-bottom: 0 !important;
+		margin-right: auto;
+		margin-bottom: 0;
+	}
+
+	.components-form-token-field__label {
+		margin-bottom: 8px !important;
+	}
+
+	// Reset Value
+	.bPlResetVal {
+		min-width: 20px !important;
+		height: 20px;
+		padding: 0 5px !important;
+
+		.dashicon {
+			width: 17px;
+			height: 17px;
+			font-size: 17px;
+		}
+	}
+
+	// Button Group
+	.bPlBtnGroup {
+
+		.components-button,
+		.is-primary {
+			>span {
+				display: flex;
+			}
+
+			border: 1px solid $primaryColor800;
+			box-shadow: none;
+			padding: 6px 10.5px;
+
+			&:hover {
+				color: #fff;
+				background-color: $secondaryColor;
+			}
+
+			.dashicon {
+				margin-left: 0;
+				margin-right: 0;
+			}
+
+			&.has-icon {
+				padding: 6px 9px;
+
+				&.is-small {
+					padding: 0 4px;
+				}
+			}
+		}
+
+		.is-primary {
+			color: #fff;
+			background-color: $primaryColor;
+
+			&:hover {
+				background-color: $primaryColor !important;
+			}
+
+			&:focus {
+				outline: 2px solid $primaryColor !important;
+			}
+		}
+
+		svg {
+			margin-right: 0 !important;
+		}
+	}
+
+	// Item Title
+	.bplItemTitle {
+		font-size: 12px;
+		font-weight: bold;
+		text-transform: none;
+		margin-bottom: 20px;
+	}
+
+	// Add Items
+	.addItem {
+		text-align: center;
+		background: $primaryColor;
+
+		button {
+			width: 100%;
+			display: flex;
+			justify-content: center;
+			color: #fff;
+			background: $primaryColor;
+
+			// font-size: 15px;
+			// font-weight: 700;
+			&:hover {
+				color: #fff;
+				background: $primaryColor !important;
+			}
+
+			&:focus {
+				box-shadow: none;
+			}
+
+			&:active {
+				color: #fff;
+			}
+
+			.dashicon {
+				font-size: 18px;
+				width: 18px;
+				height: 18px;
+				margin-right: 5px;
+				margin-bottom: -5px;
+				color: #fff;
+			}
+		}
+	}
+
+	// Item Actions
+	.itemAction {
+
+		.removeItem,
+		.duplicateItem {
+			color: #fff;
+			// font-size: 14px;
+			// font-weight: 700;
+			padding: 5px 10px;
+
+			.dashicon,
+			svg {
+				margin-right: 5px;
+				margin-bottom: -2px;
+			}
+		}
+
+		.removeItem {
+			background-color: red;
+
+			.dashicon {
+				font-size: 18px;
+				width: 18px;
+				height: 18px;
+			}
+		}
+
+		.duplicateItem {
+			background-color: $primaryColor;
+		}
+	}
+
+	// Help Button
+	&.help {
+		.helpItem {
+			text-align: center;
+			background: $primaryColor;
+			padding: 12px 0;
+
+			&:not(:first-child) {
+				margin-top: 15px;
+			}
+
+			a {
+				width: 100%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: #fff;
+				// font-size: 15px;
+				// font-weight: 700;
+				text-decoration: none;
+
+				&:focus {
+					box-shadow: none;
+				}
+
+				&:active {
+					color: #fff;
+				}
+
+				.dashicon {
+					font-size: 15px;
+					height: 15px;
+					width: 15px;
+					margin-right: 5px;
+				}
+			}
+		}
+
+		.rateUs {
+			a {
+				flex-direction: column;
+				padding: 0 10px;
+				gap: 8px;
+
+				span:first-child {
+					display: flex;
+					align-items: center;
+					justify-content: center;
+				}
+			}
+		}
+	}
+}
+
+.bPlPanelBody {
+	margin-top: 0 !important;
+
+	.components-panel__body-title {
+		transition: color .3s ease-in-out, background .3s ease-in-out;
+
+		&:hover {
+			color: $primaryColor;
+			background: rgba($primaryColor, 0.1);
+		}
+
+		button {
+			color: inherit;
+			display: inline-flex;
+			align-items: center;
+			gap: 5px;
+
+			&:focus,
+			&:hover,
+			&:active {
+				color: inherit;
+				border: none;
+				outline: 0;
+				box-shadow: none;
+			}
+
+			*:last-child:not(:first-child) {
+				margin-left: auto;
+			}
+		}
+	}
+
+	&.is-opened {
+		border: 1px solid $primaryColor;
+
+		>.components-panel__body-title {
+			color: $primaryColor;
+			background: rgba($primaryColor, 0.15);
+			border-bottom: 1px solid rgba($primaryColor, 0.5);
+
+			&:hover {
+				background: rgba($primaryColor, 0.1);
+			}
+		}
+	}
+
+	.flex1 {
+		flex: 1;
+	}
+
+	.flex2 {
+		flex: 2;
+	}
+
+	.flex3 {
+		flex: 3;
+	}
+
+	.flex4 {
+		flex: 4;
+	}
+
+	.flex5 {
+		flex: 5;
+	}
+
+	.flex6 {
+		flex: 6;
+	}
+}
+
+//Custom Popover
+.bPlCustomPopoverWrapper {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	margin-top: 10px;
+}
+
+.bPlCustomPopoverChildren {
+	width: 240px;
+	padding: 10px;
+}

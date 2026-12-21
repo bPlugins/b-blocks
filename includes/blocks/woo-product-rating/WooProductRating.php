@@ -89,10 +89,10 @@ class WooProductRating {
 		}
 
 		$advanced = self::advanced( $attributes['advanced'] ?? null );
-		// Advanced → Animation plays through AOS (bpl-tools sets data-aos): loaded only for a block that animates.
+		// Advanced → Animation plays through assets/js/bblocks-reveal.js (bpl-tools sets data-aos): loaded only for a block that animates.
 		if ( ! empty( $advanced['animation']['type'] ) ) {
-			wp_enqueue_script( 'bblocks-aos' );
-			wp_enqueue_style( 'bblocks-aos' );
+			wp_enqueue_script( 'bblocks-reveal' );
+			wp_enqueue_style( 'bblocks-reveal' );
 		}
 
 		return [

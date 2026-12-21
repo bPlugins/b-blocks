@@ -16,7 +16,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 	const imageSl = `${mainSl} .image`;
 	const captionSl = `${imageSl} .caption`;
 
-	const animationFunc = (prefix, t, d, dl, i) => `${sanitizeCSSValue(t)} ${sanitizeCSSValue(d)}ms ${t == prefix + 'Spin' ? 'linear' : t === prefix + 'Ping' ? 'cubic-bezier(0, 0, 0.2, 1)' : 'ease-in-out'} ${sanitizeCSSValue(dl)}ms ${sanitizeCSSValue(i)};`;
+	const animationFunc = (prefix, t, d, dl, i) => `bBlocksAdvancedImage-${sanitizeCSSValue(t)} ${sanitizeCSSValue(d)}ms ${t == prefix + 'Spin' ? 'linear' : t === prefix + 'Ping' ? 'cubic-bezier(0, 0, 0.2, 1)' : 'ease-in-out'} ${sanitizeCSSValue(dl)}ms ${sanitizeCSSValue(i)};`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `

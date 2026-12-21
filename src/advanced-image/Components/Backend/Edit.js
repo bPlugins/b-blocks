@@ -46,11 +46,11 @@ export default withSelect((select, props) => {
 	const { layout } = props.attributes;
 	const { size } = layout;
 
-	const { getMedia } = select('core');
+	const { getEntityRecord } = select('core');
 	const { getDeviceType, getEditedPostAttribute } = select('core/editor');
 
 	const featureMediaID = getEditedPostAttribute('featured_media');
-	const mediaObj = getMedia(featureMediaID);
+	const mediaObj = getEntityRecord('postType', 'attachment', featureMediaID, { context: 'view' });
 
 	const featuredImageURL = mediaObj?.media_details?.sizes[size]?.source_url || mediaObj?.source_url;
 

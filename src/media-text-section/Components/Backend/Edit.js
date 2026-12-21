@@ -7,6 +7,7 @@ import { useSelect, withSelect } from '@wordpress/data';
 import { updateAttributes } from '../../../../../bpl-tools/utils/functions';
 import Settings from './Settings/Settings';
 import Styles from '../Common/Styles';
+import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 const ALLOWED_CONTENT_BLOCKS = undefined;
 
@@ -21,6 +22,11 @@ const buildControlsList = (v = {}) => {
 const Edit = (props) => {
 	const { attributes, setAttributes, clientId, device } = props;
 	const { media } = attributes;
+
+	useInnerTemplate(clientId, [
+		['core/heading', { level: 2, placeholder: __('Section heading…', 'b-blocks') }],
+		['core/paragraph', { placeholder: __('Add your content here…', 'b-blocks') }],
+	]);
 
 	const hasInnerBlocks = useSelect((select) => select('core/block-editor').getBlocks(clientId).length > 0, [clientId]);
 
@@ -114,10 +120,6 @@ const Edit = (props) => {
 						<div className={`b-blocks-media-text-section-content`}>
 							<InnerBlocks
 								allowedBlocks={ALLOWED_CONTENT_BLOCKS}
-								template={[
-									['core/heading', { level: 2, placeholder: __('Section heading…', 'b-blocks') }],
-									['core/paragraph', { placeholder: __('Add your content here…', 'b-blocks') }],
-								]}
 								templateLock={false}
 								renderAppender={hasInnerBlocks ? undefined : InnerBlocks.ButtonBlockAppender}
 							/>

@@ -8,9 +8,12 @@ import { useMergeRefs } from '@wordpress/compose';
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import { updateAttributes } from '../../../../../bpl-tools/utils/functions';
+import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, device } = props;
+
+	useInnerTemplate(clientId, [['b-blocks/table-cell', {}], ['b-blocks/table-cell', {}], ['b-blocks/table-cell', {}]]);
 
 	const trRef = useRef(null);
 	const [isMounted, setMounted] = useState(false);
@@ -47,7 +50,6 @@ const Edit = props => {
 	// Split blockProps so we can access its ref for useMergeRefs
 	const blockProps = useBlockProps({ tagName: 'tr' });
 	const innerBlocksProps = useInnerBlocksProps(blockProps, {
-		template: [['b-blocks/table-cell', {}], ['b-blocks/table-cell', {}], ['b-blocks/table-cell', {}]],
 		templateLock: false,
 		renderAppender: false,
 		allowedBlocks: ['b-blocks/table-cell'],

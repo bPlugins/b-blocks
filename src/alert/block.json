@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/alert",
+	"version": "2.2.0",
 	"title": "Alert",
 	"description": "Provide contextual feedback messages.",
 	"category": "bBlocks",

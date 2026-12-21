@@ -35,8 +35,8 @@ export const dashboardInfo = (info) => {
                 label: 'Template Library',
                 icon: gsIcons.shortcode,
                 steps: [
-                    { num: 1, title: 'Open the Template Library', body: 'In the editor toolbar, click the <strong>bBlocks Library</strong> button to browse ready-made templates.' },
-                    { num: 2, title: 'Preview &amp; Insert', body: 'Preview any full-page or section template, then click <strong>Insert</strong> to drop it into your page.' },
+                    { num: 1, title: 'Open the Template Library', body: 'In the editor toolbar, click the <strong>Template Library</strong> button to browse ready-made pages and sections. An administrator connects the library the first time.' },
+                    { num: 2, title: 'Preview &amp; Import', body: 'Preview any page or section template, then click <strong>Import</strong> to add it to your page.' },
                     { num: 3, title: 'Make It Yours', body: 'Swap the placeholder text and images for your own content — every block stays fully editable.' },
                 ],
             },
@@ -45,9 +45,9 @@ export const dashboardInfo = (info) => {
                 label: 'Patterns',
                 icon: gsIcons.theme,
                 steps: [
-                    { num: 1, title: 'Open the Inserter', body: 'In the editor, click <strong>+</strong> and switch to the <strong>Patterns</strong> tab.' },
-                    { num: 2, title: 'Pick a bBlocks Pattern', body: 'Browse the bBlocks pattern category and choose a ready-made section.' },
-                    { num: 3, title: 'Insert & Edit', body: 'Click to insert the pattern, then replace the content with your own.' },
+                    { num: 1, title: 'Open the Template Library', body: 'In the editor, click <strong>Template Library</strong> in the top toolbar and switch to the <strong>Patterns</strong> tab. An administrator connects the library the first time.' },
+                    { num: 2, title: 'Pick a Pattern', body: 'Browse the categories and choose a ready-made section.' },
+                    { num: 3, title: 'Import & Edit', body: 'Click <strong>Import</strong> to add the pattern, then replace the content with your own.' },
                 ],
             },
         ] },
@@ -103,7 +103,7 @@ const freeFeatures = [
     { title: __( 'Custom Icon Library', 'b-blocks' ) },
     { title: __( 'Google Fonts Support', 'b-blocks' ) },
     { title: __( 'Performance-Optimized', 'b-blocks' ) },
-    { title: __( 'Reusable Patterns', 'b-blocks' ) },
+    { title: __( 'Ready-made Patterns', 'b-blocks' ) },
     { title: __( 'Advanced templates from Template Library', 'b-blocks' ) },
 ];
 

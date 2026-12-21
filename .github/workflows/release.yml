@@ -39,6 +39,12 @@ jobs:
             echo "::error::Version mismatch: tag, plugin.php Version, readme Stable tag and B_BLOCKS_VERSION must all be $TAG"
             exit 1
           fi
+          # Every block.json "version" too: WordPress uses it as the ?ver= of the block's CSS, so a stale one keeps old CSS in caches.
+          stale=$(grep -L "\"version\": \"$TAG\"" $(find src -name block.json) || true)
+          if [ -n "$stale" ]; then
+            echo "::error::These block.json files do not have \"version\": \"$TAG\": $stale"
+            exit 1
+          fi
 
       - name: Find the bpl-tools version named in readme.txt
         id: bpl
@@ -61,10 +67,6 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install bpl-tools packages
-        working-directory: bpl-tools
-        run: npm install --legacy-peer-deps --no-audit --no-fund
-
       - name: Install b-blocks packages
         working-directory: b-blocks
         run: npm ci --no-audit --no-fund
@@ -86,8 +88,11 @@ jobs:
             ../dist/b-blocks/
           cd ../dist
           rm -f b-blocks/vendor/enshrined/svg-sanitize/src/svg-scanner.php
-          # Top-level RTL copies no handle loads (the per-block *-rtl.css files are used and stay).
+          # RTL copies no handle loads (the per-block *-rtl.css files of block.json styles are used and stay), the
+          # build's own POT (languages/b-blocks.pot holds every string) and the empty script.js. Same list as make-zip.mjs.
           rm -f b-blocks/build/index-rtl.css b-blocks/build/admin-dashboard-rtl.css b-blocks/build/script-rtl.css b-blocks/build/template-library-rtl.css
+          rm -f b-blocks/build/cursor/cursor-rtl.css b-blocks/build/cursor/settings-rtl.css b-blocks/build/b-blocks-ai/content-generate-ai-rtl.css b-blocks/build/image-gallery/swiper-lazy-rtl.css
+          rm -f b-blocks/languages/b-blocks-js.pot b-blocks/build/script.js b-blocks/build/script.asset.php
           find b-blocks \( -name '*.map' -o -name '.DS_Store' \) -delete
           zip -r -q "b-blocks-$TAG.zip" b-blocks
           echo "Files in zip: $(unzip -l "b-blocks-$TAG.zip" | tail -1)"
