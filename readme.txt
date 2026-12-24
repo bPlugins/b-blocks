@@ -1,4 +1,4 @@
-=== bBlocks – Essential Gutenberg Blocks & Patterns Collection ===
+=== bBlocks – Page Builder Blocks & Patterns Collection ===
 Contributors: bplugins, abuhayat, muradwahid, adnankhan7792
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, editor, gutenberg blocks, page builder, gutenberg page builder
@@ -258,12 +258,12 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 The `build` folder is compiled. Its source ships in `src`, with the build files (`package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js`, `composer.json`, `composer.lock`).
 
 * **Plugin source:** [github.com/bPlugins/b-blocks](https://github.com/bPlugins/b-blocks), tag [2.2.0](https://github.com/bPlugins/b-blocks/tree/2.2.0)
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), tag [v3.1.2](https://github.com/bPlugins/bpl-tools/tree/v3.1.2)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), tag [v3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
 
 To build it yourself, with Node.js 20 or later and npm 10 or later:
 
 1. Clone `b-blocks` and `bpl-tools` side by side in the same parent folder.
-2. In `bpl-tools`, run `git checkout v3.1.2`. It is used as it is: it needs no `npm install` of its own.
+2. In `bpl-tools`, run `git checkout v3.2.0`. It is used as it is: it needs no `npm install` of its own.
 3. In `b-blocks`, run `npm ci`, then `npm run build`.
 4. The compiled files are written to `build`.
 
@@ -272,64 +272,65 @@ To build it yourself, with Node.js 20 or later and npm 10 or later:
 1. 75+ blocks in one plugin, each can be turned on or off
 2. Ready-made templates and sections from the Template Library
 3. Slider block with image backgrounds and effects
-4. Posts block: grid, slider and masonry layouts
+4. Posts block: grid, slider and overlay layouts
 5. Advanced Tabs with icons and full style controls
 6. Pricing Table block
-7. Testimonials block: slider and grid layouts
+7. Testimonials block: themes and layouts
 8. Team Members block, vertical and horizontal layouts
 9. 3D Viewer block with auto rotate, zoom, screenshot and fullscreen
-11. Image Gallery block with lightbox
-12. Flip Boxes block
-13. Hero Section block
-14. Timeline block
-15. Chart block: line, bar, doughnut and more
-17. Image Comparison block
-19. Carousel block
-21. Cards block, vertical and horizontal layouts
-22. Feature Boxes block
-23. Info Box and Icon Box blocks
-24. Services and Price Lists blocks
-25. Comparison Table block
-26. Countdown Timer layouts
-27. Counters block themes
-28. Process Steps block
-29. Infographic block
-30. Accordion block
-31. Toggle Content and Expand Content blocks
-32. Section Heading and Dual Color Heading blocks
-33. Animated Text and Text Path blocks
-34. Button and Button Group blocks
-35. Table of Contents block styles
-40. Document Library block
-42. Table block
-43. List and Interactive Checklist blocks
-44. Alert and Blockquote blocks
-45. Divider, Shape Divider and Emoji Stack Separator blocks
-46. Video and Audio Player blocks
-47. Lottie Player, SVG Draw and GIF blocks
-48. Advanced Image block shapes
-49. Image Scroller block
-50. Media & Text Section block
-51. Container and Row layout blocks
-52. bBlocks Navigation and Breadcrumb blocks
-55. News Ticker block
-57. Form block
-58. QR Code and Mail To blocks
-59. HTML block
-60. Social Share, WhatsApp Chat, Star Rating and Skill Bar blocks
-61. Instagram Feed block
-62. Facebook Embed and Facebook Page blocks
-63. WooCommerce Product Grid block
-65. WooCommerce single product blocks
-66. bBlocks dashboard
-67. Cursor and Click Effects with live playground
-68. Performance: page caching
-69. Performance: image optimization
-70. Performance: assets and fonts
-71. Performance: platform settings
-72. Site Scanner
-73. API integrations
-74. Generate content with AI in the editor
+10. Image Gallery block
+11. Flip Boxes block
+12. Hero Section block
+13. Timeline block
+14. Chart block: line, bar, doughnut and more
+15. Image Comparison block
+16. Carousel block
+17. Cards block, vertical and horizontal layouts
+18. Feature Boxes block
+19. Info Box and Icon Box blocks
+20. Services and Price Lists blocks
+21. Comparison Table block
+22. Countdown Timer layouts
+23. Counters block themes
+24. Process Steps block
+25. Infographic block
+26. Accordion block
+27. Toggle Content and Expand Content blocks
+28. Section Heading and Dual Color Heading blocks
+29. Animated Text and Text Path blocks
+30. Button and Button Group blocks
+31. Table of Contents block styles
+32. Document Library block
+33. Table block
+34. List and Interactive Checklist blocks
+35. Alert and Blockquote blocks
+36. Divider, Shape Divider and Emoji Stack Separator blocks
+37. Video and Audio Player blocks
+38. Lottie Player, SVG Draw and GIF blocks
+39. Advanced Image block shapes
+40. Image Scroller block
+41. Media & Text Section block
+42. Container and Row layout blocks
+43. bBlocks Navigation and Breadcrumb blocks
+44. News Ticker block
+45. Form block
+46. QR Code and Mail To blocks
+47. HTML block
+48. Social Share, WhatsApp Chat, Star Rating and Skill Bar blocks
+49. Instagram Feed block
+50. Facebook Embed and Facebook Page blocks
+51. WooCommerce Product Grid block
+52. WooCommerce single product blocks
+53. bBlocks dashboard
+54. Cursor and Click Effects with live playground
+55. Performance: page caching
+56. Performance: image optimization
+57. Performance: assets and fonts
+58. Performance: platform settings
+59. Site Scanner
+60. API integrations
+61. Generate content with AI in the editor
+62. Off-Canvas Drawer and Scroll To Top blocks
 
 
 == Changelog ==

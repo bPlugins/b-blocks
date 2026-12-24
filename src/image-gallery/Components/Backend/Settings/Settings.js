@@ -5,7 +5,7 @@ import { BorderBoxControl, Flex, PanelBody, RangeControl, PanelRow, SelectContro
 
 import { Label, ColorControl, Device, BtnGroup, Typography, MediaEditControl, HelpPanel, Background, BoxControl, ShadowControl as BoxShadowControl } from '../../../../../../bpl-tools/Components';
 import { BorderControl, SpaceControl, ShadowControl } from '../../../../../../bpl-tools/Components/Deprecated';
-import Advanced from '../../../../../../bpl-tools/Advanced/Free';
+import Advanced from '../../../../../../bpl-tools/Advanced';
 import { tabController } from '../../../../../../bpl-tools/utils/functions';
 
 import { pluginSlug } from '../../../../utils/data';
@@ -37,7 +37,7 @@ const Settings = ({ settings, filterImages, device }) => {
 			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={allTabs} onSelect={tabController}>{tab => <>
 				{'general' === tab.name && <>
 					<PanelBody className='bPlPanelBody' title={__('Layouts Settings', 'b-blocks')}>
-						<SelectControl className='mb20' __next40pxDefaultSize __nextHasNoMarginBottom label={__('Layout', 'b-blocks')} value={layout} onChange={val => setAttributes({ layout: val })} options={[
+						<SelectControl className='bPlMB20' __next40pxDefaultSize __nextHasNoMarginBottom label={__('Layout', 'b-blocks')} value={layout} onChange={val => setAttributes({ layout: val })} options={[
 							{ label: __('Grid', 'b-blocks'), value: '' },
 							{ label: __('Masonry', 'b-blocks'), value: 'masonry' },
 							{ label: __('Carousel', 'b-blocks'), value: 'carousel' },
@@ -47,34 +47,34 @@ const Settings = ({ settings, filterImages, device }) => {
 
 						{'slider' === layout ? null : <>
 							<PanelRow>
-								<Label className='mb5'>{'carousel' === layout ? __('Images per view:', 'b-blocks') : __('Columns:', 'b-blocks')}</Label>
+								<Label className='bPlMB5'>{'carousel' === layout ? __('Images per view:', 'b-blocks') : __('Columns:', 'b-blocks')}</Label>
 								<Device />
 							</PanelRow>
 							<RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={9} step={1} />
 						</>}
 
 						{'mosaic' === layout && <>
-							<UnitControl className='mt10' __next40pxDefaultSize label={<Flex justify='flex-start'>{__('Row Height', 'b-blocks')} <Device /></Flex>} labelPosition='edge' placeholder={'mobile' === device ? '110' : '160'} units={[{ value: 'px', label: 'px', default: 160 }, { value: 'em', label: 'em', default: 10 }, { value: 'vh', label: 'vh', default: 20 }]} value={rowHeight?.[device] || ''} onChange={val => setAttributes({ rowHeight: { ...rowHeight, [device]: val } })} />
+							<UnitControl className='bPlMT10' __next40pxDefaultSize label={<Flex justify='flex-start'>{__('Row Height', 'b-blocks')} <Device /></Flex>} labelPosition='edge' placeholder={'mobile' === device ? '110' : '160'} units={[{ value: 'px', label: 'px', default: 160 }, { value: 'em', label: 'em', default: 10 }, { value: 'vh', label: 'vh', default: 20 }]} value={rowHeight?.[device] || ''} onChange={val => setAttributes({ rowHeight: { ...rowHeight, [device]: val } })} />
 
-							<SelectControl className='mt20' __next40pxDefaultSize __nextHasNoMarginBottom label={__('Tile Pattern', 'b-blocks')} help={__('Tile sizes repeat in this order. An image can have its own size in the Images panel.', 'b-blocks')} value={mosaic?.pattern || ''} onChange={val => setAttributes({ mosaic: { ...mosaic, pattern: val } })} options={[
+							<SelectControl className='bPlMT20' __next40pxDefaultSize __nextHasNoMarginBottom label={__('Tile Pattern', 'b-blocks')} help={__('Tile sizes repeat in this order. An image can have its own size in the Images panel.', 'b-blocks')} value={mosaic?.pattern || ''} onChange={val => setAttributes({ mosaic: { ...mosaic, pattern: val } })} options={[
 								{ label: __('Tall and wide', 'b-blocks'), value: '' },
 								{ label: __('Featured (one large tile)', 'b-blocks'), value: 'featured' },
 								{ label: __('Wide rows', 'b-blocks'), value: 'rows' }
 							]} />
 
-							<ToggleControl className='mt20' label={__('Fill gaps', 'b-blocks')} help={__('Resizes some tiles so the grid has no empty cells. The images keep their order.', 'b-blocks')} checked={!!mosaic?.isDense} onChange={val => setAttributes({ mosaic: { ...mosaic, isDense: val } })} __nextHasNoMarginBottom />
+							<ToggleControl className='bPlMT20' label={__('Fill gaps', 'b-blocks')} help={__('Resizes some tiles so the grid has no empty cells. The images keep their order.', 'b-blocks')} checked={!!mosaic?.isDense} onChange={val => setAttributes({ mosaic: { ...mosaic, isDense: val } })} __nextHasNoMarginBottom />
 						</>}
 
-						<UnitControl className='mt10' __next40pxDefaultSize label={<Flex justify='flex-start'>{__('Gap', 'b-blocks')} <Device /></Flex>} labelPosition='edge' placeholder='10' units={[{ value: 'px', label: 'px', default: 10 }, { value: 'em', label: 'em', default: 1 }, { value: 'rem', label: 'rem', default: 1 }]} value={gap?.[device] || ''} onChange={val => setAttributes({ gap: { ...gap, [device]: val } })} />
+						<UnitControl className='bPlMT10' __next40pxDefaultSize label={<Flex justify='flex-start'>{__('Gap', 'b-blocks')} <Device /></Flex>} labelPosition='edge' placeholder='10' units={[{ value: 'px', label: 'px', default: 10 }, { value: 'em', label: 'em', default: 1 }, { value: 'rem', label: 'rem', default: 1 }]} value={gap?.[device] || ''} onChange={val => setAttributes({ gap: { ...gap, [device]: val } })} />
 
-						<SelectControl className='mt20' __next40pxDefaultSize __nextHasNoMarginBottom label={__('Image Size', 'b-blocks')} help={__('The lightbox always opens the full image.', 'b-blocks')} value={imageSize} onChange={val => setAttributes({ imageSize: val })} options={[
+						<SelectControl className='bPlMT20' __next40pxDefaultSize __nextHasNoMarginBottom label={__('Image Size', 'b-blocks')} help={__('The lightbox always opens the full image.', 'b-blocks')} value={imageSize} onChange={val => setAttributes({ imageSize: val })} options={[
 							{ label: __('Full (original)', 'b-blocks'), value: '' },
 							{ label: __('Large', 'b-blocks'), value: 'large' },
 							{ label: __('Medium', 'b-blocks'), value: 'medium' },
 							{ label: __('Thumbnail', 'b-blocks'), value: 'thumbnail' }
 						]} />
 
-						<Notice className='mt20' status='info' isDismissible={false}>
+						<Notice className='bPlMT20' status='info' isDismissible={false}>
 							{__('Layout: Justified and Hexagon are Pro options.', 'b-blocks')}
 						</Notice>
 
@@ -85,14 +85,14 @@ const Settings = ({ settings, filterImages, device }) => {
 						<ToggleControl label={__('Show Caption', 'b-blocks')} checked={isCap} onChange={val => setAttributes({ isCap: val })} />
 
 						{/* Preview Image? moved to Link & Lightbox. */}
-						<SelectControl className='mt20' label={__('Caption Source', 'b-blocks')} value={captionSource} onChange={val => setAttributes({ captionSource: val })} options={[
+						<SelectControl className='bPlMT20' label={__('Caption Source', 'b-blocks')} value={captionSource} onChange={val => setAttributes({ captionSource: val })} options={[
 							{ label: __('Caption and description (as before)', 'b-blocks'), value: '' },
 							{ label: __('Title', 'b-blocks'), value: 'title' },
 							{ label: __('Caption', 'b-blocks'), value: 'caption' },
 							{ label: __('Alt text', 'b-blocks'), value: 'alt' }
 						]} help={__('Also the lightbox caption.', 'b-blocks')} __next40pxDefaultSize __nextHasNoMarginBottom />
 
-						<SelectControl className='mt20' label={__('Hover Effect', 'b-blocks')} value={hoverEffect} onChange={val => setAttributes({ hoverEffect: val })} options={[
+						<SelectControl className='bPlMT20' label={__('Hover Effect', 'b-blocks')} value={hoverEffect} onChange={val => setAttributes({ hoverEffect: val })} options={[
 							{ label: __('Slide-in caption (as before)', 'b-blocks'), value: '' },
 							{ label: __('Overlay with caption', 'b-blocks'), value: 'overlay' },
 							{ label: __('Zoom', 'b-blocks'), value: 'zoom' },
@@ -126,13 +126,13 @@ const Settings = ({ settings, filterImages, device }) => {
 
 						{/* New (imgStyle): its own corner radius (over the Border control's), the hover and keyboard-focus look, and the
 							time of every image change (hover look, Zoom, Grayscale). */}
-						<BoxControl className='mt20' label={__('Border Radius', 'b-blocks')} values={imgStyle?.radius} onChange={val => setAttributes({ imgStyle: { ...imgStyle, radius: val } })} />
+						<BoxControl className='bPlMT20' label={__('Border Radius', 'b-blocks')} values={imgStyle?.radius} onChange={val => setAttributes({ imgStyle: { ...imgStyle, radius: val } })} />
 
-						<p className='mt20 mb5'><strong>{__('Hover', 'b-blocks')}</strong></p>
+						<p className='bPlMT20 bPlMB5'><strong>{__('Hover', 'b-blocks')}</strong></p>
 						<RangeControl label={__('Opacity', 'b-blocks')} value={imgStyle?.hover?.opacity} onChange={val => setAttributes({ imgStyle: { ...imgStyle, hover: { ...imgStyle?.hover, opacity: val } } })} min={0} max={1} step={0.05} allowReset initialPosition={1} __next40pxDefaultSize __nextHasNoMarginBottom />
-						<BorderBoxControl className='mt10' __next40pxDefaultSize label={__('Border', 'b-blocks')} value={imgStyle?.hover?.border} onChange={val => setAttributes({ imgStyle: { ...imgStyle, hover: { ...imgStyle?.hover, border: val } } })} />
-						<BoxShadowControl className='mt10' label={__('Shadow', 'b-blocks')} value={imgStyle?.hover?.shadow} onChange={val => setAttributes({ imgStyle: { ...imgStyle, hover: { ...imgStyle?.hover, shadow: val } } })} />
-						<RangeControl className='mt20' label={__('Transition (ms)', 'b-blocks')} value={imgStyle?.transition} onChange={val => setAttributes({ imgStyle: { ...imgStyle, transition: val } })} min={0} max={2000} step={50} allowReset initialPosition={300} __next40pxDefaultSize __nextHasNoMarginBottom />
+						<BorderBoxControl className='bPlMT10' __next40pxDefaultSize label={__('Border', 'b-blocks')} value={imgStyle?.hover?.border} onChange={val => setAttributes({ imgStyle: { ...imgStyle, hover: { ...imgStyle?.hover, border: val } } })} />
+						<BoxShadowControl className='bPlMT10' label={__('Shadow', 'b-blocks')} value={imgStyle?.hover?.shadow} onChange={val => setAttributes({ imgStyle: { ...imgStyle, hover: { ...imgStyle?.hover, shadow: val } } })} />
+						<RangeControl className='bPlMT20' label={__('Transition (ms)', 'b-blocks')} value={imgStyle?.transition} onChange={val => setAttributes({ imgStyle: { ...imgStyle, transition: val } })} min={0} max={2000} step={50} allowReset initialPosition={300} __next40pxDefaultSize __nextHasNoMarginBottom />
 					</PanelBody>
 
 
@@ -149,7 +149,7 @@ const Settings = ({ settings, filterImages, device }) => {
 						<Typography label={__('Description Typography:', 'b-blocks')} value={capDescTypo} onChange={val => setAttributes({ capDescTypo: val })} defaults={{ fontSize: { desktop: 18, tablet: 17, mobile: 16 } }} />
 
 						{/* New (overlayStyle): the overlay behind the caption, a colour or a gradient. */}
-						<Background className='mt10' label={__('Overlay Background:', 'b-blocks')} value={overlayStyle?.bg} isImage={false} onChange={val => setAttributes({ overlayStyle: { ...overlayStyle, bg: val } })} />
+						<Background className='bPlMT10' label={__('Overlay Background:', 'b-blocks')} value={overlayStyle?.bg} isImage={false} onChange={val => setAttributes({ overlayStyle: { ...overlayStyle, bg: val } })} />
 					</PanelBody>
 
 					{isFilter && <FilterStyle {...settings} device={device} />}

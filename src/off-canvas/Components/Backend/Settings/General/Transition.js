@@ -11,9 +11,9 @@ const Transition = ({ transition = {}, updateObj }) => (
 			<SelectControl value={transition.type || 'default'} options={transitionTypeOptions} onChange={(val) => updateObj('transition', val, 'type')} __nextHasNoMarginBottom />
 		</PanelRow>
 
-		<RangeControl className='mt10' label={__('Duration (ms)', 'b-blocks')} value={transition.duration} onChange={(val) => updateObj('transition', val, 'duration')} min={0} max={2000} step={50} __nextHasNoMarginBottom />
+		<RangeControl className='bPlMT10' label={__('Duration (ms)', 'b-blocks')} value={transition.duration} onChange={(val) => updateObj('transition', val, 'duration')} min={0} max={2000} step={50} __nextHasNoMarginBottom />
 
-		<PanelRow className='mt10'>
+		<PanelRow className='bPlMT10'>
 			<Label className=''>{__('Easing:', 'b-blocks')}</Label>
 			<SelectControl value={transition.easing || 'ease'} options={easingOptions} onChange={(val) => updateObj('transition', val, 'easing')} __nextHasNoMarginBottom />
 		</PanelRow>

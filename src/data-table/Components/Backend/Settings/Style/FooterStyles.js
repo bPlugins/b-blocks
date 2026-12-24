@@ -13,10 +13,10 @@ const FooterStyles = ({ attributes, updateObj, device }) => {
 
     <Typography value={footer.typography} onChange={val => updateObj('styles', val, 'footer', 'typography') } />
 
-    <BoxControl className='mt10' label={<Flex>{__('Padding','b-blocks')}<Device/></Flex>} value={footer.padding[device]} onChange={val=>updateObj('styles',val,'footer','padding',device)}  />
+    <BoxControl className='bPlMT10' label={<Flex>{__('Padding','b-blocks')}<Device/></Flex>} value={footer.padding[device]} onChange={val=>updateObj('styles',val,'footer','padding',device)}  />
       
 
-    <ToggleGroupControl className='flex1 mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => {
+    <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => {
       setNormal(val)
     }}>
       <ToggleGroupControlOption label='Normal' value='normal' />
@@ -28,7 +28,7 @@ const FooterStyles = ({ attributes, updateObj, device }) => {
     <Background label={__('Background','b-blocks')} value={footer[normal].bg} onChange={val=>updateObj('styles',val,'footer',normal,'bg')} />
     
     { 
-      normal==='hover' && <RangeControl className='mt10' label={__('Transition','b-blocks')} value={footer.normal.transition} step={0.05} min={0} max={5} onChange={val=>updateObj('styles',val,'footer','normal','transition')} />
+      normal==='hover' && <RangeControl className='bPlMT10' label={__('Transition','b-blocks')} value={footer.normal.transition} step={0.05} min={0} max={5} onChange={val=>updateObj('styles',val,'footer','normal','transition')} />
     }
 
   </PanelBody>

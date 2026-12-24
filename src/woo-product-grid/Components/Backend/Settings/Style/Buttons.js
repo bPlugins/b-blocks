@@ -36,28 +36,28 @@ const Buttons = ( { attributes, updateObj, device = 'desktop' } ) => {
 			<ColorControl label={ __( 'Text Color:', 'b-blocks' ) } value={ badge.color } defaultColor='#ffffff' onChange={ ( val ) => updateObj( 'badge', val, 'color' ) } />
 
 			<Typography
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'Typography', 'b-blocks' ) }
 				value={ badge.typo }
 				onChange={ ( val ) => updateObj( 'badge', val, 'typo' ) }
 			/>
 
 			<BoxControl
-				className='mt10'
+				className='bPlMT10'
 				label={ <Flex>{ __( 'Padding', 'b-blocks' ) } <Device /></Flex> }
 				values={ at( badge, device, 'padding' ) }
 				onChange={(val) => updateObj('badge', val, device, 'padding')}
 			/>
 
 			<BoxControl
-				className='mt10'
+				className='bPlMT10'
 				label={ <Flex>{ __( 'Border Radius', 'b-blocks' ) } <Device /></Flex> }
 				values={ at( badge, device, 'radius' ) }
 				onChange={(val) => updateObj('badge', val, device, 'radius')}
 			/>
 
 			<UnitControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				label={ <Flex>{ __( 'Offset', 'b-blocks' ) } <Device /></Flex> }
 				labelPosition='edge'

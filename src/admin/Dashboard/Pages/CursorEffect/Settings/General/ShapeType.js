@@ -11,7 +11,7 @@ const ShapeType = ({ value, onChange }) => {
     <>
       <Flex align='center'>
         <Label className=''>{__('Select Shape Type', 'b-blocks')}</Label>
-        <SelectControl className='mt10' label="" labelPosition='edge' options={cursorOptions} value={value?.type} onChange={(val) => onChange(updateData(value, val, 'type'))} />
+        <SelectControl className='bPlMT10' label="" labelPosition='edge' options={cursorOptions} value={value?.type} onChange={(val) => onChange(updateData(value, val, 'type'))} />
       </Flex>
 
       {value?.type === "follow" && <>

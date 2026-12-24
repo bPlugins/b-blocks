@@ -29,7 +29,7 @@ const ItemSettings = ({ attributes, setAttributes, index }) => {
 
 		{badge?.type === 'icon' && (<>
 
-			<IconLibrary label={__('Icon', 'b-blocks')} className='mt10' icon={item.icon || ''} onChange={(val) => update('icon', val)} />
+			<IconLibrary label={__('Icon', 'b-blocks')} className='bPlMT10' icon={item.icon || ''} onChange={(val) => update('icon', val)} />
 
 		</>
 		)}

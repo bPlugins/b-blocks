@@ -30,13 +30,13 @@ const ProductQuery = ( { attributes, updateObj } ) => {
 			onChange={ set( 'type' ) }
 		/>
 
-		{ isRelated && <Notice className='mt10' status='info' isDismissible={ false }>
+		{ isRelated && <Notice className='bPlMT10' status='info' isDismissible={ false }>
 			{ __( 'Related Products only resolves on a single product page. Anywhere else the grid falls back to the newest products.', 'b-blocks' ) }
 		</Notice> }
 
 		{ ! isRelated && <>
 			<SelectControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				label={ __( 'Order By', 'b-blocks' ) }
@@ -46,7 +46,7 @@ const ProductQuery = ( { attributes, updateObj } ) => {
 			/>
 
 			<SelectControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				label={ __( 'Order', 'b-blocks' ) }
@@ -57,7 +57,7 @@ const ProductQuery = ( { attributes, updateObj } ) => {
 		</> }
 
 		<NumberControl
-			className='mt10'
+			className='bPlMT10'
 			__next40pxDefaultSize
 			label={ __( 'Products Per Page', 'b-blocks' ) }
 			value={ query.perPage }
@@ -69,7 +69,7 @@ const ProductQuery = ( { attributes, updateObj } ) => {
 
 		{ ! isRelated && <>
 			<NumberControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				label={ __( 'Offset', 'b-blocks' ) }
 				value={ query.offset }
@@ -94,7 +94,7 @@ const ProductQuery = ( { attributes, updateObj } ) => {
 				onChange={ set( 'exclude' ) }
 			/>
 
-			<Flex className='mt20'>
+			<Flex className='bPlMT20'>
 				<Label className='flex2'>{ __( 'Product Categories:', 'b-blocks' ) }</Label>
 				<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={ query.categoryMode } onChange={ ( val ) => updateObj( 'query', val || 'include', 'categoryMode' ) }>
 					{ taxModeOptions.map( ( o ) => <ToggleGroupControlOption key={ o.value } label={ o.label } value={ o.value } /> ) }
@@ -110,7 +110,7 @@ const ProductQuery = ( { attributes, updateObj } ) => {
 				onChange={ set( 'categories' ) }
 			/>
 
-			<Flex className='mt20'>
+			<Flex className='bPlMT20'>
 				<Label className='flex2'>{ __( 'Product Tags:', 'b-blocks' ) }</Label>
 				<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={ query.tagMode } onChange={ ( val ) => updateObj( 'query', val || 'include', 'tagMode' ) }>
 					{ taxModeOptions.map( ( o ) => <ToggleGroupControlOption key={ o.value } label={ o.label } value={ o.value } /> ) }
@@ -127,14 +127,14 @@ const ProductQuery = ( { attributes, updateObj } ) => {
 			/>
 
 			<ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'On Sale Only', 'b-blocks' ) }
 				checked={ !! query.onSaleOnly }
 				onChange={ set( 'onSaleOnly' ) }
 			/>
 
 			<ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'Featured Only', 'b-blocks' ) }
 				checked={ !! query.featuredOnly }
 				onChange={ set( 'featuredOnly' ) }
@@ -142,7 +142,7 @@ const ProductQuery = ( { attributes, updateObj } ) => {
 		</> }
 
 		<TextControl
-			className='mt20'
+			className='bPlMT20'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={ __( 'No Products Message', 'b-blocks' ) }

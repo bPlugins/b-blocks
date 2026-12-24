@@ -66,7 +66,7 @@ const Marker = ( { attributes, updateObj, clientId } ) => {
 			<Background label={ __( 'Pulse Color:', 'b-blocks' ) } value={ pulse.bg } onChange={ ( value ) => updateObj( 'item', value, 'pulse', 'bg' ) } isImage={ false } />
 
 			<RangeControl
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'Pulse Speed (ms)', 'b-blocks' ) }
 				help={ __( 'Leave unset to follow the Timeline.', 'b-blocks' ) }
 				value={ pulse.speed || undefined }

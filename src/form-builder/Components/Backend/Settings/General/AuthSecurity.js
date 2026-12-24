@@ -25,7 +25,7 @@ const AuthSecurity = ({ attributes, setAttributes, updateObj }) => {
 		<ToggleControl label={__('Minimum fill time', 'b-blocks')} help={__('Refuses a form sent less than 3 seconds after the page opened.', 'b-blocks')} checked={!!authSecurity.timeCheck} onChange={(val) => updateObj('authSecurity', val, 'timeCheck')} />
 		<ToggleControl label={__('Limit requests per visitor', 'b-blocks')} help={isLogin ? __('5 per minute. On a Login form it applies to every bBlocks login on this site.', 'b-blocks') : __('5 per minute.', 'b-blocks')} checked={!!authSecurity.rateLimit} onChange={(val) => updateObj('authSecurity', val, 'rateLimit')} />
 
-		<SelectControl className='mt10' label={__('Extra check', 'b-blocks')} value={captcha} onChange={(val) => setAttributes({ formSpam: { ...formSpam, captcha: val } })} options={[
+		<SelectControl className='bPlMT10' label={__('Extra check', 'b-blocks')} value={captcha} onChange={(val) => setAttributes({ formSpam: { ...formSpam, captcha: val } })} options={[
 			{ label: __('None', 'b-blocks'), value: 'none' },
 			{ label: __('Cloudflare Turnstile', 'b-blocks'), value: 'turnstile' },
 			{ label: __('Google reCAPTCHA v3 (invisible score)', 'b-blocks'), value: 'recaptcha' },
@@ -51,17 +51,17 @@ const AuthSecurity = ({ attributes, setAttributes, updateObj }) => {
 		</Notice>}
 
 		{isLogin && <>
-			<ToggleControl className='mt10' label={__('Lock out after failed logins', 'b-blocks')} help={__('Counts wrong passwords per visitor and username. It applies to every bBlocks login on this site.', 'b-blocks')} checked={!!lockout.enabled} onChange={(val) => updateObj('authSecurity', val, 'lockout', 'enabled')} />
+			<ToggleControl className='bPlMT10' label={__('Lock out after failed logins', 'b-blocks')} help={__('Counts wrong passwords per visitor and username. It applies to every bBlocks login on this site.', 'b-blocks')} checked={!!lockout.enabled} onChange={(val) => updateObj('authSecurity', val, 'lockout', 'enabled')} />
 			{lockout.enabled && <>
-				<NumberControl className='mt10' label={__('Failed attempts allowed', 'b-blocks')} labelPosition='edge' min={1} max={50} value={lockout.attempts ?? 5} placeholder='5' onChange={(val) => updateObj('authSecurity', val ?? '', 'lockout', 'attempts')} />
-				<NumberControl className='mt10' label={__('Lock time (minutes)', 'b-blocks')} labelPosition='edge' min={1} max={1440} value={lockout.minutes ?? 15} placeholder='15' onChange={(val) => updateObj('authSecurity', val ?? '', 'lockout', 'minutes')} />
+				<NumberControl className='bPlMT10' label={__('Failed attempts allowed', 'b-blocks')} labelPosition='edge' min={1} max={50} value={lockout.attempts ?? 5} placeholder='5' onChange={(val) => updateObj('authSecurity', val ?? '', 'lockout', 'attempts')} />
+				<NumberControl className='bPlMT10' label={__('Lock time (minutes)', 'b-blocks')} labelPosition='edge' min={1} max={1440} value={lockout.minutes ?? 15} placeholder='15' onChange={(val) => updateObj('authSecurity', val ?? '', 'lockout', 'minutes')} />
 			</>}
 		</>}
 
 		{!isLogin && <>
-			<ToggleControl className='mt10' label={__('Limit new accounts per visitor', 'b-blocks')} checked={!!registerLimit.enabled} onChange={(val) => updateObj('authSecurity', val, 'registerLimit', 'enabled')} />
-			{registerLimit.enabled && <NumberControl className='mt10' label={__('Accounts per hour', 'b-blocks')} labelPosition='edge' min={1} max={100} value={registerLimit.perHour ?? 3} placeholder='3' onChange={(val) => updateObj('authSecurity', val ?? '', 'registerLimit', 'perHour')} />}
-			<TextareaControl className='mt10' label={__('Allowed email domains', 'b-blocks')} help={__('One per line. Empty allows every domain.', 'b-blocks')} rows={2} value={emailDomains.allowed || ''} onChange={(val) => updateObj('authSecurity', val, 'emailDomains', 'allowed')} />
+			<ToggleControl className='bPlMT10' label={__('Limit new accounts per visitor', 'b-blocks')} checked={!!registerLimit.enabled} onChange={(val) => updateObj('authSecurity', val, 'registerLimit', 'enabled')} />
+			{registerLimit.enabled && <NumberControl className='bPlMT10' label={__('Accounts per hour', 'b-blocks')} labelPosition='edge' min={1} max={100} value={registerLimit.perHour ?? 3} placeholder='3' onChange={(val) => updateObj('authSecurity', val ?? '', 'registerLimit', 'perHour')} />}
+			<TextareaControl className='bPlMT10' label={__('Allowed email domains', 'b-blocks')} help={__('One per line. Empty allows every domain.', 'b-blocks')} rows={2} value={emailDomains.allowed || ''} onChange={(val) => updateObj('authSecurity', val, 'emailDomains', 'allowed')} />
 			<TextareaControl label={__('Blocked email domains', 'b-blocks')} help={__('One per line.', 'b-blocks')} rows={2} value={emailDomains.blocked || ''} onChange={(val) => updateObj('authSecurity', val, 'emailDomains', 'blocked')} />
 			<ToggleControl label={__('Block disposable addresses', 'b-blocks')} help={__('Refuses throwaway email services such as Mailinator or YOPmail.', 'b-blocks')} checked={!!emailDomains.disposable} onChange={(val) => updateObj('authSecurity', val, 'emailDomains', 'disposable')} />
 		</>}

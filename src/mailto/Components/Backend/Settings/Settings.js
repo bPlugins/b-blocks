@@ -26,7 +26,7 @@ const Settings = ({ settings }) => {
 				<Label className=''>{__('E-mail Address:', 'b-blocks')}</Label>
 				<TextControl value={receiverMail} onChange={val => setAttributes({ receiverMail: val })} placeholder={__('Email Address', 'b-blocks')} />
 
-				<PanelRow className='mt20'>
+				<PanelRow className='bPlMT20'>
 					<Label className=''>{__('Style:', 'b-blocks')}</Label>
 					<SelectControl value={style} onChange={val => {
 						setAttributes({ style: val });
@@ -63,7 +63,7 @@ const Settings = ({ settings }) => {
 
 				<ColorsControl label={__('Hover Colors:', 'b-blocks')} value={btnHovColors} onChange={val => setAttributes({ btnHovColors: val })} defaults={{ color: '#fff', bg: secondaryColor }} />
 
-				<SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={btnPadding} onChange={val => setAttributes({ btnPadding: val })} defaults={{ vertical: '18px', horizontal: '45px' }} />
+				<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={btnPadding} onChange={val => setAttributes({ btnPadding: val })} defaults={{ vertical: '18px', horizontal: '45px' }} />
 
 				<BorderControl label={__('Border:', 'b-blocks')} value={btnBorder} onChange={val => setAttributes({ btnBorder: val })} defaults={{ radius: '50px' }} />
 			</PanelBody>
@@ -72,8 +72,8 @@ const Settings = ({ settings }) => {
 			<PanelBody className='bPlPanelBody' title={__('Icon Settings', 'b-blocks')} initialOpen={false}>
 				<IconControl value={icon} onChange={val => setAttributes({ icon: val })} defaults={{ class: 'fa fa-paper-plane' }} isSize={false} isColor={false} />
 
-				<PanelRow className='mt20'>
-					<Label className='mb5'>{__('Position:', 'b-blocks')}</Label>
+				<PanelRow className='bPlMT20'>
+					<Label className='bPlMB5'>{__('Position:', 'b-blocks')}</Label>
 					<BtnGroup value={iconPosition} onChange={val => setAttributes({ iconPosition: val })} options={[
 						{ label: 'Left', value: 'left', icon: 'LEFT' },
 						{ label: 'Right', value: 'right', icon: 'RIGHT' }

@@ -15,25 +15,25 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 
 		<PanelBody className='bPlPanelBody' title={__('Image Comparison', 'b-blocks')} initialOpen={true}>
 
-			<BtnGroup className='mb10' label={__('Orientation', 'b-blocks')} options={orientationOptions} value={orientation} onChange={val => updateObj('orientation', val)} isIcon={true} />
+			<BtnGroup className='bPlMB10' label={__('Orientation', 'b-blocks')} options={orientationOptions} value={orientation} onChange={val => updateObj('orientation', val)} isIcon={true} />
 
-			<TabPanel className='bPlTabPanel small mt20' activeClass='activeTab' tabs={beforeAfterImgTab} onSelect={tabController}>{tab => <>
+			<TabPanel className='bPlTabPanel small bPlMT20' activeClass='activeTab' tabs={beforeAfterImgTab} onSelect={tabController}>{tab => <>
 				{'before-img' == tab.name && <>
-					<InlineDetailMediaUpload className='mt10' value={beforeImg} onChange={val => updateObj('beforeImg', val)} placeholder={__('Enter Image URL', 'b-blocks')} />
+					<InlineDetailMediaUpload className='bPlMT10' value={beforeImg} onChange={val => updateObj('beforeImg', val)} placeholder={__('Enter Image URL', 'b-blocks')} />
 
-					<ChangeImageData className='mt20' value={beforeImg} onChange={val => updateObj('beforeImg', val)} />
+					<ChangeImageData className='bPlMT20' value={beforeImg} onChange={val => updateObj('beforeImg', val)} />
 				</>}
 
 				{'after-img' == tab.name && <>
-					<InlineDetailMediaUpload className='mt10' value={afterImg} onChange={val => updateObj('afterImg', val)} placeholder={__('Enter Image URL', 'b-blocks')} />
+					<InlineDetailMediaUpload className='bPlMT10' value={afterImg} onChange={val => updateObj('afterImg', val)} placeholder={__('Enter Image URL', 'b-blocks')} />
 
-					<ChangeImageData className='mt20' value={afterImg} onChange={val => updateObj('afterImg', val)} />
+					<ChangeImageData className='bPlMT20' value={afterImg} onChange={val => updateObj('afterImg', val)} />
 				</>}
 			</>}</TabPanel>
 
-			<ToggleControl className='mt20' label={__('Swap Images', 'b-blocks')} checked={isSwap} onChange={val => setAttributes({ isSwap: val, beforeImg: { ...afterImg }, afterImg: { ...beforeImg } })} />
+			<ToggleControl className='bPlMT20' label={__('Swap Images', 'b-blocks')} checked={isSwap} onChange={val => setAttributes({ isSwap: val, beforeImg: { ...afterImg }, afterImg: { ...beforeImg } })} />
 
-			<Notice className='mt20' status='info' isDismissible={false}>
+			<Notice className='bPlMT20' status='info' isDismissible={false}>
 				{__('Theme: Slider is a Pro option.', 'b-blocks')}
 			</Notice>
 		</PanelBody>
@@ -48,7 +48,7 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 
 					<TextControl label={__('After Label', 'b-blocks')} value={afterLabel} onChange={val => updateObj('afterLabel', val)} placeholder={__('After image label', 'b-blocks')} />
 			</>}
-			<Notice className='mt20' status='info' isDismissible={false}>
+			<Notice className='bPlMT20' status='info' isDismissible={false}>
 				{__('Label Position is a Pro option.', 'b-blocks')}
 			</Notice>
 		</PanelBody>
@@ -56,7 +56,7 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 		<PanelBody className='bPlPanelBody' title={__('Caption', 'b-blocks')} initialOpen={false}>
 			<ToggleControl label={__('Show Caption', 'b-blocks')} checked={isCap} onChange={val => updateObj('isCap', val)} />
 
-			{isCap && <InputControl className='mt10' labelPosition='edge' label={__('Caption', 'b-blocks')} value={cap} onChange={val => updateObj("cap", val)} />}
+			{isCap && <InputControl className='bPlMT10' labelPosition='edge' label={__('Caption', 'b-blocks')} value={cap} onChange={val => updateObj("cap", val)} />}
 
 		</PanelBody>
 

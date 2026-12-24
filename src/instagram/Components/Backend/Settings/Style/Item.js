@@ -21,14 +21,14 @@ const Item = ({ attributes, updateObj, device = 'desktop' }) => {
 
 		<small>{__('A tint drawn over the photo while the pointer is on it.', 'b-blocks')}</small>
 
-		<BorderBoxControl className='mt10' label={__('Border', 'b-blocks')} value={item.border} onChange={(val) => updateObj('item', val, 'border')} />
+		<BorderBoxControl className='bPlMT10' label={__('Border', 'b-blocks')} value={item.border} onChange={(val) => updateObj('item', val, 'border')} />
 
-		<ShadowControl className='mt10' label={__('Box Shadow', 'b-blocks')} value={item.shadow} onChange={(val) => updateObj('item', val, 'shadow')} />
+		<ShadowControl className='bPlMT10' label={__('Box Shadow', 'b-blocks')} value={item.shadow} onChange={(val) => updateObj('item', val, 'shadow')} />
 
-		<ColorControl className='mt10' label={__('Media Icon Color', 'b-blocks')} value={item.iconColor} onChange={(val) => updateObj('item', val, 'iconColor')} />
+		<ColorControl className='bPlMT10' label={__('Media Icon Color', 'b-blocks')} value={item.iconColor} onChange={(val) => updateObj('item', val, 'iconColor')} />
 
-		<Flex className='mt10'>
-			<Label className='mb0 flex2'>{__('Media Icon Size', 'b-blocks')} <Device /></Label>
+		<Flex className='bPlMT10'>
+			<Label className='bPlMB0 flex2'>{__('Media Icon Size', 'b-blocks')} <Device /></Label>
 
 			<UnitControl
 				className='flex1'

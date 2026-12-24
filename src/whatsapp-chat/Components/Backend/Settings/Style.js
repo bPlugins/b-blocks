@@ -18,7 +18,7 @@ const Style = (props) => {
 
       <BoxControl label={<Flex>{__('Margin', 'b-blocks')}<Device /></Flex>} values={styles[device].margin} onChange={val => updateObj('styles', val, device, 'margin')} />
 
-      <BoxControl className='mt10' label={<Flex>{__('Padding', 'b-blocks')}<Device /></Flex>} values={styles[device].padding} onChange={val => updateObj('styles', val, device, 'padding')} />
+      <BoxControl className='bPlMT10' label={<Flex>{__('Padding', 'b-blocks')}<Device /></Flex>} values={styles[device].padding} onChange={val => updateObj('styles', val, device, 'padding')} />
 
       {pulseAnimation && <ColorControl label={__('Pulse Color', 'b-blocks')} value={styles.pulseColor} onChange={val => updateObj('styles', val, 'pulseColor')} />}
 
@@ -35,7 +35,7 @@ const Style = (props) => {
 
       <BorderBoxControl label={__('Border', 'b-blocks')} values={styles[hoverState].border} onChange={val => updateObj('styles', val, hoverState, 'border')} />
 
-      <BoxControl className='mt10' label={__('Border Radius', 'b-blocks')} values={styles[hoverState].radius} onChange={val => updateObj('styles', val, hoverState, 'radius')} />
+      <BoxControl className='bPlMT10' label={__('Border Radius', 'b-blocks')} values={styles[hoverState].radius} onChange={val => updateObj('styles', val, hoverState, 'radius')} />
 
       <ShadowControl label={__('Box Shadow', 'b-blocks')} values={styles[hoverState].shadow} onChange={val => updateObj('styles', val, hoverState, 'shadow')} />
 
@@ -64,7 +64,7 @@ const Style = (props) => {
 
       <UnitControl label={__('Position X', 'b-blocks')} value={styles.status.position.x} onChange={val => updateObj('styles', val, 'status', 'position', 'x')} />
 
-      <UnitControl className='mt10' label={__('Position Y', 'b-blocks')} value={styles.status.position.y} onChange={val => updateObj('styles', val, 'status', 'position', 'y')} />
+      <UnitControl className='bPlMT10' label={__('Position Y', 'b-blocks')} value={styles.status.position.y} onChange={val => updateObj('styles', val, 'status', 'position', 'y')} />
 
     </PanelBody>}
   </>

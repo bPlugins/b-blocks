@@ -34,20 +34,20 @@ const General = (props) => {
 			/>
 {/* 
 			{options.isEnableHeader && <ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Enable Sticky Header', 'b-blocks')}
 				checked={options?.isStickyHeader}
 				onChange={val => updateObj('options', val, 'isStickyHeader')}
 			/>} */}
 
 			<ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Enable Footer', 'b-blocks')}
 				checked={options?.isEnableFooter}
 				onChange={handleToggleFooter}
 			/>
 			{/* <ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Enable Caption', 'b-blocks')}
 				checked={options?.isEnableCaption}
 				onChange={val=>updateObj('options',val,'isEnableCaption')}

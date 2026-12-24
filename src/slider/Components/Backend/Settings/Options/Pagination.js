@@ -8,11 +8,11 @@ const Pagination = ({ attributes, setAttributes }) => {
 		<ToggleControl label={__('Show Pagination', 'b-blocks')} checked={isPage} onChange={val => setAttributes({ isPage: val })} />
 
 		{isPage && <>
-			<ToggleControl className='mt10' label={__('Enable Pagination Clickable', 'b-blocks')} checked={isPageClickable} onChange={val => setAttributes({ isPageClickable: val })} />
+			<ToggleControl className='bPlMT10' label={__('Enable Pagination Clickable', 'b-blocks')} checked={isPageClickable} onChange={val => setAttributes({ isPageClickable: val })} />
 
-			<ToggleControl className='mt10' label={__('Enable Pagination Dynamic Bullets', 'b-blocks')} checked={isPageDynamic} onChange={val => setAttributes({ isPageDynamic: val })} />
+			<ToggleControl className='bPlMT10' label={__('Enable Pagination Dynamic Bullets', 'b-blocks')} checked={isPageDynamic} onChange={val => setAttributes({ isPageDynamic: val })} />
 		</>}
-		<Notice className='mt20' status='info' isDismissible={false}>
+		<Notice className='bPlMT20' status='info' isDismissible={false}>
 			{__('Show On Tablet and Show On Mobile are Pro options.', 'b-blocks')}
 		</Notice>
 	</PanelBody>;

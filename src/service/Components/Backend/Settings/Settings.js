@@ -29,7 +29,7 @@ const Settings = ({ attributes, setAttributes }) => {
 				<Label>{__('Icon:', 'b-blocks')}</Label>
 				<InlineDetailMediaUpload value={upIcon} onChange={val => setAttributes({ upIcon: val })} placeholder={__('Enter Icon URL', 'b-blocks')} />
 
-				<UnitControl className='mt20' label={__('Icon Width:', 'b-blocks')} labelPosition='left' value={iconWidth} onChange={val => setAttributes({ iconWidth: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Icon Width:', 'b-blocks')} labelPosition='left' value={iconWidth} onChange={val => setAttributes({ iconWidth: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
 			</> : <IconControl value={icon} onChange={val => setAttributes({ icon: val })} defaults={{ class: 'fa-brands fa-wordpress', fontSize: 70 }} />}
 
@@ -43,7 +43,7 @@ const Settings = ({ attributes, setAttributes }) => {
 		</PanelBody>
 
 		{isLink && <PanelBody className='bPlPanelBody' title={__('Link Settings', 'b-blocks')} initialOpen={false}>
-			<Label className='mb5'>{__('Link:', 'b-blocks')}</Label>
+			<Label className='bPlMB5'>{__('Link:', 'b-blocks')}</Label>
 			<TextControl value={link} onChange={val => setAttributes({ link: val })} />
 
 			{'button' === linkIn && <>

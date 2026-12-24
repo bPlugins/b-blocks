@@ -8,7 +8,7 @@ const Navigation = ({ attributes, setAttributes }) => {
 
 		<ToggleControl label={__('Show Previous/Next Buttons', 'b-blocks')} checked={isPrevNext} onChange={val => setAttributes({ isPrevNext: val })} />
 
-		<Notice className='mt20' status='info' isDismissible={false}>
+		<Notice className='bPlMT20' status='info' isDismissible={false}>
 			{__('Show On Tablet and Show On Mobile are Pro options.', 'b-blocks')}
 		</Notice>
 

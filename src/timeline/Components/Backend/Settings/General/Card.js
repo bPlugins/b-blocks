@@ -11,7 +11,7 @@ const Card = ( { attributes, device, updateObj } ) => {
 	return <PanelBody className='bPlPanelBody' initialOpen={ false } title={ __( 'Card', 'b-blocks' ) }>
 		<BoxControl label={ <Flex>{ __( 'Padding', 'b-blocks' ) } <Device /></Flex> } values={ card[ device ].padding } resetValues={ { top: '16px', right: '16px', bottom: '16px', left: '16px' } } units={ [ pxUnit(), emUnit(), perUnit() ] } onChange={ ( value ) => updateObj( 'card', value, device, 'padding' ) } />
 
-		<BoxControl label={ <Flex>{ __( 'Border Radius', 'b-blocks' ) } <Device /></Flex> } className='mt10' values={ card[ device ].radius } resetValues={ { top: '4px', right: '4px', bottom: '4px', left: '4px' } } units={ [ pxUnit(), perUnit(), emUnit() ] } onChange={ ( value ) => updateObj( 'card', value, device, 'radius' ) } />
+		<BoxControl label={ <Flex>{ __( 'Border Radius', 'b-blocks' ) } <Device /></Flex> } className='bPlMT10' values={ card[ device ].radius } resetValues={ { top: '4px', right: '4px', bottom: '4px', left: '4px' } } units={ [ pxUnit(), perUnit(), emUnit() ] } onChange={ ( value ) => updateObj( 'card', value, device, 'radius' ) } />
 
 	</PanelBody>;
 };

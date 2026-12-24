@@ -72,19 +72,19 @@ const Edit = props => {
 							</ul>}
 
 							{(null !== selectedSocial && index === activeIndex) && <div className='socialAction memberSocialForm'>
-								<Label className='mb5'>{__('Link:', 'b-blocks')}</Label>
+								<Label className='bPlMB5'>{__('Link:', 'b-blocks')}</Label>
 								<InputControl value={social[selectedSocial]?.link} onChange={val => updateMember(index, 'social', val, selectedSocial, 'link')} />
 
 								<IconControl value={social[selectedSocial]?.icon} onChange={val => updateMember(index, 'social', val, selectedSocial, 'icon')} defaults={{ class: 'fab fa-facebook-f', fontSize: 22 }} isSize={false} isColor={false} />
 
-								<a className='memberSocialRemove mt15' onClick={e => {
+								<a className='memberSocialRemove bPlMT15' onClick={e => {
 									e.preventDefault();
 									updateMember(index, 'social', [...social.slice(0, selectedSocial), ...social.slice(selectedSocial + 1)]);
 									setSelectedSocial(null);
 								}}><i className='fa fa-times' />{__('Remove this link', 'b-blocks')}</a>
 							</div>}
 
-							{(isSelected && isSocial && index === activeIndex) && <div className='socialAction memberSocialAdd mt20'>
+							{(isSelected && isSocial && index === activeIndex) && <div className='socialAction memberSocialAdd bPlMT20'>
 								<Button showTooltip={true} tooltipPosition='top enter' label={__('Add Social Link', 'b-blocks')} onClick={() => {
 									updateMember(index, 'social', [...social, {
 										link: '#', icon: { class: 'fab fa-facebook-f' }

@@ -37,7 +37,7 @@ const FormStyle = ({ attributes, updateObj,device }) => {
     
     <BorderBoxControl label={__('Border', 'b-blocks')} value={form.border} onChange={val => updateObj('styles', val, 'form', 'border')} />
     
-    <BoxControl className='mt10' label={<Flex>{__('Border Radius', 'b-blocks')} <Device/></Flex>} values={form[device].radius} onChange={val => updateObj('styles', val, 'form', device, 'radius')} />
+    <BoxControl className='bPlMT10' label={<Flex>{__('Border Radius', 'b-blocks')} <Device/></Flex>} values={form[device].radius} onChange={val => updateObj('styles', val, 'form', device, 'radius')} />
     
     <ShadowControl label={__('Shadow', 'b-blocks')} value={form.shadow} onChange={val=>updateObj('styles',val,'form','shadow')} />
 

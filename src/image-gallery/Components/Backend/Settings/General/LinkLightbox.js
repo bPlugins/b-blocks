@@ -18,12 +18,12 @@ const LinkLightbox = ({ attributes, setAttributes }) => {
 		]} __next40pxDefaultSize __nextHasNoMarginBottom />
 
 		{'' === linkTo && isCap && <>
-			<ToggleControl className='mt20' label={__('Preview Image?', 'b-blocks')} checked={isPreview} onChange={val => setAttributes({ isPreview: val })} />
+			<ToggleControl className='bPlMT20' label={__('Preview Image?', 'b-blocks')} checked={isPreview} onChange={val => setAttributes({ isPreview: val })} />
 			<small>{__('Preview will only for frontend!', 'b-blocks')}</small>
 		</>}
 
 		{hasLightbox && <>
-			<p className='mt20 mb5'><strong>{__('Lightbox', 'b-blocks')}</strong></p>
+			<p className='bPlMT20 bPlMB5'><strong>{__('Lightbox', 'b-blocks')}</strong></p>
 			{[
 				['isCaption', __('Caption', 'b-blocks'), true],
 				['isDownload', __('Download button', 'b-blocks'), false],
@@ -31,7 +31,7 @@ const LinkLightbox = ({ attributes, setAttributes }) => {
 				['isSlideshow', __('Slideshow', 'b-blocks'), true],
 				['isFullscreen', __('Full screen', 'b-blocks'), true],
 				['isThumbs', __('Thumbnails', 'b-blocks'), true]
-			].map(([key, label, byDefault]) => <ToggleControl key={key} className='mt10' label={label} checked={lightbox?.[key] ?? byDefault} onChange={val => setAttributes({ lightbox: { ...lightbox, [key]: val } })} __nextHasNoMarginBottom />)}
+			].map(([key, label, byDefault]) => <ToggleControl key={key} className='bPlMT10' label={label} checked={lightbox?.[key] ?? byDefault} onChange={val => setAttributes({ lightbox: { ...lightbox, [key]: val } })} __nextHasNoMarginBottom />)}
 		</>}
 	</PanelBody>;
 };

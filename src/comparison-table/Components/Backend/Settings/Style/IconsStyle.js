@@ -9,10 +9,10 @@ const IconsStyle = ({ attributes, updateObj, device = 'desktop' }) => {
 	return <PanelBody className='bPlPanelBody' title={__('Icons', 'b-blocks')} initialOpen={false}>
 		<ColorControl label={__('“Yes” Color:', 'b-blocks')} value={icons.checkColor} onChange={(val) => updateObj('icons', val, 'checkColor')} />
 
-		<ColorControl className='mt10' label={__('“No” Color:', 'b-blocks')} value={icons.crossColor} onChange={(val) => updateObj('icons', val, 'crossColor')} />
+		<ColorControl className='bPlMT10' label={__('“No” Color:', 'b-blocks')} value={icons.crossColor} onChange={(val) => updateObj('icons', val, 'crossColor')} />
 
-		<Flex className='mt10'>
-			<Label className='flex2 mb0'><Flex justify='flex-start' gap={0}>{__('Icon Size', 'b-blocks')} <Device /></Flex></Label>
+		<Flex className='bPlMT10'>
+			<Label className='flex2 bPlMB0'><Flex justify='flex-start' gap={0}>{__('Icon Size', 'b-blocks')} <Device /></Flex></Label>
 			<UnitControl
 				className='flex1'
 				value={icons?.[device]?.size}
@@ -21,8 +21,8 @@ const IconsStyle = ({ attributes, updateObj, device = 'desktop' }) => {
 			/>
 		</Flex>
 
-		<Flex className='mt10'>
-			<Label className='flex2 mb0'><Flex justify='flex-start' gap={0}>{__('Header Icon Size', 'b-blocks')} <Device /></Flex></Label>
+		<Flex className='bPlMT10'>
+			<Label className='flex2 bPlMB0'><Flex justify='flex-start' gap={0}>{__('Header Icon Size', 'b-blocks')} <Device /></Flex></Label>
 			<UnitControl
 				className='flex1'
 				value={icons?.[device]?.headerSize}

@@ -11,8 +11,8 @@ const BreadCrumbOptions = (props) => {
 
 
   return <PanelBody className='bPlPanelBody' title={__('BreadCrumb', 'b-blocks')} initialOpen={true}>
-    <Flex className='mt10'>
-      <Label className='flex1 mb0'>{__('Alignment', 'b-blocks')}<Device /></Label>
+    <Flex className='bPlMT10'>
+      <Label className='flex1 bPlMB0'>{__('Alignment', 'b-blocks')}<Device /></Label>
       <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={crumbs?.[device]?.align} onChange={(val) => updateObj('styles', val, 'crumbs',device, 'align')} isDeselectable size="small" style={{ padding: '2px' }} >
         <ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value='start' icon={LeftIcon} />
         <ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value='center' icon={CenterIcon} />
@@ -20,14 +20,14 @@ const BreadCrumbOptions = (props) => {
       </ToggleGroupControl>
     </Flex>
 
-    <Flex className='mt10'>
-      <Label className='flex2 mb0'>{__('Gap', 'b-blocks')}<Device /></Label>
+    <Flex className='bPlMT10'>
+      <Label className='flex2 bPlMB0'>{__('Gap', 'b-blocks')}<Device /></Label>
       <UnitControl className='flex1' value={crumbs?.[device]?.gap} onChange={(val) => updateObj('styles', val, 'crumbs',device, 'gap')} />
     </Flex>
 
-    <ToggleControl className='mt10' label={__('Show Home Page', 'b-blocks')} checked={options?.isHomeShow} onChange={(val) => updateObj('options', val, 'isHomeShow')} />
+    <ToggleControl className='bPlMT10' label={__('Show Home Page', 'b-blocks')} checked={options?.isHomeShow} onChange={(val) => updateObj('options', val, 'isHomeShow')} />
     
-    {options?.isHomeShow && <TextControl className='mt10' label={__('Home Label', 'b-blocks')} value={home?.label} onChange={(val) => updateObj('home', val, 'label')} />}
+    {options?.isHomeShow && <TextControl className='bPlMT10' label={__('Home Label', 'b-blocks')} value={home?.label} onChange={(val) => updateObj('home', val, 'label')} />}
     </PanelBody>
 };
 

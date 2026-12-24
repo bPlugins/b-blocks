@@ -23,20 +23,20 @@ const LoadMoreStyle = ({ attributes, setAttributes, device }) => {
 			</ToggleGroupControl>
 		</PanelRow>
 
-		<Typography className='mt20' label={__('Typography:', 'b-blocks')} value={loadMoreStyle?.typo} onChange={val => setStyle('typo', val)} />
+		<Typography className='bPlMT20' label={__('Typography:', 'b-blocks')} value={loadMoreStyle?.typo} onChange={val => setStyle('typo', val)} />
 
-		<BoxControl key={`more-padding-${device}`} className='mt10' label={<Flex justify='flex-start'>{__('Padding', 'b-blocks')} <Device /></Flex>} values={loadMoreStyle?.[device]?.padding} onChange={val => setStyle(device, { ...loadMoreStyle?.[device], padding: val })} />
+		<BoxControl key={`more-padding-${device}`} className='bPlMT10' label={<Flex justify='flex-start'>{__('Padding', 'b-blocks')} <Device /></Flex>} values={loadMoreStyle?.[device]?.padding} onChange={val => setStyle(device, { ...loadMoreStyle?.[device], padding: val })} />
 
-		<ToggleGroupControl className='mt20' __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={__('State', 'b-blocks')} hideLabelFromVision value={state} onChange={val => setState(val || 'normal')}>
+		<ToggleGroupControl className='bPlMT20' __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={__('State', 'b-blocks')} hideLabelFromVision value={state} onChange={val => setState(val || 'normal')}>
 			<ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
 			<ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
 		</ToggleGroupControl>
-		<ColorControl key={`more-color-${state}`} className='mt10' label={__('Text Color:', 'b-blocks')} value={loadMoreStyle?.[state]?.color} onChange={val => setStyle(state, { ...loadMoreStyle?.[state], color: val })} />
-		<Background key={`more-bg-${state}`} className='mt10' label={__('Background:', 'b-blocks')} value={loadMoreStyle?.[state]?.bg} isImage={false} onChange={val => setStyle(state, { ...loadMoreStyle?.[state], bg: val })} />
-		<BorderBoxControl key={`more-border-${state}`} className='mt10' __next40pxDefaultSize label={__('Border', 'b-blocks')} value={loadMoreStyle?.[state]?.border} onChange={val => setStyle(state, { ...loadMoreStyle?.[state], border: val })} />
+		<ColorControl key={`more-color-${state}`} className='bPlMT10' label={__('Text Color:', 'b-blocks')} value={loadMoreStyle?.[state]?.color} onChange={val => setStyle(state, { ...loadMoreStyle?.[state], color: val })} />
+		<Background key={`more-bg-${state}`} className='bPlMT10' label={__('Background:', 'b-blocks')} value={loadMoreStyle?.[state]?.bg} isImage={false} onChange={val => setStyle(state, { ...loadMoreStyle?.[state], bg: val })} />
+		<BorderBoxControl key={`more-border-${state}`} className='bPlMT10' __next40pxDefaultSize label={__('Border', 'b-blocks')} value={loadMoreStyle?.[state]?.border} onChange={val => setStyle(state, { ...loadMoreStyle?.[state], border: val })} />
 		{/* Radius per state and screen. A radius saved before it had states and screens (loadMoreStyle.radius: the button on
 		every screen) shows as Normal / Desktop, and moves into loadMoreStyle.normal.radius.desktop when that is changed. */}
-		<BoxControl key={`more-radius-${state}-${device}`} className='mt10' label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')} <Device /></Flex>} values={('normal' === state && 'desktop' === device && !getBoxCSS(loadMoreStyle?.normal?.radius?.desktop)) ? loadMoreStyle?.radius : loadMoreStyle?.[state]?.radius?.[device]} onChange={val => ('normal' === state && 'desktop' === device ? setAttributes({ loadMoreStyle: { ...loadMoreStyle, radius: { top: '', right: '', bottom: '', left: '' }, normal: { ...loadMoreStyle?.normal, radius: { ...loadMoreStyle?.normal?.radius, desktop: val } } } }) : setStyle(state, { ...loadMoreStyle?.[state], radius: { ...loadMoreStyle?.[state]?.radius, [device]: val } }))} />
+		<BoxControl key={`more-radius-${state}-${device}`} className='bPlMT10' label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')} <Device /></Flex>} values={('normal' === state && 'desktop' === device && !getBoxCSS(loadMoreStyle?.normal?.radius?.desktop)) ? loadMoreStyle?.radius : loadMoreStyle?.[state]?.radius?.[device]} onChange={val => ('normal' === state && 'desktop' === device ? setAttributes({ loadMoreStyle: { ...loadMoreStyle, radius: { top: '', right: '', bottom: '', left: '' }, normal: { ...loadMoreStyle?.normal, radius: { ...loadMoreStyle?.normal?.radius, desktop: val } } } }) : setStyle(state, { ...loadMoreStyle?.[state], radius: { ...loadMoreStyle?.[state]?.radius, [device]: val } }))} />
 	</PanelBody>;
 };
 export default LoadMoreStyle;

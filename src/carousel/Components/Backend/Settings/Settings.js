@@ -3,7 +3,7 @@ import { InspectorControls } from '@wordpress/block-editor';
 import { TabPanel } from '@wordpress/components';
 
 import { tabController } from '../../../../../../bpl-tools/utils/functions';
-import Advanced from '../../../../../../bpl-tools/Advanced/Free'
+import Advanced from '../../../../../../bpl-tools/Advanced'
 
 import { generalStyleTabs } from '../../../utils/options';
 import General from './General/General';

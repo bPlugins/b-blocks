@@ -10,8 +10,8 @@ const SeparatorStyles = ({ attributes, updateObj, device }) => {
     <ColorControl label={__('Color', 'b-blocks')} value={separator.color} onChange={(val) => updateObj('styles', val, 'separator', 'color')} />
     {separatorOptions.type === 'text' && <Typography value={separator.text.typo} onChange={(val) => updateObj('styles', val, 'separator', 'text', 'typo')} />}
 
-    {separatorOptions.type === 'library' && <Flex className='mt10'>
-      <Label className='mb0 flex2'>{__('Icon Size', 'b-blocks')} <Device /></Label>
+    {separatorOptions.type === 'library' && <Flex className='bPlMT10'>
+      <Label className='bPlMB0 flex2'>{__('Icon Size', 'b-blocks')} <Device /></Label>
       <UnitControl className='flex1' value={separator.library[device].size} onChange={(val) => updateObj('styles', val, 'separator', 'library', device, 'size')} />
     </Flex>}
 

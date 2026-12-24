@@ -21,10 +21,10 @@ const Settings = ({ attributes, setAttributes }) => {
 
 
 					<PanelBody className='bPlPanelBody' title={__('Animated Text Settings', 'b-blocks')}>
-						<Label className='mb5'>{__('Animate text:', 'b-blocks')}</Label>
+						<Label className='bPlMB5'>{__('Animate text:', 'b-blocks')}</Label>
 						<TextareaControl value={content} onChange={val => setAttributes({ content: val })} />
 
-						<ToggleControl className='mt20' label={__('Loop', 'b-blocks')} checked={loop} onChange={val => setAttributes({ loop: val })} />
+						<ToggleControl className='bPlMT20' label={__('Loop', 'b-blocks')} checked={loop} onChange={val => setAttributes({ loop: val })} />
 						<small>{__('Loop will not work instantly in editor! you have to refresh the page.', 'b-blocks')}</small>
 
 						<PanelRow>
@@ -61,11 +61,11 @@ const Settings = ({ attributes, setAttributes }) => {
 					<PanelBody className='bPlPanelBody' title={__('Animated Text Style', 'b-blocks')}>
 						<Background label={__('Background:', 'b-blocks')} value={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
 
-						<Typography className='mt20' label={__('Typography:', 'b-blocks')} value={typography} onChange={val => setAttributes({ typography: val })} defaults={{ fontSize: { desktop: 22, tablet: 20, mobile: 18 } }} />
+						<Typography className='bPlMT20' label={__('Typography:', 'b-blocks')} value={typography} onChange={val => setAttributes({ typography: val })} defaults={{ fontSize: { desktop: 22, tablet: 20, mobile: 18 } }} />
 
 						<ColorControl label={__('Color:', 'b-blocks')} value={color} onChange={val => setAttributes({ color: val })} defaultColor='#333' />
 
-						<SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '15px', horizontal: '15px' }} />
+						<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '15px', horizontal: '15px' }} />
 
 						<BorderControl label={__('Border:', 'b-blocks')} value={border} onChange={val => setAttributes({ border: val })} defaults={{ radius: '5px' }} />
 					</PanelBody>

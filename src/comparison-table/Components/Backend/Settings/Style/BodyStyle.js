@@ -9,7 +9,7 @@ const BodyStyle = ({ attributes, updateObj }) => {
 	return <PanelBody className='bPlPanelBody' title={__('Body', 'b-blocks')} initialOpen={false}>
 		<Background label={__('Background', 'b-blocks')} value={body.bg || {}} onChange={(val) => updateObj('body', val, 'bg')} />
 
-		<ColorControl className='mt10' label={__('Text Color:', 'b-blocks')} value={body.color} onChange={(val) => updateObj('body', val, 'color')} />
+		<ColorControl className='bPlMT10' label={__('Text Color:', 'b-blocks')} value={body.color} onChange={(val) => updateObj('body', val, 'color')} />
 	</PanelBody>;
 };
 export default BodyStyle;

@@ -14,7 +14,7 @@ const Styles = ({ attributes, updateObj, device }) => {
         <PanelBody title={__("Container", "b-blocks")} className='bPlPanelBody'>
             <UnitControl label={__('Width:', 'b-blocks')} labelPosition='left' value={width} onChange={val => updateObj("width", val)} units={[pxUnit(), perUnit(), emUnit(), vwUnit()]} />
 
-            <UnitControl className='mt10' label={<Flex>{__('Height:', 'b-blocks')}<Device /></Flex>} value={container.height[device]} onChange={val => updateObj("styles", val, "container", "height", device)} units={[pxUnit(), emUnit(), vwUnit()]} />
+            <UnitControl className='bPlMT10' label={<Flex>{__('Height:', 'b-blocks')}<Device /></Flex>} value={container.height[device]} onChange={val => updateObj("styles", val, "container", "height", device)} units={[pxUnit(), emUnit(), vwUnit()]} />
 
 
         </PanelBody>
@@ -26,7 +26,7 @@ const Styles = ({ attributes, updateObj, device }) => {
 
                 <ColorsControl value={labelColors} onChange={val => updateObj('labelColors', val)} defaults={{ color: '#fff', bg: '#00000080' }} />
 
-                <SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={labelPadding} onChange={val => updateObj('labelPadding', val)} defaults={{ vertical: '10px', horizontal: '15px' }} />
+                <SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={labelPadding} onChange={val => updateObj('labelPadding', val)} defaults={{ vertical: '10px', horizontal: '15px' }} />
             </PanelBody>
         </>}
 
@@ -37,7 +37,7 @@ const Styles = ({ attributes, updateObj, device }) => {
 
                 <ColorsControl value={capColors} onChange={val => updateObj('capColors', val)} defaults={{ color: '#333', bg: '#f4f4f4' }} />
 
-                <SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={capPadding} onChange={val => updateObj('capPadding', val)} defaults={{ vertical: '10px', horizontal: '15px' }} />
+                <SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={capPadding} onChange={val => updateObj('capPadding', val)} defaults={{ vertical: '10px', horizontal: '15px' }} />
             </PanelBody>
         </>}
     </>

@@ -21,7 +21,7 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 			/>
 
 			<SelectControl
-				className='mt20'
+				className='bPlMT20'
 				label={__('Styles', 'b-blocks')}
 				labelPosition='left'
 				value={optionType}
@@ -31,7 +31,7 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 			/>
 
 			<SelectControl
-				className='mt20'
+				className='bPlMT20'
 				label={__('Size', 'b-blocks')}
 				labelPosition='left'
 				value={layout.size}
@@ -68,7 +68,7 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 			<span>{__('Width will be change while changing the Size', 'b-blocks')}</span>
 
 			<TextControl
-				className='mt20'
+				className='bPlMT20'
 				label={__('Link', 'b-blocks')}
 				placeholder='https://example.com'
 				help='If you want to link the image, please enter the URL. If not want to link leave as blank'
@@ -77,7 +77,7 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 			/>
 
 			{link.url && <ToggleControl
-				className='mt20'
+				className='bPlMT20'
 				checked={link.tab === '_blank'}
 				label={__('Open in New Tab', 'b-blocks')}
 				onChange={(v) => updateObj('image', v ? '_blank' : '_self', 'link', 'tab')}

@@ -21,7 +21,7 @@ const General = ( { attributes, updateObj } ) => {
 
 		<ToggleControl
 			__nextHasNoMarginBottom
-			className='mt20'
+			className='bPlMT20'
 			label={ __( 'Show Additional Info Tab', 'b-blocks' ) }
 			help={ __( 'Left out when the product has no visible attributes, weight or dimensions.', 'b-blocks' ) }
 			checked={ false !== options.showAdditional }
@@ -30,14 +30,14 @@ const General = ( { attributes, updateObj } ) => {
 
 		<ToggleControl
 			__nextHasNoMarginBottom
-			className='mt20'
+			className='bPlMT20'
 			label={ __( 'Show Reviews Tab', 'b-blocks' ) }
 			help={ __( 'Left out when reviews are off, for the store or for this product.', 'b-blocks' ) }
 			checked={ false !== options.showReviews }
 			onChange={ setOption( 'showReviews' ) }
 		/>
 
-		{ noneOn && <Notice className='mt10' status='warning' isDismissible={ false }>
+		{ noneOn && <Notice className='bPlMT10' status='warning' isDismissible={ false }>
 			{ __( 'Enable at least one tab.', 'b-blocks' ) }
 		</Notice>}
 

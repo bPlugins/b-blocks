@@ -15,8 +15,8 @@ const ToggleOptions = (props) => {
 
       <SelectControl label={__('Switch Type', 'b-blocks')} labelPosition='edge' options={switchTypeOptions} value={toggleOption?.switchType} onChange={(val) => updateObj('toggle', val, 'switchType')} />
       
-      <Flex className='mt10'>
-        <Label className='flex1 mb0'>{__('Alignment', 'b-blocks')}<Device /></Label>
+      <Flex className='bPlMT10'>
+        <Label className='flex1 bPlMB0'>{__('Alignment', 'b-blocks')}<Device /></Label>
         <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={toggle?.[device]?.align} onChange={(val) => updateObj('styles', val, 'toggle', device, 'align')} isDeselectable >
           <ToggleGroupControlOptionIcon label='Left' value='flex-start' icon={LeftIcon} />
           <ToggleGroupControlOptionIcon label='Center' value='center' icon={CenterIcon} />
@@ -24,21 +24,21 @@ const ToggleOptions = (props) => {
         </ToggleGroupControl>
       </Flex>
 
-      <Flex className='mt10'>
-        <Label className='flex1 mb0'>{__('Direction', 'b-blocks')}</Label>
+      <Flex className='bPlMT10'>
+        <Label className='flex1 bPlMB0'>{__('Direction', 'b-blocks')}</Label>
         <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={toggle?.direction} onChange={(val) => updateObj('styles', val, 'toggle', 'direction')} isDeselectable >
           <ToggleGroupControlOption label='Horizontal' value='row' />
           <ToggleGroupControlOption label='Vertical' value='column' />
         </ToggleGroupControl>
       </Flex>
 
-      <Flex align='center' className="mt10">
-        <Label className='flex2 mb0'>{__('Heading Gap', 'b-blocks')}<Device /></Label>
+      <Flex align='center' className="bPlMT10">
+        <Label className='flex2 bPlMB0'>{__('Heading Gap', 'b-blocks')}<Device /></Label>
         <UnitControl className='flex1' value={header?.[device]?.headingGap} onChange={(val) => updateObj('styles', val, 'header', device, 'headingGap')} />
       </Flex>
 
-      <Flex align='center' className="mt10">
-        <Label className='flex2 mb0'>{__('Label Gap', 'b-blocks')}</Label>
+      <Flex align='center' className="bPlMT10">
+        <Label className='flex2 bPlMB0'>{__('Label Gap', 'b-blocks')}</Label>
         <UnitControl className='flex1' value={label?.[device]?.gap} onChange={(val) => updateObj('styles', val, 'label', device, 'gap')} />
       </Flex>
     </PanelBody>

@@ -16,7 +16,7 @@ const DropdownMenu = ({ attributes, updateObj, device }) => {
 			{ title: 'Items', name: 'items' },
 		]}>{(tab) => <>
 			{tab.name === 'container' && <>
-				<RangeControl className='mt10'
+				<RangeControl className='bPlMT10'
 					label={<PanelRow>
 						{__('Min Width (PX)', 'b-blocks')}
 						<Device />
@@ -27,7 +27,7 @@ const DropdownMenu = ({ attributes, updateObj, device }) => {
 					max={600}
 				/>
 
-				<Background className='mt20 mb20'
+				<Background className='bPlMT20 bPlMB20'
 					isImage={false}
 					value={background}
 					onChange={(val) => updateObj('dropdownStyles', val, 'container', 'background')}
@@ -42,7 +42,7 @@ const DropdownMenu = ({ attributes, updateObj, device }) => {
 					onChange={(val) => updateObj('dropdownStyles', val, 'container', 'padding', device)}
 				/>
 
-				<BorderBoxControl className='mt20 mb20'
+				<BorderBoxControl className='bPlMT20 bPlMB20'
 					label={__('Border', 'b-blocks')}
 					value={border}
 					onChange={(val) => updateObj('dropdownStyles', val, 'container', 'border')}
@@ -54,7 +54,7 @@ const DropdownMenu = ({ attributes, updateObj, device }) => {
 					onChange={(val) => updateObj('dropdownStyles', val, 'container', 'borderRadius')}
 				/>
 
-				<ShadowControl className='mt20'
+				<ShadowControl className='bPlMT20'
 					label={__('Shadow', 'b-blocks')}
 					value={shadow}
 					onChange={(val) => updateObj('dropdownStyles', val, 'container', 'shadow')}
@@ -72,23 +72,23 @@ const DropdownMenu = ({ attributes, updateObj, device }) => {
 					onChange={(val) => updateObj('dropdownStyles', val, 'menuItems', 'padding', device)}
 				/>
 
-				<Typography className='mt20' value={typo} onChange={(val) => updateObj('dropdownStyles', val, 'menuItems', 'typo')} />
+				<Typography className='bPlMT20' value={typo} onChange={(val) => updateObj('dropdownStyles', val, 'menuItems', 'typo')} />
 
-				<TabPanel className='bPlTabPanel small mt20' activeClass='activeTab' tabs={[
+				<TabPanel className='bPlTabPanel small bPlMT20' activeClass='activeTab' tabs={[
 					{ title: 'Normal', name: 'normal' },
 					{ title: 'Active', name: 'active' },
 				]}>{({ name: active }) => <>
-					<TabPanel className='bPlTabPanel small mt10' activeClass='activeTab' tabs={[
+					<TabPanel className='bPlTabPanel small bPlMT10' activeClass='activeTab' tabs={[
 						{ title: 'Normal', name: 'normal' },
 						{ title: 'Hover', name: 'hover' },
 					]}>{({ name: hover }) => <>
-						<ColorControl className='mt10'
+						<ColorControl className='bPlMT10'
 							label={__('Text', 'b-blocks')}
 							value={colors[active][hover]}
 							onChange={(val) => updateObj('dropdownStyles', val, 'menuItems', 'colors', active, hover)}
 						/>
 
-						{active === 'normal' && hover === 'hover' && <RangeControl className='mt20' label={__('Transition', 'b-blocks')} min={0} max={5} step={0.1} />}
+						{active === 'normal' && hover === 'hover' && <RangeControl className='bPlMT20' label={__('Transition', 'b-blocks')} min={0} max={5} step={0.1} />}
 					</>}</TabPanel>
 				</>}</TabPanel>
 			</>}</>}

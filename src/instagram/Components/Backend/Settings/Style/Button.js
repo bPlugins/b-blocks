@@ -38,16 +38,16 @@ const Button = ({ attributes, updateObj, group, title, size = 14, device = 'desk
 	};
 
 	return <PanelBody className='bPlPanelBody' title={title} initialOpen={false}>
-		<Typography className='mt10' label={__('Typography', 'b-blocks')} value={config.typo} onChange={(val) => updateObj(group, val, 'typo')} defaults={{ fontSize: { desktop: size } }} />
+		<Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={config.typo} onChange={(val) => updateObj(group, val, 'typo')} defaults={{ fontSize: { desktop: size } }} />
 
-		<TabPanel className='bPlTabPanel small mt10' activeClass='activeTab' tabs={normalHoverTabs}>
+		<TabPanel className='bPlTabPanel small bPlMT10' activeClass='activeTab' tabs={normalHoverTabs}>
 			{(tab) => <>
 
 				<ColorControl label={stateLabel(tab.name, __('Color', 'b-blocks'))} value={config?.[tab.name]?.color} onChange={(val) => updateObj(group, val, tab.name, 'color')} />
 
-				<Background className='mt10' label={stateLabel(tab.name, __('Background', 'b-blocks'))} value={config?.[tab.name]?.background} onChange={(val) => updateObj(group, val, tab.name, 'background')} />
+				<Background className='bPlMT10' label={stateLabel(tab.name, __('Background', 'b-blocks'))} value={config?.[tab.name]?.background} onChange={(val) => updateObj(group, val, tab.name, 'background')} />
 
-				<BorderBoxControl className='mt10' label={stateLabel(tab.name, __('Border', 'b-blocks'))} value={config?.[tab.name]?.border} onChange={(val) => updateObj(group, val, tab.name, 'border')} />
+				<BorderBoxControl className='bPlMT10' label={stateLabel(tab.name, __('Border', 'b-blocks'))} value={config?.[tab.name]?.border} onChange={(val) => updateObj(group, val, tab.name, 'border')} />
 
 				<BoxControl
 					label={<>{stateLabel(tab.name, __('Padding', 'b-blocks'))} <Device /></>}
@@ -62,7 +62,7 @@ const Button = ({ attributes, updateObj, group, title, size = 14, device = 'desk
 				/>
 
 				<ShadowControl
-					className='mt10'
+					className='bPlMT10'
 					label={stateLabel(tab.name, __('Box Shadow', 'b-blocks'))}
 					value={config?.[tab.name]?.shadow || ('normal' === tab.name ? config?.shadow : []) || []}
 					onChange={(val) => updateObj(group, val, tab.name, 'shadow')}

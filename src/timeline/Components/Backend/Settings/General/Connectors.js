@@ -38,7 +38,7 @@ const Connectors = ( { attributes, device, updateObj } ) => {
 
 		{ line.show && <>
 			<SelectControl
-				className='mt10'
+				className='bPlMT10'
 				labelPosition='edge'
 				label={ __( 'Line Style', 'b-blocks' ) }
 				value={ line.style }
@@ -49,7 +49,7 @@ const Connectors = ( { attributes, device, updateObj } ) => {
 			/>
 
 			<SelectControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Line Length', 'b-blocks')}
 				labelPosition='edge'
 				help={ __( 'Between markers stops the line at the first and last marker; full length runs it edge to edge.', 'b-blocks' ) }
@@ -63,7 +63,7 @@ const Connectors = ( { attributes, device, updateObj } ) => {
 			<UnitControl
 				label={ <Flex>{ __( 'Line Thickness', 'b-blocks' ) } <Device /></Flex> }
 				labelPosition='edge'
-				className='mt10'
+				className='bPlMT10'
 				units={ [ pxUnit(), emUnit() ] }
 				isUnitSelectTabbable
 				value={ line[ device ].width }
@@ -71,14 +71,14 @@ const Connectors = ( { attributes, device, updateObj } ) => {
 			/>
 
 			{ isDashLine && <>
-				{ 'dashed' === line.style && <UnitControl label={ <Flex>{ __( 'Dash Length', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='mt10' units={ [ pxUnit(), emUnit() ] } isUnitSelectTabbable value={ line[ device ].dash } onChange={ ( value ) => updateObj( 'connector', value, 'line', device, 'dash' ) } /> }
+				{ 'dashed' === line.style && <UnitControl label={ <Flex>{ __( 'Dash Length', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='bPlMT10' units={ [ pxUnit(), emUnit() ] } isUnitSelectTabbable value={ line[ device ].dash } onChange={ ( value ) => updateObj( 'connector', value, 'line', device, 'dash' ) } /> }
 
-				<UnitControl label={ <Flex>{ __( 'Gap', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='mt10' units={ [ pxUnit(), emUnit() ] } isUnitSelectTabbable help={ 'dotted' === line.style ? __( 'Space between dots. The dot size follows the line thickness.', 'b-blocks' ) : __( 'Space between dashes.', 'b-blocks' ) } value={ line[ device ].gap } onChange={ ( value ) => updateObj( 'connector', value, 'line', device, 'gap' ) } />
+				<UnitControl label={ <Flex>{ __( 'Gap', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='bPlMT10' units={ [ pxUnit(), emUnit() ] } isUnitSelectTabbable help={ 'dotted' === line.style ? __( 'Space between dots. The dot size follows the line thickness.', 'b-blocks' ) : __( 'Space between dashes.', 'b-blocks' ) } value={ line[ device ].gap } onChange={ ( value ) => updateObj( 'connector', value, 'line', device, 'gap' ) } />
 			</> }
 
 
 			<ToggleControl
-				className='mt20'
+				className='bPlMT20'
 				label={ __( 'Progress', 'b-blocks' ) }
 				help={ __( 'Fills the line as the reader scrolls down it. Works with any line style — the fill follows the same shape.', 'b-blocks' ) }
 				checked={ !! line.progress }
@@ -87,7 +87,7 @@ const Connectors = ( { attributes, device, updateObj } ) => {
 			/>
 
 			{ line.progress && <ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'Fade Trailing End', 'b-blocks' ) }
 				help={ __( 'Dissolves the far end of the fill into the track, so it reads as a beam following the reader rather than a filled bar.', 'b-blocks' ) }
 				checked={ !! line.progressFade }
@@ -98,7 +98,7 @@ const Connectors = ( { attributes, device, updateObj } ) => {
 		</> }
 
 		<ToggleControl
-			className='mt20'
+			className='bPlMT20'
 			label={ __( 'Show Arrow', 'b-blocks' ) }
 			help={ __( 'The small arrow that points from a card back to the line.', 'b-blocks' ) }
 			checked={ !! arrow.show }
@@ -120,9 +120,9 @@ const Connectors = ( { attributes, device, updateObj } ) => {
 				) ) }
 			</ToggleGroupControl>
 
-			<UnitControl label={ <Flex>{ __( 'Arrow Size', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='mt10' units={ [ pxUnit(), emUnit() ] } isUnitSelectTabbable value={ arrow[ device ].size } onChange={ ( value ) => updateObj( 'connector', value, 'arrow', device, 'size' ) } />
+			<UnitControl label={ <Flex>{ __( 'Arrow Size', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='bPlMT10' units={ [ pxUnit(), emUnit() ] } isUnitSelectTabbable value={ arrow[ device ].size } onChange={ ( value ) => updateObj( 'connector', value, 'arrow', device, 'size' ) } />
 
-			{ 'center' !== arrow.align && <UnitControl label={ <Flex>{ __( 'Arrow Offset', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='mt10' units={ [ pxUnit(), emUnit(), perUnit() ] } isUnitSelectTabbable help={ __( 'Distance from the edge the arrow is aligned to.', 'b-blocks' ) } value={ arrow[ device ].offset } onChange={ ( value ) => updateObj( 'connector', value, 'arrow', device, 'offset' ) } /> }
+			{ 'center' !== arrow.align && <UnitControl label={ <Flex>{ __( 'Arrow Offset', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='bPlMT10' units={ [ pxUnit(), emUnit(), perUnit() ] } isUnitSelectTabbable help={ __( 'Distance from the edge the arrow is aligned to.', 'b-blocks' ) } value={ arrow[ device ].offset } onChange={ ( value ) => updateObj( 'connector', value, 'arrow', device, 'offset' ) } /> }
 		</> }
 	</PanelBody>;
 };

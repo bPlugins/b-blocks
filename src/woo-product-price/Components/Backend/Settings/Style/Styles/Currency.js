@@ -13,10 +13,10 @@ const Currency = ( { attributes, updateObj } ) => {
 	const { currency = {} } = attributes;
 
 	return <>
-		<Label className='bBlocksWooPriceHeading mt20 mb5'>{ __( 'Currency Sign', 'b-blocks' ) }</Label>
+		<Label className='bBlocksWooPriceHeading bPlMT20 bPlMB5'>{ __( 'Currency Sign', 'b-blocks' ) }</Label>
 		<ColorControl label={ __( 'Color', 'b-blocks' ) } value={ currency.color } defaultColor={ currency.color ? '__clear__' : undefined } onChange={ ( val ) => updateObj( 'currency', '__clear__' === val ? '' : val, 'color' ) } />
 		<UnitControl
-			className='mt20'
+			className='bPlMT20'
 			__next40pxDefaultSize
 			label={ __( 'Size', 'b-blocks' ) }
 			labelPosition='edge'
@@ -26,11 +26,11 @@ const Currency = ( { attributes, updateObj } ) => {
 			onChange={ ( val ) => updateObj( 'currency', val || '', 'size' ) }
 		/>
 
-		<TabPanel className='bPlTabPanel small mt20' activeClass='activeTab' tabs={ priceTabs } onSelect={ tabController }>
+		<TabPanel className='bPlTabPanel small bPlMT20' activeClass='activeTab' tabs={ priceTabs } onSelect={ tabController }>
 			{ ( { name: which } ) => <>
-				<ColorControl className='mt10' label={ __( 'Color', 'b-blocks' ) } value={ currency[ which ]?.color } defaultColor={ currency[ which ]?.color ? '__clear__' : undefined } onChange={ ( val ) => updateObj( 'currency', '__clear__' === val ? '' : val, which, 'color' ) } />
+				<ColorControl className='bPlMT10' label={ __( 'Color', 'b-blocks' ) } value={ currency[ which ]?.color } defaultColor={ currency[ which ]?.color ? '__clear__' : undefined } onChange={ ( val ) => updateObj( 'currency', '__clear__' === val ? '' : val, which, 'color' ) } />
 				<UnitControl
-					className='mt20'
+					className='bPlMT20'
 					__next40pxDefaultSize
 					label={ __( 'Size', 'b-blocks' ) }
 					labelPosition='edge'
@@ -43,7 +43,7 @@ const Currency = ( { attributes, updateObj } ) => {
 		</TabPanel>
 
 		<SelectControl
-			className='mt20'
+			className='bPlMT20'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={ __( 'Alignment', 'b-blocks' ) }

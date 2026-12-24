@@ -18,10 +18,10 @@ const General = (props) => {
 				<Label className="">Alignment</Label>
 				<Device />
 			</Flex>
-			<BtnGroup className="mt10" value={styles.alignment[device]} onChange={val => updateObj('styles', val, 'alignment', device)} options={imgAlignOptions} isIcon={true} size='default' />
+			<BtnGroup className="bPlMT10" value={styles.alignment[device]} onChange={val => updateObj('styles', val, 'alignment', device)} options={imgAlignOptions} isIcon={true} size='default' />
 			
 			<RangeControl
-				className='mt10'
+				className='bPlMT10'
 				label={<Flex>{__('Row Span', 'b-blocks')} <Device/></Flex>}
 				value={settings.rowSpan}
 				onChange={val => updateObj('settings', val, 'rowSpan')}

@@ -11,17 +11,17 @@ import { shapedOptions } from '../../../../utils/options';
 const ShapePanel = ({ labelPrefix, shape, setAttributes, uploadSvg, type, color, width = {}, height = {}, isUpload, isFlip, isFront, name, device }) => {
 
 	return <>
-		<ToggleControl className='mt15' label={`${labelPrefix} Upload Shape`} checked={isUpload} onChange={val => setAttributes({ shape: updateData(shape, val, name, 'isUpload') })} />
+		<ToggleControl className='bPlMT15' label={`${labelPrefix} Upload Shape`} checked={isUpload} onChange={val => setAttributes({ shape: updateData(shape, val, name, 'isUpload') })} />
 
 		{isUpload ? <MediaArea
-			className='mt20'
+			className='bPlMT20'
 			value={uploadSvg}
 			types='image/svg+xml'
 			onChange={({ id, url, alt, title }) => setAttributes({ shape: updateData(shape, { id, url, alt, title }, name, 'uploadSvg') })}
 			height='100%'
 			width='100%'
 		/> : <SelectControl
-			className='mt20'
+			className='bPlMT20'
 			label={/* translators: %s: shape position, Top or Bottom */ sprintf(__('%s Shape Type', 'b-blocks'), labelPrefix)}
 			value={type}
 			options={shapedOptions}
@@ -29,7 +29,7 @@ const ShapePanel = ({ labelPrefix, shape, setAttributes, uploadSvg, type, color,
 			proValues={['cloud', 'mountain', 'fire', 'sports', 'travel']}
 		/>}
 
-		<PanelRow className='mt20'>
+		<PanelRow className='bPlMT20'>
 			<Label className=''>{/* translators: %s: shape position, Top or Bottom */ sprintf(__('%s Shape Width:', 'b-blocks'), labelPrefix)}</Label>
 			<Device />
 		</PanelRow>
@@ -40,7 +40,7 @@ const ShapePanel = ({ labelPrefix, shape, setAttributes, uploadSvg, type, color,
 			step={1}
 		/>
 
-		<PanelRow className='mt20'>
+		<PanelRow className='bPlMT20'>
 			<Label className=''>{/* translators: %s: shape position, Top or Bottom */ sprintf(__('%s Shape Height:', 'b-blocks'), labelPrefix)}</Label>
 			<Device />
 		</PanelRow>
@@ -51,7 +51,7 @@ const ShapePanel = ({ labelPrefix, shape, setAttributes, uploadSvg, type, color,
 		/>
 
 		<ColorControl
-			className='mt20'
+			className='bPlMT20'
 			label={/* translators: %s: shape position, Top or Bottom */ sprintf(__('%s Shape Color', 'b-blocks'), labelPrefix)}
 			value={color}
 			onChange={val => setAttributes({ shape: updateData(shape, val, name, 'color') })}
@@ -59,14 +59,14 @@ const ShapePanel = ({ labelPrefix, shape, setAttributes, uploadSvg, type, color,
 		/>
 
 		<ToggleControl
-			className='mt20'
+			className='bPlMT20'
 			label='Flip'
 			checked={isFlip}
 			onChange={val => setAttributes({ shape: updateData(shape, val, name, 'isFlip') })}
 		/>
 
 		<ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label='Bring to Front'
 			checked={isFront}
 			onChange={val => setAttributes({ shape: updateData(shape, val, name, 'isFront') })}

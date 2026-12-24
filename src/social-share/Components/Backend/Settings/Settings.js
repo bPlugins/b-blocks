@@ -122,15 +122,15 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 						}} options={'mobileMessenger' === networkType ? mobileNetworks : socialNetworks} />
 					</PanelRow>
 
-					<ToggleControl className='mt20' label={__('Upload Icon?', 'b-blocks')} checked={isUpIcon} onChange={val => updateSocial('isUpIcon', val)} />
+					<ToggleControl className='bPlMT20' label={__('Upload Icon?', 'b-blocks')} checked={isUpIcon} onChange={val => updateSocial('isUpIcon', val)} />
 
 					{isUpIcon ? <>
 						<Label>{__('Icon:', 'b-blocks')}</Label>
-						<InlineDetailMediaUpload className='mt10' value={upIcon} onChange={val => updateSocial('upIcon', val)} placeholder={__('Enter Icon URL', 'b-blocks')} />
+						<InlineDetailMediaUpload className='bPlMT10' value={upIcon} onChange={val => updateSocial('upIcon', val)} placeholder={__('Enter Icon URL', 'b-blocks')} />
 					</> :
 						<IconControl label={__('Icon:', 'b-blocks')} value={icon} onChange={val => updateSocial('icon', val)} defaults={{ class: 'fab fa-facebook-f', color: primaryColor }} isSize={false} />}
 
-					<PanelRow className='itemAction mt20 mb15'>
+					<PanelRow className='itemAction bPlMT20 bPlMB15'>
 						{1 < socials?.length && <Button className='removeItem' label={__('Remove', 'b-blocks')} onClick={removeSocial} ><Dashicon icon='no' />{__('Remove', 'b-blocks')}</Button>}
 
 						<Button className='duplicateItem' label={__('Duplicate', 'b-blocks')} onClick={duplicateSocial} >{gearIcon}{__('Duplicate', 'b-blocks')}</Button>
@@ -176,11 +176,11 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 
 				<Background label={__('Background:', 'b-blocks')} value={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
 
-				<UnitControl className='mt20' label={__('Size:', 'b-blocks')} labelPosition='left' value={size} onChange={val => setAttributes({ size: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Size:', 'b-blocks')} labelPosition='left' value={size} onChange={val => setAttributes({ size: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-				<UnitControl className='mt20' label={__('Padding:', 'b-blocks')} labelPosition='left' value={padding} onChange={val => setAttributes({ padding: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Padding:', 'b-blocks')} labelPosition='left' value={padding} onChange={val => setAttributes({ padding: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-				<UnitControl className='mt20' label={__('Space Between:', 'b-blocks')} labelPosition='left' value={margin} onChange={val => setAttributes({ margin: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Space Between:', 'b-blocks')} labelPosition='left' value={margin} onChange={val => setAttributes({ margin: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
 				<BorderControl label={__('Border:', 'b-blocks')} value={border} onChange={val => setAttributes({ border: val })} defaults={{ radius: '50%' }} />
 

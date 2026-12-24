@@ -34,11 +34,11 @@ const Settings = ({ attributes, setAttributes }) => {
 							rating: 5 === parseInt(val) ? parseFloat((rating / 2).toFixed(1)) : parseFloat((rating * 2).toFixed(1))
 						})} options={ratingScales} />
 
-						<TextControl className='mt20' label={__('Prefix', 'b-blocks')} value={prefix} onChange={(val) => setAttributes({ prefix: val })} />
+						<TextControl className='bPlMT20' label={__('Prefix', 'b-blocks')} value={prefix} onChange={(val) => setAttributes({ prefix: val })} />
 
-						<RangeControl className='mt20' label={__('Rating', 'b-blocks')} labelPosition='left' value={rating} onChange={(val) => setAttributes({ rating: val })} min={1} max={ratingScale} step={0.1} />
+						<RangeControl className='bPlMT20' label={__('Rating', 'b-blocks')} labelPosition='left' value={rating} onChange={(val) => setAttributes({ rating: val })} min={1} max={ratingScale} step={0.1} />
 
-						<BtnGroup className='mt20' label={__('Icon Style', 'b-blocks')} value={iconStyle} onChange={val => setAttributes({ iconStyle: val })} options={iconOptions} isIcon={true} />
+						<BtnGroup className='bPlMT20' label={__('Icon Style', 'b-blocks')} value={iconStyle} onChange={val => setAttributes({ iconStyle: val })} options={iconOptions} isIcon={true} />
 					</PanelBody>}
 
 					{tab.name === 'style' && <>
@@ -49,7 +49,7 @@ const Settings = ({ attributes, setAttributes }) => {
 								<UnitControl className='flex1' value={iconSize} onChange={val => setAttributes({ iconSize: val })} units={[pxUnit(10), emUnit(1)]} isResetValueOnUnitChange={true} />
 							</Flex>
 
-							<Flex className='mt10'>
+							<Flex className='bPlMT10'>
 								<Label className='flex2'>{__('Gap', 'b-blocks')}</Label>
 								<UnitControl className='flex1' value={gap} onChange={val => setAttributes({ gap: val })} units={[pxUnit(10), emUnit(1)]} isResetValueOnUnitChange={true} />
 							</Flex>

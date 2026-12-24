@@ -39,9 +39,9 @@ const Caption = ({ attributes, updateObj, device = 'desktop' }) => {
 
 		<ColorControl label={__('Hashtag Color', 'b-blocks')} value={caption.linkColor} onChange={(val) => updateObj('caption', val, 'linkColor')} />
 
-		<Background className='mt10' label={__('Background', 'b-blocks')} value={caption.background} onChange={(val) => updateObj('caption', val, 'background')} />
+		<Background className='bPlMT10' label={__('Background', 'b-blocks')} value={caption.background} onChange={(val) => updateObj('caption', val, 'background')} />
 
-		<Label className='mb0 mt20'>{__('Alignment', 'b-blocks')}</Label>
+		<Label className='bPlMB0 bPlMT20'>{__('Alignment', 'b-blocks')}</Label>
 
 		<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={caption.align || ''} onChange={(val) => updateObj('caption', val, 'align')}>
 			{alignments.map(({ label, value }) => <ToggleGroupControlOption key={value} label={label} value={value} />)}
@@ -49,7 +49,7 @@ const Caption = ({ attributes, updateObj, device = 'desktop' }) => {
 
 		<BoxControl label={<>{__('Padding', 'b-blocks')} <Device /></>} values={getPadding()} onChange={handlePaddingChange} />
 
-		<Typography className='mt10' label={__('Typography', 'b-blocks')} value={caption.typo} onChange={(val) => updateObj('caption', val, 'typo')} defaults={{ fontSize: { desktop: 15 } }} />
+		<Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={caption.typo} onChange={(val) => updateObj('caption', val, 'typo')} defaults={{ fontSize: { desktop: 15 } }} />
 	</PanelBody>;
 };
 

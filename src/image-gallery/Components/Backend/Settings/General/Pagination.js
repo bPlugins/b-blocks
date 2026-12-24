@@ -13,9 +13,9 @@ const Pagination = ({ attributes, setAttributes }) => {
 		]} __next40pxDefaultSize __nextHasNoMarginBottom />
 
 		{'' !== type && <>
-			<NumberControl className='mt10' label={__('Images per page', 'b-blocks')} min={1} placeholder='6' value={perPage} onChange={val => setAttributes({ pagination: { ...pagination, perPage: val } })} __next40pxDefaultSize />
+			<NumberControl className='bPlMT10' label={__('Images per page', 'b-blocks')} min={1} placeholder='6' value={perPage} onChange={val => setAttributes({ pagination: { ...pagination, perPage: val } })} __next40pxDefaultSize />
 
-			{('loadMore' === type) && <TextControl className='mt10' label={__('Button text', 'b-blocks')} placeholder={__('Load more', 'b-blocks')} value={btnText} onChange={val => setAttributes({ pagination: { ...pagination, btnText: val } })} __next40pxDefaultSize __nextHasNoMarginBottom />}
+			{('loadMore' === type) && <TextControl className='bPlMT10' label={__('Button text', 'b-blocks')} placeholder={__('Load more', 'b-blocks')} value={btnText} onChange={val => setAttributes({ pagination: { ...pagination, btnText: val } })} __next40pxDefaultSize __nextHasNoMarginBottom />}
 		</>}
 
 	</PanelBody>;

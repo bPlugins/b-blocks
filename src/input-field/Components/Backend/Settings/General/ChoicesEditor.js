@@ -22,8 +22,8 @@ const ItemSettings = ({ attributes, setAttributes, index, multiple }) => {
 
 	return <>
 		<TextControl __nextHasNoMarginBottom label={__('Label', 'b-blocks')} value={c.label} onChange={(val) => update('label', val)} />
-		<TextControl __nextHasNoMarginBottom className='mt10' label={__('Value', 'b-blocks')} value={c.value} onChange={(val) => update('value', val)} />
-		<CheckboxControl __nextHasNoMarginBottom className='mt10' label={__('Default', 'b-blocks')} checked={!!c.selected} onChange={(val) => update('selected', val)} />
+		<TextControl __nextHasNoMarginBottom className='bPlMT10' label={__('Value', 'b-blocks')} value={c.value} onChange={(val) => update('value', val)} />
+		<CheckboxControl __nextHasNoMarginBottom className='bPlMT10' label={__('Default', 'b-blocks')} checked={!!c.selected} onChange={(val) => update('selected', val)} />
 	</>;
 };
 

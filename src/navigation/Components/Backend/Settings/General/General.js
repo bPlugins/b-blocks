@@ -16,7 +16,7 @@ const General = (props) => {
 			<SelectControl label={__('Orientation', 'b-blocks')} labelPosition='left' value={layout.orientation} onChange={(val) => updateObj('layout', val, 'orientation')} options={orientations} />
 
 			{/* <SelectControl
-				className='mt20'
+				className='bPlMT20'
 				label={__('Preset', 'b-blocks')} labelPosition='left'
 				options={[
 					{ label: 'Preset 1', value: 'preset-1' },
@@ -28,19 +28,19 @@ const General = (props) => {
 			/> */}
 
 			{layout.orientation === 'is-horizontal' && <>
-				<ToggleControl className='mt20' label={__('Allow wrap to multiple lines', 'b-blocks')} checked={layout.isWrapMultipleLine} onChange={(val) => updateObj('layout', val, 'isWrapMultipleLine')} />
+				<ToggleControl className='bPlMT20' label={__('Allow wrap to multiple lines', 'b-blocks')} checked={layout.isWrapMultipleLine} onChange={(val) => updateObj('layout', val, 'isWrapMultipleLine')} />
 
-				<BtnGroup className='mt20' label={__('Alignment', 'b-blocks')} value={layout.alignment} onChange={(val) => updateObj('layout', val, 'alignment')} options={alignments} isIcon={true} size='small' />
+				<BtnGroup className='bPlMT20' label={__('Alignment', 'b-blocks')} value={layout.alignment} onChange={(val) => updateObj('layout', val, 'alignment')} options={alignments} isIcon={true} size='small' />
 			</>}
 
-			{layout.orientation === 'is-vertical' && <BtnGroup className='mt20' label={__('Alignment', 'b-blocks')} value={layout.verticalAlignment} onChange={(val) => updateObj('layout', val, 'verticalAlignment')} options={verticalAlignments} isIcon={true} />}
+			{layout.orientation === 'is-vertical' && <BtnGroup className='bPlMT20' label={__('Alignment', 'b-blocks')} value={layout.verticalAlignment} onChange={(val) => updateObj('layout', val, 'verticalAlignment')} options={verticalAlignments} isIcon={true} />}
 		</PanelBody>
 
 
 		<PanelBody className='bPlPanelBody' title={__('Dropdown / Sub Menus', 'b-blocks')} initialOpen={false}>
 			<ToggleControl label={__('Open on Click', 'b-blocks')} checked={layout.isOpenOnClick} onChange={(val) => updateObj('layout', val, 'isOpenOnClick')} />
 
-			{!layout.isOpenOnClick && <ToggleControl className='mt20' label={__('Show arrow(caret icon)', 'b-blocks')} checked={layout.isMenuIcon} onChange={(val) => updateObj('layout', val, 'isMenuIcon')} />}
+			{!layout.isOpenOnClick && <ToggleControl className='bPlMT20' label={__('Show arrow(caret icon)', 'b-blocks')} checked={layout.isMenuIcon} onChange={(val) => updateObj('layout', val, 'isMenuIcon')} />}
 		</PanelBody>
 
 

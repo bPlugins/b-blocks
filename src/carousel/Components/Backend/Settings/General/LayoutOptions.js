@@ -10,7 +10,7 @@ const LayoutOptions = ({ attributes, updateObj, device }) => {
   
   return <PanelBody className='bPlPanelBody' title={__('Layout', 'b-blocks')} initialOpen={true}>
 
-    <Flex align="center" className='mt10'>
+    <Flex align="center" className='bPlMT10'>
       <Label className='flex1'>{__('Direction', 'b-blocks')}</Label>
       <ToggleGroupControl className='flex1' size='small' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={direction} onChange={(val) => updateObj('layout', val, 'direction')}>
 
@@ -20,22 +20,22 @@ const LayoutOptions = ({ attributes, updateObj, device }) => {
       </ToggleGroupControl>
     </Flex>
 
-    <RangeControl className='mt10' label={<Flex>{__('Slide View', 'b-blocks')} <Device /></Flex>} value={layout.slideView[device]} onChange={val=>updateObj('layout',val,'slideView',device)} beforeIcon='grid-view' min={1} max={12} />
+    <RangeControl className='bPlMT10' label={<Flex>{__('Slide View', 'b-blocks')} <Device /></Flex>} value={layout.slideView[device]} onChange={val=>updateObj('layout',val,'slideView',device)} beforeIcon='grid-view' min={1} max={12} />
 
-    <RangeControl className='mt10' label={<Flex>{__('Slide Gap', 'b-blocks')} <Device /></Flex>}
+    <RangeControl className='bPlMT10' label={<Flex>{__('Slide Gap', 'b-blocks')} <Device /></Flex>}
      value={layout.space[device]} onChange={val=>updateObj('layout',val,'space',device)}  min={0} max={250} />
     
-    <Flex className='mt10'>
-      <Label className='mb0 flex3'>{__('Width', 'b-blocks')}<Device /></Label>
+    <Flex className='bPlMT10'>
+      <Label className='bPlMB0 flex3'>{__('Width', 'b-blocks')}<Device /></Label>
     <UnitControl className='flex1' labelPosition='edge' value={container[device].width} onChange={val => updateObj('styles', val, 'container', device, 'width')} />
     </Flex>
 
-    <Flex className="mt10">
-      <Label className='mb0 flex3'>{__('Height', 'b-blocks')}<Device /></Label>
+    <Flex className="bPlMT10">
+      <Label className='bPlMB0 flex3'>{__('Height', 'b-blocks')}<Device /></Label>
       <UnitControl className='flex1' labelPosition='edge' value={container[device].height} onChange={val => updateObj('styles', val, 'container', device, 'height')} />
     </Flex>
     
-    <Flex align="center" className="mt10">
+    <Flex align="center" className="bPlMT10">
       <Label className='flex1'>{<Flex justify='flex-start'>{__('Align Items ', 'b-blocks')} <Device /></Flex>}</Label>
       <ToggleGroupControl className='flex1' size='small' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={container[device]?.alignItems} onChange={(val) => updateObj('styles', val, 'container', device, 'alignItems')}>
 

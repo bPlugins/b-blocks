@@ -96,12 +96,12 @@ const Settings = ({ attributes, setAttributes, updatePriceTable, activeIndex, se
 
 							<NumberControl label={__('Price:', 'b-blocks')} labelPosition='left' value={price} onChange={val => updatePriceTable('price', parseFloat(val))} />
 
-							<PanelRow className='mt10'>
+							<PanelRow className='bPlMT10'>
 								<Label className=''>{__('Currency:', 'b-blocks')}</Label>
 								<TextControl value={priceCurrency} onChange={val => updatePriceTable('priceCurrency', val)} />
 							</PanelRow>
 
-							<PanelRow className='mt10'>
+							<PanelRow className='bPlMT10'>
 								<Label className=''>{__('Period:', 'b-blocks')}</Label>
 								<TextControl value={period} onChange={val => updatePriceTable('period', val)} />
 							</PanelRow>
@@ -126,11 +126,11 @@ const Settings = ({ attributes, setAttributes, updatePriceTable, activeIndex, se
 								</PanelRow>;
 							})}
 
-							<div className='addItem addFeature mt5'>
+							<div className='addItem addFeature bPlMT5'>
 								<Button className='addItem' label={__('Add New Feature', 'b-blocks')} onClick={addFeature}><Dashicon icon='plus' />{__('Add New Feature', 'b-blocks')}</Button>
 							</div>
 
-							<PanelRow className='mt20'>
+							<PanelRow className='bPlMT20'>
 								<Label className=''>{__('Button Label:', 'b-blocks')}</Label>
 								<TextControl value={linkLabel} onChange={val => updatePriceTable('linkLabel', val)} />
 							</PanelRow>
@@ -140,7 +140,7 @@ const Settings = ({ attributes, setAttributes, updatePriceTable, activeIndex, se
 
 							<ColorControl label={__('Color:', 'b-blocks')} value={color} onChange={val => updatePriceTable('color', val)} defaultColor={primaryColor} />
 
-							<PanelRow className='itemAction mt20 mb15'>
+							<PanelRow className='itemAction bPlMT20 bPlMB15'>
 								{1 < pricingTables?.length && <Button className='removeItem' label={__('Remove', 'b-blocks')} onClick={removePricingTable} ><Dashicon icon='no' />{__('Remove', 'b-blocks')}</Button>}
 
 								<Button className='duplicateItem' label={__('Duplicate', 'b-blocks')} onClick={duplicatePricingTable} >{gearIcon}{__('Duplicate', 'b-blocks')}</Button>
@@ -154,24 +154,24 @@ const Settings = ({ attributes, setAttributes, updatePriceTable, activeIndex, se
 
 
 					<PanelBody className='bPlPanelBody' title={__('Layout Settings', 'b-blocks')} initialOpen={false}>
-						<PanelRow className='mt20'>
-							<Label className='mb5'>{__('Columns:', 'b-blocks')}</Label>
+						<PanelRow className='bPlMT20'>
+							<Label className='bPlMB5'>{__('Columns:', 'b-blocks')}</Label>
 							<Device />
 						</PanelRow>
 						<RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
 
-						<UnitControl className='mt20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+						<UnitControl className='bPlMT20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-						<UnitControl className='mt20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+						<UnitControl className='bPlMT20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 					</PanelBody>
 				</>}
 
 
 				{'style' === tab.name && <>
 					<PanelBody className='bPlPanelBody' title={__('Pricing Table', 'b-blocks')}>
-						<SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '35px', horizontal: '25px' }} />
+						<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '35px', horizontal: '25px' }} />
 
-						<ShadowControl className='mt20' label={__('Shadow:', 'b-blocks')} value={shadow} onChange={val => setAttributes({ shadow: val })} defaults={{ blur: '30px', color: '#6e8faf4d' }} />
+						<ShadowControl className='bPlMT20' label={__('Shadow:', 'b-blocks')} value={shadow} onChange={val => setAttributes({ shadow: val })} defaults={{ blur: '30px', color: '#6e8faf4d' }} />
 					</PanelBody>
 				</>}
 			</>}</TabPanel>

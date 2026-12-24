@@ -12,7 +12,7 @@ const FilterTaxonomy = ( { attributes, updateObj } ) => {
 
 	return <PanelBody className='bPlPanelBody' title={ __( 'Filter By Taxonomy', 'b-blocks' ) } initialOpen={ false }>
 		<ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label={ __( 'Show Filter By Taxonomy?', 'b-blocks' ) }
 			checked={ !! filter.enable }
 			onChange={ ( val ) => updateObj( 'filter', val, 'enable' ) }
@@ -22,7 +22,7 @@ const FilterTaxonomy = ( { attributes, updateObj } ) => {
 			? <Spinner />
 			: <>
 				<SelectControl
-					className='mt10'
+					className='bPlMT10'
 					__next40pxDefaultSize
 					__nextHasNoMarginBottom
 					label={ __( 'Select Taxonomy Type', 'b-blocks' ) }
@@ -34,7 +34,7 @@ const FilterTaxonomy = ( { attributes, updateObj } ) => {
 				/>
 
 				<TextControl
-					className='mt10'
+					className='bPlMT10'
 					__next40pxDefaultSize
 					__nextHasNoMarginBottom
 					label={ __( '"All" Button Text', 'b-blocks' ) }
@@ -42,7 +42,7 @@ const FilterTaxonomy = ( { attributes, updateObj } ) => {
 					onChange={ ( val ) => updateObj( 'filter', val, 'allText' ) }
 				/>
 
-				<Flex className='mt20'>
+				<Flex className='bPlMT20'>
 					<Label className='flex2'>{ __( 'Alignment:', 'b-blocks' ) }</Label>
 					<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={ filter.align || 'left' } onChange={ ( val ) => updateObj( 'filter', val || 'left', 'align' ) }>
 						{ alignOptions.map( ( o ) => <ToggleGroupControlOptionIcon key={ o.value } label={ o.label } value={ o.value } icon={ o.icon } /> ) }

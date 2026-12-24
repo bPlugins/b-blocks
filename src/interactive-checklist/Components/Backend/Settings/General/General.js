@@ -21,13 +21,13 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 				help={__('Leave empty to hide the heading.', 'b-blocks')}
 				__nextHasNoMarginBottom
 			/>
-			<Flex className='mt10'>
+			<Flex className='bPlMT10'>
 				<Label className='flex2'>{__('Heading tag', 'b-blocks')}</Label>
 				<SelectControl className='flex1' value={heading.tag || 'h3'} options={HEADING_TAG_OPTIONS} onChange={(val) => updateObj('heading', val, 'tag')} __nextHasNoMarginBottom />
 			</Flex>
 
 			<ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Show progress line', 'b-blocks')}
 				checked={progress.show !== false}
 				onChange={(val) => updateObj('progress', val, 'show')}
@@ -35,7 +35,7 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 			/>
 
 			<ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Show reset button', 'b-blocks')}
 				checked={reset.show !== false}
 				onChange={(val) => updateObj('reset', val, 'show')}
@@ -45,7 +45,7 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 
 		<PanelBody className='bPlPanelBody' title={__('Checklist items', 'b-blocks')} initialOpen={false}>
 			<ToggleControl
-				className='mb10'
+				className='bPlMB10'
 				label={__('Strike checked items', 'b-blocks')}
 				checked={!!item.strike}
 				onChange={(val) => updateObj('item', val, 'strike')}

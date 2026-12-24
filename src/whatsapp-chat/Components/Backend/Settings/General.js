@@ -27,8 +27,8 @@ const General = ({ attributes, setAttributes }) => {
                 initialOpen={true}
                 className='bPlPanelBody'
         >
-                  <Flex className='mt10'>
-                    <Label className='flex1 mb0'>{__('Alignment', 'b-blocks')}</Label>
+                  <Flex className='bPlMT10'>
+                    <Label className='flex1 bPlMB0'>{__('Alignment', 'b-blocks')}</Label>
                     <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={alignment} onChange={(val) => setAttributes({ alignment: val })} isDeselectable >
                       <ToggleGroupControlOptionIcon label='Left' value='flex-start' icon={LeftIcon} />
                       <ToggleGroupControlOptionIcon label='Center' value='center' icon={CenterIcon} />

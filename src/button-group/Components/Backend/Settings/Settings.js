@@ -29,7 +29,7 @@ const Settings = ({ attributes, setAttributes, device, updateObj }) => {
 			<PanelBody className='bPlPanelBody' title={__('Button Settings', 'b-blocks')}>
 				<UnitControl label={__('Container Width:', 'b-blocks')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-				<Flex align="center" className='mt10'>
+				<Flex align="center" className='bPlMT10'>
 					<Label className='flex1'>{__('Layout', 'b-blocks')}</Label>
 					<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={layout} onChange={(val) => setAttributes({ layout: val })}>
 
@@ -39,7 +39,7 @@ const Settings = ({ attributes, setAttributes, device, updateObj }) => {
 					</ToggleGroupControl>
 				</Flex>
 
-				{layout === 'column' && <Flex className='mt10' gap={2}>
+				{layout === 'column' && <Flex className='bPlMT10' gap={2}>
 					<Flex><Label className='flex1'>{__('Alignment', 'b-blocks')}<Device /></Label></Flex>
 					<ToggleGroupControl className='flex1' size='default' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={alignment?.[device]?.vertical} onChange={(val) => updateObj('alignment', val, device, 'vertical')}>
 
@@ -50,7 +50,7 @@ const Settings = ({ attributes, setAttributes, device, updateObj }) => {
 					</ToggleGroupControl>
 				</Flex>}
 
-				{layout === 'row' && <Flex className='mt10' gap={2}>
+				{layout === 'row' && <Flex className='bPlMT10' gap={2}>
 					<Flex><Label className='flex1'>{__('Alignment', 'b-blocks')}<Device /></Label></Flex>
 					<ToggleGroupControl className='flex1' size='default' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={alignment?.[device]?.horizontal} onChange={(val) => updateObj('alignment', val, device, 'horizontal')}>
 
@@ -62,7 +62,7 @@ const Settings = ({ attributes, setAttributes, device, updateObj }) => {
 					</ToggleGroupControl>
 				</Flex>}
 
-				<Flex className='mt10'>
+				<Flex className='bPlMT10'>
 					<Label className='flex2'>{__('Gap:', 'b-blocks')} <Device /></Label>
 					<UnitControl className='flex1' value={gap?.[device] || ''} onChange={(val) => updateObj('gap', val, device)} />
 				</Flex>
@@ -92,12 +92,12 @@ const Settings = ({ attributes, setAttributes, device, updateObj }) => {
 
 				<Typography value={btnTypo} onChange={val => setAttributes({ btnTypo: val })} defaults={{ fontSize: { desktop: 16, tablet: 16, mobile: 16 } }} />
 
-				<SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={btnPadding} onChange={val => setAttributes({ btnPadding: val })} defaults={{ vertical: '12px', horizontal: '30px' }} />
+				<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={btnPadding} onChange={val => setAttributes({ btnPadding: val })} defaults={{ vertical: '12px', horizontal: '30px' }} />
 
 				<Label>{__('Buttons:', 'b-blocks')}</Label>
 				<TabPanel className='bPlTabPanel small' activeClass='activeTab' tabs={btnGroupTabs}>{tab => <>
 					{'btn-one' == tab.name && <>
-						<PanelRow className='mt10'>
+						<PanelRow className='bPlMT10'>
 							<Label className=''>{__('Link:', 'b-blocks')}</Label>
 							<TextControl value={btnOneLink} onChange={val => setAttributes({ btnOneLink: val })} />
 						</PanelRow>
@@ -110,7 +110,7 @@ const Settings = ({ attributes, setAttributes, device, updateObj }) => {
 					</>}
 
 					{'btn-two' == tab.name && <>
-						<PanelRow className='mt10'>
+						<PanelRow className='bPlMT10'>
 							<Label className=''>{__('Link:', 'b-blocks')}</Label>
 							<TextControl value={btnTwoLink} onChange={val => setAttributes({ btnTwoLink: val })} />
 						</PanelRow>

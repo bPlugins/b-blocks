@@ -28,7 +28,7 @@ const General = ( { attributes, updateObj } ) => {
 			<SelectControl
 				label={ __( 'Alignment', 'b-blocks' ) }
 				labelPosition='edge'
-				className='mt10'
+				className='bPlMT10'
 				value={ layout.alignment || 'center' }
 				options={ ALIGN_OPTIONS }
 				onChange={ ( val ) => updateObj( 'layout', val, 'alignment' ) }

@@ -13,7 +13,7 @@ const PrefixSuffixSettings = ( props ) => {
 		<AffixSettings { ...props } which='suffix' />
 
 		<ToggleControl
-			className='mt20'
+			className='bPlMT20'
 			__nextHasNoMarginBottom
 			label={ __( 'Only When On Sale', 'b-blocks' ) }
 			help={ __( 'Off: the prefix and the suffix show with every price. On: only with a sale price.', 'b-blocks' ) }

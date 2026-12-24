@@ -10,16 +10,16 @@ import { ratios } from '../../../../utils/options';
 const Grid = ({ attributes, updateObj, device = 'desktop' }) => {
 	const { grid = {} } = attributes;
 
-	const gap = (label, key) => <Flex className='mt10'>
+	const gap = (label, key) => <Flex className='bPlMT10'>
 
-		<Label className='mb0 flex2'>{label} <Device /></Label>
+		<Label className='bPlMB0 flex2'>{label} <Device /></Label>
 
 		<UnitControl className='flex1' labelPosition='edge' isUnitSelectTabbable value={grid?.[device]?.[key] || ''} onChange={(val) => updateObj('grid', val, device, key)} units={[pxUnit(), perUnit(), emUnit(), remUnit()]} />
 
 	</Flex>;
 
 	return <PanelBody className='bPlPanelBody' title={__('Grid', 'b-blocks')} initialOpen={false}>
-		<Label className='mb0'>{__('Columns', 'b-blocks')} <Device /></Label>
+		<Label className='bPlMB0'>{__('Columns', 'b-blocks')} <Device /></Label>
 
 		<RangeControl value={parseInt(grid?.[device]?.columns, 10) || 1} onChange={(val) => updateObj('grid', val, device, 'columns')} min={1} max={8} />
 
@@ -27,7 +27,7 @@ const Grid = ({ attributes, updateObj, device = 'desktop' }) => {
 
 		{gap(__('Row Gap', 'b-blocks'), 'rowGap')}
 
-		<Label className='mb0 mt20'>{__('Tile Shape', 'b-blocks')} <Device /></Label>
+		<Label className='bPlMB0 bPlMT20'>{__('Tile Shape', 'b-blocks')} <Device /></Label>
 
 		<SelectControl
 			value={grid?.[device]?.ratio ?? ('desktop' === device ? '1/1' : '')}

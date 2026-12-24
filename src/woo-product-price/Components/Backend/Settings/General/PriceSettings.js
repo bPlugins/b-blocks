@@ -21,7 +21,7 @@ const PriceSettings = ( props ) => {
 		/>
 
 		<ToggleControl
-			className='mt20'
+			className='bPlMT20'
 			__nextHasNoMarginBottom
 			label={ __( 'Show Regular Price', 'b-blocks' ) }
 			help={ __( 'Off: a product on sale shows only its sale price.', 'b-blocks' ) }
@@ -29,7 +29,7 @@ const PriceSettings = ( props ) => {
 			onChange={ ( val ) => updateObj( 'options', val, 'showRegular' ) }
 		/>
 
-		<div className='mt20'>
+		<div className='bPlMT20'>
 			<PrefixSuffixSettings { ...props } />
 		</div>
 	</PanelBody>;

@@ -135,22 +135,22 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 							}} options={themes} />
 						</PanelRow>
 
-						<PanelRow className='mt20'>
-							<Label className='mb5'>{__('Columns:', 'b-blocks')}</Label>
+						<PanelRow className='bPlMT20'>
+							<Label className='bPlMB5'>{__('Columns:', 'b-blocks')}</Label>
 							<Device />
 						</PanelRow>
 						<RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
 
-						<UnitControl className='mt20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+						<UnitControl className='bPlMT20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-						<UnitControl className='mt20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+						<UnitControl className='bPlMT20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 					</PanelBody>
 
 					<PanelBody className='bPlPanelBody' title={__('Counters Settings', 'b-blocks')} initialOpen={false}>
 						<NumberControl label={__('Duration:', 'b-blocks')} labelPosition='left' value={duration} onChange={val => setAttributes({ duration: parseFloat(val) })} />
 						<small>{__('Duration in milliseconds:', 'b-blocks')}</small>
 
-						<SelectControl className='mt20' label={__('Separator', 'b-blocks')} labelPosition='left' value={separator.char} onChange={val => setAttributes({ separator: { ...separator, char: val } })} options={sepChars} />
+						<SelectControl className='bPlMT20' label={__('Separator', 'b-blocks')} labelPosition='left' value={separator.char} onChange={val => setAttributes({ separator: { ...separator, char: val } })} options={sepChars} />
 					</PanelBody>
 
 					<PanelBody className='bPlPanelBody' title={__('Counter Elements', 'b-blocks')} initialOpen={false}>
@@ -159,7 +159,7 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 						<Label>{__('Icon Size:', 'b-blocks')}</Label>
 						<RangeControl value={iconSize} onChange={val => setAttributes({ iconSize: val })} min={0} max={400} step={1} allowReset={true} resetFallbackValue={50} initialPosition={50} />
 
-						<PanelRow className='mt10'>
+						<PanelRow className='bPlMT10'>
 							<Label className=''>{__('Icon Position:', 'b-blocks')}</Label>
 							<SelectControl value={iconPosition} onChange={val => {
 								setAttributes({ iconPosition: val });
@@ -168,9 +168,9 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 							}} options={iconPositions} />
 						</PanelRow>
 
-						<Typography className='mt20' label={__('Number Typography:', 'b-blocks')} value={numberTypo} onChange={val => setAttributes({ numberTypo: val })} defaults={{ fontSize: { desktop: 48, tablet: 40, mobile: 32 } }} />
+						<Typography className='bPlMT20' label={__('Number Typography:', 'b-blocks')} value={numberTypo} onChange={val => setAttributes({ numberTypo: val })} defaults={{ fontSize: { desktop: 48, tablet: 40, mobile: 32 } }} />
 
-						<ToggleControl className='mt20' label={__('Show Label', 'b-blocks')} checked={isLabel} onChange={val => setAttributes({ isLabel: val })} />
+						<ToggleControl className='bPlMT20' label={__('Show Label', 'b-blocks')} checked={isLabel} onChange={val => setAttributes({ isLabel: val })} />
 
 						{isLabel && <Typography label={__('Label Typography:', 'b-blocks')} value={labelTypo} onChange={val => setAttributes({ labelTypo: val })} defaults={{ fontSize: { desktop: 22, tablet: 20, mobile: 18 } }} />}
 					</PanelBody>
@@ -181,16 +181,16 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 					<PanelBody className='bPlPanelBody' title={__('Counters', 'b-blocks')}>
 						<Background label={__('Background:', 'b-blocks')} value={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
 
-						<SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '20px', horizontal: '0px' }} />
+						<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '20px', horizontal: '0px' }} />
 					</PanelBody>
 
 
 					<PanelBody className='bPlPanelBody' title={__('Single Counter', 'b-blocks')} initialOpen={false}>
 						<UnitControl label={__('Width:', 'b-blocks')} labelPosition='left' value={counterWidth} onChange={val => setAttributes({ counterWidth: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-						<UnitControl className='mt20' label={__('Height:', 'b-blocks')} labelPosition='left' value={counterHeight} onChange={val => setAttributes({ counterHeight: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+						<UnitControl className='bPlMT20' label={__('Height:', 'b-blocks')} labelPosition='left' value={counterHeight} onChange={val => setAttributes({ counterHeight: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-						<SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={counterPadding} onChange={val => setAttributes({ counterPadding: val })} defaults={{ vertical: '20px', horizontal: '20px' }} />
+						<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={counterPadding} onChange={val => setAttributes({ counterPadding: val })} defaults={{ vertical: '20px', horizontal: '20px' }} />
 
 						<BorderControl label={__('Border:', 'b-blocks')} value={counterBorder} onChange={val => setAttributes({ counterBorder: val })} defaults={{ radius: '50%' }} />
 

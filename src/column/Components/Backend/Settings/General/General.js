@@ -12,7 +12,7 @@ const General = ({ attributes, updateColumnWidth, device, MINWIDTH, columns }) =
     return <>
         <PanelBody className='bPlPanelBody' title={__('Layout', 'b-blocks')}>
             <PanelRow>
-                <Label className='mb5'>{__('Width (%):', 'b-blocks')}</Label>
+                <Label className='bPlMB5'>{__('Width (%):', 'b-blocks')}</Label>
                 <Device />
             </PanelRow>
             <RangeControl

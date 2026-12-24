@@ -14,7 +14,7 @@ const OptionSettings = (props) => {
                     {tab.name == "shape" &&
                         <>
 
-                            <SelectControl className="mt10" label={__("Select Cursor Source", "b-blocks")} labelPosition="edge" options={cursorSourceOptions()} value={csbAvScrData?.source} onChange={value => setCsbAvScrData({ ...csbAvScrData, source: value })} />
+                            <SelectControl className="bPlMT10" label={__("Select Cursor Source", "b-blocks")} labelPosition="edge" options={cursorSourceOptions()} value={csbAvScrData?.source} onChange={value => setCsbAvScrData({ ...csbAvScrData, source: value })} />
 
                             {csbAvScrData?.source === "shape" && <General {...{ csbAvScrData, setCsbAvScrData}} />}
                         </>

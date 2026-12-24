@@ -36,24 +36,24 @@ const ColumnItemSettings = ({ value = [], onChange, index, featuredLabel = '', d
 	return <>
 		<TextControl label={__('Column label', 'b-blocks')} value={item.label || ''} onChange={(val) => update('label', val)} placeholder={__('e.g. Pro', 'b-blocks')} __nextHasNoMarginBottom />
 
-		<TextControl className='mt10' label={__('Subtitle (optional)', 'b-blocks')} value={item.subtitle || ''} onChange={(val) => update('subtitle', val)} placeholder={__('e.g. $19/mo', 'b-blocks')} __nextHasNoMarginBottom />
+		<TextControl className='bPlMT10' label={__('Subtitle (optional)', 'b-blocks')} value={item.subtitle || ''} onChange={(val) => update('subtitle', val)} placeholder={__('e.g. $19/mo', 'b-blocks')} __nextHasNoMarginBottom />
 
 		<IconLibrary
-			className='mt10'
+			className='bPlMT10'
 			label={__('Header Icon', 'b-blocks')}
 			value={item.icon}
 			onChange={(val) => update('icon', val)}
 		/>
 
 		{item.icon ? <ColorControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Icon Color:', 'b-blocks')}
 			value={item.iconColor}
 			onChange={(val) => update('iconColor', val)}
 		/> : null}
 
-		{item.icon ? <Flex className='mt10'>
-			<Label className='flex2 mb0'><Flex justify='flex-start' gap={0}>{__('Icon Size', 'b-blocks')} <Device /></Flex></Label>
+		{item.icon ? <Flex className='bPlMT10'>
+			<Label className='flex2 bPlMB0'><Flex justify='flex-start' gap={0}>{__('Icon Size', 'b-blocks')} <Device /></Flex></Label>
 			<UnitControl
 				className='flex1'
 				value={item.iconSize?.[device]}
@@ -62,12 +62,12 @@ const ColumnItemSettings = ({ value = [], onChange, index, featuredLabel = '', d
 			/>
 		</Flex> : null}
 
-		<TextControl className='mt10' label={__('CTA URL (optional)', 'b-blocks')} value={item.ctaUrl || ''} onChange={(val) => update('ctaUrl', val)} placeholder='https://' type='url' __nextHasNoMarginBottom />
+		<TextControl className='bPlMT10' label={__('CTA URL (optional)', 'b-blocks')} value={item.ctaUrl || ''} onChange={(val) => update('ctaUrl', val)} placeholder='https://' type='url' __nextHasNoMarginBottom />
 
-		<TextControl className='mt10' label={__('CTA button label', 'b-blocks')} value={item.ctaLabel || ''} onChange={(val) => update('ctaLabel', val)} placeholder={__('e.g. Choose Plan', 'b-blocks')} __nextHasNoMarginBottom />
+		<TextControl className='bPlMT10' label={__('CTA button label', 'b-blocks')} value={item.ctaLabel || ''} onChange={(val) => update('ctaLabel', val)} placeholder={__('e.g. Choose Plan', 'b-blocks')} __nextHasNoMarginBottom />
 
 		<ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Featured column (highlight)', 'b-blocks')}
 			checked={!!item.isFeatured}
 			onChange={(val) => update('isFeatured', val)}
@@ -76,7 +76,7 @@ const ColumnItemSettings = ({ value = [], onChange, index, featuredLabel = '', d
 		/>
 
 		{!!item.isFeatured && <TextControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Badge text', 'b-blocks')}
 			value={item.badge || ''}
 			onChange={(val) => update('badge', val)}
@@ -98,13 +98,13 @@ const ColumnItemSettings = ({ value = [], onChange, index, featuredLabel = '', d
 				<ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
 			</ToggleGroupControl>
 
-			<Background className='mt10' label={__('Background', 'b-blocks')} value={item.cta?.[ctaState]?.bg || {}} onChange={(val) => updateCtaState(ctaState, 'bg', val)} />
+			<Background className='bPlMT10' label={__('Background', 'b-blocks')} value={item.cta?.[ctaState]?.bg || {}} onChange={(val) => updateCtaState(ctaState, 'bg', val)} />
 
-			<ColorControl className='mt10' label={__('Text Color:', 'b-blocks')} value={item.cta?.[ctaState]?.color} onChange={(val) => updateCtaState(ctaState, 'color', val)} />
+			<ColorControl className='bPlMT10' label={__('Text Color:', 'b-blocks')} value={item.cta?.[ctaState]?.color} onChange={(val) => updateCtaState(ctaState, 'color', val)} />
 
-			<Typography className='mt10' label={__('Typography', 'b-blocks')} value={item.cta?.typo || {}} onChange={(val) => updateCta('typo', val)} />
+			<Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={item.cta?.typo || {}} onChange={(val) => updateCta('typo', val)} />
 
-			<Label className='mt10 mb5'><Flex justify='flex-start' gap={0}>{__('Alignment', 'b-blocks')} <Device /></Flex></Label>
+			<Label className='bPlMT10 bPlMB5'><Flex justify='flex-start' gap={0}>{__('Alignment', 'b-blocks')} <Device /></Flex></Label>
 			<ToggleGroupControl
 				className='flex1'
 				size='small'
@@ -121,14 +121,14 @@ const ColumnItemSettings = ({ value = [], onChange, index, featuredLabel = '', d
 				<ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value='right' icon={<AlignEndIcon style={{ rotate: '-90deg' }} />} />
 			</ToggleGroupControl>
 
-			<BorderBoxControl className='mt10' label={__('Border', 'b-blocks')} value={item.cta?.border || {}} onChange={(val) => updateCta('border', val)} />
+			<BorderBoxControl className='bPlMT10' label={__('Border', 'b-blocks')} value={item.cta?.border || {}} onChange={(val) => updateCta('border', val)} />
 
 			<BoxControl label={__('Padding', 'b-blocks')} values={item.cta?.padding} onChange={(val) => updateCta('padding', val)} />
 
 			<BoxControl label={__('Border Radius', 'b-blocks')} values={item.cta?.radius} onChange={(val) => updateCta('radius', val)} />
 
 			{'hover' === ctaState && <RangeControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Transition', 'b-blocks')}
 				value={'' === item.cta?.transition || undefined === item.cta?.transition ? '' : item.cta.transition}
 				min={0}

@@ -10,14 +10,14 @@ const FormOptionSettings = ({ attributes, setAttributes, updateObj }) => {
         <ToggleControl label={__("Redirect", "b-blocks")} checked={formOptions.isRedirect} value={formOptions.isRedirect} onChange={(val) => setAttributes({ formOptions: updateData(formOptions, val, "isRedirect") })} />
 
         {formOptions.isRedirect && <>
-            {!formOptions.redirectPrevious && <TextControl className='mt10' label={__("Custom Redirect URL", "b-blocks")} value={formOptions.customUrl} placeholder={location} onChange={(value) => updateObj('formOptions', value, 'customUrl')} />}
+            {!formOptions.redirectPrevious && <TextControl className='bPlMT10' label={__("Custom Redirect URL", "b-blocks")} value={formOptions.customUrl} placeholder={location} onChange={(value) => updateObj('formOptions', value, 'customUrl')} />}
 
-            <ToggleControl className='mt10' label={__("Redirect to Previous Page", "b-blocks")} checked={formOptions.redirectPrevious} value={formOptions.redirectPrevious} onChange={(value) => updateObj('formOptions', value, 'redirectPrevious')} />
+            <ToggleControl className='bPlMT10' label={__("Redirect to Previous Page", "b-blocks")} checked={formOptions.redirectPrevious} value={formOptions.redirectPrevious} onChange={(value) => updateObj('formOptions', value, 'redirectPrevious')} />
         </>}
         {
             formType === 'register' && <>
                 <hr />
-                <p className='mt10'>{__('New users get the role set in Settings > General > New User Default Role.', 'b-blocks')}</p>
+                <p className='bPlMT10'>{__('New users get the role set in Settings > General > New User Default Role.', 'b-blocks')}</p>
             </>
         }
     </PanelBody>

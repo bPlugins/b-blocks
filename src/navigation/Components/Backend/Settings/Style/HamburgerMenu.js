@@ -18,7 +18,7 @@ const HamburgerMenu = ({ attributes, updateObj, device }) => {
 			{ title: 'Close Icon', name: 'close' }
 		]}>{({ name }) => <>
 			{name === 'button' && <>
-				<RangeControl className='mt10 mb20'
+				<RangeControl className='bPlMT10 bPlMB20'
 					label={<PanelRow>
 						{__('Size', 'b-blocks')}
 						<Device />
@@ -36,7 +36,7 @@ const HamburgerMenu = ({ attributes, updateObj, device }) => {
 					onChange={(val) => updateObj('hamburger', val, 'button', 'padding', device)}
 				/>
 
-				<ColorControl className='mt20'
+				<ColorControl className='bPlMT20'
 					label={__('Color', 'b-blocks')}
 					value={button.color}
 					onChange={(val) => updateObj('hamburger', val, 'button', 'color')}
@@ -54,7 +54,7 @@ const HamburgerMenu = ({ attributes, updateObj, device }) => {
 					onChange={(val) => updateObj('hamburger', val, 'container', 'padding', device)}
 				/>
 
-				<Background className='mt20'
+				<Background className='bPlMT20'
 					value={container.background}
 					onChange={(val) => updateObj('hamburger', val, 'container', 'background')}
 				/>
@@ -71,7 +71,7 @@ const HamburgerMenu = ({ attributes, updateObj, device }) => {
 					onChange={(val) => updateObj('hamburger', val, 'items', 'padding', device)}
 				/>
 
-				<BorderBoxControl className='mt20 mb20'
+				<BorderBoxControl className='bPlMT20 bPlMB20'
 					label={__('Border', 'b-blocks')}
 					value={items.border}
 					onChange={(val) => updateObj('hamburger', val, 'items', 'border')}
@@ -85,22 +85,22 @@ const HamburgerMenu = ({ attributes, updateObj, device }) => {
 				/>
 
 				<Typography
-					className='mt20'
+					className='bPlMT20'
 					value={items.typo}
 					onChange={(val) => updateObj('hamburger', val, 'items', 'typo')}
 				/>
 
-				<TabPanel className='bPlTabPanel small mt20' activeClass='activeTab' tabs={[
+				<TabPanel className='bPlTabPanel small bPlMT20' activeClass='activeTab' tabs={[
 					{ title: 'Normal', name: 'normal' },
 					{ title: 'Hover', name: 'hover' },
 				]}>{({ name }) => <>
-					<ColorControl className='mt10'
+					<ColorControl className='bPlMT10'
 						label={__('Text Color', 'b-blocks')}
 						value={items.colors[name].text}
 						onChange={(val) => updateObj('hamburger', val, 'items', 'colors', name, 'text')}
 					/>
 
-					<ColorControl className='mt10'
+					<ColorControl className='bPlMT10'
 						label={__('Background Color', 'b-blocks')}
 						value={items.colors[name].bg}
 						onChange={(val) => updateObj('hamburger', val, 'items', 'colors', name, 'bg')}
@@ -109,13 +109,13 @@ const HamburgerMenu = ({ attributes, updateObj, device }) => {
 			</>}
 
 			{name === 'close' && <>
-				<ColorControl className='mt10'
+				<ColorControl className='bPlMT10'
 					label={__('Color', 'b-blocks')}
 					value={closeButton.color}
 					onChange={(val) => updateObj('hamburger', val, 'closeButton', 'color')}
 				/>
 
-				<BtnGroup className='mt20' label={__('Alignment', 'b-blocks')}
+				<BtnGroup className='bPlMT20' label={__('Alignment', 'b-blocks')}
 					options={[
 						{ label: 'Left', value: 'left', icon: alignLeftIcon },
 						{ label: 'Center', value: 'center', icon: alignCenterIcon },

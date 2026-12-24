@@ -54,7 +54,7 @@ const LeadSettings = ({ attributes, updateObj, setAttributes, clientId }) => {
 		<PanelBody className='bPlPanelBody' title={__('Email Notification', 'b-blocks')} initialOpen={false}>
 			<ToggleControl label={__('Email each submission', 'b-blocks')} checked={false !== email.enabled} onChange={(val) => setEmail('enabled', val)} />
 			{false !== email.enabled && <>
-				<TextControl className='mt10' label={__('Send to', 'b-blocks')} help={__('Comma-separated. Empty sends to the site admin email.', 'b-blocks')} value={email.to || ''} onChange={(val) => setEmail('to', val)} />
+				<TextControl className='bPlMT10' label={__('Send to', 'b-blocks')} help={__('Comma-separated. Empty sends to the site admin email.', 'b-blocks')} value={email.to || ''} onChange={(val) => setEmail('to', val)} />
 				<TextControl label={__('CC', 'b-blocks')} value={email.cc || ''} onChange={(val) => setEmail('cc', val)} />
 				<TextControl label={__('BCC', 'b-blocks')} value={email.bcc || ''} onChange={(val) => setEmail('bcc', val)} />
 				<TextControl label={__('Subject', 'b-blocks')} value={email.subject ?? ''} onChange={(val) => setEmail('subject', val)} />
@@ -62,14 +62,14 @@ const LeadSettings = ({ attributes, updateObj, setAttributes, clientId }) => {
 				<Flex wrap gap={1} justify='flex-start'>
 					{tags.map((tag) => <Button key={tag} size='small' variant='secondary' onClick={() => setEmail('body', `${email.body ?? ''}[${tag}]`)}>{`[${tag}]`}</Button>)}
 				</Flex>
-				<p className='mt10'><small>{__('The reply-to address is the first email field of the form.', 'b-blocks')}</small></p>
+				<p className='bPlMT10'><small>{__('The reply-to address is the first email field of the form.', 'b-blocks')}</small></p>
 			</>}
 		</PanelBody>
 
 		<PanelBody className='bPlPanelBody' title={__('After Submit', 'b-blocks')} initialOpen={false}>
 			<ToggleControl label={__('Save entries', 'b-blocks')} help={__('Keep every submission in bBlocks → Entries.', 'b-blocks')} checked={false !== formActions.saveEntry} onChange={(val) => updateObj('formActions', val, 'saveEntry')} />
 			<TextareaControl label={__('Success message', 'b-blocks')} value={formSuccess.message ?? ''} onChange={(val) => setAttributes({ formSuccess: { ...formSuccess, message: val } })} rows={3} />
-			<ToggleControl className='mt10' label={__('Redirect after submit', 'b-blocks')} checked={!!redirect.enabled} onChange={(val) => updateObj('formActions', val, 'redirect', 'enabled')} />
+			<ToggleControl className='bPlMT10' label={__('Redirect after submit', 'b-blocks')} checked={!!redirect.enabled} onChange={(val) => updateObj('formActions', val, 'redirect', 'enabled')} />
 			{redirect.enabled && <TextControl label={__('Redirect URL', 'b-blocks')} type='url' value={redirect.url || ''} placeholder='https://' onChange={(val) => updateObj('formActions', val, 'redirect', 'url')} />}
 		</PanelBody>
 
@@ -95,7 +95,7 @@ const LeadSettings = ({ attributes, updateObj, setAttributes, clientId }) => {
 					</>}
 				</>}
 
-				<ToggleControl className='mt10' label={__('Only if the consent box is ticked', 'b-blocks')} help={__('With a Consent field in the form, people who leave it unticked are not added.', 'b-blocks')} checked={false !== list.onlyIfConsent} onChange={(val) => setList('onlyIfConsent', val)} />
+				<ToggleControl className='bPlMT10' label={__('Only if the consent box is ticked', 'b-blocks')} help={__('With a Consent field in the form, people who leave it unticked are not added.', 'b-blocks')} checked={false !== list.onlyIfConsent} onChange={(val) => setList('onlyIfConsent', val)} />
 				<p><small>{__('The first Email field is used, and a field named name, first_name or last_name fills the name.', 'b-blocks')}</small></p>
 			</>}
 		</PanelBody>

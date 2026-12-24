@@ -18,7 +18,7 @@ const Content = ( { attributes, updateObj, device = 'desktop' } ) => {
 			/>
 
 			<ColorControl
-				className='mt20'
+				className='bPlMT20'
 				label={ __( 'Color:', 'b-blocks' ) }
 				value={ title.normal?.color }
 				defaultColor='#070127'
@@ -33,7 +33,7 @@ const Content = ( { attributes, updateObj, device = 'desktop' } ) => {
 			/>
 
 			<RangeControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				label={ __( 'Transition (s)', 'b-blocks' ) }
@@ -56,7 +56,7 @@ const Content = ( { attributes, updateObj, device = 'desktop' } ) => {
 			/>
 
 			<ColorControl
-				className='mt20'
+				className='bPlMT20'
 				label={ __( 'Price Color:', 'b-blocks' ) }
 				value={ price.color }
 				defaultColor='#e44d3a'
@@ -80,7 +80,7 @@ const Content = ( { attributes, updateObj, device = 'desktop' } ) => {
 			/>
 
 			<ColorControl
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'Empty Star Color:', 'b-blocks' ) }
 				value={ rating.emptyColor }
 				defaultColor='#d1d5db'
@@ -88,7 +88,7 @@ const Content = ( { attributes, updateObj, device = 'desktop' } ) => {
 			/>
 
 			<ColorControl
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'Review Count Color:', 'b-blocks' ) }
 				value={ rating.countColor }
 				defaultColor='#64748b'
@@ -96,7 +96,7 @@ const Content = ( { attributes, updateObj, device = 'desktop' } ) => {
 			/>
 
 			<RangeControl
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'Star Size (px)', 'b-blocks' ) }
 				value={ rating.size }
 				onChange={ ( val ) => updateObj( 'rating', val ?? 14, 'size' ) }
@@ -115,7 +115,7 @@ const Content = ( { attributes, updateObj, device = 'desktop' } ) => {
 			/>
 
 			<ColorControl
-				className='mt20'
+				className='bPlMT20'
 				label={ __( 'Color:', 'b-blocks' ) }
 				value={ category.normal?.color }
 				defaultColor='#6b7280'
@@ -130,7 +130,7 @@ const Content = ( { attributes, updateObj, device = 'desktop' } ) => {
 			/>
 
 			<RangeControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				label={ __( 'Transition (s)', 'b-blocks' ) }
@@ -153,7 +153,7 @@ const Content = ( { attributes, updateObj, device = 'desktop' } ) => {
 			/>
 
 			<ColorControl
-				className='mt20'
+				className='bPlMT20'
 				label={ __( 'Color:', 'b-blocks' ) }
 				value={ sold.color }
 				defaultColor='#6b7280'
@@ -184,7 +184,7 @@ const Content = ( { attributes, updateObj, device = 'desktop' } ) => {
 			/>
 
 			<RangeControl
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'Height (px)', 'b-blocks' ) }
 				value={ progress.height }
 				onChange={ ( val ) => updateObj( 'sold', val ?? 6, 'progress', 'height' ) }
@@ -195,7 +195,7 @@ const Content = ( { attributes, updateObj, device = 'desktop' } ) => {
 			/>
 
 			<BoxControl
-				className='mt10'
+				className='bPlMT10'
 				label={ <Flex>{ __( 'Border Radius', 'b-blocks' ) } <Device /></Flex> }
 				values={ at( progress, device, 'radius' ) }
 				onChange={(val) => updateObj('sold', val, 'progress', device, 'radius')}

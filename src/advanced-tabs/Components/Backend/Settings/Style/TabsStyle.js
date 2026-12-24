@@ -16,7 +16,7 @@ const TabsStyle = ({ attributes, updateObj, device }) => {
 
     <UnitControl label={<Flex>{__('Tabs Gap', 'b-blocks')} <Device /></Flex>} labelPosition='edge' value={tabs[device].gap} onChange={val => updateObj('styles', val,'tabs', device, 'gap')} />
 
-    <ToggleGroupControl className='flex1 mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={active} onChange={(val) => {
+    <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={active} onChange={(val) => {
       setActive(val)
       setNormal('normal')
     }}>
@@ -24,24 +24,24 @@ const TabsStyle = ({ attributes, updateObj, device }) => {
           <ToggleGroupControlOption label='Active' value='active' />
     </ToggleGroupControl>
 
-    <ToggleGroupControl  className='flex1 mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => setNormal(val)}>
+    <ToggleGroupControl  className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => setNormal(val)}>
           <ToggleGroupControlOption label='Normal' value='normal' />
           <ToggleGroupControlOption label='Hover' value='hover' />
     </ToggleGroupControl>
     
-    <BoxControl className='mt10' label={<Flex>{__('Margin', 'b-blocks')} <Device /></Flex>} values={tabs[active][normal][device].margin} onChange={val => updateObj('styles', val, 'tabs', active, normal, device, 'margin')} />
+    <BoxControl className='bPlMT10' label={<Flex>{__('Margin', 'b-blocks')} <Device /></Flex>} values={tabs[active][normal][device].margin} onChange={val => updateObj('styles', val, 'tabs', active, normal, device, 'margin')} />
     
-    <BoxControl className='mt10' label={<Flex>{__('Padding', 'b-blocks')} <Device/></Flex>} values={tabs[active][normal][device].padding } onChange={val=>updateObj('styles',val,'tabs',active,normal,device,'padding')} />
+    <BoxControl className='bPlMT10' label={<Flex>{__('Padding', 'b-blocks')} <Device/></Flex>} values={tabs[active][normal][device].padding } onChange={val=>updateObj('styles',val,'tabs',active,normal,device,'padding')} />
 
     <Background label={__('Background', 'b-blocks')} value={tabs[active][normal].bg} onChange={val=>updateObj('styles',val,'tabs',active,normal,'bg')}  />
     
 
     <BorderBoxControl label={__('Border','b-blocks')} value={tabs[active][normal].border} onChange={val=>updateObj('styles',val,'tabs',active,normal,'border')} />
 
-    <BoxControl className='mt10' label={<Flex>{__('Border Radius', 'b-blocks')} <Device/></Flex>} values={tabs[active][normal][device].radius} onChange={val=>updateObj('styles',val,'tabs',active,normal,device,'radius')} />
+    <BoxControl className='bPlMT10' label={<Flex>{__('Border Radius', 'b-blocks')} <Device/></Flex>} values={tabs[active][normal][device].radius} onChange={val=>updateObj('styles',val,'tabs',active,normal,device,'radius')} />
 
     {
-      normal === 'hover' && <RangeControl className='mt10' label={__('Transition', 'b-blocks')} min={0} max={5} step={0.01} value={tabs.normal.hover.transition} onChange={val=>updateObj('styles',val,'tabs','normal','hover','transition')} />
+      normal === 'hover' && <RangeControl className='bPlMT10' label={__('Transition', 'b-blocks')} min={0} max={5} step={0.01} value={tabs.normal.hover.transition} onChange={val=>updateObj('styles',val,'tabs','normal','hover','transition')} />
     }
     </PanelBody>
 };

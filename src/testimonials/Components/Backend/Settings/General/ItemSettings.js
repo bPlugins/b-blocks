@@ -22,13 +22,13 @@ const ItemSettings = (props) => {
             <Label>{__('Image:', 'b-blocks')}</Label>
             <InlineDetailMediaUpload value={img} type={['image']} onChange={val => updateItem('img', val)} placeholder={__('Enter Image URL', 'b-blocks')} />
 
-            <TextControl className='mt10' label={__('Name', 'b-blocks')} value={name} onChange={val => updateItem('name', val)} />
+            <TextControl className='bPlMT10' label={__('Name', 'b-blocks')} value={name} onChange={val => updateItem('name', val)} />
 
-            <TextControl className='mt10' label={__('Designation', 'b-blocks')} value={deg} onChange={val => updateItem('deg', val)} />
+            <TextControl className='bPlMT10' label={__('Designation', 'b-blocks')} value={deg} onChange={val => updateItem('deg', val)} />
 
-            <TextareaControl className='mt10' label={__('Review', 'b-blocks')} value={reviewText} onChange={val => updateItem('reviewText', val)} />
+            <TextareaControl className='bPlMT10' label={__('Review', 'b-blocks')} value={reviewText} onChange={val => updateItem('reviewText', val)} />
 
-            <NumberControl className='mt10' label={__('Rating:', 'b-blocks')} labelPosition='left' value={rating} onChange={val => updateItem('rating', val)} min={1} max={5} />
+            <NumberControl className='bPlMT10' label={__('Rating:', 'b-blocks')} labelPosition='left' value={rating} onChange={val => updateItem('rating', val)} min={1} max={5} />
     </>
 }
 

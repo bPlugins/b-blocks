@@ -67,7 +67,7 @@ const Settings = ({ attributes, setAttributes, updateFeature, activeIndex, setAc
 							<Label>{__('Icon:', 'b-blocks')}</Label>
 							<InlineDetailMediaUpload value={upIcon} onChange={val => updateFeature('upIcon', val)} placeholder={__('Enter Icon URL', 'b-blocks')} />
 
-							<UnitControl className='mt20' label={__('Icon Width:', 'b-blocks')} labelPosition='left' value={iconWidth} onChange={val => updateFeature('iconWidth', val)} units={[pxUnit(), perUnit(), emUnit()]} />
+							<UnitControl className='bPlMT20' label={__('Icon Width:', 'b-blocks')} labelPosition='left' value={iconWidth} onChange={val => updateFeature('iconWidth', val)} units={[pxUnit(), perUnit(), emUnit()]} />
 
 						</> : <IconControl value={icon} onChange={val => updateFeature('icon', val)} defaults={{ class: 'fa fa-wordpress', fontSize: 120 }} />}
 					</>}
@@ -78,7 +78,7 @@ const Settings = ({ attributes, setAttributes, updateFeature, activeIndex, setAc
 
 					<ColorControl label={__('Description Color:', 'b-blocks')} value={descColor} onChange={val => updateFeature('descColor', val)} defaultColor='#333' />
 
-					<PanelRow className='itemAction mt20 mb15'>
+					<PanelRow className='itemAction bPlMT20 bPlMB15'>
 						{1 < features?.length && <Button className='removeItem' label={__('Remove', 'b-blocks')} onClick={removeFeature}><Dashicon icon='no' />{__('Remove', 'b-blocks')}</Button>}
 
 						<Button className='duplicateItem' label={__('Duplicate', 'b-blocks')} onClick={duplicateFeature}>{gearIcon}{__('Duplicate', 'b-blocks')}</Button>
@@ -93,14 +93,14 @@ const Settings = ({ attributes, setAttributes, updateFeature, activeIndex, setAc
 
 			<PanelBody className='bPlPanelBody' title={__('Layout Settings', 'b-blocks')} initialOpen={false}>
 				<PanelRow>
-					<Label className='mb5'>{__('Columns:', 'b-blocks')}</Label>
+					<Label className='bPlMB5'>{__('Columns:', 'b-blocks')}</Label>
 					<Device />
 				</PanelRow>
 				<RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
 
-				<UnitControl className='mt20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-				<UnitControl className='mt20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 			</PanelBody>
 
 
@@ -112,7 +112,7 @@ const Settings = ({ attributes, setAttributes, updateFeature, activeIndex, setAc
 			<PanelBody className='bPlPanelBody' title={__('Icon Settings', 'b-blocks')} initialOpen={false}>
 				<ToggleControl label={__('Show Icon', 'b-blocks')} checked={isIcon} onChange={val => setAttributes({ isIcon: val })} />
 
-				{isIcon && <SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={iconMargin} onChange={val => setAttributes({ iconMargin: val })} defaults={{ side: 4, bottom: '20px' }} />}
+				{isIcon && <SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={iconMargin} onChange={val => setAttributes({ iconMargin: val })} defaults={{ side: 4, bottom: '20px' }} />}
 			</PanelBody>
 
 
@@ -122,7 +122,7 @@ const Settings = ({ attributes, setAttributes, updateFeature, activeIndex, setAc
 				{isTitle && <>
 					<Typography value={titleTypo} onChange={val => setAttributes({ titleTypo: val })} defaults={{ fontSize: { desktop: 20, tablet: 18, mobile: 16 }, fontWeight: 600 }} />
 
-					<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
+					<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
 				</>}
 			</PanelBody>
 
@@ -130,7 +130,7 @@ const Settings = ({ attributes, setAttributes, updateFeature, activeIndex, setAc
 			<PanelBody className='bPlPanelBody' title={__('Separator Settings', 'b-blocks')} initialOpen={false}>
 				<ToggleControl label={__('Show Separator', 'b-blocks')} checked={isSep} onChange={val => setAttributes({ isSep: val })} />
 
-				{isSep && <SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={sepMargin} onChange={val => setAttributes({ sepMargin: val })} defaults={{ side: 4, bottom: '10px' }} />}
+				{isSep && <SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={sepMargin} onChange={val => setAttributes({ sepMargin: val })} defaults={{ side: 4, bottom: '10px' }} />}
 			</PanelBody>
 
 

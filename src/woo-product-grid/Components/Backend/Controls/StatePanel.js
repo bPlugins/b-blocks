@@ -37,21 +37,21 @@ const StatePanel = ({ group, value = {}, title, updateObj, device = 'desktop', d
 		/>
 
 		<BoxControl
-			className='mt10'
+			className='bPlMT10'
 			label={<Flex>{__('Padding', 'b-blocks')} <Device /></Flex>}
 			values={at(current, device, 'padding')}
 			onChange={(val) => updateObj(group, val, state, device, 'padding')}
 		/>
 
 		{withMargin && <BoxControl
-			className='mt10'
+			className='bPlMT10'
 			label={<Flex>{__('Margin', 'b-blocks')} <Device /></Flex>}
 			values={at(current, device, 'margin')}
 			onChange={(val) => updateObj(group, val, state, device, 'margin')}
 		/>}
 
 		<BorderBoxControl
-			className='mt10'
+			className='bPlMT10'
 			__next40pxDefaultSize
 			label={__('Border', 'b-blocks')}
 			value={current.border}
@@ -60,7 +60,7 @@ const StatePanel = ({ group, value = {}, title, updateObj, device = 'desktop', d
 
 
 		{'hover' === state && <RangeControl
-			className='mt10'
+			className='bPlMT10'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={__('Transition (s)', 'b-blocks')}
@@ -75,7 +75,7 @@ const StatePanel = ({ group, value = {}, title, updateObj, device = 'desktop', d
 		/>}
 
 		<BoxControl
-			className='mt10'
+			className='bPlMT10'
 			label={<Flex>{__('Border Radius', 'b-blocks')} <Device /></Flex>}
 			values={at(current, device, 'radius')}
 			onChange={(val) => updateObj(group, val, state, device, 'radius')}

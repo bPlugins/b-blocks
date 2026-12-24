@@ -12,9 +12,9 @@ const Timecode = ({ timecode = {}, updateObj }) => (
 		</ToggleGroupControl>
 		</Flex>
 
-		<ColorControl className='mt10' label={__('Color:', 'b-blocks')} value={timecode.color} onChange={(val) => updateObj('timecode', val, 'color')} />
+		<ColorControl className='bPlMT10' label={__('Color:', 'b-blocks')} value={timecode.color} onChange={(val) => updateObj('timecode', val, 'color')} />
 
-		<Typography className='mt10' label={__('Typography', 'b-blocks')} value={timecode.typo} onChange={(val) => updateObj('timecode', val, 'typo')} />
+		<Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={timecode.typo} onChange={(val) => updateObj('timecode', val, 'typo')} />
 
 	</PanelBody>
 );

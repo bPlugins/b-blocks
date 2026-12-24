@@ -64,7 +64,7 @@ const Settings = ({ attributes, setAttributes, updateProduct, activeIndex, setAc
 
 					<Label>{__('Image:', 'b-blocks')}</Label>
 					<InlineDetailMediaUpload value={img} onChange={val => updateProduct('img', val)} placeholder={__('Enter Image URL', 'b-blocks')} />
-					<ChangeImageData className='mt20' value={img} onChange={val => updateProduct('img', val)} />
+					<ChangeImageData className='bPlMT20' value={img} onChange={val => updateProduct('img', val)} />
 
 					<BorderControl label={__('Image Border:', 'b-blocks')} value={imgBorder} onChange={val => updateProduct('imgBorder', val)} />
 
@@ -76,7 +76,7 @@ const Settings = ({ attributes, setAttributes, updateProduct, activeIndex, setAc
 
 					<SeparatorControl value={separator} onChange={val => updateProduct('separator', val)} defaults={{ width: '40%', height: '1px', color: '#bbb' }} />
 
-					<PanelRow className='itemAction mt20 mb15'>
+					<PanelRow className='itemAction bPlMT20 bPlMB15'>
 						{1 < products?.length && <Button className='removeItem' label={__('Remove', 'b-blocks')} onClick={removeProduct}><Dashicon icon='no' />{__('Remove', 'b-blocks')}</Button>}
 
 						<Button className='duplicateItem' label={__('Duplicate', 'b-blocks')} onClick={duplicateProduct}>{gearIcon}{__('Duplicate', 'b-blocks')}</Button>
@@ -91,7 +91,7 @@ const Settings = ({ attributes, setAttributes, updateProduct, activeIndex, setAc
 
 			<PanelBody className='bPlPanelBody' title={__('Layout Settings', 'b-blocks')} initialOpen={false}>
 				<PanelRow>
-					<Label className='mb5'>{__('Layout:', 'b-blocks')}</Label>
+					<Label className='bPlMB5'>{__('Layout:', 'b-blocks')}</Label>
 					<ButtonGroup className='bPlBtnGroup'>
 						<Tooltip text={__('Vertical', 'b-blocks')} placement='top' position='top'>
 							<Button icon={verticalLineIcon} isPrimary={'vertical' === layout} aria-pressed={'vertical' === layout} onClick={() => {
@@ -119,15 +119,15 @@ const Settings = ({ attributes, setAttributes, updateProduct, activeIndex, setAc
 					</ButtonGroup>
 				</PanelRow>
 
-				<PanelRow className='mt20'>
-					<Label className='mb5'>{__('Columns:', 'b-blocks')}</Label>
+				<PanelRow className='bPlMT20'>
+					<Label className='bPlMB5'>{__('Columns:', 'b-blocks')}</Label>
 					<Device />
 				</PanelRow>
 				<RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
 
-				<UnitControl className='mt20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-				<UnitControl className='mt20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 			</PanelBody>
 
 
@@ -144,7 +144,7 @@ const Settings = ({ attributes, setAttributes, updateProduct, activeIndex, setAc
 			<PanelBody className='bPlPanelBody' title={__('Name Settings', 'b-blocks')} initialOpen={false}>
 				<Typography value={nameTypo} onChange={val => setAttributes({ nameTypo: val })} defaults={{ fontSize: { desktop: 18, tablet: 17, mobile: 16 }, fontWeight: 600 }} />
 
-				<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={nameMargin} onChange={val => setAttributes({ nameMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
+				<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={nameMargin} onChange={val => setAttributes({ nameMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
 			</PanelBody>
 
 
@@ -153,7 +153,7 @@ const Settings = ({ attributes, setAttributes, updateProduct, activeIndex, setAc
 
 				<Typography value={descTypo} onChange={val => setAttributes({ descTypo: val })} defaults={{ fontSize: { desktop: 15, tablet: 15, mobile: 15 }, fontStyle: 'italic' }} />
 
-				<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={descMargin} onChange={val => setAttributes({ descMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
+				<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={descMargin} onChange={val => setAttributes({ descMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
 			</PanelBody>
 
 

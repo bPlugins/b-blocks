@@ -9,7 +9,7 @@ const CursorShape = (props) => {
   const { value = {}, onChange } = props;
 
   return <>
-    <SelectControl className='mt10' label={__('Cursor Shape', 'b-blocks')} labelPosition='edge' value={value?.type || ""} onChange={(val) => onChange(updateData(value, val, 'type'))} options={cursorOptions} />
+    <SelectControl className='bPlMT10' label={__('Cursor Shape', 'b-blocks')} labelPosition='edge' value={value?.type || ""} onChange={(val) => onChange(updateData(value, val, 'type'))} options={cursorOptions} />
     {value?.type === "follow" && <>
       <RangeControl label={__('Cursor Duration', 'b-blocks')} value={value?.follow?.duration >= 0 ? value?.follow?.duration : 0.6} resetFallbackValue={0.6} min={0} max={5} step={0.1} onChange={(val) => onChange(updateData(value, val, 'follow', 'duration'))} />
 

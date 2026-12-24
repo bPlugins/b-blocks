@@ -45,11 +45,11 @@ const TypeOptions = ({ attributes, setAttributes, device, formType, siblingNames
 
 	if (!titles[type] || 'password' === type) return null;
 
-	const text = (key, label, help, props = {}) => <TextControl className='mt10' label={label} help={help} value={o[key] ?? ''} onChange={(val) => set(key, val)} {...props} />;
-	const number = (key, label, props = {}) => <NumberControl className='mt10' label={label} value={o[key] ?? ''} onChange={(val) => set(key, val ?? '')} {...props} />;
-	const toggle = (key, label, help) => <ToggleControl className='mt10' label={label} help={help} checked={!!o[key]} onChange={(val) => set(key, val)} />;
+	const text = (key, label, help, props = {}) => <TextControl className='bPlMT10' label={label} help={help} value={o[key] ?? ''} onChange={(val) => set(key, val)} {...props} />;
+	const number = (key, label, props = {}) => <NumberControl className='bPlMT10' label={label} value={o[key] ?? ''} onChange={(val) => set(key, val ?? '')} {...props} />;
+	const toggle = (key, label, help) => <ToggleControl className='bPlMT10' label={label} help={help} checked={!!o[key]} onChange={(val) => set(key, val)} />;
 	const dateLimits = (withTime) => ['min', 'max'].map((which) => <div key={which}>
-		<SelectControl className='mt10' labelPosition='edge' label={'min' === which ? __('Earliest', 'b-blocks') : __('Latest', 'b-blocks')} value={o[`${which}Mode`] || ''} onChange={(val) => set(`${which}Mode`, val)} options={[
+		<SelectControl className='bPlMT10' labelPosition='edge' label={'min' === which ? __('Earliest', 'b-blocks') : __('Latest', 'b-blocks')} value={o[`${which}Mode`] || ''} onChange={(val) => set(`${which}Mode`, val)} options={[
 			{ label: __('No limit', 'b-blocks'), value: '' },
 			{ label: __('Fixed', 'b-blocks'), value: 'fixed' },
 			{ label: __('Relative to today', 'b-blocks'), value: 'today' }
@@ -58,7 +58,7 @@ const TypeOptions = ({ attributes, setAttributes, device, formType, siblingNames
 		{'today' === o[`${which}Mode`] && number(`${which}Days`, __('Days from today (negative = past)', 'b-blocks'))}
 	</div>);
 	const layout = <>
-		<Flex className='mt10' align='center'><span>{__('Layout', 'b-blocks')}</span><Device /></Flex>
+		<Flex className='bPlMT10' align='center'><span>{__('Layout', 'b-blocks')}</span><Device /></Flex>
 		<SelectControl value={o.layout?.[device] || ''} options={layoutOptions} onChange={(val) => set('layout', { ...(o.layout || {}), [device]: val })} />
 	</>;
 
@@ -73,9 +73,9 @@ const TypeOptions = ({ attributes, setAttributes, device, formType, siblingNames
 		</>}
 
 		{'email' === type && <>
-			<SelectControl className='mt10' label={__('Must match field', 'b-blocks')} help={__('Use this on a "Confirm email" field.', 'b-blocks')} value={o.confirmOf || ''} onChange={(val) => set('confirmOf', val)} options={[{ label: __('None', 'b-blocks'), value: '' }, ...siblingNames.map((n) => ({ label: n, value: n }))]} />
-			<TextareaControl className='mt10' label={__('Allowed domains', 'b-blocks')} help={__('One per line. Empty allows every domain.', 'b-blocks')} value={o.allowedDomains || ''} onChange={(val) => set('allowedDomains', val)} rows={2} />
-			<TextareaControl className='mt10' label={__('Blocked domains', 'b-blocks')} help={__('One per line.', 'b-blocks')} value={o.blockedDomains || ''} onChange={(val) => set('blockedDomains', val)} rows={2} />
+			<SelectControl className='bPlMT10' label={__('Must match field', 'b-blocks')} help={__('Use this on a "Confirm email" field.', 'b-blocks')} value={o.confirmOf || ''} onChange={(val) => set('confirmOf', val)} options={[{ label: __('None', 'b-blocks'), value: '' }, ...siblingNames.map((n) => ({ label: n, value: n }))]} />
+			<TextareaControl className='bPlMT10' label={__('Allowed domains', 'b-blocks')} help={__('One per line. Empty allows every domain.', 'b-blocks')} value={o.allowedDomains || ''} onChange={(val) => set('allowedDomains', val)} rows={2} />
+			<TextareaControl className='bPlMT10' label={__('Blocked domains', 'b-blocks')} help={__('One per line.', 'b-blocks')} value={o.blockedDomains || ''} onChange={(val) => set('blockedDomains', val)} rows={2} />
 		</>}
 
 		{'url' === type && toggle('httpsOnly', __('Require https://', 'b-blocks'))}
@@ -94,7 +94,7 @@ const TypeOptions = ({ attributes, setAttributes, device, formType, siblingNames
 				{text('prefix', __('Prefix', 'b-blocks'), __('Shown before the value, for example $', 'b-blocks'))}
 				{text('suffix', __('Suffix', 'b-blocks'), __('Shown after the value, for example kg', 'b-blocks'))}
 			</>}
-			{'range' === type && <SelectControl className='mt10' labelPosition='edge' label={__('Show value', 'b-blocks')} value={o.showValue || ''} onChange={(val) => set('showValue', val)} options={[
+			{'range' === type && <SelectControl className='bPlMT10' labelPosition='edge' label={__('Show value', 'b-blocks')} value={o.showValue || ''} onChange={(val) => set('showValue', val)} options={[
 				{ label: __('Off', 'b-blocks'), value: '' },
 				{ label: __('Above', 'b-blocks'), value: 'above' },
 				{ label: __('Bubble', 'b-blocks'), value: 'bubble' }
@@ -106,7 +106,7 @@ const TypeOptions = ({ attributes, setAttributes, device, formType, siblingNames
 			{number('minLength', __('Minimum length', 'b-blocks'), { min: 0 })}
 			{number('maxLength', __('Maximum length', 'b-blocks'), { min: 0 })}
 			{toggle('counter', __('Character counter', 'b-blocks'))}
-			<SelectControl className='mt10' labelPosition='edge' label={__('Resize', 'b-blocks')} value={o.resize || ''} onChange={(val) => set('resize', val)} options={[
+			<SelectControl className='bPlMT10' labelPosition='edge' label={__('Resize', 'b-blocks')} value={o.resize || ''} onChange={(val) => set('resize', val)} options={[
 				{ label: __('Default', 'b-blocks'), value: '' },
 				{ label: __('None', 'b-blocks'), value: 'none' },
 				{ label: __('Vertical', 'b-blocks'), value: 'vertical' },
@@ -116,7 +116,7 @@ const TypeOptions = ({ attributes, setAttributes, device, formType, siblingNames
 		</>}
 
 		{'hidden' === type && <>
-			<SelectControl className='mt10' label={__('Value source', 'b-blocks')} value={o.source || 'static'} onChange={(val) => set('source', val)} options={[
+			<SelectControl className='bPlMT10' label={__('Value source', 'b-blocks')} value={o.source || 'static'} onChange={(val) => set('source', val)} options={[
 				{ label: __('Static value (Default Value)', 'b-blocks'), value: 'static' },
 				...(isLead ? [
 					{ label: __('Current page URL', 'b-blocks'), value: 'pageUrl' },
@@ -154,7 +154,7 @@ const TypeOptions = ({ attributes, setAttributes, device, formType, siblingNames
 			{number('maxSelect', __('Maximum selections', 'b-blocks'), { min: 1 })}
 		</>}
 
-		{'consent' === type && <TextareaControl className='mt10' label={__('Consent text', 'b-blocks')} help={__('Links, bold and italic are allowed, for example <a href="/privacy">Privacy Policy</a>. The box is never checked by default.', 'b-blocks')} value={o.text || ''} onChange={(val) => set('text', val)} rows={3} />}
+		{'consent' === type && <TextareaControl className='bPlMT10' label={__('Consent text', 'b-blocks')} help={__('Links, bold and italic are allowed, for example <a href="/privacy">Privacy Policy</a>. The box is never checked by default.', 'b-blocks')} value={o.text || ''} onChange={(val) => set('text', val)} rows={3} />}
 
 		{'date' === type && <>
 			{dateLimits(false)}
@@ -168,7 +168,7 @@ const TypeOptions = ({ attributes, setAttributes, device, formType, siblingNames
 			{text('max', __('Latest', 'b-blocks'), '', { type: 'time' })}
 			{number('step', __('Step (minutes)', 'b-blocks'), { min: 1 })}
 		</>}
-		{'text' === type && <Notice className='mt20' status='info' isDismissible={false}>
+		{'text' === type && <Notice className='bPlMT20' status='info' isDismissible={false}>
 			{__('Input mask and Custom mask are Pro options.', 'b-blocks')}
 		</Notice>}
 	</PanelBody>;

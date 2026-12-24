@@ -25,7 +25,7 @@ const Effects = ({ attributes, setAttributes }) => {
 		<br />
 		<small>{__('Some settings may change when effect will be changed.', 'b-blocks')}</small>
 
-		<Notice className='mt20' status='info' isDismissible={false}>
+		<Notice className='bPlMT20' status='info' isDismissible={false}>
 			{__('Effect: Cube, Coverflow, Flip and Cards are Pro options.', 'b-blocks')}
 		</Notice>
 	</PanelBody>;

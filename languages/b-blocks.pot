@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: bBlocks 2.2.0\n"
+"Project-Id-Version: bBlocks – Page Builder Blocks & Patterns Collection 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-blocks\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T08:55:36+00:00\n"
+"POT-Creation-Date: 2026-12-24T02:49:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: b-blocks\n"
@@ -287,7 +287,6 @@ msgstr ""
 #: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
 #: build/infographic/view.js:1
-#: build/infographic/view.js:2
 #: build/instagram/view.js:1
 msgid "None"
 msgstr ""
@@ -329,22 +328,22 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:60
-#: build/blockquote/view.js:4
+#: build/blockquote/view.js:2
 #: build/cursor/settings.js:4
 #: build/infographic/view.js:1
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Circle"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:60
-#: build/blockquote/view.js:4
+#: build/blockquote/view.js:2
 #: build/cursor/settings.js:4
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Square"
 msgstr ""
 
@@ -562,7 +561,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:65
-#: build/audio-player/view.js:5
+#: build/audio-player/view.js:3
 msgid "Previous"
 msgstr ""
 
@@ -577,7 +576,7 @@ msgstr ""
 #: build/index.js:1
 #: includes/blocks/woo-product-grid/WooProductGrid.php:1886
 #: build/admin-dashboard.js:66
-#: build/audio-player/view.js:5
+#: build/audio-player/view.js:3
 msgid "Next"
 msgstr ""
 
@@ -2318,7 +2317,7 @@ msgid "Bounce"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Pulse"
 msgstr ""
 
@@ -2347,7 +2346,7 @@ msgid "Infinite"
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:4
+#: build/process-steps/view.js:2
 msgid "Number"
 msgstr ""
 
@@ -2474,22 +2473,22 @@ msgid "Tabs Title"
 msgstr ""
 
 #: build/index.js:1
-#: build/blockquote/view.js:4
+#: build/blockquote/view.js:2
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
-#: build/process-steps/view.js:4
-#: build/timeline-item/view.js:3
-#: build/timeline/view.js:4
+#: build/process-steps/view.js:2
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "General"
 msgstr ""
 
 #: build/index.js:1
-#: build/blockquote/view.js:4
+#: build/blockquote/view.js:2
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
-#: build/process-steps/view.js:4
-#: build/timeline-item/view.js:3
-#: build/timeline/view.js:4
+#: build/process-steps/view.js:2
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Style"
 msgstr ""
 
@@ -2635,12 +2634,12 @@ msgid "Swing"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Wobble"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Flip"
 msgstr ""
 
@@ -2908,17 +2907,17 @@ msgid "Skip seconds"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:5
+#: build/audio-player/view.js:3
 msgid "Restart"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:5
+#: build/audio-player/view.js:3
 msgid "Stop"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:5
+#: build/audio-player/view.js:3
 msgid "Repeat"
 msgstr ""
 
@@ -3095,24 +3094,22 @@ msgid "Stop Button"
 msgstr ""
 
 #: build/index.js:1
-#: build/blockquote/view.js:4
+#: build/blockquote/view.js:2
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
-#: build/process-steps/view.js:4
-#: build/timeline-item/view.js:3
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/process-steps/view.js:2
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Left"
 msgstr ""
 
 #: build/index.js:1
-#: build/blockquote/view.js:4
+#: build/blockquote/view.js:2
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
-#: build/process-steps/view.js:4
-#: build/timeline-item/view.js:3
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/process-steps/view.js:2
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Right"
 msgstr ""
 
@@ -3133,57 +3130,57 @@ msgid "Volume Control"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:5
+#: build/audio-player/view.js:4
 msgid "Seek"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:6
+#: build/audio-player/view.js:4
 msgid "Volume"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:6
+#: build/audio-player/view.js:4
 msgid "Download audio"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:5
+#: build/audio-player/view.js:3
 msgid "Pause"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:5
+#: build/audio-player/view.js:3
 msgid "Play"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:5
+#: build/audio-player/view.js:4
 msgid "Playback speed"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:7
+#: build/audio-player/view.js:5
 msgid "No audio selected"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:7
+#: build/audio-player/view.js:5
 msgid "Add an audio file to start playing."
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:7
+#: build/audio-player/view.js:5
 msgid "Your browser does not support the audio element."
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:7
+#: build/audio-player/view.js:5
 msgid "Audio player"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:7
+#: build/audio-player/view.js:5
 msgid "Track"
 msgstr ""
 
@@ -3196,10 +3193,10 @@ msgid "Playlist (multi-track)"
 msgstr ""
 
 #: build/index.js:1
-#: build/blockquote/view.js:4
+#: build/blockquote/view.js:2
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
-#: build/process-steps/view.js:4
+#: build/process-steps/view.js:2
 msgid "Center"
 msgstr ""
 
@@ -3220,12 +3217,12 @@ msgid "Vinyl (spinning record)"
 msgstr ""
 
 #: build/index.js:1
-#: build/blockquote/view.js:4
+#: build/blockquote/view.js:2
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
-#: build/process-steps/view.js:4
-#: build/timeline-item/view.js:3
-#: build/timeline/view.js:4
+#: build/process-steps/view.js:2
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Advanced"
 msgstr ""
 
@@ -3385,7 +3382,7 @@ msgstr ""
 #. %s: author display name
 #. translators: %s: author display name
 #: build/index.js:1
-#: build/blockquote/view.js:9
+#: build/blockquote/view.js:7
 #, js-format
 msgid "Photo of %s"
 msgstr ""
@@ -3481,31 +3478,31 @@ msgstr ""
 #. %s: author display name
 #. translators: %s: author display name
 #: build/index.js:1
-#: build/blockquote/view.js:9
+#: build/blockquote/view.js:7
 #, js-format
 msgid "Quote by %s"
 msgstr ""
 
 #: build/index.js:1
-#: build/blockquote/view.js:9
+#: build/blockquote/view.js:7
 msgid "Pull quote"
 msgstr ""
 
 #: build/index.js:1
-#: build/blockquote/view.js:4
+#: build/blockquote/view.js:2
 msgid "Border — left accent bar"
 msgstr ""
 
 #: build/index.js:1
-#: build/blockquote/view.js:4
+#: build/blockquote/view.js:2
 msgid "Quotation — large decorative mark"
 msgstr ""
 
 #: build/index.js:1
-#: build/blockquote/view.js:4
+#: build/blockquote/view.js:2
 #: build/infographic/view.js:1
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Rounded"
 msgstr ""
 
@@ -3543,7 +3540,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/infographic/view.js:1
-#: build/process-steps/view.js:4
+#: build/process-steps/view.js:2
 msgid "Icon"
 msgstr ""
 
@@ -5020,17 +5017,17 @@ msgstr ""
 
 #: build/index.js:1
 #: build/infographic/view.js:1
-#: build/process-steps/view.js:4
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/process-steps/view.js:2
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Dotted"
 msgstr ""
 
 #: build/index.js:1
 #: build/infographic/view.js:1
-#: build/process-steps/view.js:4
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/process-steps/view.js:2
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Dashed"
 msgstr ""
 
@@ -5038,9 +5035,9 @@ msgstr ""
 #: build/admin-dashboard.js:34
 #: build/cursor/settings.js:4
 #: build/infographic/view.js:1
-#: build/process-steps/view.js:4
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/process-steps/view.js:2
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Solid"
 msgstr ""
 
@@ -5577,7 +5574,7 @@ msgid "Spacing"
 msgstr ""
 
 #: build/index.js:1
-#: build/divider/view.js:9
+#: build/divider/view.js:8
 msgid "Section divider"
 msgstr ""
 
@@ -5595,8 +5592,8 @@ msgstr ""
 
 #: build/index.js:1
 #: build/infographic/view.js:1
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Double"
 msgstr ""
 
@@ -7240,7 +7237,7 @@ msgid "NEW — SUMMER 2026"
 msgstr ""
 
 #: build/index.js:1
-#: build/hero-section/view.js:9
+#: build/hero-section/view.js:7
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -7561,7 +7558,7 @@ msgid "Download button"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Zoom"
 msgstr ""
 
@@ -7794,14 +7791,14 @@ msgid "Scroll Duration (ms)"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:3
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Vertical"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:3
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Horizontal"
 msgstr ""
 
@@ -8295,17 +8292,17 @@ msgid "Slide Up"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Slide Sideways"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Grow"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 #: build/instagram/view.js:1
 msgid "Lift"
 msgstr ""
@@ -10768,7 +10765,7 @@ msgid "No steps yet. Add the first one from the sidebar."
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:9
+#: build/process-steps/view.js:7
 msgid "Process steps"
 msgstr ""
 
@@ -10869,32 +10866,32 @@ msgid "Description Color"
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:9
+#: build/process-steps/view.js:7
 msgid "No steps to display."
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:4
+#: build/process-steps/view.js:2
 msgid "Paragraph"
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:4
+#: build/process-steps/view.js:2
 msgid "Classic — clean cards, blue accent"
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:4
+#: build/process-steps/view.js:2
 msgid "Modern — gradient badges, soft shadow"
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:4
+#: build/process-steps/view.js:2
 msgid "Minimal — borderless, dotted connectors"
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:4
+#: build/process-steps/view.js:2
 msgid "Bold — high-contrast dark badges"
 msgstr ""
 
@@ -12250,8 +12247,8 @@ msgid "Add a date…"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Auto (follow layout)"
 msgstr ""
 
@@ -12408,8 +12405,8 @@ msgid "Distance From Marker"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:3
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Alternate"
 msgstr ""
 
@@ -12486,50 +12483,50 @@ msgid "How long the marker takes to settle into its hover state."
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Describe what happened at this point on the timeline."
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "First milestone"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Second milestone"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Third milestone"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Between markers"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Full length"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Diamond"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:4
-#: build/timeline/view.js:4
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
 msgid "Hexagon"
 msgstr ""
 
@@ -14400,11 +14397,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:13
-msgid "Get Pro now →"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:13
 msgid "See what Pro adds to the free plugin."
 msgstr ""
 
@@ -14546,6 +14538,11 @@ msgid "Upgrade to Pro and get every feature, future updates, and priority suppor
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:13
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/index.js:1
 #: build/admin-dashboard.js:7
 msgid "Plugin from bPlugins"
 msgstr ""
@@ -14556,12 +14553,12 @@ msgid "Toggle navigation"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:7
+#: build/admin-dashboard.js:8
 msgid "Our Plugins"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:7
+#: build/admin-dashboard.js:8
 msgid "Upgrade Pro"
 msgstr ""
 
@@ -15097,18 +15094,6 @@ msgid "Custom CSS"
 msgstr ""
 
 #: build/index.js:1
-msgid "Background Type"
-msgstr ""
-
-#: build/index.js:1
-msgid "Hover Background Type"
-msgstr ""
-
-#: build/index.js:1
-msgid "Leave blank if you don't want to use/apply this option."
-msgstr ""
-
-#: build/index.js:1
 msgid "Responsive Control"
 msgstr ""
 
@@ -15136,21 +15121,16 @@ msgstr ""
 msgid "Overflow"
 msgstr ""
 
-#. %s: Background control name, e.g. Background.
 #: build/index.js:1
-msgid "%s Video"
+msgid "Background Type"
 msgstr ""
 
 #: build/index.js:1
-msgid "Upload Video"
+msgid "Hover Background Type"
 msgstr ""
 
 #: build/index.js:1
-msgid "Inline Upload"
-msgstr ""
-
-#: build/index.js:1
-msgid "Insert your video link.."
+msgid "Leave blank if you don't want to use/apply this option."
 msgstr ""
 
 #. %s: Background control name, e.g. Background.
@@ -15215,10 +15195,6 @@ msgstr ""
 msgid "No-Repeat"
 msgstr ""
 
-#: build/index.js:1
-msgid "Video"
-msgstr ""
-
 #. %d: Button number.
 #. translators: %d: Button number.
 #: build/index.js:1
@@ -15260,6 +15236,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Repeat Y"
+msgstr ""
+
+#: build/index.js:1
+msgid "Edit Content"
 msgstr ""
 
 #: build/index.js:1
@@ -15667,6 +15647,10 @@ msgid "Oblique"
 msgstr ""
 
 #: build/index.js:1
+msgid "Need more block like this? Checkout the bundle ➡ <a>bBlocks</a>"
+msgstr ""
+
+#: build/index.js:1
 #: build/template-library.js:1
 msgid "Plugin name and version"
 msgstr ""
@@ -15941,10 +15925,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: includes/Dashboard.php:68
-#: includes/Dashboard.php:69
-#: includes/RegisterBlocks.php:322
-msgid "bBlocks"
+msgid "bBlocks – Page Builder Blocks & Patterns Collection"
 msgstr ""
 
 #. Description of the plugin
@@ -16761,6 +16742,12 @@ msgstr ""
 
 #: includes/blocks/woo-product-grid/WooProductGrid.php:2180
 msgid "Unsupported search type."
+msgstr ""
+
+#: includes/Dashboard.php:68
+#: includes/Dashboard.php:69
+#: includes/RegisterBlocks.php:322
+msgid "bBlocks"
 msgstr ""
 
 #: includes/Dashboard.php:78

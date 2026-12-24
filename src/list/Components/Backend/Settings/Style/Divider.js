@@ -15,21 +15,21 @@ const Divider = (props) => {
     { 
       divider.isEnabled && <>
         {
-          <Flex align='center' className='mt10'>
-            <Label className='mt0 flex1'>{__('Style', 'b-blocks')}</Label>
+          <Flex align='center' className='bPlMT10'>
+            <Label className='bPlMT0 flex1'>{__('Style', 'b-blocks')}</Label>
             <SelectControl className='flex1' value={divider.style} options={dividerOptions} onChange={val => updateObj('styles', val, 'divider', 'style')} />
 
           </Flex>
         }
         {
           <Flex align='center'>
-            <Label className='mt0 flex1'>{__('Weight', 'b-blocks')}</Label>
+            <Label className='bPlMT0 flex1'>{__('Weight', 'b-blocks')}</Label>
             <UnitControl className='flex1' value={divider.weight} labelPosition='edge' onChange={val => updateObj('styles', val, 'divider', 'weight')} />
           </Flex>
         }
 
-        {(layout?.desktop.type === 'vertical') && <Flex align='center' className='mt10'>
-          <Label className='mt0 flex1'>{__('Width', 'b-blocks')}</Label>
+        {(layout?.desktop.type === 'vertical') && <Flex align='center' className='bPlMT10'>
+          <Label className='bPlMT0 flex1'>{__('Width', 'b-blocks')}</Label>
           <UnitControl className='flex1' value={divider.width} labelPosition='edge' onChange={val => updateObj('styles', val, 'divider', 'width')} />
         </Flex>}
 

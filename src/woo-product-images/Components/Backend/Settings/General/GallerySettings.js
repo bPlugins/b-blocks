@@ -26,14 +26,14 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 			{positionOptions.map(({ label, value }) => <ToggleGroupControlOption key={value} label={label} value={value} />)}
 		</ToggleGroupControl>
 
-		<Flex className='mb5 mt10'>
+		<Flex className='bPlMB5 bPlMT10'>
 			<Flex className='flex2'>{__('Column Gap', 'b-blocks')}<Device /></Flex>
 			<UnitControl className='flex1' __next40pxDefaultSize units={UNITS} value={layout[device]?.columnGap || ''} onChange={(val) => updateObj('layout', val || '', device, 'columnGap')} />
 		</Flex>
 
 
 		<SelectControl
-			className='mt20'
+			className='bPlMT20'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={__('Slide Effect', 'b-blocks')}
@@ -45,7 +45,7 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 		/>
 
 		<RangeControl
-			className='mt20'
+			className='bPlMT20'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={__('Transition Speed (ms)', 'b-blocks')}
@@ -59,7 +59,7 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 		/>
 
 		<ToggleControl
-			className='mt20'
+			className='bPlMT20'
 			__nextHasNoMarginBottom
 			label={__('Autoplay', 'b-blocks')}
 			help={__('The main image moves on by itself; it stops once the shopper chooses an image. On the page only, and not for visitors who ask for reduced motion.', 'b-blocks')}
@@ -69,7 +69,7 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 
 		{options.autoplay && <>
 			<RangeControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				label={__('Autoplay Delay (ms)', 'b-blocks')}
@@ -83,7 +83,7 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 			/>
 
 			<ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				__nextHasNoMarginBottom
 				label={__('Pause on Hover', 'b-blocks')}
 				checked={false !== options.autoplayPause}
@@ -92,7 +92,7 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 		</>}
 
 		<ToggleControl
-			className='mt20'
+			className='bPlMT20'
 			__nextHasNoMarginBottom
 			label={__('Show Main Image Arrows', 'b-blocks')}
 			help={__('Previous and next, on the main image.', 'b-blocks')}
@@ -101,7 +101,7 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 		/>
 
 		<ToggleGroupControl
-			className='mt20'
+			className='bPlMT20'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			isBlock
@@ -114,7 +114,7 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 		</ToggleGroupControl>
 
 		<ToggleControl
-			className='mt20'
+			className='bPlMT20'
 			__nextHasNoMarginBottom
 			label={__('Enable Zoom on Hover', 'b-blocks')}
 			help={__('On the page, for a mouse; not on touch screens, and not here in the editor, where it would get in the way of selecting the block.', 'b-blocks')}
@@ -123,7 +123,7 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 		/>
 
 		{false !== options.zoom && <RangeControl
-			className='mt10'
+			className='bPlMT10'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={__('Zoom Scale', 'b-blocks')}
@@ -137,7 +137,7 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 		/>}
 
 		<ToggleControl
-			className='mt20'
+			className='bPlMT20'
 			__nextHasNoMarginBottom
 			label={__('Enable Lightbox', 'b-blocks')}
 			help={__('A click on the main image, or its button, shows the images full size over the page. On the page only.', 'b-blocks')}
@@ -146,7 +146,7 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 		/>
 
 		{options.lightbox && <ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			__nextHasNoMarginBottom
 			label={__('Show Captions', 'b-blocks')}
 			help={__('Each image’s caption (Media Library), under it in the lightbox.', 'b-blocks')}
@@ -155,7 +155,7 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 		/>}
 
 		<ToggleControl
-			className='mt20'
+			className='bPlMT20'
 			__nextHasNoMarginBottom
 			label={__('Show Sale Badge', 'b-blocks')}
 			help={__('For a product on sale. Here, on the sample images, it always shows.', 'b-blocks')}
@@ -165,7 +165,7 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 
 		{options.saleBadge && <>
 			<TextControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				label={__('Badge Text', 'b-blocks')}
@@ -176,7 +176,7 @@ const GallerySettings = ({ attributes, updateObj, device }) => {
 			/>
 
 			<ToggleGroupControl
-				className='mt20'
+				className='bPlMT20'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				isBlock

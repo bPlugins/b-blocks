@@ -8,7 +8,9 @@ const Edit = props => {
 	const { attributes, setAttributes, clientId } = props;
 	const { qrAlign, url, dimension, color, bgColor } = attributes;
 
-	const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${dimension}x${dimension}&color=${encodeURIComponent(color.replace('#', ''))}&bgcolor=${encodeURIComponent(bgColor.replace('#', ''))}&ecc=L&qzone=1&data=${encodeURIComponent(url || window.bBlocksGlobal?.homeUrl || '')}`;
+	// goQR takes hex colours only (render.php does the same).
+	const hex = (value, fallback) => /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value || '') ? value.replace('#', '') : fallback;
+	const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${dimension}x${dimension}&color=${hex(color, '000')}&bgcolor=${hex(bgColor, 'fff')}&ecc=L&qzone=1&data=${encodeURIComponent(url || window.bBlocksGlobal?.homeUrl || '')}`;
 
 	const id = `block-${clientId}`;
 

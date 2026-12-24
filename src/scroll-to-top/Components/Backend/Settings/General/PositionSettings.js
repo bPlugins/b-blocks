@@ -15,16 +15,16 @@ const PositionSettings = (props) => {
     </ToggleGroupControl>
 
     {scroll.position === 'right' && <Flex align='center'>
-      <Label className='flex2 mt10'>{<Flex>{__('Right', 'b-blocks')} <Device /></Flex>}</Label>
-      <UnitControl className='mt10 flex1' value={scroll[device].position.right} onChange={(val) => updateObj('scroll', val,  device,'position', 'right')} /></Flex>}
+      <Label className='flex2 bPlMT10'>{<Flex>{__('Right', 'b-blocks')} <Device /></Flex>}</Label>
+      <UnitControl className='bPlMT10 flex1' value={scroll[device].position.right} onChange={(val) => updateObj('scroll', val,  device,'position', 'right')} /></Flex>}
     
     {scroll.position === 'left' && <Flex align='center'>
-      <Label className='flex2 mt10'>{<Flex>{__('Left', 'b-blocks')} <Device /></Flex>}</Label>
-      <UnitControl className='mt10 flex1' value={scroll[device].position.left} onChange={(val) => updateObj('scroll', val, device, 'position', 'left')} /></Flex>}
+      <Label className='flex2 bPlMT10'>{<Flex>{__('Left', 'b-blocks')} <Device /></Flex>}</Label>
+      <UnitControl className='bPlMT10 flex1' value={scroll[device].position.left} onChange={(val) => updateObj('scroll', val, device, 'position', 'left')} /></Flex>}
 
     {(scroll.position === 'left' || scroll.position === 'right') &&    <Flex align='center'>
-      <Label className='flex2 mt10'>{<Flex>{__('Bottom', 'b-blocks')} <Device /></Flex>}</Label>
-      <UnitControl className='mt10 flex1' value={scroll[device].position.bottom} onChange={(val) => updateObj('scroll', val,device, 'position',  'bottom')} /></Flex>}
+      <Label className='flex2 bPlMT10'>{<Flex>{__('Bottom', 'b-blocks')} <Device /></Flex>}</Label>
+      <UnitControl className='bPlMT10 flex1' value={scroll[device].position.bottom} onChange={(val) => updateObj('scroll', val,device, 'position',  'bottom')} /></Flex>}
 
     </PanelBody>
 };

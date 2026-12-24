@@ -53,7 +53,7 @@ const Account = ({ attributes, updateObj, instagramKey = '' }) => {
 				</a>.
 			</Notice>
 		) : (
-			'loading' !== status && <Notice className='mb10' status='warning' isDismissible={false}>
+			'loading' !== status && <Notice className='bPlMB10' status='warning' isDismissible={false}>
 				{__('Add your Instagram Access Token in', 'b-blocks')}{' '}
 				<a href={apiSettingsPage} target='_blank' rel='noopener noreferrer'>
 					{__('Dashboard → Settings → API Integrations', 'b-blocks')}
@@ -62,7 +62,7 @@ const Account = ({ attributes, updateObj, instagramKey = '' }) => {
 			</Notice>
 		)} */}
 
-		<Flex className='mt10'>
+		<Flex className='bPlMT10'>
 			<Label className=''>{__('Posts To Fetch', 'b-blocks')}</Label>
 
 			<NumberControl value={source.limit} onChange={(val) => updateObj('source', parseInt(val, 10) || 1, 'limit')} min={1} max={100} />
@@ -70,7 +70,7 @@ const Account = ({ attributes, updateObj, instagramKey = '' }) => {
 
 		<small>{__('How many posts are pulled from Instagram and cached. The grid shows them a page at a time.', 'b-blocks')}</small>
 
-		<Flex className='mt10'>
+		<Flex className='bPlMT10'>
 			<Label className=''>{__('Cache (minutes)', 'b-blocks')}</Label>
 
 			<NumberControl value={source.cacheMinutes} onChange={(val) => updateObj('source', parseInt(val, 10) || 0, 'cacheMinutes')} min={0} max={10080} />
@@ -78,7 +78,7 @@ const Account = ({ attributes, updateObj, instagramKey = '' }) => {
 
 		<small>{__('Zero fetches on every page load, which Instagram rate-limits. Thirty minutes suits most feeds.', 'b-blocks')}</small>
 
-		<Button className='mt10' variant='secondary' onClick={refresh} disabled={'clearing' === status}>
+		<Button className='bPlMT10' variant='secondary' onClick={refresh} disabled={'clearing' === status}>
 			{'clearing' === status ? __('Clearing…', 'b-blocks') : __('Clear Cached Feed', 'b-blocks')}
 		</Button>
 

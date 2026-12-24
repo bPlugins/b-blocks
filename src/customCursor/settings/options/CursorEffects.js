@@ -7,10 +7,10 @@ const CursorEffects = ({ value, onChange }) => {
 
   return (
     <>
-      <TabPanel className='bPlTabPanel mini mt10' activeClass='activeTab' tabs={cursorEffectTabs} onSelect={tabController}>
+      <TabPanel className='bPlTabPanel mini bPlMT10' activeClass='activeTab' tabs={cursorEffectTabs} onSelect={tabController}>
       {
         (tab) => <>
-          {tab.name == "type" && <SelectControl className='mt10' label="Effect Type" labelPosition='edge' value={value?.type} onChange={(val) => onChange({ ...value, type: val })} options={cursorEffectsOptions} proValues={['radial', 'explosion', 'rippleCircle', 'rippleDouble', 'rippleWave', 'ripplePulse']} />}
+          {tab.name == "type" && <SelectControl className='bPlMT10' label="Effect Type" labelPosition='edge' value={value?.type} onChange={(val) => onChange({ ...value, type: val })} options={cursorEffectsOptions} proValues={['radial', 'explosion', 'rippleCircle', 'rippleDouble', 'rippleWave', 'ripplePulse']} />}
           {tab.name == "style" && <EffectStyleOptions value={value} onChange={onChange} />}
         </>
       }

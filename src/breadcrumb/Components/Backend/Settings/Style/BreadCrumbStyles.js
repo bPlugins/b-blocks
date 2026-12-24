@@ -18,7 +18,7 @@ const BreadCrumbStyles = ({ attributes, updateObj, device }) => {
       <ToggleGroupControlOption label={__('Active', 'b-blocks')} value='active' />
     </ToggleGroupControl>
 
-    <BoxControl className='mt10' label={<Flex>{__('Padding', 'b-blocks')}<Device /></Flex>} values={crumbs[crumbsType][device].padding} onChange={(val) => updateObj('styles', val, 'crumbs', crumbsType, device, 'padding')} />
+    <BoxControl className='bPlMT10' label={<Flex>{__('Padding', 'b-blocks')}<Device /></Flex>} values={crumbs[crumbsType][device].padding} onChange={(val) => updateObj('styles', val, 'crumbs', crumbsType, device, 'padding')} />
 
     <ColorControl label={__('Color', 'b-blocks')} value={crumbs[crumbsType].color} onChange={(val) => updateObj('styles', val, 'crumbs', crumbsType, 'color')} />
 
@@ -28,7 +28,7 @@ const BreadCrumbStyles = ({ attributes, updateObj, device }) => {
 
     <BorderBoxControl label={__('Border', 'b-blocks')} value={crumbs[crumbsType].border} onChange={(val) => updateObj('styles', val, 'crumbs', crumbsType, 'border')} />
 
-    <BoxControl className='mt10' label={__('Border Radius', 'b-blocks')} values={crumbs[crumbsType][device].radius} onChange={(val) => updateObj('styles', val, 'crumbs', crumbsType, device, 'radius')} />
+    <BoxControl className='bPlMT10' label={__('Border Radius', 'b-blocks')} values={crumbs[crumbsType][device].radius} onChange={(val) => updateObj('styles', val, 'crumbs', crumbsType, device, 'radius')} />
 
     {crumbsType === 'hover' && <RangeControl label={__('Transition', 'b-blocks')} min={0} max={5} step={0.01} value={crumbs.hover.transition} onChange={(val) => updateObj('styles', val, 'crumbs', 'hover', 'transition')} />}
 

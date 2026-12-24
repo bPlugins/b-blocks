@@ -12,20 +12,20 @@ const HeaderStyle = ({ attributes, updateObj }) => {
 	return <PanelBody className='bPlPanelBody' title={__('Header', 'b-blocks')} initialOpen={false}>
 		<Typography label={__('Typography', 'b-blocks')} value={header.typo || {}} onChange={(val) => updateObj('header', val, 'typo')} />
 
-		<ToggleGroupControl className='flex1 mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={state} onChange={setState}>
+		<ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={state} onChange={setState}>
 			<ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
 			<ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
 		</ToggleGroupControl>
 
 		<ColorControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Text Color:', 'b-blocks')}
 			value={header[state]?.color}
 			onChange={(val) => updateObj('header', val, state, 'color')}
 		/>
 
 		<Background
-			className='mt10'
+			className='bPlMT10'
 			label={__('Background', 'b-blocks')}
 			value={header[state]?.bg || {}}
 			onChange={(val) => updateObj('header', val, state, 'bg')}

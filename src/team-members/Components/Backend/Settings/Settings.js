@@ -91,16 +91,16 @@ const Settings = ({ attributes, setAttributes, updateMember, activeIndex, setAct
 
 					<PanelBody className='bPlPanelBody' title={__('Layout Settings', 'b-blocks')} initialOpen={false}>
 						<PanelRow>
-							<Label className='mb5'>{__('Columns:', 'b-blocks')}</Label>
+							<Label className='bPlMB5'>{__('Columns:', 'b-blocks')}</Label>
 							<Device />
 						</PanelRow>
 						<RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
 
-						<UnitControl className='mt20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+						<UnitControl className='bPlMT20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-						<UnitControl className='mt20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+						<UnitControl className='bPlMT20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-						<PanelRow className='mt20'>
+						<PanelRow className='bPlMT20'>
 							<Label className=''>{__('Layout:', 'b-blocks')}</Label>
 							<BtnGroup value={layout} onChange={val => {
 								setAttributes({ layout: val });
@@ -240,13 +240,13 @@ const Settings = ({ attributes, setAttributes, updateMember, activeIndex, setAct
 					<PanelBody className='bPlPanelBody' title={__('Elements', 'b-blocks')} initialOpen={false}>
 						<ToggleControl label={__('Show Title', 'b-blocks')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
 
-						<ToggleControl className='mt10' label={__('Show Separator', 'b-blocks')} checked={isSep} onChange={val => setAttributes({ isSep: val })} />
+						<ToggleControl className='bPlMT10' label={__('Show Separator', 'b-blocks')} checked={isSep} onChange={val => setAttributes({ isSep: val })} />
 
-						<ToggleControl className='mt10' label={__('Show Bio', 'b-blocks')} checked={isBio} onChange={val => setAttributes({ isBio: val })} />
+						<ToggleControl className='bPlMT10' label={__('Show Bio', 'b-blocks')} checked={isBio} onChange={val => setAttributes({ isBio: val })} />
 
-						<ToggleControl className='mt10' label={__('Show Social', 'b-blocks')} checked={isSocial} onChange={val => setAttributes({ isSocial: val })} />
+						<ToggleControl className='bPlMT10' label={__('Show Social', 'b-blocks')} checked={isSocial} onChange={val => setAttributes({ isSocial: val })} />
 
-						<ToggleControl className='mt10' label={__('Open Link in New Tab', 'b-blocks')} checked={isLinkNewTab} onChange={val => setAttributes({ isLinkNewTab: val })} />
+						<ToggleControl className='bPlMT10' label={__('Open Link in New Tab', 'b-blocks')} checked={isLinkNewTab} onChange={val => setAttributes({ isLinkNewTab: val })} />
 					</PanelBody>
 				</>}
 
@@ -258,47 +258,47 @@ const Settings = ({ attributes, setAttributes, updateMember, activeIndex, setAct
 							<BtnGroup value={textAlign} onChange={val => setAttributes({ textAlign: val })} options={aligns.filter(a => 'justify' !== a.value)} isIcon={true} />
 						</PanelRow>
 
-						<SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '50px', horizontal: '20px' }} />
+						<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '50px', horizontal: '20px' }} />
 					</PanelBody>
 
 
 					<PanelBody className='bPlPanelBody' title={__('Member Photo', 'b-blocks')} initialOpen={false}>
 						<UnitControl label={__('Width:', 'b-blocks')} labelPosition='left' value={photoWidth} onChange={val => setAttributes({ photoWidth: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-						<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={photoMargin} onChange={val => setAttributes({ photoMargin: val })} defaults={{ side: 4, bottom: '20px' }} />
+						<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={photoMargin} onChange={val => setAttributes({ photoMargin: val })} defaults={{ side: 4, bottom: '20px' }} />
 					</PanelBody>
 
 
 					<PanelBody className='bPlPanelBody' title={__('Member Name', 'b-blocks')} initialOpen={false}>
 						<Typography value={nameTypo} onChange={val => setAttributes({ nameTypo: val })} defaults={{ fontSize: { desktop: 20, tablet: 18, mobile: 16 }, fontWeight: 600 }} />
 
-						<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={nameMargin} onChange={val => setAttributes({ nameMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
+						<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={nameMargin} onChange={val => setAttributes({ nameMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
 					</PanelBody>
 
 
 					{isTitle && <PanelBody className='bPlPanelBody' title={__('Designation/Title', 'b-blocks')} initialOpen={false}>
 						<Typography value={titleTypo} onChange={val => setAttributes({ titleTypo: val })} defaults={{ fontSize: { desktop: 16, tablet: 16, mobile: 16 } }} />
 
-						<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
+						<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
 					</PanelBody>}
 
 
 					{isSep && <PanelBody className='bPlPanelBody' title={__('Separator', 'b-blocks')} initialOpen={false}>
-						<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={sepMargin} onChange={val => setAttributes({ sepMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
+						<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={sepMargin} onChange={val => setAttributes({ sepMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
 					</PanelBody>}
 
 
 					{isBio && <PanelBody className='bPlPanelBody' title={__('Member Bio', 'b-blocks')} initialOpen={false}>
 						<Typography value={bioTypo} onChange={val => setAttributes({ bioTypo: val })} defaults={{ fontSize: { desktop: 15, tablet: 15, mobile: 15 } }} />
 
-						<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={bioMargin} onChange={val => setAttributes({ bioMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
+						<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={bioMargin} onChange={val => setAttributes({ bioMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
 					</PanelBody>}
 
 
 					{isSocial && <PanelBody className='bPlPanelBody' title={__('Member Social', 'b-blocks')} initialOpen={false}>
 						<UnitControl label={__('Icon Size:', 'b-blocks')} labelPosition='left' value={socialSize} onChange={val => setAttributes({ socialSize: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-						<SpaceControl className='mt20' label={__('Icon Margin:', 'b-blocks')} value={socialIconMargin} onChange={val => setAttributes({ socialIconMargin: val })} defaults={{ vertical: '10px', horizontal: '10px' }} />
+						<SpaceControl className='bPlMT20' label={__('Icon Margin:', 'b-blocks')} value={socialIconMargin} onChange={val => setAttributes({ socialIconMargin: val })} defaults={{ vertical: '10px', horizontal: '10px' }} />
 					</PanelBody>}
 				</>}
 			</>}</TabPanel>

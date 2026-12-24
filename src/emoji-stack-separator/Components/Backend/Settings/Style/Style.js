@@ -11,13 +11,13 @@ const Style = ({ attributes, setAttributes }) => {
 
         <BoxControl label={__('Padding', 'b-blocks')} values={padding} onChange={val => setAttributes({ padding: val })} />
 
-        <BoxControl className='mt10' label={__('Margin', 'b-blocks')} values={margin} onChange={val => setAttributes({ margin: val })} />
+        <BoxControl className='bPlMT10' label={__('Margin', 'b-blocks')} values={margin} onChange={val => setAttributes({ margin: val })} />
         
         <Background label={__('Background', 'b-blocks')} value={background} onChange={val => setAttributes({ background: val })} />
         
         <BorderBoxControl label={__('Border', 'b-blocks')} value={border} onChange={val => setAttributes({ border: val })} />
         
-        <BoxControl className='mt10' label={__('Border Radius', 'b-blocks')} values={borderRadius} onChange={val => setAttributes({ borderRadius: val })} />
+        <BoxControl className='bPlMT10' label={__('Border Radius', 'b-blocks')} values={borderRadius} onChange={val => setAttributes({ borderRadius: val })} />
 
     </PanelBody>
 }

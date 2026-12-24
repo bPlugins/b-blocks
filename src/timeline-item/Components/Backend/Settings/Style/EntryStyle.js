@@ -17,7 +17,7 @@ const EntryStyle = ({ attributes, updateObj }) => {
 
 	return <>
 		<PanelBody className='bPlPanelBody' initialOpen={true} title={__('Marker', 'b-blocks')}>
-			<Notice className='mb10' status='info' isDismissible={false}>
+			<Notice className='bPlMB10' status='info' isDismissible={false}>
 				{__('Empty values follow the Timeline.', 'b-blocks')}
 			</Notice>
 
@@ -27,10 +27,10 @@ const EntryStyle = ({ attributes, updateObj }) => {
 
 					<ColorControl label={__('Icon Color', 'b-blocks')} value={item.marker[name].color.icon} onChange={(value) => updateObj('item', value, 'marker', name, 'color', 'icon')} />
 
-					<UnitControl label={__('Ring Width', 'b-blocks')} labelPosition='edge' className='mt10' units={[pxUnit(), emUnit()]} isUnitSelectTabbable value={item.marker[name].ring.width} onChange={(value) => updateObj('item', value, 'marker', name, 'ring', 'width')} />
+					<UnitControl label={__('Ring Width', 'b-blocks')} labelPosition='edge' className='bPlMT10' units={[pxUnit(), emUnit()]} isUnitSelectTabbable value={item.marker[name].ring.width} onChange={(value) => updateObj('item', value, 'marker', name, 'ring', 'width')} />
 
 					<SelectControl
-						className='mt10'
+						className='bPlMT10'
 						label={__('Ring Style', 'b-blocks')}
 						labelPosition='edge'
 						value={item.marker[name].ring.style || ''}
@@ -40,7 +40,7 @@ const EntryStyle = ({ attributes, updateObj }) => {
 						__next40pxDefaultSize
 					/>
 
-					<UnitControl label={__('Ring Offset', 'b-blocks')} labelPosition='edge' className='mt10' units={[pxUnit(), emUnit()]} isUnitSelectTabbable value={item.marker[name].ring.offset} onChange={(value) => updateObj('item', value, 'marker', name, 'ring', 'offset')} />
+					<UnitControl label={__('Ring Offset', 'b-blocks')} labelPosition='edge' className='bPlMT10' units={[pxUnit(), emUnit()]} isUnitSelectTabbable value={item.marker[name].ring.offset} onChange={(value) => updateObj('item', value, 'marker', name, 'ring', 'offset')} />
 
 					<ColorControl label={__('Ring Color', 'b-blocks')} value={item.marker[name].ring.color} onChange={(value) => updateObj('item', value, 'marker', name, 'ring', 'color')} />
 

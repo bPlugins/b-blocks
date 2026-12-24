@@ -20,20 +20,20 @@ const AffixStyle = ( { attributes, updateObj, which, device } ) => {
 	return <PanelBody className='bPlPanelBody' title={ 'prefix' === which ? __( 'Prefix', 'b-blocks' ) : __( 'Suffix', 'b-blocks' ) } initialOpen={ false }>
 		<ColorControl label={ isIcon ? __( 'Icon Color', 'b-blocks' ) : __( 'Color', 'b-blocks' ) } value={ value.color } defaultColor={ defaults.color } onChange={ ( val ) => updateObj( key, val, 'color' ) } />
 
-		<Background className='mt20' label={ __( 'Background', 'b-blocks' ) } value={ toBackground( value.bg ) } defaults={ defaults.bg } isImage={ false } onChange={ ( val ) => updateObj( key, val, 'bg' ) } />
+		<Background className='bPlMT20' label={ __( 'Background', 'b-blocks' ) } value={ toBackground( value.bg ) } defaults={ defaults.bg } isImage={ false } onChange={ ( val ) => updateObj( key, val, 'bg' ) } />
 
 		{ isIcon ? <UnitControl
-			className='mt20'
+			className='bPlMT20'
 			__next40pxDefaultSize
 			label={ __( 'Icon Size', 'b-blocks' ) }
 			labelPosition='edge'
 			units={ UNITS }
 			value={ value.iconSize || '' }
 			onChange={ ( val ) => updateObj( key, val || '', 'iconSize' ) }
-		/> : <Typography className='mt20' label={ __( 'Typography', 'b-blocks' ) } value={ value.typo || defaults.typo } defaults={ defaults.typo } onChange={ ( val ) => updateObj( key, val, 'typo' ) } /> }
+		/> : <Typography className='bPlMT20' label={ __( 'Typography', 'b-blocks' ) } value={ value.typo || defaults.typo } defaults={ defaults.typo } onChange={ ( val ) => updateObj( key, val, 'typo' ) } /> }
 
-		<BoxControl className='mt20' label={ <Flex justify='flex-start'>{ __( 'Padding', 'b-blocks' ) }<Device /></Flex> } values={ value.padding?.[ device ] } onChange={ ( val ) => updateObj( key, val, 'padding', device ) } />
-		<BoxControl className='mt20' label={ <Flex justify='flex-start'>{ __( 'Border Radius', 'b-blocks' ) }<Device /></Flex> } values={ value.radius?.[ device ] } onChange={ ( val ) => updateObj( key, val, 'radius', device ) } />
+		<BoxControl className='bPlMT20' label={ <Flex justify='flex-start'>{ __( 'Padding', 'b-blocks' ) }<Device /></Flex> } values={ value.padding?.[ device ] } onChange={ ( val ) => updateObj( key, val, 'padding', device ) } />
+		<BoxControl className='bPlMT20' label={ <Flex justify='flex-start'>{ __( 'Border Radius', 'b-blocks' ) }<Device /></Flex> } values={ value.radius?.[ device ] } onChange={ ( val ) => updateObj( key, val, 'radius', device ) } />
 	</PanelBody>;
 };
 

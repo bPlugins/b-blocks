@@ -104,7 +104,7 @@ const General = ( { attributes, updateObj, device = 'desktop', previewType: type
 				onChange={ ( val ) => ( onPreviewType ? onPreviewType( val ) : updateObj( 'product', val, 'previewType' ) ) }
 			/>
 
-			<div className='mt20'>
+			<div className='bPlMT20'>
 				{ apiAvailable ? (
 					<ComboboxControl
 						label={ __( 'Product', 'b-blocks' ) }
@@ -150,7 +150,7 @@ const General = ( { attributes, updateObj, device = 'desktop', previewType: type
 				/>
 
 				{ showQuantity && isSimple && <ToggleGroupControl
-					className='mt10'
+					className='bPlMT10'
 					__next40pxDefaultSize
 					__nextHasNoMarginBottom
 					isBlock
@@ -176,7 +176,7 @@ const General = ( { attributes, updateObj, device = 'desktop', previewType: type
 			</> }
 
 			<TextControl
-				className='mt20'
+				className='bPlMT20'
 				label={ __( 'Button Text', 'b-blocks' ) }
 				help={ isExternal
 					? __( "External/Affiliate products use their own WooCommerce button text; this is used only when that is empty.", 'b-blocks' )
@@ -186,7 +186,7 @@ const General = ( { attributes, updateObj, device = 'desktop', previewType: type
 				__nextHasNoMarginBottom
 			/>
 
-			<div className='mt20'>
+			<div className='bPlMT20'>
 				<IconLibrary
 					label={ __( 'Button Icon', 'b-blocks' ) }
 					value={ icon.svg || '' }
@@ -194,7 +194,7 @@ const General = ( { attributes, updateObj, device = 'desktop', previewType: type
 				/>
 			</div>
 			{ icon.svg && <ToggleGroupControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				isBlock
@@ -207,7 +207,7 @@ const General = ( { attributes, updateObj, device = 'desktop', previewType: type
 
 			{ isExternal ? <Note>{ __( 'External/Affiliate products take the visitor to their own URL, so there is no success label, redirect or View Cart link.', 'b-blocks' ) }</Note> : <>
 				<TextControl
-					className='mt20'
+					className='bPlMT20'
 					label={ __( 'Success Label', 'b-blocks' ) }
 					help={ __( 'Shown on the button for a moment after adding.', 'b-blocks' ) }
 					value={ addedText }
@@ -215,7 +215,7 @@ const General = ( { attributes, updateObj, device = 'desktop', previewType: type
 					__nextHasNoMarginBottom
 				/>
 				<ToggleControl
-					className='mt20'
+					className='bPlMT20'
 					label={ __( 'Redirect to Cart', 'b-blocks' ) }
 					help={ __( 'Go to the cart page after adding, instead of staying on the page.', 'b-blocks' ) }
 					checked={ !! redirectToCart }
@@ -223,7 +223,7 @@ const General = ( { attributes, updateObj, device = 'desktop', previewType: type
 				/>
 				{ ! redirectToCart && <>
 					<ToggleControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Show View Cart Link', 'b-blocks' ) }
 						help={ __( 'A link to the cart appears beside the button after the first add.', 'b-blocks' ) }
 						checked={ !! viewCart }
@@ -252,7 +252,7 @@ const General = ( { attributes, updateObj, device = 'desktop', previewType: type
 				/>
 			</PanelRow>
 
-			<Flex className='mt20 mb5'><span className='bPlLabel'>{ __( 'Quantity Position', 'b-blocks' ) }</span><Device /></Flex>
+			<Flex className='bPlMT20 bPlMB5'><span className='bPlLabel'>{ __( 'Quantity Position', 'b-blocks' ) }</span><Device /></Flex>
 			<SelectControl
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
@@ -267,7 +267,7 @@ const General = ( { attributes, updateObj, device = 'desktop', previewType: type
 				onChange={ ( val ) => updateObj( 'layout', val, device, 'displayType' ) }
 			/>
 			<ToggleControl
-				className='mt20'
+				className='bPlMT20'
 				label={ __( 'Full Width', 'b-blocks' ) }
 				checked={ !! fullWidth }
 				onChange={ ( val ) => updateObj( 'layout', val, 'fullWidth' ) }

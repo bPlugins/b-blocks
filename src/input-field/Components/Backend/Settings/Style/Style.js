@@ -13,7 +13,7 @@ const Style = (props) => {
     const { type } = inputField;
 
     // A hidden field draws nothing on the page.
-    if ('hidden' === type) return <Notice status='info' isDismissible={false} className='mt10'>{__('A hidden field is not shown on the page, so it has no styles.', 'b-blocks')}</Notice>;
+    if ('hidden' === type) return <Notice status='info' isDismissible={false} className='bPlMT10'>{__('A hidden field is not shown on the page, so it has no styles.', 'b-blocks')}</Notice>;
 
     // Field Styles and Error Input style a text box. Consent and checkboxes have none;
     // radio buttons only have the "Other" text box.

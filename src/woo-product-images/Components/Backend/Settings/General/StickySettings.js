@@ -22,12 +22,12 @@ const StickySettings = ({ attributes, updateObj, device }) => {
 		/>
 
 		{sticky.enabled && <>
-			<UnitControl className='mt20' __next40pxDefaultSize label={<Flex className='mb5'><span className='bPlLabel'>{__('Top Offset', 'b-blocks')}</span><Device /></Flex>} labelPosition='edge' units={UNITS} value={sticky[device]?.top || ''} onChange={(val) => updateObj('sticky', val || '', device, 'top')}
+			<UnitControl className='bPlMT20' __next40pxDefaultSize label={<Flex className='bPlMB5'><span className='bPlLabel'>{__('Top Offset', 'b-blocks')}</span><Device /></Flex>} labelPosition='edge' units={UNITS} value={sticky[device]?.top || ''} onChange={(val) => updateObj('sticky', val || '', device, 'top')}
 				help={__('The space above it as it stays: room for a sticky header or the admin bar.', 'b-blocks')}
 			/>
 
-			<div className='mt20'>
-				<Label className='mb5'>{__('Turn Off On', 'b-blocks')}</Label>
+			<div className='bPlMT20'>
+				<Label className='bPlMB5'>{__('Turn Off On', 'b-blocks')}</Label>
 				<SelectTokenField
 					multiple
 					options={deviceOptions}

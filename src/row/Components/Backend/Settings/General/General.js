@@ -20,21 +20,21 @@ const General = (props) => {
         {/* <PanelBody className='bPlPanelBody' title={__('Layout', 'b-blocks')}>
             <UnitControl label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit()]} />
 
-            <PanelRow className='mt20'>
+            <PanelRow className='bPlMT20'>
                 <Label className=''>{__('Height:', 'b-blocks')}</Label>
                 <SelectControl value={heightType} onChange={val => {
                     setAttributes({ heightType: val, height: 'window' === val ? '100vh' : 'auto' === val ? 'auto' : 'initial' })
                 }} options={heightTypes} />
             </PanelRow>
 
-            {'custom' === heightType && <UnitControl className='mt10' label={__('Min Height:', 'b-blocks')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), emUnit(), vhUnit()]} />}
+            {'custom' === heightType && <UnitControl className='bPlMT10' label={__('Min Height:', 'b-blocks')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), emUnit(), vhUnit()]} />}
 
-            <PanelRow className='mt20'>
+            <PanelRow className='bPlMT20'>
                 <Label className=''>{__('Columns Vertical Position:', 'b-blocks')}</Label>
                 <SelectControl value={columnPositionY} onChange={val => setAttributes({ columnPositionY: val })} options={positionsY} />
             </PanelRow>
 
-            <PanelRow className='mt10'>
+            <PanelRow className='bPlMT10'>
                 <Label className=''>{__('Columns Horizontal Position:', 'b-blocks')}</Label>
                 <SelectControl value={columnPositionX} onChange={val => setAttributes({ columnPositionX: val })} options={positionsX} />
             </PanelRow>

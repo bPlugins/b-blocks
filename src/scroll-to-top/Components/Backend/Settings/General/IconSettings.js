@@ -12,8 +12,8 @@ const IconSettings = (props) => {
 
     <IconLibrary label={__('Icon', 'b-blocks')} value={icon.svg} onChange={(val) => updateObj('icon', val, 'svg')} />
 
-    <Flex className="mt10">
-      <Label className="mb0 flex2">
+    <Flex className="bPlMT10">
+      <Label className="bPlMB0 flex2">
         {__('Icon Size', 'b-blocks')}
       </Label>
     <UnitControl className='flex1' value={styles.icon.size} onChange={(val) => updateObj('styles', val, 'icon', 'size')} />

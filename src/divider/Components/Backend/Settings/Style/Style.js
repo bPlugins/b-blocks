@@ -29,7 +29,7 @@ const Style = ({ attributes, updateObj }) => {
 
 				<BoxControl label={__('Icon Padding', 'b-blocks')} units={UNITS} values={icon.padding} resetValues={{ top: '8px', right: '8px', bottom: '8px', left: '8px' }} onChange={(val) => updateObj('icon', val, 'padding')} />
 
-				<BoxControl className='mt10' label={__('Icon Border Radius', 'b-blocks')} units={UNITS} values={icon.borderRadius} resetValues={{ top: '50px', right: '50px', bottom: '50px', left: '50px' }} onChange={(val) => updateObj('icon', val, 'borderRadius')} />
+				<BoxControl className='bPlMT10' label={__('Icon Border Radius', 'b-blocks')} units={UNITS} values={icon.borderRadius} resetValues={{ top: '50px', right: '50px', bottom: '50px', left: '50px' }} onChange={(val) => updateObj('icon', val, 'borderRadius')} />
 			</PanelBody>
 		)}
 

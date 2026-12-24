@@ -22,7 +22,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 			<Background label={__('Background', 'b-blocks')} value={contentBG} onChange={val => setAttributes({ contentBG: val })} defaults={{ color: '' }} />
 
-			<SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={contentPadding} onChange={val => setAttributes({ contentPadding: val })} defaults={{ vertical: '20px', horizontal: '25px' }} />
+			<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={contentPadding} onChange={val => setAttributes({ contentPadding: val })} defaults={{ vertical: '20px', horizontal: '25px' }} />
 
 			<BorderControl label={__('Border:', 'b-blocks')} value={border} onChange={val => setAttributes({ border: val })} defaults={{ width: '1px', color: '#0c0d3c1a', radius: '5px' }} />
 		</PanelBody>
@@ -32,9 +32,9 @@ const Style = ({ attributes, setAttributes }) => {
 			{sliderIsPage && <>
 				<ColorControl label={__('Pagination Bullets Color:', 'b-blocks')} value={sliderPageColor} onChange={val => setAttributes({ sliderPageColor: val })} defaultColor={primaryColor} />
 
-				<UnitControl className='mt20' label={__('Pagination Width:', 'b-blocks')} labelPosition='left' value={sliderPageWidth} onChange={val => setAttributes({ sliderPageWidth: val })} units={[pxUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Pagination Width:', 'b-blocks')} labelPosition='left' value={sliderPageWidth} onChange={val => setAttributes({ sliderPageWidth: val })} units={[pxUnit(), emUnit()]} />
 
-				<UnitControl className='mt20' label={__('Pagination Height:', 'b-blocks')} labelPosition='left' value={sliderPageHeight} onChange={val => setAttributes({ sliderPageHeight: val })} units={[pxUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Pagination Height:', 'b-blocks')} labelPosition='left' value={sliderPageHeight} onChange={val => setAttributes({ sliderPageHeight: val })} units={[pxUnit(), emUnit()]} />
 
 				<BorderControl label={__('Pagination Border:', 'b-blocks')} value={sliderPageBorder} onChange={val => setAttributes({ sliderPageBorder: val })} defaults={{ radius: '50%' }} />
 			</>}
@@ -48,7 +48,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 			<ColorControl label={__('Color:', 'b-blocks')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} defaultColor={primaryColor} />
 
-			<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
+			<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
 		</PanelBody>}
 
 
@@ -63,7 +63,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 			{'image' === metaCategoryIn && <ColorsControl label={__('Category Colors On Image:', 'b-blocks')} value={metaColorsOnImage} onChange={val => setAttributes({ metaColorsOnImage: val })} defaults={{ color: '#fff', bg: primaryColor }} />}
 
-			<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={metaMargin} onChange={val => setAttributes({ metaMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
+			<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={metaMargin} onChange={val => setAttributes({ metaMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
 		</PanelBody>}
 
 
@@ -77,7 +77,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 			<ColorControl label={__('Color:', 'b-blocks')} value={excerptColor} onChange={val => setAttributes({ excerptColor: val })} defaultColor='' />
 
-			<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={excerptMargin} onChange={val => setAttributes({ excerptMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
+			<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={excerptMargin} onChange={val => setAttributes({ excerptMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
 		</PanelBody>}
 
 
@@ -93,7 +93,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 			<ColorsControl label={__('Hover Colors:', 'b-blocks')} value={readMoreHovColors} onChange={val => setAttributes({ readMoreHovColors: val })} defaults={{ color: '#fff', bg: secondaryColor }} />
 
-			<SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={readMorePadding} onChange={val => setAttributes({ readMorePadding: val })} defaults={{ vertical: '12px', horizontal: '35px' }} />
+			<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={readMorePadding} onChange={val => setAttributes({ readMorePadding: val })} defaults={{ vertical: '12px', horizontal: '35px' }} />
 
 			<BorderControl label={__('Border:', 'b-blocks')} value={readMoreBorder} onChange={val => setAttributes({ readMoreBorder: val })} defaults={{ radius: '3px' }} />
 		</PanelBody>}

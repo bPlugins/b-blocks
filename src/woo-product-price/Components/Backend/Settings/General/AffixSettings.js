@@ -11,7 +11,7 @@ const AffixSettings = ( { attributes, updateObj, texts = {}, which } ) => {
 	const isPrefix = 'prefix' === which;
 	const type = 'icon' === affix.type ? 'icon' : 'text';
 
-	return <div className={ isPrefix ? '' : 'mt20' }>
+	return <div className={ isPrefix ? '' : 'bPlMT20' }>
 		<ToggleControl
 			__nextHasNoMarginBottom
 			label={ isPrefix ? __( 'Show Prefix', 'b-blocks' ) : __( 'Show Suffix', 'b-blocks' ) }
@@ -21,7 +21,7 @@ const AffixSettings = ( { attributes, updateObj, texts = {}, which } ) => {
 
 		{ false !== affix.show && <>
 			<BtnGroup
-				className='mt10'
+				className='bPlMT10'
 				label={ isPrefix ? __( 'Prefix Type', 'b-blocks' ) : __( 'Suffix Type', 'b-blocks' ) }
 				value={ type }
 				defaultValue={ type }
@@ -30,7 +30,7 @@ const AffixSettings = ( { attributes, updateObj, texts = {}, which } ) => {
 			/>
 
 			{ 'text' === type ? <TextControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				label={ isPrefix ? __( 'Prefix Text', 'b-blocks' ) : __( 'Suffix Text', 'b-blocks' ) }
@@ -38,7 +38,7 @@ const AffixSettings = ( { attributes, updateObj, texts = {}, which } ) => {
 				value={ texts[ which ] ?? '' }
 				onChange={ ( val ) => updateObj( which, val, 'text' ) }
 			/> : <IconLibrary
-				className='mt10'
+				className='bPlMT10'
 				label={ isPrefix ? __( 'Prefix Icon', 'b-blocks' ) : __( 'Suffix Icon', 'b-blocks' ) }
 				value={ affix.icon ?? metadata.attributes[ which ].default.icon }
 				onChange={ ( val ) => updateObj( which, val, 'icon' ) }

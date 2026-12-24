@@ -16,18 +16,18 @@ const CarouselStyle = ({ attributes, setAttributes }) => {
 	return <PanelBody className='bPlPanelBody' title={'slider' === layout ? __('Slider', 'b-blocks') : __('Carousel', 'b-blocks')} initialOpen={false}>
 		<RangeControl label={__('Arrow Size (px)', 'b-blocks')} value={carouselStyle?.arrowSize} onChange={val => setStyle('arrowSize', val)} min={24} max={80} step={1} allowReset initialPosition={40} __next40pxDefaultSize __nextHasNoMarginBottom />
 
-		<ToggleGroupControl className='mt20' __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={__('State', 'b-blocks')} hideLabelFromVision value={state} onChange={val => setState(val || 'normal')}>
+		<ToggleGroupControl className='bPlMT20' __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={__('State', 'b-blocks')} hideLabelFromVision value={state} onChange={val => setState(val || 'normal')}>
 			<ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
 			<ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
 		</ToggleGroupControl>
-		<ColorControl key={`arrow-color-${state}`} className='mt10' label={__('Arrow Color:', 'b-blocks')} value={isHover ? carouselStyle?.arrowHoverColor : carouselStyle?.arrowColor} onChange={val => setStyle(isHover ? 'arrowHoverColor' : 'arrowColor', val)} />
-		<ColorControl key={`arrow-bg-${state}`} className='mt10' label={__('Arrow Background:', 'b-blocks')} value={isHover ? carouselStyle?.arrowHoverBg : carouselStyle?.arrowBg} onChange={val => setStyle(isHover ? 'arrowHoverBg' : 'arrowBg', val)} />
+		<ColorControl key={`arrow-color-${state}`} className='bPlMT10' label={__('Arrow Color:', 'b-blocks')} value={isHover ? carouselStyle?.arrowHoverColor : carouselStyle?.arrowColor} onChange={val => setStyle(isHover ? 'arrowHoverColor' : 'arrowColor', val)} />
+		<ColorControl key={`arrow-bg-${state}`} className='bPlMT10' label={__('Arrow Background:', 'b-blocks')} value={isHover ? carouselStyle?.arrowHoverBg : carouselStyle?.arrowBg} onChange={val => setStyle(isHover ? 'arrowHoverBg' : 'arrowBg', val)} />
 
-		<RangeControl className='mt20' label={__('Dot Size (px)', 'b-blocks')} value={carouselStyle?.dotSize} onChange={val => setStyle('dotSize', val)} min={6} max={24} step={1} allowReset initialPosition={10} __next40pxDefaultSize __nextHasNoMarginBottom />
-		<ColorControl className='mt10' label={__('Dot Color:', 'b-blocks')} value={carouselStyle?.dotColor} onChange={val => setStyle('dotColor', val)} />
-		<ColorControl className='mt10' label={__('Active Dot Color:', 'b-blocks')} value={carouselStyle?.dotActiveColor} onChange={val => setStyle('dotActiveColor', val)} />
+		<RangeControl className='bPlMT20' label={__('Dot Size (px)', 'b-blocks')} value={carouselStyle?.dotSize} onChange={val => setStyle('dotSize', val)} min={6} max={24} step={1} allowReset initialPosition={10} __next40pxDefaultSize __nextHasNoMarginBottom />
+		<ColorControl className='bPlMT10' label={__('Dot Color:', 'b-blocks')} value={carouselStyle?.dotColor} onChange={val => setStyle('dotColor', val)} />
+		<ColorControl className='bPlMT10' label={__('Active Dot Color:', 'b-blocks')} value={carouselStyle?.dotActiveColor} onChange={val => setStyle('dotActiveColor', val)} />
 
-		{'slider' === layout && <ColorControl className='mt10' label={__('Shown Thumbnail Border:', 'b-blocks')} value={carouselStyle?.thumbColor} onChange={val => setStyle('thumbColor', val)} />}
+		{'slider' === layout && <ColorControl className='bPlMT10' label={__('Shown Thumbnail Border:', 'b-blocks')} value={carouselStyle?.thumbColor} onChange={val => setStyle('thumbColor', val)} />}
 	</PanelBody>;
 };
 export default CarouselStyle;

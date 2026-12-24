@@ -28,14 +28,14 @@ const Style = ({ attributes, updateObj, device }) => {
 				/>
 
 				<ToggleControl
-					className='mt20'
+					className='bPlMT20'
 					checked={isAutoHeight}
 					label={__('Auto Height', 'b-blocks')}
 					onChange={(v) => updateObj('layout', v, 'isAutoHeight')}
 				/>
 
 				{!isAutoHeight && <>
-					<PanelRow className='mt10'>
+					<PanelRow className='bPlMT10'>
 						<Label>{__('Height', 'b-blocks')}</Label>
 						<Device />
 					</PanelRow>
@@ -51,14 +51,14 @@ const Style = ({ attributes, updateObj, device }) => {
 				</PanelRow>
 				<BtnGroup value={alignment[device]} onChange={val => updateObj('style', val, 'alignment', device)} options={imgAlignOptions} isIcon={true} size='default' />
 				<ToggleControl
-					className='mt20'
+					className='bPlMT20'
 					checked={isAutoFit}
 					label={__('Auto Fit', 'b-blocks')}
 					onChange={(v) => updateObj('layout', v, 'isAutoFit')}
 				/>
 				{isAutoFit && <BtnGroup label={__('Image Fit', 'b-blocks')} value={fitOptionType} onChange={v => updateObj('layout', v, 'fitOptionType')} options={imgFitOptions} size='small' />}
 				<SelectControl
-					className='mt20'
+					className='bPlMT20'
 					label={__('Hover Effect', 'b-blocks')}
 					labelPosition='left'
 					value={hoverEffect}
@@ -97,19 +97,19 @@ const Style = ({ attributes, updateObj, device }) => {
 						defaults={{ fontSize: 13 }}
 					/>
 
-					<PanelRow className='mt20'>
+					<PanelRow className='bPlMT20'>
 						<Label className=''>{__('Text Align', 'b-blocks')}</Label>
 						<Device />
 					</PanelRow>
 					<BtnGroup value={textAlign} onChange={val => updateObj('captionStyle', val, device, 'textAlign')} options={textAlignOptions} isIcon={true} size='small' />
 
-					<PanelRow className='mt20'>
+					<PanelRow className='bPlMT20'>
 						<Label className=''>{__('Horizontal Align', 'b-blocks')}</Label>
 						<Device />
 					</PanelRow>
 					<BtnGroup value={hAlign} onChange={val => updateObj('captionStyle', val, device, 'hAlign')} options={hAlignOptions} isIcon={true} size='small' />
 
-					<PanelRow className='mt20'>
+					<PanelRow className='bPlMT20'>
 						<Label className=''>{__('Vertical Align', 'b-blocks')}</Label>
 						<Device />
 					</PanelRow>
@@ -140,30 +140,30 @@ const Style = ({ attributes, updateObj, device }) => {
 
 			<PanelBody className='bPlPanelBody' title={__('Animation', 'b-blocks')} initialOpen={true}>
 
-				<TabPanel className='bPlTabPanel mini mt10' activeClass='activeTab' tabs={normalHoverTabs}>
+				<TabPanel className='bPlTabPanel mini bPlMT10' activeClass='activeTab' tabs={normalHoverTabs}>
 					{
 						tab => <>
 							{tab.name === 'normal' && <>
-								<SelectControl className='mt10' labelPosition='edge' label={__('Animation Type', 'b-blocks')} options={animationOptions} value={normalEffect} onChange={val => updateObj('style', val, 'normalEffect')} />
+								<SelectControl className='bPlMT10' labelPosition='edge' label={__('Animation Type', 'b-blocks')} options={animationOptions} value={normalEffect} onChange={val => updateObj('style', val, 'normalEffect')} />
 
-								<SelectControl className='mt10' labelPosition='edge' label={__('Animation Iteration', 'b-blocks')} options={iterationOptions} value={normal?.iteration} onChange={val => updateObj('style', val, 'effectOptions', 'normal', 'iteration')} />
+								<SelectControl className='bPlMT10' labelPosition='edge' label={__('Animation Iteration', 'b-blocks')} options={iterationOptions} value={normal?.iteration} onChange={val => updateObj('style', val, 'effectOptions', 'normal', 'iteration')} />
 
-								{normal?.iteration == 'number' && <RangeControl className='mt10' label={__('Iteration Count', 'b-blocks')} min={0} max={10} step={1} value={normal?.iterationCount} onChange={val => updateObj('style', val, 'effectOptions', 'normal', 'iterationCount')} />}
+								{normal?.iteration == 'number' && <RangeControl className='bPlMT10' label={__('Iteration Count', 'b-blocks')} min={0} max={10} step={1} value={normal?.iterationCount} onChange={val => updateObj('style', val, 'effectOptions', 'normal', 'iterationCount')} />}
 
-								<RangeControl className='mt10' label={__('Duration (ms)', 'b-blocks')} min={0} max={20000} step={50} value={normal?.duration} onChange={val => updateObj('style', val, 'effectOptions', 'normal', 'duration')} />
+								<RangeControl className='bPlMT10' label={__('Duration (ms)', 'b-blocks')} min={0} max={20000} step={50} value={normal?.duration} onChange={val => updateObj('style', val, 'effectOptions', 'normal', 'duration')} />
 
-								<RangeControl className='mt10' label={__('Delay (ms)', 'b-blocks')} min={0} max={20000} step={50} value={normal?.delay} onChange={val => updateObj('style', val, 'effectOptions', 'normal', 'delay')} />
+								<RangeControl className='bPlMT10' label={__('Delay (ms)', 'b-blocks')} min={0} max={20000} step={50} value={normal?.delay} onChange={val => updateObj('style', val, 'effectOptions', 'normal', 'delay')} />
 							</>}
 							{tab.name === 'hover' && <>
-								<SelectControl className='mt10' labelPosition='edge' label={__('Animation Type', 'b-blocks')} options={hAnimationOptions} value={hoverEffect} onChange={val => updateObj('style', val, 'hoverEffect')} />
+								<SelectControl className='bPlMT10' labelPosition='edge' label={__('Animation Type', 'b-blocks')} options={hAnimationOptions} value={hoverEffect} onChange={val => updateObj('style', val, 'hoverEffect')} />
 
-								<SelectControl className='mt10' labelPosition='edge' label={__('Animation Iteration', 'b-blocks')} options={iterationOptions} value={hover?.iteration} onChange={val => updateObj('style', val, 'effectOptions', 'hover', 'iteration')} />
+								<SelectControl className='bPlMT10' labelPosition='edge' label={__('Animation Iteration', 'b-blocks')} options={iterationOptions} value={hover?.iteration} onChange={val => updateObj('style', val, 'effectOptions', 'hover', 'iteration')} />
 
-								{hover?.iteration === 'number' && <RangeControl className='mt10' label={__('Iteration Count', 'b-blocks')} min={0} max={10} step={1} value={hover?.iterationCount} onChange={val => updateObj('style', val, 'effectOptions', 'hover', 'iterationCount')} />}
+								{hover?.iteration === 'number' && <RangeControl className='bPlMT10' label={__('Iteration Count', 'b-blocks')} min={0} max={10} step={1} value={hover?.iterationCount} onChange={val => updateObj('style', val, 'effectOptions', 'hover', 'iterationCount')} />}
 
-								<RangeControl className='mt10' label={__('Duration (ms)', 'b-blocks')} min={0} max={20000} step={50} value={hover?.duration} onChange={val => updateObj('style', val, 'effectOptions', 'hover', 'duration')} />
+								<RangeControl className='bPlMT10' label={__('Duration (ms)', 'b-blocks')} min={0} max={20000} step={50} value={hover?.duration} onChange={val => updateObj('style', val, 'effectOptions', 'hover', 'duration')} />
 
-								<RangeControl className='mt10' label={__('Delay (ms)', 'b-blocks')} min={0} max={20000} step={50} value={hover?.delay} onChange={val => updateObj('style', val, 'effectOptions', 'hover', 'delay')} />
+								<RangeControl className='bPlMT10' label={__('Delay (ms)', 'b-blocks')} min={0} max={20000} step={50} value={hover?.delay} onChange={val => updateObj('style', val, 'effectOptions', 'hover', 'delay')} />
 							</>}
 						</>
 					}

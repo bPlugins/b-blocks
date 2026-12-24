@@ -69,15 +69,15 @@ const Settings = ({ attributes, setAttributes, clientId, device }) => {
 					}} options={layouts} />
 				</PanelRow>
 
-				<PanelRow className='mt20'>
-					<Label className='mb5'>{__('Columns:', 'b-blocks')}</Label>
+				<PanelRow className='bPlMT20'>
+					<Label className='bPlMB5'>{__('Columns:', 'b-blocks')}</Label>
 					<Device />
 				</PanelRow>
 				<RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
 
-				<UnitControl className='mt20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-				<UnitControl className='mt20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
 				<Background label={__('Background:', 'b-blocks')} value={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
 			</PanelBody>
@@ -86,13 +86,13 @@ const Settings = ({ attributes, setAttributes, clientId, device }) => {
 			<PanelBody className='bPlPanelBody' title={__('Item Settings', 'b-blocks')} initialOpen={false}>
 				<UnitControl label={__('Min Height:', 'b-blocks')} labelPosition='left' value={itemHeight} onChange={val => setAttributes({ itemHeight: val })} units={[pxUnit(), emUnit()]} />
 
-				<SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={itemPadding} onChange={val => setAttributes({ itemPadding: val })} defaults={{ side: 4, top: '50px', right: '30px', bottom: '50px', left: '50px' }} />
+				<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={itemPadding} onChange={val => setAttributes({ itemPadding: val })} defaults={{ side: 4, top: '50px', right: '30px', bottom: '50px', left: '50px' }} />
 
 				<BorderControl label={__('Border', 'b-blocks')} value={itemBorder} onChange={val => setAttributes({ itemBorder: val })} defaults={{ radius: '15px' }} />
 
 				<ShadowControl label={__('Shadow:', 'b-blocks')} value={itemShadow} onChange={val => setAttributes({ itemShadow: val })} defaults={{ blur: '20px', color: '#0000001a' }} />
 
-				<PanelRow className='mt20'>
+				<PanelRow className='bPlMT20'>
 					<Label className=''>{__('Link In:', 'b-blocks')}</Label>
 					<SelectControl value={linkIn} onChange={val => { setChildAttributes({ linkIn: val }); setLinkIn(val); }} options={linkPosition} />
 				</PanelRow>
@@ -103,12 +103,12 @@ const Settings = ({ attributes, setAttributes, clientId, device }) => {
 				<ToggleControl label={__('Show Icon', 'b-blocks')} checked={isIcon || childAttributes?.isIcon} onChange={val => { setChildAttributes({ isIcon: val }); setIsIcon(val); }} />
 
 				{isIcon || childAttributes?.isIcon ? <>
-					<SpaceControl className='mt20' label={__('Icon Padding:', 'b-blocks')} value={iconPadding} onChange={val => setAttributes({ iconPadding: val })} defaults={{ side: 4, bottom: '10px' }} />
+					<SpaceControl className='bPlMT20' label={__('Icon Padding:', 'b-blocks')} value={iconPadding} onChange={val => setAttributes({ iconPadding: val })} defaults={{ side: 4, bottom: '10px' }} />
 
-					<SpaceControl className='mt20' label={__('Icon Margin:', 'b-blocks')} value={iconMargin} onChange={val => setAttributes({ iconMargin: val })} defaults={{ side: 4, bottom: '20px' }} />
+					<SpaceControl className='bPlMT20' label={__('Icon Margin:', 'b-blocks')} value={iconMargin} onChange={val => setAttributes({ iconMargin: val })} defaults={{ side: 4, bottom: '20px' }} />
 				</> : ''}
 
-				<ToggleControl className='mt35' label={__('Show Title', 'b-blocks')} checked={isTitle || childAttributes?.isTitle} onChange={val => {
+				<ToggleControl className='bPlMT35' label={__('Show Title', 'b-blocks')} checked={isTitle || childAttributes?.isTitle} onChange={val => {
 					setChildAttributes({ isTitle: val });
 					setIsTitle(val);
 				}} />
@@ -116,10 +116,10 @@ const Settings = ({ attributes, setAttributes, clientId, device }) => {
 				{isTitle || childAttributes?.isTitle ? <>
 					<Typography label={__('Title Typography:', 'b-blocks')} value={titleTypo} onChange={val => setAttributes({ titleTypo: val })} defaults={{ fontSize: { desktop: 23, tablet: 20, mobile: 18 } }} />
 
-					<SpaceControl className='mt20' label={__('Title Margin:', 'b-blocks')} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '30px' }} />
+					<SpaceControl className='bPlMT20' label={__('Title Margin:', 'b-blocks')} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '30px' }} />
 				</> : ''}
 
-				<ToggleControl className='mt35' label={__('Show Description', 'b-blocks')} checked={isDesc || childAttributes?.isDesc} onChange={val => { setChildAttributes({ isDesc: val }); setIsDesc(val); }} />
+				<ToggleControl className='bPlMT35' label={__('Show Description', 'b-blocks')} checked={isDesc || childAttributes?.isDesc} onChange={val => { setChildAttributes({ isDesc: val }); setIsDesc(val); }} />
 
 				{isDesc || childAttributes?.isDesc ? <Typography label={__('Description Typography:', 'b-blocks')} value={descTypo} onChange={val => setAttributes({ descTypo: val })} defaults={{ fontSize: { desktop: 16, tablet: 16, mobile: 16 } }} /> : ''}
 			</PanelBody>

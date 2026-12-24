@@ -25,9 +25,9 @@ const CaptionStyle = ({ attributes, updateObj }) => {
 		</Notice>}
 
 		{'hidden' !== captionPosition && <>
-			<ColorControl className='mt10' label={__('Color:', 'b-blocks')} value={content.captionColor} onChange={(val) => updateObj('content', val, 'captionColor')} />
+			<ColorControl className='bPlMT10' label={__('Color:', 'b-blocks')} value={content.captionColor} onChange={(val) => updateObj('content', val, 'captionColor')} />
 
-			<Typography className='mt10' label={__('Typography', 'b-blocks')} value={content.captionTypo || {}} onChange={(val) => updateObj('content', val, 'captionTypo')} />
+			<Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={content.captionTypo || {}} onChange={(val) => updateObj('content', val, 'captionTypo')} />
 		</>}
 	</PanelBody>;
 };

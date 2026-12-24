@@ -29,8 +29,8 @@ const ThumbnailsSettings = ({ attributes, updateObj, device }) => {
 			{thumbViewOptions.map(({ label, value }) => <ToggleGroupControlOption key={value} label={label} value={value} />)}
 		</ToggleGroupControl>
 
-		<div className='mt20'>
-			<Flex className='mb5'><span className='bPlLabel'>{isGrid ? __('Columns', 'b-blocks') : __('Thumbnails per View', 'b-blocks')}</span><Device /></Flex>
+		<div className='bPlMT20'>
+			<Flex className='bPlMB5'><span className='bPlLabel'>{isGrid ? __('Columns', 'b-blocks') : __('Thumbnails per View', 'b-blocks')}</span><Device /></Flex>
 			<RangeControl
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
@@ -48,14 +48,14 @@ const ThumbnailsSettings = ({ attributes, updateObj, device }) => {
 
 		{(isVertical || !isGrid) && <>
 
-			<UnitControl className='mt20' __next40pxDefaultSize label={<Flex className='mb5'><Label className='bPlLabel'>{__('Thumbnail Size', 'b-blocks')}</Label><Device /></Flex>} labelPosition='edge' units={SIZE_UNITS} value={thumbLayout[device]?.size || ''} onChange={(val) => updateObj('thumbLayout', val || '', device, 'size')}
+			<UnitControl className='bPlMT20' __next40pxDefaultSize label={<Flex className='bPlMB5'><Label className='bPlLabel'>{__('Thumbnail Size', 'b-blocks')}</Label><Device /></Flex>} labelPosition='edge' units={SIZE_UNITS} value={thumbLayout[device]?.size || ''} onChange={(val) => updateObj('thumbLayout', val || '', device, 'size')}
 				help={isVertical ? __('Each thumbnail’s width, beside the main image.', 'b-blocks') : __('Each thumbnail’s height, when Thumbnails per View is empty.', 'b-blocks')}
 			/>
 
 		</>}
 
 		<SelectControl
-			className='mt20'
+			className='bPlMT20'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={__('Thumbnail Ratio', 'b-blocks')}
@@ -66,7 +66,7 @@ const ThumbnailsSettings = ({ attributes, updateObj, device }) => {
 		/>
 
 		<SelectControl
-			className='mt20'
+			className='bPlMT20'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={__('Thumbnail Image Fit', 'b-blocks')}
@@ -77,8 +77,8 @@ const ThumbnailsSettings = ({ attributes, updateObj, device }) => {
 			onChange={(val) => updateObj('thumbLayout', val, 'fit')}
 		/>
 
-		<div className='mt20'>
-			<Flex className='mb5'><span className='bPlLabel'>{__('Thumbnails Space', 'b-blocks')}</span><Device /></Flex>
+		<div className='bPlMT20'>
+			<Flex className='bPlMB5'><span className='bPlLabel'>{__('Thumbnails Space', 'b-blocks')}</span><Device /></Flex>
 			<UnitControl __next40pxDefaultSize label={__('Thumbnails Space', 'b-blocks')} hideLabelFromVision units={UNITS} value={layout[device]?.thumbGap || ''} onChange={(val) => updateObj('layout', val || '', device, 'thumbGap')} />
 		</div>
 
@@ -95,9 +95,9 @@ const ThumbnailsSettings = ({ attributes, updateObj, device }) => {
 			{changeOnOptions.map(({ label, value }) => <ToggleGroupControlOption key={value} label={label} value={value} />)}
 		</ToggleGroupControl>
 
-		<div className='mt20'>
+		<div className='bPlMT20'>
 			<span className='bPlLabel'>{__('Hide Thumbnails On', 'b-blocks')}</span>
-			<div className='mt5'>
+			<div className='bPlMT5'>
 				<SelectTokenField
 					multiple
 					options={deviceOptions}
@@ -107,14 +107,14 @@ const ThumbnailsSettings = ({ attributes, updateObj, device }) => {
 			</div>
 			<p className='components-base-control__help'>{__('Then the arrows or the pagination on the main image change it.', 'b-blocks')}</p>
 
-			{!!hideOn.length && !options.mainArrows && 'dots' !== options.pagination && <Notice className='mt10' status='warning' isDismissible={false}>
+			{!!hideOn.length && !options.mainArrows && 'dots' !== options.pagination && <Notice className='bPlMT10' status='warning' isDismissible={false}>
 				{__('With the thumbnails hidden, only a swipe changes the image (on touch screens): turn on Show Main Image Arrows, or Pagination: Dots, in Settings.', 'b-blocks')}
 			</Notice>}
 		</div>
 
 		{!isGrid && <>
 			<ToggleControl
-				className='mt20'
+				className='bPlMT20'
 				__nextHasNoMarginBottom
 				label={__('Center Active Thumbnail', 'b-blocks')}
 				help={__('The strip scrolls to keep the chosen thumbnail in its middle.', 'b-blocks')}
@@ -123,7 +123,7 @@ const ThumbnailsSettings = ({ attributes, updateObj, device }) => {
 			/>
 
 			<ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				__nextHasNoMarginBottom
 				label={__('Scroll With Mouse Wheel', 'b-blocks')}
 				help={__('At either end the page scrolls on.', 'b-blocks')}
@@ -132,7 +132,7 @@ const ThumbnailsSettings = ({ attributes, updateObj, device }) => {
 			/>
 
 			<ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				__nextHasNoMarginBottom
 				label={__('Disable Thumbnail Navigation Icon', 'b-blocks')}
 				help={__('The arrows also hide by themselves when every thumbnail already fits.', 'b-blocks')}

@@ -18,10 +18,10 @@ const CellsStyles = ({ attributes, updateObj, device }) => {
 
     <BorderBoxControl label={__('Border', 'b-blocks')} onChange={val => updateObj('styles', val, 'cells', 'border')} values={cells.border} />
     
-    <BoxControl className='mt10' label={<Flex>{__('Border Radius', 'b-blocks')}<Device /></Flex>} values={cells[device].radius} onChange={val => updateObj('styles', val, 'cells', device, 'radius')} />
+    <BoxControl className='bPlMT10' label={<Flex>{__('Border Radius', 'b-blocks')}<Device /></Flex>} values={cells[device].radius} onChange={val => updateObj('styles', val, 'cells', device, 'radius')} />
 
 
-              <ToggleGroupControl className='flex1 mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => {
+              <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => {
                 setNormal(val)
               }}>
                 <ToggleGroupControlOption label='Normal' value='normal' />
@@ -37,7 +37,7 @@ const CellsStyles = ({ attributes, updateObj, device }) => {
     <Background label={__('Even Row Background', 'b-blocks')} value={cells.evenCell[normal].bg} onChange={val => updateObj('styles', val, 'cells', 'evenCell', normal, 'bg')} />
     
     {
-      normal==='hover' && <RangeControl className='mt10' label={__('Transition', 'b-blocks')} value={cells.oddCell.normal.transition} step={0.05} min={0} max={5} onChange={val=>updateObj('styles',val,'cells','oddCell','normal','transition')} />
+      normal==='hover' && <RangeControl className='bPlMT10' label={__('Transition', 'b-blocks')} value={cells.oddCell.normal.transition} step={0.05} min={0} max={5} onChange={val=>updateObj('styles',val,'cells','oddCell','normal','transition')} />
     }
 
   </PanelBody>

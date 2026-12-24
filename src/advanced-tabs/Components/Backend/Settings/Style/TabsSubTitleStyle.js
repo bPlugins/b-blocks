@@ -16,7 +16,7 @@ const TabsSubTitleStyle = ({ attributes, updateObj }) => {
 
     <Typography label={__('Typography', 'b-blocks')} value={tabSubTitle.typography} onChange={val => updateObj('styles', val, 'tabSubTitle', 'typography')} />
 
-    <ToggleGroupControl className='flex1 mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={active} onChange={(val) => {
+    <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={active} onChange={(val) => {
       setActive(val)
       setNormal('normal')
     }}>
@@ -24,7 +24,7 @@ const TabsSubTitleStyle = ({ attributes, updateObj }) => {
       <ToggleGroupControlOption label='Active' value='active' />
     </ToggleGroupControl>
 
-    <ToggleGroupControl className='flex1 mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => setNormal(val)}>
+    <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => setNormal(val)}>
       <ToggleGroupControlOption label='Normal' value='normal' />
       <ToggleGroupControlOption label='Hover' value='hover' />
     </ToggleGroupControl>

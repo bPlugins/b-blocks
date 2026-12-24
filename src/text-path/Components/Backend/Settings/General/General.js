@@ -32,7 +32,7 @@ const General = (props) => {
 
 			<TextControl label={__('Title', 'b-blocks')} value={icon.title} onChange={val => updateObj('icon', val, 'title')} />
 
-			<SelectControl className='mt10' label={__('Path Type', 'b-blocks')} labelPosition='edge' options={pathTypeOptions} value={icon.type} onChange={val => updateObj('icon', val, 'type')} />
+			<SelectControl className='bPlMT10' label={__('Path Type', 'b-blocks')} labelPosition='edge' options={pathTypeOptions} value={icon.type} onChange={val => updateObj('icon', val, 'type')} />
 
 			{
 				icon.type === 'custom' && <>
@@ -54,8 +54,8 @@ const General = (props) => {
 				</>
 			}
 
-			<Flex className="mt10">
-				<Label className='flex1 mb0'>{__('Alignment', 'b-blocks')}<Device /></Label>
+			<Flex className="bPlMT10">
+				<Label className='flex1 bPlMB0'>{__('Alignment', 'b-blocks')}<Device /></Label>
 				<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={container[device]?.alignment} onChange={(val) => updateObj('styles', val, 'container', device, 'alignment')} isDeselectable >
 					<ToggleGroupControlOptionIcon label="Left" value="flex-start" icon={LeftIcon} />
 					<ToggleGroupControlOptionIcon label="Center" value="center" icon={CenterIcon} />

@@ -16,7 +16,7 @@ const Card = ({ attributes, updateObj }) => {
 
 		<BorderBoxControl label={__('Border', 'b-blocks')} value={border} onChange={val => updateObj('card', val, 'border')} />
 
-		<BoxControl className='mt10' label={__('Border Radius', 'b-blocks')} values={borderRadius} onChange={val => updateObj('card', val, 'borderRadius')} />
+		<BoxControl className='bPlMT10' label={__('Border Radius', 'b-blocks')} values={borderRadius} onChange={val => updateObj('card', val, 'borderRadius')} />
 
 		<ShadowControl label={__('Shadow', 'b-blocks')} value={card.shadow} onChange={val => updateObj('card', val, 'shadow')} />
 

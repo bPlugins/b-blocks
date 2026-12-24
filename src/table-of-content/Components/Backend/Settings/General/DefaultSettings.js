@@ -21,7 +21,7 @@ const DefaultSettings = ({ attributes, setAttributes }) => {
                     })
                 }
             />
-            <div className="mt10">
+            <div className="bPlMT10">
                 <IconPicker
                     icons={collapseIcons}
                     default={"fa-solid fa-chevron-up"}

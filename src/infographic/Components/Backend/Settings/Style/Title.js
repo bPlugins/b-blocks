@@ -12,9 +12,9 @@ const Title = ({ attributes, updateObj }) => {
 
 		<SelectControl label={__('Heading Tag', 'b-blocks')} labelPosition='edge' value={title.tag} options={titleTagOptions} onChange={(val) => updateObj('content', val, 'title', 'tag')} __nextHasNoMarginBottom />
 
-		<ColorControl className='mt10' label={__('Color', 'b-blocks')} value={title.color} onChange={(val) => updateObj('content', val, 'title', 'color')} defaultColor='#1F2937' />
+		<ColorControl className='bPlMT10' label={__('Color', 'b-blocks')} value={title.color} onChange={(val) => updateObj('content', val, 'title', 'color')} defaultColor='#1F2937' />
 
-		<Typography className='mt10' label={__('Typography', 'b-blocks')} value={title.typo} onChange={(val) => updateObj('content', val, 'title', 'typo')} defaults={{ fontSize: { desktop: 34, tablet: 28, mobile: 22 } }} />
+		<Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={title.typo} onChange={(val) => updateObj('content', val, 'title', 'typo')} defaults={{ fontSize: { desktop: 34, tablet: 28, mobile: 22 } }} />
 
 	</PanelBody>;
 };

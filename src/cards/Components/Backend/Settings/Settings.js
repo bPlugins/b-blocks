@@ -99,30 +99,30 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 						</PanelRow>
 						<small>{__('Some options will be change when you change the layout.', 'b-blocks')}</small>
 
-						<PanelRow className='mt20'>
-							<Label className='mb5'>{__('Columns:', 'b-blocks')}</Label>
+						<PanelRow className='bPlMT20'>
+							<Label className='bPlMB5'>{__('Columns:', 'b-blocks')}</Label>
 							<Device />
 						</PanelRow>
 						<RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
 
-						<UnitControl className='mt20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+						<UnitControl className='bPlMT20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-						<UnitControl className='mt20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+						<UnitControl className='bPlMT20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 					</PanelBody>
 
 
 					<PanelBody className='bPlPanelBody' title={__('Elements Settings', 'b-blocks')} initialOpen={false}>
 						<PanelRow>
-							<Label className='mb5'>{__('Image Position:', 'b-blocks')}</Label>
+							<Label className='bPlMB5'>{__('Image Position:', 'b-blocks')}</Label>
 							<BtnGroup value={imgPos} onChange={val => setAttributes({ imgPos: val })} options={[
 								{ label: 'vertical' == layout ? 'Top' : 'Left', value: 'top', icon: 'vertical' == layout ? 'TOP' : 'LEFT' },
 								{ label: 'vertical' == layout ? 'Bottom' : 'Right', value: 'bottom', icon: 'vertical' == layout ? 'BOTTOM' : 'RIGHT' }
 							]} />
 						</PanelRow>
 
-						<ToggleControl className='mt20' label={__('Show Category', 'b-blocks')} checked={isCat} onChange={val => setAttributes({ isCat: val })} />
+						<ToggleControl className='bPlMT20' label={__('Show Category', 'b-blocks')} checked={isCat} onChange={val => setAttributes({ isCat: val })} />
 
-						<ToggleControl className='mt20' label={__('Show Title', 'b-blocks')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
+						<ToggleControl className='bPlMT20' label={__('Show Title', 'b-blocks')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
 
 						{isTitle && <PanelRow>
 							<Label className=''>{__('Title Position:', 'b-blocks')}</Label>
@@ -132,7 +132,7 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 							]} />
 						</PanelRow>}
 
-						<ToggleControl className='mt20' label={__('Show Description', 'b-blocks')} checked={isDesc} onChange={val => setAttributes({ isDesc: val })} />
+						<ToggleControl className='bPlMT20' label={__('Show Description', 'b-blocks')} checked={isDesc} onChange={val => setAttributes({ isDesc: val })} />
 					</PanelBody>
 
 
@@ -148,23 +148,23 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 					<PanelBody className='bPlPanelBody' title={__('Image', 'b-blocks')} initialOpen={false}>
 						<UnitControl label={__('Height:', 'b-blocks')} labelPosition='left' value={imgHeight} onChange={val => setAttributes({ imgHeight: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-						<UnitControl className='mt10' label={__('Width:', 'b-blocks')} labelPosition='left' value={imgWidth} onChange={val => setAttributes({ imgWidth: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+						<UnitControl className='bPlMT10' label={__('Width:', 'b-blocks')} labelPosition='left' value={imgWidth} onChange={val => setAttributes({ imgWidth: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-						{layout === 'vertical' && <BtnGroup className='mt20' label={__('Alignment', 'b-blocks')} value={imgAlign} onChange={val => setAttributes({ imgAlign: val })} options={verticalAlignments} isIcon={true} />}
+						{layout === 'vertical' && <BtnGroup className='bPlMT20' label={__('Alignment', 'b-blocks')} value={imgAlign} onChange={val => setAttributes({ imgAlign: val })} options={verticalAlignments} isIcon={true} />}
 					</PanelBody>
 
 
 					{isCat && <PanelBody className='bPlPanelBody' title={__('Category', 'b-blocks')} initialOpen={false}>
 						<Typography value={catTypo} onChange={val => setAttributes({ catTypo: val })} defaults={{ fontSize: { desktop: 15, tablet: 15, mobile: 15 } }} />
 
-						<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={catMargin} onChange={val => setAttributes({ catMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
+						<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={catMargin} onChange={val => setAttributes({ catMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
 					</PanelBody>}
 
 
 					{isTitle && <PanelBody className='bPlPanelBody' title={__('Title', 'b-blocks')} initialOpen={false}>
 						<Typography value={titleTypo} onChange={val => setAttributes({ titleTypo: val })} defaults={{ fontSize: { desktop: 22, tablet: 20, mobile: 18 } }} />
 
-						<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
+						<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
 					</PanelBody>}
 
 

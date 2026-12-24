@@ -29,7 +29,7 @@ const ItemSettings = (props) => {
 
 			<ColorControl label={__('Description Color:', 'b-blocks')} value={descColor} onChange={val => updateCard('descColor', val)} defaultColor='#333' />
 
-			<TextControl className='mt10' label={__('Link:', 'b-blocks')} value={cardLink} onChange={val => updateCard('link', val)} />
+			<TextControl className='bPlMT10' label={__('Link:', 'b-blocks')} value={cardLink} onChange={val => updateCard('link', val)} />
 			<span>{__('Insert the link if you want; otherwise, leave it blank.', 'b-blocks')}</span>
 		</>
 	);

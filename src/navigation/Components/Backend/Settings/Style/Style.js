@@ -27,17 +27,17 @@ const Style = (props) => {
 				<Device />
 			</Flex>} values={margin[device]} onChange={(val) => updateObj('styles', val, 'margin', device)} />
 
-			<Typography className='mt20' value={typo} onChange={(val) => updateObj('styles', val, 'typo')} />
+			<Typography className='bPlMT20' value={typo} onChange={(val) => updateObj('styles', val, 'typo')} />
 
-			<TabPanel className='bPlTabPanel small mt20' activeClass='activeTab' tabs={[
+			<TabPanel className='bPlTabPanel small bPlMT20' activeClass='activeTab' tabs={[
 				{ title: 'Normal', name: 'normal' },
 				{ title: 'Active', name: 'active' },
 			]}>
-				{({ name: active }) => <TabPanel className='bPlTabPanel small mt10' activeClass='activeTab' tabs={[
+				{({ name: active }) => <TabPanel className='bPlTabPanel small bPlMT10' activeClass='activeTab' tabs={[
 					{ title: 'Normal', name: 'normal' },
 					{ title: 'Hover', name: 'hover' },
 				]}>
-					{({ name: hover }) => <ColorControl className='mt10' label={__('Text', 'b-blocks')} value={colors[active][hover]} onChange={(val) => updateObj('styles', val, 'colors', active, hover)} />}
+					{({ name: hover }) => <ColorControl className='bPlMT10' label={__('Text', 'b-blocks')} value={colors[active][hover]} onChange={(val) => updateObj('styles', val, 'colors', active, hover)} />}
 				</TabPanel>}
 			</TabPanel>
 		</PanelBody>
@@ -52,11 +52,11 @@ const Style = (props) => {
 				<Device />
 			</PanelRow>} value={caret.size[device]} onChange={(val) => updateObj('caret', val, 'size', device)} min={0} max={100} />
 
-			<TabPanel className='bPlTabPanel small mt20' activeClass='activeTab' tabs={[
+			<TabPanel className='bPlTabPanel small bPlMT20' activeClass='activeTab' tabs={[
 				{ title: 'Normal', name: 'normal' },
 				{ title: 'Hover', name: 'hover' },
 			]}>
-				{({ name }) => <ColorControl className='mt10' label={__('Color', 'b-blocks')} value={caret.color[name]} onChange={(val) => updateObj('caret', val, 'color', name)} />}
+				{({ name }) => <ColorControl className='bPlMT10' label={__('Color', 'b-blocks')} value={caret.color[name]} onChange={(val) => updateObj('caret', val, 'color', name)} />}
 			</TabPanel>
 		</PanelBody>
 

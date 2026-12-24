@@ -24,7 +24,7 @@ const GridCard = ({ attributes, updateObj, device = 'desktop' }) => {
 			/>}
 
 			<UnitControl
-				className={'list' !== layout.type ? 'mt10' : ''}
+				className={'list' !== layout.type ? 'bPlMT10' : ''}
 				__next40pxDefaultSize
 				label={<Flex>{__('Row Gap', 'b-blocks')} <Device /></Flex>}
 				labelPosition='edge'
@@ -37,7 +37,7 @@ const GridCard = ({ attributes, updateObj, device = 'desktop' }) => {
 
 		<PanelBody className='bPlPanelBody' title={__('Card', 'b-blocks')} initialOpen={false}>
 			<Label className='flex2'>{__('Content Alignment:', 'b-blocks')} <Device /></Label>
-			<ToggleGroupControl className='flex1 mb20' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={at(layout, device, 'contentAlign')} onChange={(val) => updateObj('layout', val || '', device, 'contentAlign')}>
+			<ToggleGroupControl className='flex1 bPlMB20' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={at(layout, device, 'contentAlign')} onChange={(val) => updateObj('layout', val || '', device, 'contentAlign')}>
 				{contentAlignOptions.map((o) => <ToggleGroupControlOption key={o.value} label={o.label} value={o.value} />)}
 			</ToggleGroupControl>
 
@@ -49,14 +49,14 @@ const GridCard = ({ attributes, updateObj, device = 'desktop' }) => {
 			/>
 
 			<BoxControl
-				className='mt10 mb20'
+				className='bPlMT10 bPlMB20'
 				label={<Flex>{__('Content Margin', 'b-blocks')} <Device /></Flex>}
 				values={at(card, device, 'bodyMargin')}
 				onChange={(val) => updateObj('card', val, device, 'bodyMargin')}
 			/>
 
 			{'split' === layout.actionPosition && <ColorControl
-				className='mb20'
+				className='bPlMB20'
 				label={__('Footer Divider:', 'b-blocks')}
 				value={card.divider}
 				defaultColor='#f1f5f9'
@@ -75,7 +75,7 @@ const GridCard = ({ attributes, updateObj, device = 'desktop' }) => {
 			/>
 
 			<BorderBoxControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				label={__('Border', 'b-blocks')}
 				value={card[cardState]?.border}
@@ -83,28 +83,28 @@ const GridCard = ({ attributes, updateObj, device = 'desktop' }) => {
 			/>
 
 			<ShadowControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Box Shadow', 'b-blocks')}
 				value={card[cardState]?.shadow}
 				onChange={(val) => updateObj('card', val, cardState, 'shadow')}
 			/>
 
 			<BoxControl
-				className='mt10'
+				className='bPlMT10'
 				label={<Flex>{__('Padding', 'b-blocks')} <Device /></Flex>}
 				values={at(card[cardState], device, 'padding')}
 				onChange={(val) => updateObj('card', val, cardState, device, 'padding')}
 			/>
 
 			<BoxControl
-				className='mt10'
+				className='bPlMT10'
 				label={<Flex>{__('Border Radius', 'b-blocks')} <Device /></Flex>}
 				values={at(card[cardState], device, 'radius')}
 				onChange={(val) => updateObj('card', val, cardState, device, 'radius')}
 			/>
 
 			{'hover' === cardState && <RangeControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				label={__('Transition (s)', 'b-blocks')}

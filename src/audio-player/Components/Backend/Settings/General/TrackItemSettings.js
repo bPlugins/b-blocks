@@ -25,20 +25,20 @@ const TrackItemSettings = ({ attributes, setAttributes, index }) => {
 				placeholder={__('Audio URL', 'b-blocks')}
 			/>
 			<TextControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Title', 'b-blocks')}
 				value={t.title || ''}
 				onChange={(val) => setTrack({ title: val })}
 				__nextHasNoMarginBottom
 			/>
 			<TextControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Artist', 'b-blocks')}
 				value={t.artist || ''}
 				onChange={(val) => setTrack({ artist: val })}
 				__nextHasNoMarginBottom
 			/>
-			<Label className='mt10'>{__('Album Art:', 'b-blocks')}</Label>
+			<Label className='bPlMT10'>{__('Album Art:', 'b-blocks')}</Label>
 			<InlineMediaUpload
 				value={t.art?.url || ''}
 				types={['image']}

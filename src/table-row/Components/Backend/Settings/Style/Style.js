@@ -15,7 +15,7 @@ const Style = (props) => {
 
 
 		<PanelBody className='bPlPanelBody' title={__('Style', 'b-blocks')}>
-			<ToggleGroupControl className='flex1 mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => {
+			<ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => {
 				setNormal(val)
 			}}>
 				<ToggleGroupControlOption label='Default' value='normal' />
@@ -26,7 +26,7 @@ const Style = (props) => {
 
 			{
 				normal === 'hover' && <RangeControl
-					className='mt10'
+					className='bPlMT10'
 					label={__('Transition', 'b-blocks')}
 					value={styles.hover.transition}
 					step={0.05}

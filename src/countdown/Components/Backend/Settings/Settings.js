@@ -23,7 +23,7 @@ const Settings = ({ attributes, setAttributes }) => {
 				{'general' == tab.name && <>
 
 					<PanelBody className='bPlPanelBody' title={__('Countdown Settings', 'b-blocks')}>
-						<Label className='mb5'>{__('Destination Date:', 'b-blocks')}</Label>
+						<Label className='bPlMB5'>{__('Destination Date:', 'b-blocks')}</Label>
 						<DateTimePicker currentDate={destDate} onChange={val => setAttributes({ destDate: val })} is12Hour={true} />
 					</PanelBody>
 
@@ -84,22 +84,22 @@ const Settings = ({ attributes, setAttributes }) => {
 							}} options={layouts} />
 						</PanelRow>
 
-						<ToggleControl className='mt20' label={__('Responsive on Mobile', 'b-blocks')} checked={isResponsive} onChange={val => setAttributes({ isResponsive: val })} />
+						<ToggleControl className='bPlMT20' label={__('Responsive on Mobile', 'b-blocks')} checked={isResponsive} onChange={val => setAttributes({ isResponsive: val })} />
 
-						<ToggleControl className='mt10' label={__('Box Inline?', 'b-blocks')} checked={boxIsInline} onChange={val => setAttributes({ boxIsInline: val })} />
+						<ToggleControl className='bPlMT10' label={__('Box Inline?', 'b-blocks')} checked={boxIsInline} onChange={val => setAttributes({ boxIsInline: val })} />
 
-						<ToggleControl className='mt10' label={__('Show Labels', 'b-blocks')} checked={isLabels} onChange={val => setAttributes({ isLabels: val })} />
+						<ToggleControl className='bPlMT10' label={__('Show Labels', 'b-blocks')} checked={isLabels} onChange={val => setAttributes({ isLabels: val })} />
 
-						<ToggleControl className='mt10' label={__('Show Days', 'b-blocks')} checked={isDays} onChange={val => setAttributes({ isDays: val })} />
+						<ToggleControl className='bPlMT10' label={__('Show Days', 'b-blocks')} checked={isDays} onChange={val => setAttributes({ isDays: val })} />
 
-						<ToggleControl className='mt10' label={__('Show Hours', 'b-blocks')} checked={isHours} onChange={val => setAttributes({ isHours: val })} />
+						<ToggleControl className='bPlMT10' label={__('Show Hours', 'b-blocks')} checked={isHours} onChange={val => setAttributes({ isHours: val })} />
 
-						<ToggleControl className='mt10' label={__('Show Minutes', 'b-blocks')} checked={isMinutes} onChange={val => setAttributes({ isMinutes: val })} />
+						<ToggleControl className='bPlMT10' label={__('Show Minutes', 'b-blocks')} checked={isMinutes} onChange={val => setAttributes({ isMinutes: val })} />
 
-						<ToggleControl className='mt10' label={__('Show Seconds', 'b-blocks')} checked={isSeconds} onChange={val => setAttributes({ isSeconds: val })} />
+						<ToggleControl className='bPlMT10' label={__('Show Seconds', 'b-blocks')} checked={isSeconds} onChange={val => setAttributes({ isSeconds: val })} />
 
 
-						<Notice className='mt20' status='info' isDismissible={false}>
+						<Notice className='bPlMT20' status='info' isDismissible={false}>
 							{__('Show expired content on expire, Hide box if value is 0, Hide Countdown on Mobile and Hide Countdown on Tablet are Pro options.', 'b-blocks')}
 						</Notice>
 					</PanelBody>
@@ -114,7 +114,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 						<Background label={__('Background:', 'b-blocks')} value={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
 
-						<SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '10px', horizontal: '15px' }} />
+						<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '10px', horizontal: '15px' }} />
 
 						<ShadowControl label={__('Shadow:', 'b-blocks')} value={shadow} onChange={val => setAttributes({ shadow: val })} />
 					</PanelBody>
@@ -128,11 +128,11 @@ const Settings = ({ attributes, setAttributes }) => {
 
 						<Background label={__('Background:', 'b-blocks')} value={boxBG} onChange={val => setAttributes({ boxBG: val })} defaults={{ type: 'gradient', color: primaryColor, gradient }} />
 
-						<UnitControl className='mt20' label={__('Width:', 'b-blocks')} labelPosition='left' value={boxWidth} onChange={val => setAttributes({ boxWidth: val })} units={[pxUnit(170), emUnit(10.5), remUnit(10.5)]} isResetValueOnUnitChange={true} />
+						<UnitControl className='bPlMT20' label={__('Width:', 'b-blocks')} labelPosition='left' value={boxWidth} onChange={val => setAttributes({ boxWidth: val })} units={[pxUnit(170), emUnit(10.5), remUnit(10.5)]} isResetValueOnUnitChange={true} />
 
-						<UnitControl className='mt20' label={__('Height:', 'b-blocks')} labelPosition='left' value={boxHeight} onChange={val => setAttributes({ boxHeight: val })} units={[pxUnit(120), emUnit(7.5), remUnit(7.5)]} isResetValueOnUnitChange={true} />
+						<UnitControl className='bPlMT20' label={__('Height:', 'b-blocks')} labelPosition='left' value={boxHeight} onChange={val => setAttributes({ boxHeight: val })} units={[pxUnit(120), emUnit(7.5), remUnit(7.5)]} isResetValueOnUnitChange={true} />
 
-						<UnitControl className='mt20' label={__('Space Between Boxes:', 'b-blocks')} labelPosition='left' value={boxSpace} onChange={val => setAttributes({ boxSpace: val })} units={[pxUnit(30), emUnit(2), remUnit(2)]} isResetValueOnUnitChange={true} />
+						<UnitControl className='bPlMT20' label={__('Space Between Boxes:', 'b-blocks')} labelPosition='left' value={boxSpace} onChange={val => setAttributes({ boxSpace: val })} units={[pxUnit(30), emUnit(2), remUnit(2)]} isResetValueOnUnitChange={true} />
 
 						<BorderControl label={__('Border', 'b-blocks')} value={boxBorder} onChange={val => setAttributes({ boxBorder: val })} defaults={{ radius: '5%' }} />
 
@@ -146,7 +146,7 @@ const Settings = ({ attributes, setAttributes }) => {
 						<ColorControl label={__('Digit Color:', 'b-blocks')} value={digitColor} onChange={val => setAttributes({ digitColor: val })} defaultColor='#fff' />
 
 						{isLabels && <>
-							<Typography className='mt20' label={__('Label Typography:', 'b-blocks')} value={labelTypo} onChange={val => setAttributes({ labelTypo: val })} defaults={{ fontSize: { desktop: 18, tablet: 17, mobile: 16 } }} />
+							<Typography className='bPlMT20' label={__('Label Typography:', 'b-blocks')} value={labelTypo} onChange={val => setAttributes({ labelTypo: val })} defaults={{ fontSize: { desktop: 18, tablet: 17, mobile: 16 } }} />
 
 							<ColorControl label={__('Label Color:', 'b-blocks')} value={labelColor} onChange={val => setAttributes({ labelColor: val })} defaultColor='#fff' />
 						</>}

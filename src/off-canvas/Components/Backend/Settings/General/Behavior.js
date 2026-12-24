@@ -11,7 +11,7 @@ const Behavior = ({ options = {}, updateObj }) => (
 			{triggerEventOptions.map((o) => <ToggleGroupControlOption key={o.value} label={o.label} value={o.value} />)}
 		</ToggleGroupControl>
 
-		<TextControl className='mt10' label={__('Close Button Label', 'b-blocks')} help={__('Used as the close button’s screen-reader label.', 'b-blocks')} value={options.closeLabel || ''} onChange={(val) => updateObj('options', val, 'closeLabel')} placeholder={__('Close', 'b-blocks')} __nextHasNoMarginBottom />
+		<TextControl className='bPlMT10' label={__('Close Button Label', 'b-blocks')} help={__('Used as the close button’s screen-reader label.', 'b-blocks')} value={options.closeLabel || ''} onChange={(val) => updateObj('options', val, 'closeLabel')} placeholder={__('Close', 'b-blocks')} __nextHasNoMarginBottom />
 	</PanelBody>
 );
 export default Behavior;

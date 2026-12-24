@@ -41,15 +41,15 @@ const FieldOptions = ({ attributes, updateObj, device, formType }) => {
 		<TextareaControl label={__('Help text', 'b-blocks')} help={__('Shown below the field. Links are allowed.', 'b-blocks')} value={helpText} onChange={(val) => updateObj('fieldOptions', val, 'helpText')} rows={2} />
 
 		{textLikeTypes.includes(type) && 'password' !== type && <>
-			<SelectControl className='mt10' label={__('Autocomplete', 'b-blocks')} value={isCustomAutocomplete ? 'custom' : autocomplete} onChange={(val) => updateObj('fieldOptions', 'custom' === val ? 'on' : val, 'autocomplete')} options={[...autocompleteOptions, { label: __('Custom', 'b-blocks'), value: 'custom' }]} />
+			<SelectControl className='bPlMT10' label={__('Autocomplete', 'b-blocks')} value={isCustomAutocomplete ? 'custom' : autocomplete} onChange={(val) => updateObj('fieldOptions', 'custom' === val ? 'on' : val, 'autocomplete')} options={[...autocompleteOptions, { label: __('Custom', 'b-blocks'), value: 'custom' }]} />
 			{isCustomAutocomplete && <TextControl label={__('Autocomplete token', 'b-blocks')} value={autocomplete} onChange={(val) => updateObj('fieldOptions', val, 'autocomplete')} />}
 		</>}
 
 		{/* Read-only needs a value the visitor can't change: not for a password, a Date & Time (no default) or a Date without "Default to today". A saved one stays so it can be turned off. */}
-		{(textLikeTypes.includes(type) || ['textarea', 'date', 'time', 'datetime'].includes(type)) && (readOnly || !['password', 'datetime', 'date'].includes(type) || ('date' === type && typeOptions?.date?.defaultToday)) && <ToggleControl className='mt10' label={__('Read-only', 'b-blocks')} checked={readOnly} onChange={(val) => updateObj('fieldOptions', val, 'readOnly')} />}
+		{(textLikeTypes.includes(type) || ['textarea', 'date', 'time', 'datetime'].includes(type)) && (readOnly || !['password', 'datetime', 'date'].includes(type) || ('date' === type && typeOptions?.date?.defaultToday)) && <ToggleControl className='bPlMT10' label={__('Read-only', 'b-blocks')} checked={readOnly} onChange={(val) => updateObj('fieldOptions', val, 'readOnly')} />}
 
 		{leadFormTypes.includes(formType) && <>
-			<Flex className='mt10' align='center'><span>{__('Column width', 'b-blocks')}</span><Device /></Flex>
+			<Flex className='bPlMT10' align='center'><span>{__('Column width', 'b-blocks')}</span><Device /></Flex>
 			<SelectControl value={width?.[device] || ''} options={widthOptions} onChange={(val) => updateObj('fieldOptions', val, 'width', device)} help={__('Fields with widths that add up to 100% sit on one row.', 'b-blocks')} />
 		</>}
 	</PanelBody>;

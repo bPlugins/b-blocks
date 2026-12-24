@@ -2,12 +2,12 @@ import { HashRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
 import Layout from './Layout/Layout';
-import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
-import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
-import FreeBlocks from '../../../../bpl-tools/Admin/Blocks/Free';
+import Pricing from '../../../../bpl-tools/Admin/Pricing';
+import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
+import Blocks from '../../../../bpl-tools/Admin/Blocks';
 
-import FreeWelcome from '../../../../bpl-tools/Admin/Welcome/Free';
-import FreeBlocksCard from '../../../../bpl-tools/Admin/Blocks/CardFree';
+import Welcome from '../../../../bpl-tools/Admin/Welcome';
+import BlocksCard from '../../../../bpl-tools/Admin/Blocks/Card';
 import { overviewBlocks } from './utils/blocks';
 import {
 	pricingInfo,
@@ -72,19 +72,19 @@ const Dashboard = (props) => {
 
 				<Route index element={<Navigate to='welcome' replace />} />
 
-				{/* bpl-tools' free Welcome (no Pro ad panel, WordPress.org guideline 5), then the blocks overview. */}
+				{/* bpl-tools' Welcome (no Pro ad panel, WordPress.org guideline 5), then the blocks overview. */}
 				<Route path='welcome' element={<>
-					<FreeWelcome {...props} description={props?.tagline} />
+					<Welcome {...props} description={props?.tagline} />
 
 					<div className='bBlocksExtraRow'>
-						<FreeBlocksCard {...props} allBlocks={overviewBlocks} seeAllLink='#/blocks' visibleCount={9} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
+						<BlocksCard {...props} allBlocks={overviewBlocks} seeAllLink='#/blocks' visibleCount={9} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
 					</div>
 				</>} />
 
 				<Route path='blocks' element={<>
 					<ProBlocksNotice />
 
-					<FreeBlocks {...props} pageTitle={`All Blocks (${totalBlocksCount})`} allBlocks={blocks} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
+					<Blocks {...props} pageTitle={`All Blocks (${totalBlocksCount})`} allBlocks={blocks} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
 				</>} />
 
 				<Route path='cursor' element={<CursorEffect info={info} />} />
@@ -95,10 +95,10 @@ const Dashboard = (props) => {
 
 				<Route
 					path="feature-comparison"
-					element={<FeatureCompareBase plans={["free", "pro"]} {...props} product={productInfo} />}
+					element={<FeatureCompare plans={["free", "pro"]} {...props} product={productInfo} />}
 				/>
 
-				<Route path='pricing' element={<PricingBase {...props} pricingInfo={pricingInfo} freemius={freemius} options={{}} product={productInfo} />} />
+				<Route path='pricing' element={<Pricing {...props} pricingInfo={pricingInfo} freemius={freemius} options={{}} product={productInfo} />} />
 
 
 			</Route>

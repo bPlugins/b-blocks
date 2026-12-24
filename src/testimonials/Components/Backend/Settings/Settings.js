@@ -54,17 +54,17 @@ const Settings = (props) => {
                     <General {...props} />
 
                     <PanelBody className='bPlPanelBody' title={__('Elements', 'b-blocks')} initialOpen={false}>
-                        <ToggleControl className='mt10' label={__('Image', 'b-blocks')} labelPosition='left' checked={elements?.img} onChange={val => updateObject('elements', 'img', val)} />
+                        <ToggleControl className='bPlMT10' label={__('Image', 'b-blocks')} labelPosition='left' checked={elements?.img} onChange={val => updateObject('elements', 'img', val)} />
 
-                        <ToggleControl className='mt10' label={__('Name', 'b-blocks')} labelPosition='left' checked={elements?.name} onChange={val => updateObject('elements', 'name', val)} />
+                        <ToggleControl className='bPlMT10' label={__('Name', 'b-blocks')} labelPosition='left' checked={elements?.name} onChange={val => updateObject('elements', 'name', val)} />
 
-                        <ToggleControl className='mt10' label={__('Designation', 'b-blocks')} labelPosition='left' checked={elements?.deg} onChange={val => updateObject('elements', 'deg', val)} />
+                        <ToggleControl className='bPlMT10' label={__('Designation', 'b-blocks')} labelPosition='left' checked={elements?.deg} onChange={val => updateObject('elements', 'deg', val)} />
 
-                        <ToggleControl className='mt10' label={__('Review Text', 'b-blocks')} labelPosition='left' checked={elements?.reviewText} onChange={val => updateObject('elements', 'reviewText', val)} />
+                        <ToggleControl className='bPlMT10' label={__('Review Text', 'b-blocks')} labelPosition='left' checked={elements?.reviewText} onChange={val => updateObject('elements', 'reviewText', val)} />
 
-                        <ToggleControl className='mt10' label={__('Rating', 'b-blocks')} labelPosition='left' checked={elements?.icon} onChange={val => updateObject('elements', 'icon', val)} />
+                        <ToggleControl className='bPlMT10' label={__('Rating', 'b-blocks')} labelPosition='left' checked={elements?.icon} onChange={val => updateObject('elements', 'icon', val)} />
 
-                        <ToggleControl className='mt10' label={__('Expanded Button', 'b-blocks')} labelPosition='left' checked={elements?.expandBtn} onChange={val => updateObject('elements', 'expandBtn', val)} />
+                        <ToggleControl className='bPlMT10' label={__('Expanded Button', 'b-blocks')} labelPosition='left' checked={elements?.expandBtn} onChange={val => updateObject('elements', 'expandBtn', val)} />
                     </PanelBody>
 
                     {elements?.expandBtn && <PanelBody className='bPlPanelBody' title={__('Button', 'b-blocks')} initialOpen={false}>
@@ -76,12 +76,12 @@ const Settings = (props) => {
 
                     <PanelBody className='bPlPanelBody' title={__('Layout', 'b-blocks')} initialOpen={false}>
                         <PanelRow>
-                            <Label className="mt0 mb0">{__('Layout:', 'b-blocks')}</Label>
+                            <Label className="bPlMT0 bPlMB0">{__('Layout:', 'b-blocks')}</Label>
                             <SelectControl value={layout} onChange={val => setAttributes({ layout: val })} options={layoutOpt} />
                         </PanelRow>
 
                         <PanelRow>
-                            <Label className="mt0 mb0">{__('Theme:', 'b-blocks')}</Label>
+                            <Label className="bPlMT0 bPlMB0">{__('Theme:', 'b-blocks')}</Label>
                             <SelectControl value={theme}
                                 onChange={val =>
                                     setAttributes({ theme: val, ...checkTheme(val, border) })}
@@ -95,30 +95,30 @@ const Settings = (props) => {
 
                         <RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
 
-                        <UnitControl className='mt20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(30), perUnit(3), emUnit(2)]} isResetValueOnUnitChange={true} />
+                        <UnitControl className='bPlMT20' label={__('Column Gap:', 'b-blocks')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(30), perUnit(3), emUnit(2)]} isResetValueOnUnitChange={true} />
 
-                        {layout !== "slider" && <UnitControl className='mt20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />}
+                        {layout !== "slider" && <UnitControl className='bPlMT20' label={__('Row Gap:', 'b-blocks')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />}
 
                     </PanelBody>
 
                     {layout === 'slider' && <PanelBody className='bPlPanelBody' title={__('Slider', 'b-blocks')} initialOpen={false}>
                         {/* <PanelRow>
-							<Label className="mt0 mb0">{__('Height', 'b-blocks')}</Label>
+							<Label className="bPlMT0 bPlMB0">{__('Height', 'b-blocks')}</Label>
 							<NumberControl value={height} onChange={val => updateObject('slider', 'height', val)} />
 						</PanelRow> */}
 
-                        <ToggleControl className='mt10' label={__('AutoPlay', 'b-blocks')} labelPosition='left' checked={autoPlay} onChange={val => updateObject('slider', 'autoPlay', val)} />
+                        <ToggleControl className='bPlMT10' label={__('AutoPlay', 'b-blocks')} labelPosition='left' checked={autoPlay} onChange={val => updateObject('slider', 'autoPlay', val)} />
 
-                        <ToggleControl className='mt10' label={__('MouseWheel', 'b-blocks')} labelPosition='left' checked={mouseWheel} onChange={val => updateObject('slider', 'mouseWheel', val)} />
+                        <ToggleControl className='bPlMT10' label={__('MouseWheel', 'b-blocks')} labelPosition='left' checked={mouseWheel} onChange={val => updateObject('slider', 'mouseWheel', val)} />
 
-                        <ToggleControl className='mt10' label={__('Navigation', 'b-blocks')} labelPosition='left' checked={navigation} onChange={val => updateObject('slider', 'navigation', val)} />
+                        <ToggleControl className='bPlMT10' label={__('Navigation', 'b-blocks')} labelPosition='left' checked={navigation} onChange={val => updateObject('slider', 'navigation', val)} />
                     </PanelBody>}
                 </>}
 
                 {'style' === tab.name && <>
                     <PanelBody className='bPlPanelBody' title={__('Card', 'b-blocks')} initialOpen={false} >
 
-                        <ColorControl className="mb10" label={__('Background Color', 'b-blocks')} value={background} onChange={val => setAttributes({ background: val })} />
+                        <ColorControl className="bPlMB10" label={__('Background Color', 'b-blocks')} value={background} onChange={val => setAttributes({ background: val })} />
 
                         <BoxControl label={__('Padding', 'b-blocks')} values={padding} onChange={val => setAttributes({ padding: val })} resetValues={{ top: "5px", right: "10px", bottom: "5px", left: "10px" }} units={[pxUnit(3), emUnit(2)]} />
 
@@ -130,32 +130,32 @@ const Settings = (props) => {
 
                     <PanelBody className='bPlPanelBody' title={__('Image', 'b-blocks')} initialOpen={false} >
                         <PanelRow>
-                            <NumberControl className='mt10' label={__('Width:', 'b-blocks')} labelPosition='left' value={image?.width} onChange={val => updateObject('image', 'width', val)} />
+                            <NumberControl className='bPlMT10' label={__('Width:', 'b-blocks')} labelPosition='left' value={image?.width} onChange={val => updateObject('image', 'width', val)} />
 
-                            <NumberControl className='mt10' label={__('Height:', 'b-blocks')} labelPosition='left' value={image?.height} onChange={val => updateObject('image', 'height', val)} />
+                            <NumberControl className='bPlMT10' label={__('Height:', 'b-blocks')} labelPosition='left' value={image?.height} onChange={val => updateObject('image', 'height', val)} />
                         </PanelRow>
                         <BorderControl className='' label={__('Border', 'b-blocks')} value={imgBorder}
                             onChange={(val) => setAttributes({ imgBorder: val })} />
                     </PanelBody>
 
                     <PanelBody className='bPlPanelBody' title={__('Name', 'b-blocks')} initialOpen={false} >
-                        <Typography className='mt10' label={__('Typography', 'b-blocks')} value={nameTypo} onChange={val => setAttributes({ nameTypo: val })} produce={produce} />
+                        <Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={nameTypo} onChange={val => setAttributes({ nameTypo: val })} produce={produce} />
 
-                        <ColorControl className="mb10" label={__('Color', 'b-blocks')} value={nameColor} onChange={val => setAttributes({ nameColor: val })} />
+                        <ColorControl className="bPlMB10" label={__('Color', 'b-blocks')} value={nameColor} onChange={val => setAttributes({ nameColor: val })} />
                     </PanelBody>
 
                     <PanelBody className='bPlPanelBody' title={__('Designation', 'b-blocks')} initialOpen={false} >
-                        <Typography className='mt10' label={__('Typography', 'b-blocks')} value={degTypo} onChange={val => setAttributes({ degTypo: val })} produce={produce} />
+                        <Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={degTypo} onChange={val => setAttributes({ degTypo: val })} produce={produce} />
 
-                        <ColorControl className="mb10" label={__('Color', 'b-blocks')} value={degColor} onChange={val => setAttributes({ degColor: val })} />
+                        <ColorControl className="bPlMB10" label={__('Color', 'b-blocks')} value={degColor} onChange={val => setAttributes({ degColor: val })} />
                     </PanelBody>
 
                     <PanelBody className='bPlPanelBody' title={__('Review Text', 'b-blocks')} initialOpen={false} >
-                        <Typography className='mt10' label={__('Typography', 'b-blocks')} value={textTypo} onChange={val => setAttributes({ textTypo: val })} produce={produce} />
+                        <Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={textTypo} onChange={val => setAttributes({ textTypo: val })} produce={produce} />
 
-                        <ColorControl className="mb10" label={__('Color', 'b-blocks')} value={textColor} onChange={val => setAttributes({ textColor: val })} />
+                        <ColorControl className="bPlMB10" label={__('Color', 'b-blocks')} value={textColor} onChange={val => setAttributes({ textColor: val })} />
 
-                        <ColorControl className="mb10" label={__('Rating Icon Color', 'b-blocks')} value={starIconColor} onChange={val => setAttributes({ starIconColor: val })} />
+                        <ColorControl className="bPlMB10" label={__('Rating Icon Color', 'b-blocks')} value={starIconColor} onChange={val => setAttributes({ starIconColor: val })} />
 
                         <RangeControl label={__('Excerpt length', 'b-blocks')} labelPosition='left' value={textLength} onChange={(val) => { setAttributes({ textLength: val }) }} min={10} max={1000} step={1} beforeIcon='grid-view' />
                     </PanelBody>
@@ -163,7 +163,7 @@ const Settings = (props) => {
                     {(layout === 'theme_2' || layout === 'masonry') &&
                         <PanelBody className='bPlPanelBody' title={__('Top', 'b-blocks')} initialOpen={false} >
 
-                            <ColorControl className="mb10" label={__('Background Color', 'b-blocks')} value={grid2Bg} onChange={val => setAttributes({ grid2Bg: val })} />
+                            <ColorControl className="bPlMB10" label={__('Background Color', 'b-blocks')} value={grid2Bg} onChange={val => setAttributes({ grid2Bg: val })} />
 
                             <BoxControl label={__('Padding', 'b-blocks')} values={grid2Padding} onChange={val => setAttributes({ grid2Padding: val })} resetValues={{ top: "10px", right: "10px", bottom: "10px", left: "10px" }} units={[pxUnit(3), emUnit(2)]} />
                         </PanelBody>

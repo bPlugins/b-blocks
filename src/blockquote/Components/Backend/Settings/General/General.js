@@ -43,7 +43,7 @@ const General = ({ attributes, updateObj }) => {
 		<PanelBody className='bPlPanelBody' title={__('Layout', 'b-blocks')} initialOpen={true}>
 			<SelectControl label={__('Layout', 'b-blocks')} labelPosition='edge' value={layout.type || 'border'} options={LAYOUT_OPTIONS} onChange={onLayoutChange} help={__('Border = left accent bar (editable in the Advanced tab). Quotation = large decorative quote mark.', 'b-blocks')} __nextHasNoMarginBottom />
 
-			<SelectControl label={__('Alignment', 'b-blocks')} labelPosition='edge' className='mt10' value={layout.alignment || 'left'} options={ALIGN_OPTIONS} onChange={(val) => updateObj('layout', val, 'alignment')} __nextHasNoMarginBottom />
+			<SelectControl label={__('Alignment', 'b-blocks')} labelPosition='edge' className='bPlMT10' value={layout.alignment || 'left'} options={ALIGN_OPTIONS} onChange={(val) => updateObj('layout', val, 'alignment')} __nextHasNoMarginBottom />
 		</PanelBody>
 
 		<PanelBody className='bPlPanelBody' title={__('Author Name', 'b-blocks')} initialOpen={false}>
@@ -67,9 +67,9 @@ const General = ({ attributes, updateObj }) => {
 
 			{showAvatar && (
 				<>
-					<MediaArea className='mt10' label={avatarUrl ? __('Replace Photo', 'b-blocks') : __('Select Photo', 'b-blocks')} value={avatar} types={['image']} width='90%' height='90%' onChange={(media) => setAvatar({ id: media?.id || 0, url: media?.url || '', alt: media?.alt || avatarAlt || '', })} />
+					<MediaArea className='bPlMT10' label={avatarUrl ? __('Replace Photo', 'b-blocks') : __('Select Photo', 'b-blocks')} value={avatar} types={['image']} width='90%' height='90%' onChange={(media) => setAvatar({ id: media?.id || 0, url: media?.url || '', alt: media?.alt || avatarAlt || '', })} />
 
-					{avatarUrl && <TextControl className='mt10' label={__('Image Alt Text', 'b-blocks')} value={avatarAlt || ''} onChange={(val) => updateObj('avatar', val, 'alt')} placeholder={__('Photo of Jane Doe', 'b-blocks')} help={__('Defaults to "Photo of <author name>" when empty.', 'b-blocks')} __nextHasNoMarginBottom />
+					{avatarUrl && <TextControl className='bPlMT10' label={__('Image Alt Text', 'b-blocks')} value={avatarAlt || ''} onChange={(val) => updateObj('avatar', val, 'alt')} placeholder={__('Photo of Jane Doe', 'b-blocks')} help={__('Defaults to "Photo of <author name>" when empty.', 'b-blocks')} __nextHasNoMarginBottom />
 					}
 				</>
 			)}

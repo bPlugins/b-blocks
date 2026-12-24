@@ -10,7 +10,7 @@ export const dashboardInfo = (info) => {
 
     return {
         name: `bBlocks`,
-        displayName: `bBlocks - Essential Gutenberg Blocks & Patterns Collection`,
+        displayName: `bBlocks - Page Builder Blocks & Patterns Collection`,
         description: 'bBlocks is a Gutenberg addon that powers up your Block editor. It can be used as a WordPress page-building tool, which contains a variety of beautiful blocks. It is optimized for performance and provides you with maximum options to achieve your design goals.',
         slug,
         version,

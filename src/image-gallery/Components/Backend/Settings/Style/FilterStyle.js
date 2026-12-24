@@ -25,23 +25,23 @@ const FilterStyle = ({ attributes, setAttributes, device }) => {
 
 		{/* Gap per screen. A gap saved before it had screens (filterStyle.gap, every screen) shows as the desktop value, and
 		moves into filterStyle.desktop.gap when desktop is changed. */}
-		<UnitControl className='mt20' __next40pxDefaultSize label={<Flex justify='flex-start'>{__('Gap', 'b-blocks')} <Device /></Flex>} labelPosition='edge' placeholder='10' value={filterStyle?.[device]?.gap || ('desktop' === device ? filterStyle?.gap : '') || ''} onChange={val => ('desktop' === device ? setAttributes({ filterStyle: { ...filterStyle, gap: '', desktop: { ...filterStyle?.desktop, gap: val } } }) : setStyle(device, { ...filterStyle?.[device], gap: val }))} />
+		<UnitControl className='bPlMT20' __next40pxDefaultSize label={<Flex justify='flex-start'>{__('Gap', 'b-blocks')} <Device /></Flex>} labelPosition='edge' placeholder='10' value={filterStyle?.[device]?.gap || ('desktop' === device ? filterStyle?.gap : '') || ''} onChange={val => ('desktop' === device ? setAttributes({ filterStyle: { ...filterStyle, gap: '', desktop: { ...filterStyle?.desktop, gap: val } } }) : setStyle(device, { ...filterStyle?.[device], gap: val }))} />
 
-		<Typography className='mt20' label={__('Typography:', 'b-blocks')} value={filterStyle?.typo} onChange={val => setStyle('typo', val)} />
+		<Typography className='bPlMT20' label={__('Typography:', 'b-blocks')} value={filterStyle?.typo} onChange={val => setStyle('typo', val)} />
 
-		<BoxControl key={`filter-padding-${device}`} className='mt10' label={<Flex justify='flex-start'>{__('Padding', 'b-blocks')} <Device /></Flex>} values={filterStyle?.[device]?.padding} onChange={val => setStyle(device, { ...filterStyle?.[device], padding: val })} />
+		<BoxControl key={`filter-padding-${device}`} className='bPlMT10' label={<Flex justify='flex-start'>{__('Padding', 'b-blocks')} <Device /></Flex>} values={filterStyle?.[device]?.padding} onChange={val => setStyle(device, { ...filterStyle?.[device], padding: val })} />
 
-		<ToggleGroupControl className='mt20' __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={__('State', 'b-blocks')} hideLabelFromVision value={state} onChange={val => setState(val || 'normal')}>
+		<ToggleGroupControl className='bPlMT20' __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={__('State', 'b-blocks')} hideLabelFromVision value={state} onChange={val => setState(val || 'normal')}>
 			<ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
 			<ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
 			<ToggleGroupControlOption label={__('Active', 'b-blocks')} value='active' />
 		</ToggleGroupControl>
-		<ColorControl key={`filter-color-${state}`} className='mt10' label={__('Text Color:', 'b-blocks')} value={filterStyle?.[state]?.color} onChange={val => setStyle(state, { ...filterStyle?.[state], color: val })} />
-		<Background key={`filter-bg-${state}`} className='mt10' label={__('Background:', 'b-blocks')} value={filterStyle?.[state]?.bg} isImage={false} onChange={val => setStyle(state, { ...filterStyle?.[state], bg: val })} />
-		<BorderBoxControl key={`filter-border-${state}`} className='mt10' __next40pxDefaultSize label={__('Border', 'b-blocks')} value={filterStyle?.[state]?.border} onChange={val => setStyle(state, { ...filterStyle?.[state], border: val })} />
+		<ColorControl key={`filter-color-${state}`} className='bPlMT10' label={__('Text Color:', 'b-blocks')} value={filterStyle?.[state]?.color} onChange={val => setStyle(state, { ...filterStyle?.[state], color: val })} />
+		<Background key={`filter-bg-${state}`} className='bPlMT10' label={__('Background:', 'b-blocks')} value={filterStyle?.[state]?.bg} isImage={false} onChange={val => setStyle(state, { ...filterStyle?.[state], bg: val })} />
+		<BorderBoxControl key={`filter-border-${state}`} className='bPlMT10' __next40pxDefaultSize label={__('Border', 'b-blocks')} value={filterStyle?.[state]?.border} onChange={val => setStyle(state, { ...filterStyle?.[state], border: val })} />
 		{/* Radius per state and screen. A radius saved before it had states and screens (filterStyle.radius: the button on
 		every screen) shows as Normal / Desktop, and moves into filterStyle.normal.radius.desktop when that is changed. */}
-		<BoxControl key={`filter-radius-${state}-${device}`} className='mt10' label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')} <Device /></Flex>} values={('normal' === state && 'desktop' === device && !getBoxCSS(filterStyle?.normal?.radius?.desktop)) ? filterStyle?.radius : filterStyle?.[state]?.radius?.[device]} onChange={val => ('normal' === state && 'desktop' === device ? setAttributes({ filterStyle: { ...filterStyle, radius: { top: '', right: '', bottom: '', left: '' }, normal: { ...filterStyle?.normal, radius: { ...filterStyle?.normal?.radius, desktop: val } } } }) : setStyle(state, { ...filterStyle?.[state], radius: { ...filterStyle?.[state]?.radius, [device]: val } }))} />
+		<BoxControl key={`filter-radius-${state}-${device}`} className='bPlMT10' label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')} <Device /></Flex>} values={('normal' === state && 'desktop' === device && !getBoxCSS(filterStyle?.normal?.radius?.desktop)) ? filterStyle?.radius : filterStyle?.[state]?.radius?.[device]} onChange={val => ('normal' === state && 'desktop' === device ? setAttributes({ filterStyle: { ...filterStyle, radius: { top: '', right: '', bottom: '', left: '' }, normal: { ...filterStyle?.normal, radius: { ...filterStyle?.normal?.radius, desktop: val } } } }) : setStyle(state, { ...filterStyle?.[state], radius: { ...filterStyle?.[state]?.radius, [device]: val } }))} />
 	</PanelBody>;
 };
 export default FilterStyle;

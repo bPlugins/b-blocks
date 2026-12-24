@@ -20,9 +20,9 @@ const ScrollSettings = (props) => {
       </ToggleGroupControl>
     </Flex>
 
-    <SelectControl className='mt10' label={__('Scroll Type', 'b-blocks')} labelPosition='edge' options={scrollTypeOptions} value={scroll.scrollType} onChange={(val) => updateObj('scroll', val, 'scrollType')} />
+    <SelectControl className='bPlMT10' label={__('Scroll Type', 'b-blocks')} labelPosition='edge' options={scrollTypeOptions} value={scroll.scrollType} onChange={(val) => updateObj('scroll', val, 'scrollType')} />
     
-    {scroll.scrollType === 'text' && <TextControl className='mt10' label={__('Scroll Text', 'b-blocks')} value={icon.text} onChange={(val) => updateObj('icon', val, 'text')} />}
+    {scroll.scrollType === 'text' && <TextControl className='bPlMT10' label={__('Scroll Text', 'b-blocks')} value={icon.text} onChange={(val) => updateObj('icon', val, 'text')} />}
     
   </PanelBody>;
 }

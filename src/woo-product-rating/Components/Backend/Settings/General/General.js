@@ -8,7 +8,7 @@ const General = ( { attributes, updateObj } ) => {
 	const texts = textsOf( options );
 	const showCount = false !== options.showCount;
 
-	const textField = ( key, label, className = 'mt20' ) => <TextControl
+	const textField = ( key, label, className = 'bPlMT20' ) => <TextControl
 		className={ className }
 		__next40pxDefaultSize
 		__nextHasNoMarginBottom
@@ -29,7 +29,7 @@ const General = ( { attributes, updateObj } ) => {
 		{ options.showEmpty && showCount && textField( 'emptyText', __( 'Empty Rating Text', 'b-blocks' ) ) }
 
 		<ToggleControl
-			className='mt20'
+			className='bPlMT20'
 			__nextHasNoMarginBottom
 			label={ __( 'Show Review Count', 'b-blocks' ) }
 			help={ __( 'A link to the product’s reviews next to the stars.', 'b-blocks' ) }

@@ -14,13 +14,13 @@ const TabContainerStyles = (props) => {
 
     <BoxControl label={<Flex>{__('Margin', 'b-blocks')}<Device /></Flex>} values={tabContainer[device].margin} onChange={val => updateObj('styles', val, 'tabContainer', device, 'margin')} />
 
-    <BoxControl className='mt10' label={<Flex>{__('Padding', 'b-blocks')}<Device /></Flex>} values={tabContainer[device].padding} onChange={val => updateObj('styles', val, 'tabContainer', device, 'padding')} />
+    <BoxControl className='bPlMT10' label={<Flex>{__('Padding', 'b-blocks')}<Device /></Flex>} values={tabContainer[device].padding} onChange={val => updateObj('styles', val, 'tabContainer', device, 'padding')} />
 
     <Background label={__('Background', 'b-blocks')} value={tabContainer.bg} onChange={val => updateObj('styles', val, 'tabContainer', 'bg')} />
     
     <BorderBoxControl label={__('Border', 'b-blocks')} value={tabContainer.border} onChange={val => updateObj('styles', val, 'tabContainer', 'border')} />
     
-    <BoxControl className='mt10' label={<Flex>{__('Border Radius', 'b-blocks')}<Device/></Flex>} values={tabContainer[device].radius} onChange={val => updateObj('styles', val, 'tabContainer', device, 'radius')} />
+    <BoxControl className='bPlMT10' label={<Flex>{__('Border Radius', 'b-blocks')}<Device/></Flex>} values={tabContainer[device].radius} onChange={val => updateObj('styles', val, 'tabContainer', device, 'radius')} />
     
     
     </PanelBody>

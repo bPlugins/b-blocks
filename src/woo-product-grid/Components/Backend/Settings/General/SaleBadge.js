@@ -16,7 +16,7 @@ const SaleBadge = ( { attributes, updateObj } ) => {
 		</Flex>
 
 		<SelectControl
-			className='mt10'
+			className='bPlMT10'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={ __( 'Show', 'b-blocks' ) }
@@ -27,7 +27,7 @@ const SaleBadge = ( { attributes, updateObj } ) => {
 		/>
 
 		<TextControl
-			className='mt10'
+			className='bPlMT10'
 			help={ 'text' === ( badge.content || 'text' ) ? '' : __( 'Used for products with no saving to show, such as grouped products.', 'b-blocks' ) }
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom

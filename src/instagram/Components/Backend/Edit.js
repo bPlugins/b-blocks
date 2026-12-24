@@ -55,7 +55,7 @@ const Edit = (props) => {
 			<Style attributes={attributes} id={id} isBackend={true} />
 
 			{!isLoading && !instagramKey && (
-				<Notice status='warning' isIcon={false} className='mb10'>
+				<Notice status='warning' isIcon={false} className='bPlMB10'>
 					{__('Add your Instagram Access Token in ', 'b-blocks')}
 					<a href={apiSettingsPage} target='_blank' rel='noopener noreferrer'>{__('Dashboard → Settings → API Integrations', 'b-blocks')}</a>
 					{__(' to load your feed.', 'b-blocks')}

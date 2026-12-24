@@ -23,7 +23,7 @@ const CartButton = ( { attributes, updateObj, device = 'desktop' } ) => {
 
 		{ elements.cart && <>
 			<ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'Use Custom Text', 'b-blocks' ) }
 				checked={ !! cart.useCustomText }
 				onChange={ ( val ) => updateObj( 'cart', val, 'useCustomText' ) }
@@ -34,7 +34,7 @@ const CartButton = ( { attributes, updateObj, device = 'desktop' } ) => {
 
 			{ cart.useCustomText && fields.map( ( [ key, label ] ) => <TextControl
 				key={ key }
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				label={ label }

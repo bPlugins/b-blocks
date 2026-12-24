@@ -16,11 +16,11 @@ const MarkerStyle = ( { attributes, device, updateObj } ) => {
 	return <PanelBody className='bPlPanelBody' initialOpen={ false } title={ __( 'Marker', 'b-blocks' ) }>
 		<UnitControl label={ <Flex>{ __( 'Size', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' units={ [ pxUnit(), emUnit() ] } isUnitSelectTabbable value={ marker[ device ].size } onChange={ ( value ) => updateObj( 'marker', value, device, 'size' ) } />
 
-		<UnitControl label={ <Flex>{ __( 'Icon Size', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='mt10' units={ [ pxUnit(), emUnit() ] } isUnitSelectTabbable value={ marker[ device ].iconSize } onChange={ ( value ) => updateObj( 'marker', value, device, 'iconSize' ) } />
+		<UnitControl label={ <Flex>{ __( 'Icon Size', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='bPlMT10' units={ [ pxUnit(), emUnit() ] } isUnitSelectTabbable value={ marker[ device ].iconSize } onChange={ ( value ) => updateObj( 'marker', value, device, 'iconSize' ) } />
 
-		<BoxControl label={ <Flex>{ __( 'Border Radius', 'b-blocks' ) } <Device /></Flex> } className='mt10' values={ marker[ device ].radius } resetValues={ { top: '', right: '', bottom: '', left: '' } } units={ [ perUnit(), pxUnit(), emUnit() ] } onChange={ ( value ) => updateObj( 'marker', value, device, 'radius' ) } />
+		<BoxControl label={ <Flex>{ __( 'Border Radius', 'b-blocks' ) } <Device /></Flex> } className='bPlMT10' values={ marker[ device ].radius } resetValues={ { top: '', right: '', bottom: '', left: '' } } units={ [ perUnit(), pxUnit(), emUnit() ] } onChange={ ( value ) => updateObj( 'marker', value, device, 'radius' ) } />
 
-		<TabPanel className='bPlTabPanel small mt10' activeClass='activeTab' tabs={ normalHoverTabs }>
+		<TabPanel className='bPlTabPanel small bPlMT10' activeClass='activeTab' tabs={ normalHoverTabs }>
 			{ ( { name } ) => <>
 				<Background label={ __( 'Background:', 'b-blocks' ) } value={ marker[ name ].bg } onChange={ ( value ) => updateObj( 'marker', value, name, 'bg' ) } />
 
@@ -32,7 +32,7 @@ const MarkerStyle = ( { attributes, device, updateObj } ) => {
 					<UnitControl
 						label={ __( 'Ring Width', 'b-blocks' ) }
 						labelPosition='edge'
-						className='mt10'
+						className='bPlMT10'
 						units={ [ pxUnit(), emUnit() ] }
 						isUnitSelectTabbable
 						help={ 'normal' === name ? __( 'A halo drawn outside the border. It follows the marker’s shape, takes no space in the layout, and uses the icon colour unless you set one below.', 'b-blocks' ) : undefined }
@@ -41,7 +41,7 @@ const MarkerStyle = ( { attributes, device, updateObj } ) => {
 					/>
 
 					<SelectControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Ring Style', 'b-blocks' ) }
 						labelPosition='edge'
 						value={ marker[ name ].ring.style || '' }
@@ -54,7 +54,7 @@ const MarkerStyle = ( { attributes, device, updateObj } ) => {
 					<UnitControl
 						label={ __( 'Ring Offset', 'b-blocks' ) }
 						labelPosition='edge'
-						className='mt10'
+						className='bPlMT10'
 						units={ [ pxUnit(), emUnit() ] }
 						isUnitSelectTabbable
 						help={ 'normal' === name ? __( 'Gap between the marker and its ring.', 'b-blocks' ) : undefined }
@@ -70,7 +70,7 @@ const MarkerStyle = ( { attributes, device, updateObj } ) => {
 		</TabPanel>
 
 		<RangeControl
-			className='mt10'
+			className='bPlMT10'
 			label={ __( 'Transition Speed (ms)', 'b-blocks' ) }
 			help={ __( 'How long the marker takes to settle into its hover state.', 'b-blocks' ) }
 			value={ marker.transition }

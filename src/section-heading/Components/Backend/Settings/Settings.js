@@ -21,7 +21,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 				<ColorControl label={__('Color:', 'b-blocks')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} defaultColor={primaryColor} />
 
-				<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
+				<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
 			</PanelBody>
 
 
@@ -30,7 +30,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 				<SeparatorControl value={separator} onChange={val => setAttributes({ separator: val })} defaults={{ width: '150px', height: '3px', color: secondaryColor }} />
 
-				<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={sepMargin} onChange={val => setAttributes({ sepMargin: val })} defaults={{ side: 4, bottom: '5px' }} />
+				<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={sepMargin} onChange={val => setAttributes({ sepMargin: val })} defaults={{ side: 4, bottom: '5px' }} />
 			</PanelBody>
 
 
@@ -41,7 +41,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 				<ColorControl label={__('Color:', 'b-blocks')} value={descColor} onChange={val => setAttributes({ descColor: val })} defaultColor='#333' />
 
-				<SpaceControl className='mt20' label={__('Margin:', 'b-blocks')} value={descMargin} onChange={val => setAttributes({ descMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
+				<SpaceControl className='bPlMT20' label={__('Margin:', 'b-blocks')} value={descMargin} onChange={val => setAttributes({ descMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
 			</PanelBody>
 		</InspectorControls>
 

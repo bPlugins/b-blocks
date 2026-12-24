@@ -16,7 +16,7 @@ const DateOptions = ( { attributes, device, updateObj } ) => {
 			__nextHasNoMarginBottom
 		/>
 
-		{ date.show && <UnitControl label={ <Flex>{ __( 'Distance From Marker', 'b-blocks' ) } <Device /></Flex> } className='mt10' units={ [ pxUnit(), emUnit() ] } isUnitSelectTabbable value={ date[ device ].gap } onChange={ ( value ) => updateObj( 'date', value, device, 'gap' ) } /> }
+		{ date.show && <UnitControl label={ <Flex>{ __( 'Distance From Marker', 'b-blocks' ) } <Device /></Flex> } className='bPlMT10' units={ [ pxUnit(), emUnit() ] } isUnitSelectTabbable value={ date[ device ].gap } onChange={ ( value ) => updateObj( 'date', value, device, 'gap' ) } /> }
 	</PanelBody>;
 };
 

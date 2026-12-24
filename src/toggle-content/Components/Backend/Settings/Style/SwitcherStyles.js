@@ -10,16 +10,16 @@ const SwitcherStyles = (props) => {
   const [active, setActive] = useState('inactive');
   return <PanelBody className='bPlPanelBody' title={__('Switcher', 'b-blocks')} initialOpen={false}>
     <Flex align='center'>
-      <Label className='flex2 mb0'>{__('Width', 'b-blocks')}</Label>
+      <Label className='flex2 bPlMB0'>{__('Width', 'b-blocks')}</Label>
       <UnitControl className='flex1' value={toggle?.width} onChange={(val) => updateObj('styles', val, 'toggle', 'width')} />
     </Flex>
 
-    <Flex align='center' className="mt10">
-      <Label className='flex2 mb0'>{__('Height', 'b-blocks')}</Label>
+    <Flex align='center' className="bPlMT10">
+      <Label className='flex2 bPlMB0'>{__('Height', 'b-blocks')}</Label>
       <UnitControl className='flex1' value={toggle?.height} onChange={(val) => updateObj('styles', val, 'toggle', 'height')} />
     </Flex>
 
-    <ToggleGroupControl className='flex1 mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={active} onChange={(val) => setActive(val)} >
+    <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={active} onChange={(val) => setActive(val)} >
       <ToggleGroupControlOption label='Normal' value='inactive' />
       <ToggleGroupControlOption label='Active' value='active' />
     </ToggleGroupControl>

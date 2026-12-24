@@ -72,10 +72,8 @@ export const shapeTabs = [
 
 export const enabledAdvOptions = {
 	dimension: ['padding', 'margin', 'width', 'minWidth', 'maxWidth','minHeight','height'],
-	transform: true,
 	background: ['normal', 'hover', 'overlay'],
 	borderShadow: ['normal', 'hover', 'border', 'shadow'],
-	mask: true,
 	animation: true,
 	visibility: ['zIndex', 'overflow'],
 	responsive: true,

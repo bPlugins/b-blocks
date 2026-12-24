@@ -11,7 +11,7 @@ const ProgressStyle = (props) => {
   return <PanelBody title={__('Progress Style', 'b-blocks')} className='bPlPanelBody' initialOpen={false}>
 
     <Flex>
-      <Label className='mb0 flex2'>{__('Progress Size', 'b-blocks')}</Label>
+      <Label className='bPlMB0 flex2'>{__('Progress Size', 'b-blocks')}</Label>
       <UnitControl className='flex1' value={progress.size} onChange={(val) => updateObj('styles', val, 'progress', 'size')} />
     </Flex>
     <RangeControl label={__('Stroke Size', 'b-blocks')} value={progress.strokeSize} onChange={(val) => updateObj('styles', val, 'progress', 'strokeSize')} />

@@ -21,11 +21,11 @@ const Elements = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 			<ToggleControl label={__('Show Feature Image', 'b-blocks')} checked={isFImg} onChange={val => setAttributes({ isFImg: val })} />
 
 			{isFImg && <>
-				<SelectControl className='mt20' label={__('Fitting:', 'b-blocks')} labelPosition='left' value={fImgFitting} onChange={val => setAttributes({ fImgFitting: val })} options={imageFittings} />
+				<SelectControl className='bPlMT20' label={__('Fitting:', 'b-blocks')} labelPosition='left' value={fImgFitting} onChange={val => setAttributes({ fImgFitting: val })} options={imageFittings} />
 
-				<ToggleControl className='mt10' label={__('Enable Link', 'b-blocks')} checked={isFImgLink} onChange={val => setAttributes({ isFImgLink: val })} />
+				<ToggleControl className='bPlMT10' label={__('Enable Link', 'b-blocks')} checked={isFImgLink} onChange={val => setAttributes({ isFImgLink: val })} />
 			</>}
-			<Notice className='mt20' status='info' isDismissible={false}>
+			<Notice className='bPlMT20' status='info' isDismissible={false}>
 				{__('Size is a Pro option.', 'b-blocks')}
 			</Notice>
 		</PanelBody>
@@ -34,7 +34,7 @@ const Elements = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 		<PanelBody className='bPlPanelBody' title={__('Title', 'b-blocks')} initialOpen={false}>
 			<ToggleControl label={__('Show Title', 'b-blocks')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
 
-			{isTitle && <ToggleControl className='mt10' label={__('Enable Title Link', 'b-blocks')} checked={isTitleLink} onChange={val => setAttributes({ isTitleLink: val })} />}
+			{isTitle && <ToggleControl className='bPlMT10' label={__('Enable Title Link', 'b-blocks')} checked={isTitleLink} onChange={val => setAttributes({ isTitleLink: val })} />}
 		</PanelBody>
 
 
@@ -44,20 +44,20 @@ const Elements = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 			{isMeta && <>
 				<hr />
 
-				<Label className='mb10'><strong>{__('Author', 'b-blocks')}</strong></Label>
+				<Label className='bPlMB10'><strong>{__('Author', 'b-blocks')}</strong></Label>
 
 				<ToggleControl label={__('Show Author', 'b-blocks')} checked={isMetaAuthor} onChange={val => setAttributes({ isMetaAuthor: val })} />
 
 				<hr />
 
-				<Label className='mb10'><strong>{__('Date', 'b-blocks')}</strong></Label>
+				<Label className='bPlMB10'><strong>{__('Date', 'b-blocks')}</strong></Label>
 
 				<ToggleControl label={__('Show Date', 'b-blocks')} checked={isMetaDate} onChange={val => setAttributes({ isMetaDate: val })} />
 
 				<hr />
 
 
-				<Label className='mb10'><strong>{__('Category', 'b-blocks')}</strong></Label>
+				<Label className='bPlMB10'><strong>{__('Category', 'b-blocks')}</strong></Label>
 
 				<ToggleControl label={__('Show Category', 'b-blocks')} checked={isMetaCategory} onChange={val => setAttributes({ isMetaCategory: val })} />
 
@@ -68,13 +68,13 @@ const Elements = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 				<hr />
 				<hr />
 
-				<Label className='mb10'><strong>{__('Taxonomies', 'b-blocks')}</strong></Label>
+				<Label className='bPlMB10'><strong>{__('Taxonomies', 'b-blocks')}</strong></Label>
 				{taxOfPostType?.map((t, i) => {
 					const { selected = [] } = metaTaxonomies;
 					const { name, slug } = t;
 
 					return <Fragment key={slug}>
-						<ToggleControl className={i ? 'mt20' : ''} label={/* translators: %s: taxonomy name */ sprintf(__('Show %s Taxonomy', 'b-blocks'), name)} checked={selected?.includes(slug)} onChange={val => {
+						<ToggleControl className={i ? 'bPlMT20' : ''} label={/* translators: %s: taxonomy name */ sprintf(__('Show %s Taxonomy', 'b-blocks'), name)} checked={selected?.includes(slug)} onChange={val => {
 							const newObj = { ...metaTaxonomies };
 							if (val) {
 								newObj[slug] = {};
@@ -86,30 +86,30 @@ const Elements = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 							setAttributes({ metaTaxonomies: newObj });
 						}} />
 
-						{selected?.includes(slug) && <InlineMediaUpload className='mt10' label={/* translators: %s: taxonomy name */ sprintf(__('%s Icon:', 'b-blocks'), name)} value={metaTaxonomies?.[slug]?.icon} types={['image']} onChange={val => updateObj('metaTaxonomies', slug, val, 'icon')} placeholder={/* translators: %s: taxonomy name */ sprintf(__('Enter %s Icon URL', 'b-blocks'), name)} />}
+						{selected?.includes(slug) && <InlineMediaUpload className='bPlMT10' label={/* translators: %s: taxonomy name */ sprintf(__('%s Icon:', 'b-blocks'), name)} value={metaTaxonomies?.[slug]?.icon} types={['image']} onChange={val => updateObj('metaTaxonomies', slug, val, 'icon')} placeholder={/* translators: %s: taxonomy name */ sprintf(__('Enter %s Icon URL', 'b-blocks'), name)} />}
 					</Fragment>
 				})}
 
 				<hr />
 				<hr />
 
-				<Label className='mb10'><strong>{__('Reading Time', 'b-blocks')}</strong></Label>
+				<Label className='bPlMB10'><strong>{__('Reading Time', 'b-blocks')}</strong></Label>
 
 				<ToggleControl label={__('Show Reading Time', 'b-blocks')} checked={isMetaReadTime} onChange={val => setAttributes({ isMetaReadTime: val })} />
 
 				{isMetaReadTime && <>
 					<small>{__('Reading Time will be displayed if the post has content!', 'b-blocks')}</small>
 
-					<ToggleControl className='mt10' label={__('Show Reading Time Seconds', 'b-blocks')} checked={isMetaReadTimeSec} onChange={val => setAttributes({ isMetaReadTimeSec: val })} />
+					<ToggleControl className='bPlMT10' label={__('Show Reading Time Seconds', 'b-blocks')} checked={isMetaReadTimeSec} onChange={val => setAttributes({ isMetaReadTimeSec: val })} />
 
-					<TextControl className='mt10' label={__('Reading Time Label:', 'b-blocks')} value={metaReadTimeLabel} onChange={val => setAttributes({ metaReadTimeLabel: val })} placeholder={__('Reading Time Label', 'b-blocks')} />
+					<TextControl className='bPlMT10' label={__('Reading Time Label:', 'b-blocks')} value={metaReadTimeLabel} onChange={val => setAttributes({ metaReadTimeLabel: val })} placeholder={__('Reading Time Label', 'b-blocks')} />
 
-					<InlineMediaUpload className='mt10' label={__('Reading Time Icon:', 'b-blocks')} value={metaReadTimeIcon} types={['image']} onChange={val => setAttributes({ metaReadTimeIcon: val })} placeholder={__('Enter Reading Time Icon URL', 'b-blocks')} />
+					<InlineMediaUpload className='bPlMT10' label={__('Reading Time Icon:', 'b-blocks')} value={metaReadTimeIcon} types={['image']} onChange={val => setAttributes({ metaReadTimeIcon: val })} placeholder={__('Enter Reading Time Icon URL', 'b-blocks')} />
 				</>}
 
 				<hr />
 
-				<Label className='mb10'><strong>{__('Comment', 'b-blocks')}</strong></Label>
+				<Label className='bPlMB10'><strong>{__('Comment', 'b-blocks')}</strong></Label>
 
 				<ToggleControl label={__('Show Comment', 'b-blocks')} checked={isMetaComment} onChange={val => setAttributes({ isMetaComment: val })} />
 
@@ -117,7 +117,7 @@ const Elements = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 					<small>{__('Comment Count will be displayed if the comment status is open!', 'b-blocks')}</small>
 				</>}
 			</>}
-			<Notice className='mt20' status='info' isDismissible={false}>
+			<Notice className='bPlMT20' status='info' isDismissible={false}>
 				{__('Author Link, Author Icon, Date Format, Date Icon, Category Icon and Comment Icon are Pro options.', 'b-blocks')}
 			</Notice>
 		</PanelBody>
@@ -127,13 +127,13 @@ const Elements = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 			<ToggleControl label={__('Show Excerpt', 'b-blocks')} checked={isExcerpt} onChange={val => setAttributes({ isExcerpt: val })} />
 
 			{isExcerpt && <>
-				<ToggleControl className='mt15' label={__('Show Excerpt from Content', 'b-blocks')} checked={isExcerptFromContent} onChange={val => setAttributes({ isExcerptFromContent: val })} />
+				<ToggleControl className='bPlMT15' label={__('Show Excerpt from Content', 'b-blocks')} checked={isExcerptFromContent} onChange={val => setAttributes({ isExcerptFromContent: val })} />
 
-				<Label className='mt15'>{__('Excerpt Length:', 'b-blocks')}</Label>
+				<Label className='bPlMT15'>{__('Excerpt Length:', 'b-blocks')}</Label>
 				<RangeControl value={excerptLength} onChange={val => setAttributes({ excerptLength: val })} min={-1} max={120} step={1} />
 				<small>{(isExcerptFromContent ? __('Set -1 to show all the content', 'b-blocks') : __('Set -1 to show all the excerpt', 'b-blocks'))}</small>
 			</>}
-			<Notice className='mt20' status='info' isDismissible={false}>
+			<Notice className='bPlMT20' status='info' isDismissible={false}>
 				{__('Show Ellipsis is a Pro option.', 'b-blocks')}
 			</Notice>
 		</PanelBody>
@@ -148,7 +148,7 @@ const Elements = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 
 				<ToggleControl label={__('Open link in new tab', 'b-blocks')} checked={isLinkNewTab} onChange={val => setAttributes({ isLinkNewTab: val })} />
 			</>}
-			<Notice className='mt20' status='info' isDismissible={false}>
+			<Notice className='bPlMT20' status='info' isDismissible={false}>
 				{__('Position is a Pro option.', 'b-blocks')}
 			</Notice>
 		</PanelBody>

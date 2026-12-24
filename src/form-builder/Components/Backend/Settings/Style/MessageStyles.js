@@ -12,7 +12,7 @@ const MessageStyles = ({ attributes, updateObj }) => {
         <TabPanel className="bPlTabPanel small" activeClass="activeTab" tabs={[{ title: "Success", name: "success" }, { title: "Error", name: "error" }]} onSelect={tabController}>
             {tab => <>
                 
-                <BoxControl className="mt10" label={__("Padding", 'b-blocks')} values={message[tab.name].padding} onChange={(val) => updateObj('styles', val, "message", tab.name, "padding")} />
+                <BoxControl className="bPlMT10" label={__("Padding", 'b-blocks')} values={message[tab.name].padding} onChange={(val) => updateObj('styles', val, "message", tab.name, "padding")} />
 
                 <BoxControl label={__("Margin", 'b-blocks')} values={message[tab.name].margin} onChange={(val) => updateObj('styles', val, "message", tab.name, "margin")} />
 
@@ -24,7 +24,7 @@ const MessageStyles = ({ attributes, updateObj }) => {
 
                 <BorderBoxControl label={__("Border", 'b-blocks')} value={message[tab.name].border} onChange={(val) => updateObj('styles', val, "message", tab.name, 'border')} />
 
-                <BoxControl className="mt10" label={__('Border Radius', 'b-blocks')} values={message[tab.name].radius} onChange={val => updateObj('styles', val, "message", tab.name, 'radius')} />
+                <BoxControl className="bPlMT10" label={__('Border Radius', 'b-blocks')} values={message[tab.name].radius} onChange={val => updateObj('styles', val, "message", tab.name, 'radius')} />
             </>}
         </TabPanel>
     </PanelBody>

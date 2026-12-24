@@ -27,7 +27,7 @@ const Marker = ( { attributes, updateObj } ) => {
 
 		{ ! isClipped && <>
 			<ToggleControl
-				className='mt20'
+				className='bPlMT20'
 				label={ __( 'Pulse', 'b-blocks' ) }
 				help={ __( 'A halo that spreads out from behind every marker. It follows the marker’s shape and stops for readers who ask for reduced motion.', 'b-blocks' ) }
 				checked={ !! marker.pulse.show }
@@ -39,7 +39,7 @@ const Marker = ( { attributes, updateObj } ) => {
 				<Background label={ __( 'Pulse Color:', 'b-blocks' ) } value={ marker.pulse.bg } onChange={ ( value ) => updateObj( 'marker', value, 'pulse', 'bg' ) } isImage={ false } />
 
 				<RangeControl
-					className='mt10'
+					className='bPlMT10'
 					label={ __( 'Pulse Speed (ms)', 'b-blocks' ) }
 					value={ marker.pulse.speed }
 					onChange={ ( value ) => updateObj( 'marker', value, 'pulse', 'speed' ) }

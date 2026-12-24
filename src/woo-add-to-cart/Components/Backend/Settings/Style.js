@@ -9,9 +9,9 @@ import { Background, BoxControl, ColorControl, Device, ShadowControl, Typography
 
 import { UNITS } from '../../../utils/data';
 
-const DeviceLabel = ( { label } ) => <Flex className='mb5'><span className='bPlLabel'>{ label }</span><Device /></Flex>;
+const DeviceLabel = ( { label } ) => <Flex className='bPlMB5'><span className='bPlLabel'>{ label }</span><Device /></Flex>;
 
-const Length = ( { label, value, onChange, className = 'mt10', responsive = false } ) => <div className={ className }>
+const Length = ( { label, value, onChange, className = 'bPlMT10', responsive = false } ) => <div className={ className }>
 	{ responsive && <DeviceLabel label={ label } /> }
 	<UnitControl
 		__next40pxDefaultSize
@@ -24,7 +24,7 @@ const Length = ( { label, value, onChange, className = 'mt10', responsive = fals
 	/>
 </div>;
 
-const Box = ( { label, ...props } ) => <div className='mt10'>
+const Box = ( { label, ...props } ) => <div className='bPlMT10'>
 	<DeviceLabel label={ label } />
 	<BoxControl { ...props } />
 </div>;
@@ -39,7 +39,7 @@ const Color = ( { value, defaultColor, onChange, ...props } ) => <ColorControl
 
 /** One border — width, style and colour — for an element. */
 const Border = ( { label, value, onChange } ) => <BorderControl
-	className='mt10'
+	className='bPlMT10'
 	__next40pxDefaultSize
 	withSlider
 	label={ label }
@@ -52,7 +52,7 @@ const States = ( { name, children } ) => {
 	const isHover = 'hover' === state;
 
 	return <>
-		<ToggleGroupControl className='mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ name } hideLabelFromVision value={ state } onChange={ ( val ) => setState( val || 'normal' ) }>
+		<ToggleGroupControl className='bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ name } hideLabelFromVision value={ state } onChange={ ( val ) => setState( val || 'normal' ) }>
 			<ToggleGroupControlOption label={ __( 'Normal', 'b-blocks' ) } value='normal' />
 			<ToggleGroupControlOption label={ __( 'Hover', 'b-blocks' ) } value='hover' />
 		</ToggleGroupControl>
@@ -130,7 +130,7 @@ const Style = ( { attributes, updateObj, device = 'desktop', previewType: type =
 				</States>
 			</> }
 
-			<ToggleGroupControl className='mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ __( 'Button state', 'b-blocks' ) } hideLabelFromVision value={ state } onChange={ ( val ) => setState( val || 'normal' ) }>
+			<ToggleGroupControl className='bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ __( 'Button state', 'b-blocks' ) } hideLabelFromVision value={ state } onChange={ ( val ) => setState( val || 'normal' ) }>
 				<ToggleGroupControlOption label={ __( 'Normal', 'b-blocks' ) } value='normal' />
 				<ToggleGroupControlOption label={ __( 'Hover', 'b-blocks' ) } value='hover' />
 				{ ! isExternal && <ToggleGroupControlOption label={ __( 'Added', 'b-blocks' ) } value='added' /> }
@@ -151,7 +151,7 @@ const Style = ( { attributes, updateObj, device = 'desktop', previewType: type =
 				onChange={ ( val ) => updateObj( 'button', val, state, 'bg' ) }
 			/>
 			{ 'added' !== state && <BorderBoxControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				label={ __( 'Border', 'b-blocks' ) }
 				value={ current.border }
@@ -159,7 +159,7 @@ const Style = ( { attributes, updateObj, device = 'desktop', previewType: type =
 			/> }
 
 			{ 'normal' === state && <ShadowControl
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'Box Shadow', 'b-blocks' ) }
 				value={ button.shadow || [] }
 				onChange={ ( val ) => updateObj( 'button', val, 'shadow' ) }
@@ -193,7 +193,7 @@ const Style = ( { attributes, updateObj, device = 'desktop', previewType: type =
 					value={ stepper[ device ]?.width }
 					onChange={ ( val ) => updateObj( 'stepper', val, device, 'width' ) }
 				/>
-				<ToggleGroupControl className='mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ __( 'Stepper state', 'b-blocks' ) } hideLabelFromVision value={ stepperState } onChange={ ( val ) => setStepperState( val || 'normal' ) }>
+				<ToggleGroupControl className='bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ __( 'Stepper state', 'b-blocks' ) } hideLabelFromVision value={ stepperState } onChange={ ( val ) => setStepperState( val || 'normal' ) }>
 					<ToggleGroupControlOption label={ __( 'Normal', 'b-blocks' ) } value='normal' />
 					<ToggleGroupControlOption label={ __( 'Hover', 'b-blocks' ) } value='hover' />
 				</ToggleGroupControl>
@@ -231,7 +231,7 @@ const Style = ( { attributes, updateObj, device = 'desktop', previewType: type =
 					onChange={ ( val ) => updateObj( 'variations', val, 'table', device, 'bottomGap' ) }
 				/>
 				<Typography
-					className='mt10'
+					className='bPlMT10'
 					label={ __( 'Label Typography', 'b-blocks' ) }
 					value={ variations.label?.typo }
 					onChange={ ( val ) => updateObj( 'variations', val, 'label', 'typo' ) }
@@ -302,7 +302,7 @@ const Style = ( { attributes, updateObj, device = 'desktop', previewType: type =
 				onChange={ ( val ) => updateObj( 'grouped', val, 'table', device, 'padding' ) }
 			/>
 			<Typography
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'Name Typography', 'b-blocks' ) }
 				value={ grouped.name?.typo }
 				onChange={ ( val ) => updateObj( 'grouped', val, 'name', 'typo' ) }
@@ -311,7 +311,7 @@ const Style = ( { attributes, updateObj, device = 'desktop', previewType: type =
 				{ ( path ) => <Color label={ __( 'Name Color:', 'b-blocks' ) } value={ at( grouped.name, path ).color?.text } onChange={ ( val ) => updateObj( 'grouped', val, 'name', ...path, 'color', 'text' ) } /> }
 			</States>
 			<Typography
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'Price Typography', 'b-blocks' ) }
 				value={ grouped.price?.typo }
 				onChange={ ( val ) => updateObj( 'grouped', val, 'price', 'typo' ) }

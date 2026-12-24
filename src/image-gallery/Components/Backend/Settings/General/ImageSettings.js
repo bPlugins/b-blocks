@@ -21,8 +21,8 @@ const ImageSettings = ({ attributes, setAttributes, index, filterImages }) => {
 			setAttributes({ images: images.map((img, i) => (i === index ? { ...picked, categories: img?.categories, customLink: img?.customLink, video: img?.video, tile: img?.tile } : img)) });
 		}} />
 
-		{0 < categories.length && <div className='mb10'>
-			<Label className='mb5'>{__('Categories', 'b-blocks')}</Label>
+		{0 < categories.length && <div className='bPlMB10'>
+			<Label className='bPlMB5'>{__('Categories', 'b-blocks')}</Label>
 			<MultiSelectControl value={imageCats} limit={Infinity} options={[
 				...categories.map(({ slug, label }) => ({ label: label || slug, value: slug })),
 				...imageCats.filter(slug => !categories.some(cat => cat.slug === slug)).map(slug => ({ label: slug, value: slug }))

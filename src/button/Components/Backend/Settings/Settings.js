@@ -32,11 +32,11 @@ const Settings = ({ attributes, setAttributes }) => {
 						<Label>{__('URL:', 'b-blocks')}</Label>
 						<TextControl value={url} onChange={val => setAttributes({ url: val })} />
 
-						<ToggleControl className='mt20' label={__('Open link in new tab', 'b-blocks')} checked={'_blank' === target} onChange={val => setAttributes({ target: val ? '_blank' : '_self' })} />
+						<ToggleControl className='bPlMT20' label={__('Open link in new tab', 'b-blocks')} checked={'_blank' === target} onChange={val => setAttributes({ target: val ? '_blank' : '_self' })} />
 
-						<ToggleControl className='mt20' label={__('Download Button', 'b-blocks')} checked={isDownload} onChange={val => setAttributes({ isDownload: val })} />
+						<ToggleControl className='bPlMT20' label={__('Download Button', 'b-blocks')} checked={isDownload} onChange={val => setAttributes({ isDownload: val })} />
 
-						<Notice className='mt20' status='info' isDismissible={false}>
+						<Notice className='bPlMT20' status='info' isDismissible={false}>
 							{__('Security, URL Relation and URL Referrer Policy are Pro options.', 'b-blocks')}
 						</Notice>
 					</PanelBody>
@@ -49,14 +49,14 @@ const Settings = ({ attributes, setAttributes }) => {
 							<InlineDetailMediaUpload value={upIcon} types={['image']} onChange={val => setAttributes({ upIcon: val })} placeholder={__('Enter Icon URL', 'b-blocks')} /> :
 							<IconControl value={icon} onChange={val => setAttributes({ icon: val })} defaults={{ class: 'fa fa-paper-plane' }} isSize={false} isColor={false} />}
 
-						<SelectControl className='mt10' label={__('Icon Position:', 'b-blocks')} labelPosition='left' value={iconPos} onChange={val => setAttributes({ iconPos: val })} options={xPositions} />
+						<SelectControl className='bPlMT10' label={__('Icon Position:', 'b-blocks')} labelPosition='left' value={iconPos} onChange={val => setAttributes({ iconPos: val })} options={xPositions} />
 
 						<Label>{__('Tooltip Text:', 'b-blocks')}</Label>
 						<TextControl value={tooltip} onChange={val => setAttributes({ tooltip: val })} />
 						<small>{__('If you want to add tooltip on button, type text rather then leave empty.', 'b-blocks')}</small>
 
 
-						<Notice className='mt20' status='info' isDismissible={false}>
+						<Notice className='bPlMT20' status='info' isDismissible={false}>
 							{__('Tooltip Position, Hide On Desktop, Hide On Tablet and Hide On Mobile are Pro options.', 'b-blocks')}
 						</Notice>
 					</PanelBody>
@@ -90,7 +90,7 @@ const Settings = ({ attributes, setAttributes }) => {
 							}} options={buttonSizes} />
 						</PanelRow>
 
-						<PanelRow className='mt20'>
+						<PanelRow className='bPlMT20'>
 							<Label className=''>{__('Button Type:', 'b-blocks')}</Label>
 
 							<BtnGroup value={type} onChange={val => {
@@ -140,9 +140,9 @@ const Settings = ({ attributes, setAttributes }) => {
 								{'normal' === tab.name && <>
 									<ColorsControl value={colors} onChange={val => setAttributes({ colors: val })} defaults={{ color: '#fff', bg: primaryColor }} />
 
-									<SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '10px', horizontal: '20px' }} />
+									<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '10px', horizontal: '20px' }} />
 
-									<BorderControl className='mt20' value={border} onChange={val => setAttributes({ border: val })} defaults={{ radius: '5px' }} />
+									<BorderControl className='bPlMT20' value={border} onChange={val => setAttributes({ border: val })} defaults={{ radius: '5px' }} />
 
 									<ShadowControl label={__('Shadow:', 'b-blocks')} value={shadow?.shadow || shadow} onChange={val => setAttributes({ shadow: val })} />
 								</>}
@@ -150,9 +150,9 @@ const Settings = ({ attributes, setAttributes }) => {
 
 									<ColorsControl label={__('Colors:', 'b-blocks')} value={hovColors} onChange={val => setAttributes({ hovColors: val })} defaults={{ color: '#fff', bg: secondaryColor }} />
 
-									<SpaceControl className='mt20' label={__('Padding:', 'b-blocks')} value={buttonHover?.padding || {}} onChange={val => setAttributes({ buttonHover: { ...buttonHover, padding: val } })} />
+									<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={buttonHover?.padding || {}} onChange={val => setAttributes({ buttonHover: { ...buttonHover, padding: val } })} />
 
-									<BorderControl className='mt20' value={buttonHover?.border} onChange={val => setAttributes({ buttonHover: { border: val } })} defaults={{ radius: '5px' }} />
+									<BorderControl className='bPlMT20' value={buttonHover?.border} onChange={val => setAttributes({ buttonHover: { border: val } })} defaults={{ radius: '5px' }} />
 
 									<ShadowControl label={__('Shadow:', 'b-blocks')} value={buttonHover?.shadow || []} onChange={val => setAttributes({ buttonHover: { ...buttonHover, shadow: val } })} />
 								</>}

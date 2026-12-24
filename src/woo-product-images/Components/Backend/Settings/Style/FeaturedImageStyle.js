@@ -30,10 +30,10 @@ const FeaturedImageStyle = ({ attributes, updateObj, device }) => {
 			onChange={(val) => updateObj('image', val, 'adaptiveHeight')}
 		/>
 
-		{!image.adaptiveHeight && <UnitControl __next40pxDefaultSize label={<Flex className='mb5 mt10'>{__('Height', 'b-blocks')}<Device /></Flex>} labelPosition='edge' units={UNITS} value={image[device]?.height || ''} onChange={(val) => updateObj('image', val || '', device, 'height')} />}
+		{!image.adaptiveHeight && <UnitControl __next40pxDefaultSize label={<Flex className='bPlMB5 bPlMT10'>{__('Height', 'b-blocks')}<Device /></Flex>} labelPosition='edge' units={UNITS} value={image[device]?.height || ''} onChange={(val) => updateObj('image', val || '', device, 'height')} />}
 
 		<SelectControl
-			className='mt20'
+			className='bPlMT20'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={__('Display Size', 'b-blocks')}
@@ -43,7 +43,7 @@ const FeaturedImageStyle = ({ attributes, updateObj, device }) => {
 			onChange={(val) => updateObj('image', val, 'fit')}
 		/>
 
-		<UnitControl className='mt10' __next40pxDefaultSize label={<Flex className='mb5'><span className='bPlLabel'>{__('Width', 'b-blocks')}</span><Device /></Flex>} labelPosition='edge' units={UNITS} value={image[device]?.width || ''} onChange={(val) => updateObj('image', val || '', device, 'width')} />
+		<UnitControl className='bPlMT10' __next40pxDefaultSize label={<Flex className='bPlMB5'><span className='bPlLabel'>{__('Width', 'b-blocks')}</span><Device /></Flex>} labelPosition='edge' units={UNITS} value={image[device]?.width || ''} onChange={(val) => updateObj('image', val || '', device, 'width')} />
 		<br />
 		<Flex>
 			<Label className=''>{__('Alignment', 'b-blocks')}</Label>
@@ -59,17 +59,17 @@ const FeaturedImageStyle = ({ attributes, updateObj, device }) => {
 			</ToggleGroupControl>
 		</Flex>
 
-		<BoxControl className='mb5 mt10' label={<Flex>{__('Margin', 'b-blocks')}<Device /></Flex>} values={image[device]?.margin} onChange={(val) => updateObj('image', val, device, 'margin')} />
+		<BoxControl className='bPlMB5 bPlMT10' label={<Flex>{__('Margin', 'b-blocks')}<Device /></Flex>} values={image[device]?.margin} onChange={(val) => updateObj('image', val, device, 'margin')} />
 
-		<div className='mt20'>
+		<div className='bPlMT20'>
 			<Label className=''>{__('Background & Border', 'b-blocks')}</Label>
-			<TabPanel className='bPlTabPanel small mt5' activeClass='activeTab' tabs={normalHoverTabs} onSelect={tabController}>
+			<TabPanel className='bPlTabPanel small bPlMT5' activeClass='activeTab' tabs={normalHoverTabs} onSelect={tabController}>
 				{({ name: state }) => <>
-					<Background className='mt10' label={__('Background', 'b-blocks')} value={image[state]?.bg} defaults={defaults[state]?.bg} isImage={true} onChange={(val) => updateObj('image', val, state, 'bg')} />
+					<Background className='bPlMT10' label={__('Background', 'b-blocks')} value={image[state]?.bg} defaults={defaults[state]?.bg} isImage={true} onChange={(val) => updateObj('image', val, state, 'bg')} />
 
 					<BorderBoxControl
 						__next40pxDefaultSize
-						className='mt10'
+						className='bPlMT10'
 						label={__('Border', 'b-blocks')}
 						withSlider
 						enableStyle
@@ -77,9 +77,9 @@ const FeaturedImageStyle = ({ attributes, updateObj, device }) => {
 						onChange={(val) => updateObj('image', val || {}, state, 'border')}
 					/>
 
-					<BoxControl className='mt10' label={<Flex >{__('Border Radius', 'b-blocks')}<Device /></Flex>} values={image[state]?.radius?.[device]} onChange={(val) => updateObj('image', val, state, 'radius', device)} />
+					<BoxControl className='bPlMT10' label={<Flex >{__('Border Radius', 'b-blocks')}<Device /></Flex>} values={image[state]?.radius?.[device]} onChange={(val) => updateObj('image', val, state, 'radius', device)} />
 
-					<ShadowControl className='mt20' label={__('Box Shadow', 'b-blocks')} value={image[state]?.shadow || []} onChange={(val) => updateObj('image', val, state, 'shadow')} />
+					<ShadowControl className='bPlMT20' label={__('Box Shadow', 'b-blocks')} value={image[state]?.shadow || []} onChange={(val) => updateObj('image', val, state, 'shadow')} />
 				</>}
 			</TabPanel>
 		</div>

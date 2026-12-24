@@ -9,15 +9,15 @@ const ButtonsStyle = ({ attributes, setAttributes }) => {
 	return <PanelBody className='bPlPanelBody' title={__('Buttons & Selectors', 'b-blocks')} initialOpen={false}>
 		<ColorControl label={__('Color:', 'b-blocks')} value={btnColor} onChange={val => setAttributes({ btnColor: val })} />
 
-		<Background className='mt20' label={__('Background:', 'b-blocks')} value={btnBg} onChange={val => setAttributes({ btnBg: val })} />
+		<Background className='bPlMT20' label={__('Background:', 'b-blocks')} value={btnBg} onChange={val => setAttributes({ btnBg: val })} />
 
-		<div className='mt20'>
+		<div className='bPlMT20'>
 			<BorderBoxControl label={__('Border', 'b-blocks')} value={btnBorder} onChange={val => setAttributes({ btnBorder: val })} />
 		</div>
 
-		<BoxControl className='mt20' label={__('Border Radius', 'b-blocks')} values={btnRadius} onChange={val => setAttributes({ btnRadius: val })} />
+		<BoxControl className='bPlMT20' label={__('Border Radius', 'b-blocks')} values={btnRadius} onChange={val => setAttributes({ btnRadius: val })} />
 
-		<ShadowControl className='mt20' label={__('Shadow', 'b-blocks')} value={btnShadow} onChange={val => setAttributes({ btnShadow: val })} />
+		<ShadowControl className='bPlMT20' label={__('Shadow', 'b-blocks')} value={btnShadow} onChange={val => setAttributes({ btnShadow: val })} />
 	</PanelBody>;
 };
 export default ButtonsStyle;

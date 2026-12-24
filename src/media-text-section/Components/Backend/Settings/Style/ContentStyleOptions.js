@@ -9,13 +9,13 @@ const ContentStyleOptions = (props) => {
     return <>
         <PanelBody className='bPlPanelBody' title={__('Content', 'b-blocks')} initialOpen={false} >
 
-            <BoxControl className='mt10' label={<Flex>{__('Padding', 'b-blocks')} <Device /> </Flex>} values={content[device].padding} onChange={val => updateObj('styles', val, 'content', device, 'padding')} />
+            <BoxControl className='bPlMT10' label={<Flex>{__('Padding', 'b-blocks')} <Device /> </Flex>} values={content[device].padding} onChange={val => updateObj('styles', val, 'content', device, 'padding')} />
 
             <Background value={content.bg} onChange={val => updateObj('styles', val, 'content', 'bg')} />
 
             <BorderBoxControl label={__('Border', 'b-blocks')} value={content.border} onChange={val => updateObj('styles', val, 'content', 'border')} />
 
-            <BoxControl className='mt10' label={<Flex>{__('Border Radius', 'b-blocks')} <Device /> </Flex>} values={content[device].radius} onChange={val => updateObj('styles', val, 'content', device, 'radius')} />
+            <BoxControl className='bPlMT10' label={<Flex>{__('Border Radius', 'b-blocks')} <Device /> </Flex>} values={content[device].radius} onChange={val => updateObj('styles', val, 'content', device, 'radius')} />
 
             <ShadowControl value={content.shadow} onChange={val => updateObj('styles', val, 'content', 'shadow')} />
 

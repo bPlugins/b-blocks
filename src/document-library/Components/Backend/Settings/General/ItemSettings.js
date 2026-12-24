@@ -29,16 +29,16 @@ const ItemSettings = ({ attributes, setAttributes, index }) => {
 	return <>
 		<TextControl label={__('Title', 'b-blocks')} value={title} onChange={(val) => update('title', val)} __next40pxDefaultSize __nextHasNoMarginBottom />
 
-		<TextControl className='mt10' label={__('Category', 'b-blocks')} help={__('Used by the filter when Filter By is set to categories.', 'b-blocks')} value={category} onChange={(val) => update('category', val)} __next40pxDefaultSize __nextHasNoMarginBottom />
+		<TextControl className='bPlMT10' label={__('Category', 'b-blocks')} help={__('Used by the filter when Filter By is set to categories.', 'b-blocks')} value={category} onChange={(val) => update('category', val)} __next40pxDefaultSize __nextHasNoMarginBottom />
 
-		<ToggleControl className='mt10' label={__('Hide on Page', 'b-blocks')} help={__('Keeps the document in the list here without showing it to visitors.', 'b-blocks')} checked={hidden} onChange={(val) => commit({ items: items.map((it, i) => (i === index ? { ...it, hidden: val } : it)) })} />
+		<ToggleControl className='bPlMT10' label={__('Hide on Page', 'b-blocks')} help={__('Keeps the document in the list here without showing it to visitors.', 'b-blocks')} checked={hidden} onChange={(val) => commit({ items: items.map((it, i) => (i === index ? { ...it, hidden: val } : it)) })} />
 
-		<ToggleControl className='mt10' label={__('Featured', 'b-blocks')} help={__('Shown first, with a Featured label.', 'b-blocks')} checked={featured} onChange={(val) => commit({ items: items.map((it, i) => (i === index ? { ...it, featured: val } : it)) })} />
+		<ToggleControl className='bPlMT10' label={__('Featured', 'b-blocks')} help={__('Shown first, with a Featured label.', 'b-blocks')} checked={featured} onChange={(val) => commit({ items: items.map((it, i) => (i === index ? { ...it, featured: val } : it)) })} />
 
-		<TextareaControl className='mt10' label={__('Description', 'b-blocks')} value={description} onChange={(val) => update('description', val)} rows={2} __nextHasNoMarginBottom />
+		<TextareaControl className='bPlMT10' label={__('Description', 'b-blocks')} value={description} onChange={(val) => update('description', val)} rows={2} __nextHasNoMarginBottom />
 
 		<InlineMediaUpload
-			className='mt10'
+			className='bPlMT10'
 			label={__('File URL', 'b-blocks')}
 			value={url}
 			types={['application', 'text', 'image', 'video', 'audio']}
@@ -76,9 +76,9 @@ const ItemSettings = ({ attributes, setAttributes, index }) => {
 		<p className='components-base-control__help'>{id ? __('Media Library file: size, date and author come from it.', 'b-blocks') : __('A file hosted elsewhere.', 'b-blocks')}</p>
 
 		{/* This document can open its own way; the block setting applies otherwise. */}
-		{false !== viewButton.show && <SelectControl className='mt10' label={__('View Opens', 'b-blocks')} value={item.viewAction || ''} options={[{ label: __('As set for the block', 'b-blocks'), value: '' }, ...viewActionOptions]} onChange={(val) => commit({ items: items.map((it, i) => (i === index ? { ...it, viewAction: val } : it)) })} __next40pxDefaultSize __nextHasNoMarginBottom />}
+		{false !== viewButton.show && <SelectControl className='bPlMT10' label={__('View Opens', 'b-blocks')} value={item.viewAction || ''} options={[{ label: __('As set for the block', 'b-blocks'), value: '' }, ...viewActionOptions]} onChange={(val) => commit({ items: items.map((it, i) => (i === index ? { ...it, viewAction: val } : it)) })} __next40pxDefaultSize __nextHasNoMarginBottom />}
 
-		<Label className='mt10'>{__('Card Image', 'b-blocks')}</Label>
+		<Label className='bPlMT10'>{__('Card Image', 'b-blocks')}</Label>
 		{/* Shown on the card instead of the file icon. The area's own delete button clears it ({} from MediaArea). */}
 		<MediaArea
 			label={image.url ? __('Replace Card Image', 'b-blocks') : __('Choose Card Image', 'b-blocks')}
@@ -90,11 +90,11 @@ const ItemSettings = ({ attributes, setAttributes, index }) => {
 		/>
 
 		{!id && <>
-			<TextControl className='mt10' label={__('Size', 'b-blocks')} value={size} placeholder='2.4 MB' onChange={(val) => update('size', val)} __next40pxDefaultSize __nextHasNoMarginBottom />
+			<TextControl className='bPlMT10' label={__('Size', 'b-blocks')} value={size} placeholder='2.4 MB' onChange={(val) => update('size', val)} __next40pxDefaultSize __nextHasNoMarginBottom />
 
-			<TextControl className='mt10' label={__('Date', 'b-blocks')} value={date} onChange={(val) => update('date', val)} __next40pxDefaultSize __nextHasNoMarginBottom />
+			<TextControl className='bPlMT10' label={__('Date', 'b-blocks')} value={date} onChange={(val) => update('date', val)} __next40pxDefaultSize __nextHasNoMarginBottom />
 
-			<TextControl className='mt10' label={__('Author', 'b-blocks')} value={author} onChange={(val) => update('author', val)} __next40pxDefaultSize __nextHasNoMarginBottom />
+			<TextControl className='bPlMT10' label={__('Author', 'b-blocks')} value={author} onChange={(val) => update('author', val)} __next40pxDefaultSize __nextHasNoMarginBottom />
 		</>}
 	</>;
 };

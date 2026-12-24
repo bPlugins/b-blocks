@@ -15,9 +15,9 @@ const FormOptions = ({ attributes, setAttributes, handleReplaceForm }) => {
       { label: __('Contact', 'b-blocks'), value: 'contact' }, { label: __('Newsletter', 'b-blocks'), value: 'newsletter' }, { label: __('Custom', 'b-blocks'), value: 'custom' },
        ]} value={form.formType} onChange={value => handleReplaceForm(value)} />
 
-    {leadFormTypes.includes(form.formType) && <TextControl className='mt10' label={__('Form name', 'b-blocks')} help={__('Used in notification emails as [form_title].', 'b-blocks')} placeholder={{ newsletter: __('Newsletter form', 'b-blocks'), custom: __('Custom form', 'b-blocks') }[form.formType] || __('Contact form', 'b-blocks')} value={formName} onChange={value => setAttributes({ formName: value })} />}
+    {leadFormTypes.includes(form.formType) && <TextControl className='bPlMT10' label={__('Form name', 'b-blocks')} help={__('Used in notification emails as [form_title].', 'b-blocks')} placeholder={{ newsletter: __('Newsletter form', 'b-blocks'), custom: __('Custom form', 'b-blocks') }[form.formType] || __('Contact form', 'b-blocks')} value={formName} onChange={value => setAttributes({ formName: value })} />}
 
-    <Notice className='mt20' status='info' isDismissible={false}>
+    <Notice className='bPlMT20' status='info' isDismissible={false}>
       {__('Form Type: Multi-step is a Pro option.', 'b-blocks')}
     </Notice>
     </PanelBody>

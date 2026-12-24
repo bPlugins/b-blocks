@@ -15,7 +15,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 
 			<PanelBody className='bPlPanelBody' title={__('QR Code Settings', 'b-blocks')}>
-				<Label className='mb5'>{__('Website URL:', 'b-blocks')}</Label>
+				<Label className='bPlMB5'>{__('Website URL:', 'b-blocks')}</Label>
 				<TextControl value={url} onChange={val => setAttributes({ url: val })} placeholder={__('Website URL:', 'b-blocks')} />
 
 				<Label>{__('Dimension:', 'b-blocks')}</Label>

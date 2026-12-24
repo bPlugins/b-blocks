@@ -19,9 +19,9 @@ const ItemSettings = (props) => {
 
         <IconControl label={__('Icon:', 'b-blocks')} value={icon} onChange={val => updateCounter('icon', val)} defaults={{ class: 'fa fa-award', fontSize: 50, color: '#fff' }} isSize={false} />
 
-        <NumberControl label={__('Start Number:', 'b-blocks')} labelPosition='left' className='mt20' value={number.start} onChange={val => updateCounter('number', parseFloat(val), 'start')} />
+        <NumberControl label={__('Start Number:', 'b-blocks')} labelPosition='left' className='bPlMT20' value={number.start} onChange={val => updateCounter('number', parseFloat(val), 'start')} />
 
-        <NumberControl label={__('End Number:', 'b-blocks')} labelPosition='left' className='mt20' value={number.end} onChange={val => updateCounter('number', parseFloat(val), 'end')} />
+        <NumberControl label={__('End Number:', 'b-blocks')} labelPosition='left' className='bPlMT20' value={number.end} onChange={val => updateCounter('number', parseFloat(val), 'end')} />
 
         <PanelRow>
             <Label className=''>{__('Prefix:', 'b-blocks')}</Label>

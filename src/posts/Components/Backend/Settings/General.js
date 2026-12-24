@@ -17,12 +17,12 @@ const SliderOptions = ({ attributes, setAttributes }) => {
 	return <PanelBody className='bPlPanelBody' title={__('Slider Options', 'b-blocks')} initialOpen={false}>
 		<ToggleControl label={__('Enable Loop', 'b-blocks')} checked={sliderIsLoop} onChange={val => setAttributes({ sliderIsLoop: val })} />
 
-		<ToggleControl className='mt10' label={__('Enable Touch Move', 'b-blocks')} checked={sliderIsTouchMove} onChange={val => setAttributes({ sliderIsTouchMove: val })} />
+		<ToggleControl className='bPlMT10' label={__('Enable Touch Move', 'b-blocks')} checked={sliderIsTouchMove} onChange={val => setAttributes({ sliderIsTouchMove: val })} />
 
-		<ToggleControl className='mt10' label={__('Enable Autoplay', 'b-blocks')} checked={sliderIsAutoplay} onChange={val => setAttributes({ sliderIsAutoplay: val })} />
+		<ToggleControl className='bPlMT10' label={__('Enable Autoplay', 'b-blocks')} checked={sliderIsAutoplay} onChange={val => setAttributes({ sliderIsAutoplay: val })} />
 
 		{sliderIsAutoplay && <>
-			<Label className='mt10'>{__('Autoplay Delay (s):', 'b-blocks')}</Label>
+			<Label className='bPlMT10'>{__('Autoplay Delay (s):', 'b-blocks')}</Label>
 			<RangeControl value={sliderAutoplayOptions.delay} onChange={val => setAttributes({ sliderAutoplayOptions: { ...sliderAutoplayOptions, delay: val } })} min={0} max={10} step={.05} />
 			<small>{__('Smaller delay value will be autoplay faster', 'b-blocks')}</small>
 		</>}
@@ -31,7 +31,7 @@ const SliderOptions = ({ attributes, setAttributes }) => {
 		<RangeControl value={sliderSpeed} onChange={val => setAttributes({ sliderSpeed: val })} min={0} max={10} step={.05} />
 		<small>{__('Smaller speed & delay value will be slide faster', 'b-blocks')}</small>
 
-		<PanelRow className='mt20'>
+		<PanelRow className='bPlMT20'>
 			<Label className=''>{__('Effect:', 'b-blocks')}</Label>
 			<SelectControl value={sliderEffect} onChange={cng => setAttributes({ sliderEffect: cng })} options={effects} />
 		</PanelRow>
@@ -41,9 +41,9 @@ const SliderOptions = ({ attributes, setAttributes }) => {
 		<ToggleControl label={__('Show Pagination', 'b-blocks')} checked={sliderIsPage} onChange={val => setAttributes({ sliderIsPage: val })} />
 
 		{sliderIsPage && <>
-			<ToggleControl className='mt10' label={__('Enable Pagination Clickable', 'b-blocks')} checked={sliderIsPageClickable} onChange={val => setAttributes({ sliderIsPageClickable: val })} />
+			<ToggleControl className='bPlMT10' label={__('Enable Pagination Clickable', 'b-blocks')} checked={sliderIsPageClickable} onChange={val => setAttributes({ sliderIsPageClickable: val })} />
 
-			<ToggleControl className='mt10' label={__('Enable Pagination Dynamic Bullets', 'b-blocks')} checked={sliderIsPageDynamic} onChange={val => setAttributes({ sliderIsPageDynamic: val })} />
+			<ToggleControl className='bPlMT10' label={__('Enable Pagination Dynamic Bullets', 'b-blocks')} checked={sliderIsPageDynamic} onChange={val => setAttributes({ sliderIsPageDynamic: val })} />
 		</>}
 
 		<Label><strong>{__('Preview Next Button:', 'b-blocks')}</strong></Label>
@@ -66,7 +66,7 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 		<HelpPanel slug={pluginSlug} docsLink='https://bplugins.com/docs/advanced-post-block' />
 
 		<PanelBody className='bPlPanelBody' title={__('Layout', 'b-blocks')} initialOpen={true}>
-			<Label className='mb5'>{__('Layout:', 'b-blocks')}</Label>
+			<Label className='bPlMB5'>{__('Layout:', 'b-blocks')}</Label>
 			<BtnGroup value={layout} onChange={val => {
 				setAttributes({
 					layout: val,
@@ -75,7 +75,7 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 				});
 			}} options={layouts} isTextIcon={true} />
 
-			<PanelRow className='mt20'>
+			<PanelRow className='bPlMT20'>
 				<Label className=''>{__('Sub Layout:', 'b-blocks')}</Label>
 				<SelectControl value={subLayout} onChange={val => {
 					setAttributes({ subLayout: val });
@@ -128,8 +128,8 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 			<small>{__('Some settings may change when sub layout will be changed.', 'b-blocks')}</small>
 
 			{!isGrid1 && !isTicker && <>
-				<PanelRow className='mt20'>
-					<Label className='mb5'>{__('Columns:', 'b-blocks')}</Label>
+				<PanelRow className='bPlMT20'>
+					<Label className='bPlMB5'>{__('Columns:', 'b-blocks')}</Label>
 					<Device />
 				</PanelRow>
 				<RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
@@ -145,11 +145,11 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 				<RangeControl value={rowGap} onChange={val => setAttributes({ rowGap: val })} min={0} max={150} step={1} beforeIcon='arrow-down-alt' />
 			</>}
 
-			{(isGrid || isGrid1) && <ToggleControl className='mt20' label={__('Post Equal Height', 'b-blocks')} checked={isContentEqualHight} onChange={val => setAttributes({ isContentEqualHight: val })} />}
+			{(isGrid || isGrid1) && <ToggleControl className='bPlMT20' label={__('Post Equal Height', 'b-blocks')} checked={isContentEqualHight} onChange={val => setAttributes({ isContentEqualHight: val })} />}
 
-			{isSlider && <UnitControl className='mt20' label={__('Slider Min Height:', 'b-blocks')} labelPosition='left' value={sliderHeight} onChange={val => setAttributes({ sliderHeight: val })} units={[pxUnit(), emUnit(), vhUnit()]} />}
+			{isSlider && <UnitControl className='bPlMT20' label={__('Slider Min Height:', 'b-blocks')} labelPosition='left' value={sliderHeight} onChange={val => setAttributes({ sliderHeight: val })} units={[pxUnit(), emUnit(), vhUnit()]} />}
 
-			<SelectControl className='mt20' label={__('Content/Texts Height:', 'b-blocks')} labelPosition='left' value={content?.height} onChange={val => setAttributes({ content: { ...content, height: val } })} options={contentHeights} />
+			<SelectControl className='bPlMT20' label={__('Content/Texts Height:', 'b-blocks')} labelPosition='left' value={content?.height} onChange={val => setAttributes({ content: { ...content, height: val } })} options={contentHeights} />
 		</PanelBody>
 
 		<PanelBody className='bPlPanelBody' title={__('Posts Query', 'b-blocks')} initialOpen={false}>
@@ -171,22 +171,22 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 			<RangeControl value={postsPerPage} onChange={val => setAttributes({ postsPerPage: val, isPostsPerPageAll: -1 === val })} min={-1} max={36} step={1} />
 			<small>{__('To show all posts set -1', 'b-blocks')}</small>
 
-			<PanelRow className='mt20'>
+			<PanelRow className='bPlMT20'>
 				<Label className=''>{__('Post Order By:', 'b-blocks')}</Label>
 				<SelectControl value={postsOrderBy} onChange={val => setAttributes({ postsOrderBy: val })} options={postsOrdersBy} />
 			</PanelRow>
 
-			<PanelRow className='mt20'>
+			<PanelRow className='bPlMT20'>
 				<Label className=''>{__('Post Order:', 'b-blocks')}</Label>
 				<SelectControl value={postsOrder} onChange={val => setAttributes({ postsOrder: val })} options={postsOrders} />
 			</PanelRow>
 
 			{!isPostsPerPageAll && <>
-				<NumberControl className='mt20' label={__('Post Offset:', 'b-blocks')} labelPosition='left' value={postsOffset} onChange={val => setAttributes({ postsOffset: parseInt(val) })} min={0} />
+				<NumberControl className='bPlMT20' label={__('Post Offset:', 'b-blocks')} labelPosition='left' value={postsOffset} onChange={val => setAttributes({ postsOffset: parseInt(val) })} min={0} />
 				<small>{__('`Post Offset` will not work if `Post Per Page` is -1', 'b-blocks')}</small>
 			</>}
 
-			<Notice className='mt20' status='info' isDismissible={false}>
+			<Notice className='bPlMT20' status='info' isDismissible={false}>
 				{__('Select Tags, Select Taxonomies for filter, Include Posts, Exclude Posts and Exclude Current Post are Pro options.', 'b-blocks')}
 			</Notice>
 		</PanelBody>

@@ -6,17 +6,12 @@ import { TabPanel, ToolbarButton, ToolbarGroup } from '@wordpress/components';
 
 import { generalStyleTabs } from '../../../../utils/options';
 import General from './General/General';
-import Advanced from '../../../../../../bpl-tools/Advanced/Free';
+import Advanced from '../../../../../../bpl-tools/Advanced';
 
 const enabledAdvOptions = {
 	dimension: ['padding', 'margin', 'height', 'minHeight', 'maxHeight'],
-	floating: true,
-	motion: true,
-	position: true,
-	transform: true,
 	background: ['normal', 'hover', 'overlay'],
 	borderShadow: ['normal', 'hover', 'border', 'shadow'],
-	mask: true,
 	animation: true,
 	visibility: ['zIndex', 'overflow'],
 	responsive: true,

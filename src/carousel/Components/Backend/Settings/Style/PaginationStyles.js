@@ -17,21 +17,21 @@ const PaginationStyles = ({ attributes, updateObj }) => {
 
     <ColorControl label={__('Color', 'b-blocks')} value={pagination[normal].color} onChange={val => updateObj('styles', val, 'pagination', normal, 'color')} />
 
-    <Flex className='mt10'>
-      <Label className='mb0 flex3'>{__('Width', 'b-blocks')}</Label>
+    <Flex className='bPlMT10'>
+      <Label className='bPlMB0 flex3'>{__('Width', 'b-blocks')}</Label>
       <UnitControl className='flex1' value={pagination[normal].width} onChange={val => updateObj('styles', val, 'pagination', normal, 'width')} />
     </Flex>
 
-    <Flex className='mt10'>
-      <Label className='mb0 flex3'>{__('Height', 'b-blocks')}</Label>
+    <Flex className='bPlMT10'>
+      <Label className='bPlMB0 flex3'>{__('Height', 'b-blocks')}</Label>
       <UnitControl className='flex1' value={pagination[normal].height} onChange={val => updateObj('styles', val, 'pagination', normal, 'height')} />
     </Flex>
 
-    <BorderBoxControl className='mt10' label={__('Border', 'b-blocks')} value={pagination[normal].border} onChange={val => updateObj('styles', val, 'pagination', normal, 'border')} />
+    <BorderBoxControl className='bPlMT10' label={__('Border', 'b-blocks')} value={pagination[normal].border} onChange={val => updateObj('styles', val, 'pagination', normal, 'border')} />
 
-    <BoxControl className='mt10' label={__('Border Radius', 'b-blocks')} value={pagination[normal].radius} onChange={val => updateObj('styles', val, 'pagination', normal, 'radius')} />
+    <BoxControl className='bPlMT10' label={__('Border Radius', 'b-blocks')} value={pagination[normal].radius} onChange={val => updateObj('styles', val, 'pagination', normal, 'radius')} />
 
-    {normal === 'active' && <RangeControl className='mt10' label={__('Transition', 'b-blocks')} value={pagination.active.transition} onChange={val => updateObj('styles', val, 'pagination', 'active', 'transition')} min={0} max={10} step={0.01} />}
+    {normal === 'active' && <RangeControl className='bPlMT10' label={__('Transition', 'b-blocks')} value={pagination.active.transition} onChange={val => updateObj('styles', val, 'pagination', 'active', 'transition')} min={0} max={10} step={0.01} />}
 
   </PanelBody>
 };

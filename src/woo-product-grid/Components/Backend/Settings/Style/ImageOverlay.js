@@ -14,7 +14,7 @@ const ImageOverlay = ( { attributes, updateObj, device = 'desktop' } ) => {
 			<SelectControl __next40pxDefaultSize __nextHasNoMarginBottom label={__('Aspect Ratio', 'b-blocks')} labelPosition='edge' value={ media.ratio } options={ aspectRatioOptions } onChange={ ( val ) => updateObj( 'media', val, 'ratio' ) } />
 
 			<SelectControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				label={__('Object Fit', 'b-blocks')}
@@ -25,14 +25,14 @@ const ImageOverlay = ( { attributes, updateObj, device = 'desktop' } ) => {
 			/>
 
 			<BoxControl
-				className='mt10'
+				className='bPlMT10'
 				label={ <Flex>{ __( 'Border Radius', 'b-blocks' ) } <Device /></Flex> }
 				values={ at( media, device, 'radius' ) }
 				onChange={(val) => updateObj('media', val, device, 'radius')}
 			/>
 
 			<BoxControl
-				className='mt10'
+				className='bPlMT10'
 				label={ <Flex>{ __( 'Margin', 'b-blocks' ) } <Device /></Flex> }
 				values={ at( media, device, 'margin' ) }
 				onChange={(val) => updateObj('media', val, device, 'margin')}

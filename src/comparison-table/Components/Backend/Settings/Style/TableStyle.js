@@ -15,12 +15,12 @@ const TableStyle = ({ attributes, updateObj, device = 'desktop' }) => {
 
 	return <PanelBody className='bPlPanelBody' title={__('Table Style', 'b-blocks')} initialOpen={true}>
 		<Flex align='center'>
-			<Label className='mb0 flex2'><Flex justify='flex-start' gap={0}>{__('Max Width', 'b-blocks')} <Device /></Flex></Label>
+			<Label className='bPlMB0 flex2'><Flex justify='flex-start' gap={0}>{__('Max Width', 'b-blocks')} <Device /></Flex></Label>
 			<UnitControl className='flex1' value={table?.[device]?.width} onChange={(val) => updateObj('table', val, device, 'width')} __next40pxDefaultSize />
 		</Flex>
 
 		<SelectControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Cell Border Type', 'b-blocks')}
 			value={lockedBy || table.cellBorderType || 'collapse'}
 			labelPosition='edge'
@@ -38,19 +38,19 @@ const TableStyle = ({ attributes, updateObj, device = 'desktop' }) => {
 			{__('for its layout, so this control is inactive. Switch to Default or Striped to change it.', 'b-blocks')}
 		</Notice>}
 
-		<ColorControl className='mt10' label={__('Grid Line Color:', 'b-blocks')} value={table.borderColor} onChange={(val) => updateObj('table', val, 'borderColor')} />
+		<ColorControl className='bPlMT10' label={__('Grid Line Color:', 'b-blocks')} value={table.borderColor} onChange={(val) => updateObj('table', val, 'borderColor')} />
 
 		{borderLocked && <Notice status='info' isIcon={true}>
 			{__('This theme removes the outer frame so its cards stand free, so the border below has no effect. Grid Line Color still applies to the cells.', 'b-blocks')}
 		</Notice>}
 
-		<BorderBoxControl className='mt10' label={__('Border', 'b-blocks')} value={table.border || {}} onChange={(val) => updateObj('table', val, 'border')} />
+		<BorderBoxControl className='bPlMT10' label={__('Border', 'b-blocks')} value={table.border || {}} onChange={(val) => updateObj('table', val, 'border')} />
 
-		<BoxControl className='mt10' label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')} <Device /></Flex>} values={table?.[device]?.radius} resetValues={EMPTY_BOX} onChange={(val) => updateObj('table', val, device, 'radius')} />
+		<BoxControl className='bPlMT10' label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')} <Device /></Flex>} values={table?.[device]?.radius} resetValues={EMPTY_BOX} onChange={(val) => updateObj('table', val, device, 'radius')} />
 
-		<Background className='mt10' label={__('Background', 'b-blocks')} value={table.bg || {}} onChange={(val) => updateObj('table', val, 'bg')} />
+		<Background className='bPlMT10' label={__('Background', 'b-blocks')} value={table.bg || {}} onChange={(val) => updateObj('table', val, 'bg')} />
 
-		<ShadowControl className='mt10' label={__('Box Shadow', 'b-blocks')} value={table.shadow || []} onChange={(val) => updateObj('table', val, 'shadow')} />
+		<ShadowControl className='bPlMT10' label={__('Box Shadow', 'b-blocks')} value={table.shadow || []} onChange={(val) => updateObj('table', val, 'shadow')} />
 	</PanelBody>;
 };
 export default TableStyle;

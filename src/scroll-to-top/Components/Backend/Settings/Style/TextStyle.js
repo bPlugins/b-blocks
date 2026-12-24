@@ -29,7 +29,7 @@ const TextStyle = (props) => {
 
     <BorderBoxControl label={__('Border', 'b-blocks')} value={text[normal].border} onChange={(val) => updateObj('styles', val, 'text', normal, 'border')} />
     
-    <BoxControl className='mt10' label={__('Border Radius', 'b-blocks')} values={text[normal].radius} onChange={(val) => updateObj('styles', val,  'text', normal, 'radius')} />
+    <BoxControl className='bPlMT10' label={__('Border Radius', 'b-blocks')} values={text[normal].radius} onChange={(val) => updateObj('styles', val,  'text', normal, 'radius')} />
 
     </PanelBody>
 };

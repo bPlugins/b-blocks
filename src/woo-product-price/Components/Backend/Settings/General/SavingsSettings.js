@@ -14,7 +14,7 @@ const SavingsSettings = ( { attributes, updateObj, texts = {} } ) => {
 		/>
 
 		{ savings.show && <TextControl
-			className='mt20'
+			className='bPlMT20'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={ __( 'Savings Text', 'b-blocks' ) }

@@ -171,7 +171,7 @@ const Settings = ({ attributes, setAttributes }) => {
 					</Tooltip>
 				</PanelRow>)}
 
-				<div className='addItem mt10 mb10'>
+				<div className='addItem bPlMT10 bPlMB10'>
 					<Button label={__('Add New Dataset', 'b-blocks')} onClick={addDataset}><Dashicon icon='plus' />{__('Add New Dataset', 'b-blocks')}</Button>
 				</div>
 
@@ -195,7 +195,7 @@ const Settings = ({ attributes, setAttributes }) => {
 						</Tooltip>
 					</PanelRow>)}
 
-					<NumberControl className='mt20' label={__('Border Width:', 'b-blocks')} labelPosition='left' value={dataset.borderWidth} onChange={val => {
+					<NumberControl className='bPlMT20' label={__('Border Width:', 'b-blocks')} labelPosition='left' value={dataset.borderWidth} onChange={val => {
 						// const newData = produce(data, draft => {
 						// 	draft['datasets'][datasetIndex]['borderWidth'] = parseFloat(val);
 						// 	draft['datasets'][datasetIndex]['hoverBorderWidth'] = parseFloat(val);
@@ -206,11 +206,11 @@ const Settings = ({ attributes, setAttributes }) => {
 						setAttributes({ data: newData });
 					}} />
 
-					<NumberControl className='mt15' label={__('Point Size:', 'b-blocks')} labelPosition='left' value={dataset.pointRadius} onChange={val => updateData('datasets', datasetIndex, parseFloat(val), 'pointRadius')} />
+					<NumberControl className='bPlMT15' label={__('Point Size:', 'b-blocks')} labelPosition='left' value={dataset.pointRadius} onChange={val => updateData('datasets', datasetIndex, parseFloat(val), 'pointRadius')} />
 
-					<NumberControl className='mt15' label={__('Point Hover Size:', 'b-blocks')} labelPosition='left' value={dataset.pointHoverRadius} onChange={val => updateData('datasets', datasetIndex, parseFloat(val), 'pointHoverRadius')} />
+					<NumberControl className='bPlMT15' label={__('Point Hover Size:', 'b-blocks')} labelPosition='left' value={dataset.pointHoverRadius} onChange={val => updateData('datasets', datasetIndex, parseFloat(val), 'pointHoverRadius')} />
 
-					<PanelRow className='mt10'>
+					<PanelRow className='bPlMT10'>
 						<Label className=''>{__('Point Style:', 'b-blocks')}</Label>
 						<SelectControl value={dataset.pointStyle} onChange={val => updateData('datasets', datasetIndex, val, 'pointStyle')} options={pointStyles} />
 					</PanelRow>
@@ -241,19 +241,19 @@ const Settings = ({ attributes, setAttributes }) => {
 				</PanelRow>
 				<small>{__("Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'", 'b-blocks')}</small>
 
-				<UnitControl className='mt20' label={__('Width:', 'b-blocks')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Width:', 'b-blocks')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-				<UnitControl className='mt20' label={__('Height:', 'b-blocks')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Height:', 'b-blocks')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-				<Background className='mt20' label={__('Background:', 'b-blocks')} value={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
+				<Background className='bPlMT20' label={__('Background:', 'b-blocks')} value={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
 
 				<ColorControl label={__('Text Color:', 'b-blocks')} value={textColor} onChange={val => setAttributes({ textColor: val })} defaultColor='#666' />
 
-				<ToggleControl className='mt20' label={__('Show X Scale', 'b-blocks')} checked={isXScale} onChange={val => setAttributes({ isXScale: val })} />
+				<ToggleControl className='bPlMT20' label={__('Show X Scale', 'b-blocks')} checked={isXScale} onChange={val => setAttributes({ isXScale: val })} />
 
 				{isXScale && <ToggleControl label={__('Show X Grid Line', 'b-blocks')} checked={isXGridLine} onChange={val => setAttributes({ isXGridLine: val })} />}
 
-				<ToggleControl className='mt20' label={__('Show Y Scale', 'b-blocks')} checked={isYScale} onChange={val => setAttributes({ isYScale: val })} />
+				<ToggleControl className='bPlMT20' label={__('Show Y Scale', 'b-blocks')} checked={isYScale} onChange={val => setAttributes({ isYScale: val })} />
 
 				{isYScale && <ToggleControl label={__('Show Y Grid Line', 'b-blocks')} checked={isYGridLine} onChange={val => setAttributes({ isYGridLine: val })} />}
 
@@ -275,7 +275,7 @@ const Settings = ({ attributes, setAttributes }) => {
 					<ColorControl label={__('Title Color:', 'b-blocks')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} defaultColor={primaryColor} />
 				</>}
 
-				<ToggleControl className='mt20' label={__('Show Subtitle', 'b-blocks')} checked={isSubtitle} onChange={val => setAttributes({ isSubtitle: val })} />
+				<ToggleControl className='bPlMT20' label={__('Show Subtitle', 'b-blocks')} checked={isSubtitle} onChange={val => setAttributes({ isSubtitle: val })} />
 				{isSubtitle && <>
 					<PanelRow>
 						<Label className=''>{__('Subtitle:', 'b-blocks')}</Label>

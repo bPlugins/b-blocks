@@ -18,9 +18,9 @@ const Style = ({ attributes, setAttributes, updateObj, device, gradients }) => {
 		</PanelBody>
 
 		<PanelBody className="bPlPanelBody" initialOpen={false} title={__("Heading", "b-blocks")} >
-			<Typography className="mb10" value={heading.typography} onChange={(value) => updateObj('heading', value, 'typography')} />
+			<Typography className="bPlMB10" value={heading.typography} onChange={(value) => updateObj('heading', value, 'typography')} />
 			{["first", "last"].map((part,idx) =><div key={idx}>
-					<PanelRow className="mt20">
+					<PanelRow className="bPlMT20">
 
 						<BtnGroup label={('first' === part ? __('First Color Type:', 'b-blocks') : __('Last Color Type:', 'b-blocks'))} value={heading[part].colorType} onChange={(val) => setAttributes({ heading: { ...heading, [part]: { ...heading[part], colorType: val }, }, })} options={bgTypes} size="small" />
 					</PanelRow>
@@ -50,7 +50,7 @@ const Style = ({ attributes, setAttributes, updateObj, device, gradients }) => {
 
 		<PanelBody className="bPlPanelBody" initialOpen={false} title={__("Sub Heading", "b-blocks")} >
 
-			<Typography className="mb10" value={subHeading.typography} onChange={(value) => updateObj('subHeading', value, 'typography')} />
+			<Typography className="bPlMB10" value={subHeading.typography} onChange={(value) => updateObj('subHeading', value, 'typography')} />
 
 			<ColorControl color={subHeading.color} value={subHeading.color} label={__("Color", "b-blocks")} onChange={(value) => updateObj('subHeading', value, 'color')} />
 		</PanelBody>
@@ -61,28 +61,28 @@ const Style = ({ attributes, setAttributes, updateObj, device, gradients }) => {
 				<BtnGroup value={separator.alignment} onChange={(value) => updateObj('separator', value, 'alignment')} options={aligns} isIcon={true} />
 			</PanelRow>
 
-			<BoxControl className="mt20" label="Margin" resetValues={marginResetValues} values={separator.margin} onChange={(value) => updateObj('separator', value, 'margin')} />
+			<BoxControl className="bPlMT20" label="Margin" resetValues={marginResetValues} values={separator.margin} onChange={(value) => updateObj('separator', value, 'margin')} />
 
 			{separator.type === "line" && <>
-				<UnitControl className="mt20" label={__("Distance Between Lines", "b-blocks")} labelPosition="left" min={0} max={1000} step={5} value={separator.distance} onChange={(value) => updateObj('separator', value, 'distance')} />
+				<UnitControl className="bPlMT20" label={__("Distance Between Lines", "b-blocks")} labelPosition="left" min={0} max={1000} step={5} value={separator.distance} onChange={(value) => updateObj('separator', value, 'distance')} />
 				<br />
 
 				<TabPanel className="bPlTabPanel mini" activeClass="activeTab" tabs={leftRightOptions} onSelect={tabController} >
 					{(tab) => <>
-						<UnitControl className='mt10' label={__("Width", "b-blocks")} labelPosition="left" min={0} max={separator[tab.name].width.includes("%") ? 100 : 1000} step={1} value={separator[tab.name].width} onChange={(value) => updateObj('separator', value, tab.name, 'width')} />
+						<UnitControl className='bPlMT10' label={__("Width", "b-blocks")} labelPosition="left" min={0} max={separator[tab.name].width.includes("%") ? 100 : 1000} step={1} value={separator[tab.name].width} onChange={(value) => updateObj('separator', value, tab.name, 'width')} />
 
-						<UnitControl className="mt20" label={__("Height", "b-blocks")} labelPosition="left" min={0} max={separator[tab.name].height.includes("%") ? 100 : 1000} step={1} value={separator[tab.name].height} onChange={(value) => updateObj('separator', value, tab.name, 'height')} />
+						<UnitControl className="bPlMT20" label={__("Height", "b-blocks")} labelPosition="left" min={0} max={separator[tab.name].height.includes("%") ? 100 : 1000} step={1} value={separator[tab.name].height} onChange={(value) => updateObj('separator', value, tab.name, 'height')} />
 
-						<SolidBackground className="mt20" label="Color" value={separator[tab.name].color} onChange={(value) => updateObj('separator', value, tab.name, 'color')} />
+						<SolidBackground className="bPlMT20" label="Color" value={separator[tab.name].color} onChange={(value) => updateObj('separator', value, tab.name, 'color')} />
 
-						<BoxControl className="mt20" label={__("Border Radius", "b-blocks")} values={separator[tab.name].bRadius} resetValues={borderRadiusResetValues} onChange={(value) => updateObj('separator', value, tab.name, 'bRadius')} />
+						<BoxControl className="bPlMT20" label={__("Border Radius", "b-blocks")} values={separator[tab.name].bRadius} resetValues={borderRadiusResetValues} onChange={(value) => updateObj('separator', value, tab.name, 'bRadius')} />
 					</>}
 				</TabPanel>
 
 			</>}
 
 			{separator.type === "icon" && <>
-				<RangeControl className="mt20" value={separator.iconSize} label={__("Icon Size", "b-blocks")} min={0} max={300} step={1} onChange={(value) => updateObj('separator', value, 'iconSize')} />
+				<RangeControl className="bPlMT20" value={separator.iconSize} label={__("Icon Size", "b-blocks")} min={0} max={300} step={1} onChange={(value) => updateObj('separator', value, 'iconSize')} />
 
 				<ColorControl label="Icon Color" color={separator.iconColor} value={separator.iconColor} onChange={(value) => updateObj('separator', value, 'iconColor')} />
 			</>}

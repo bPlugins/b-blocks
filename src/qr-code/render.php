@@ -17,8 +17,12 @@ $bgColor   = $attributes['bgColor'] ?? '';
 $qrStyles = "#$id .$prefix{ " . ( in_array( $qrAlign, [ 'left', 'center', 'right', 'justify', 'start', 'end' ], true ) ? "text-align: $qrAlign; " : '' ) . "}";
 $siteUrl = $url ? $url : home_url( '/' );
 
+// goQR takes hex colours only: anything else (a saved url(), a CSS function) is not sent, the default is.
+$qrHex   = static function ( $value, $fallback ) {
+	return is_string( $value ) && preg_match( '/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i', $value ) ? ltrim( $value, '#' ) : $fallback;
+};
 // Each value is encoded, so a link with its own ?a=1&b=2 reaches the QR code whole.
-$qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=' . absint( $dimension ) . 'x' . absint( $dimension ) . '&color=' . rawurlencode( str_replace( '#', '', $color ) ) . '&bgcolor=' . rawurlencode( str_replace( '#', '', $bgColor ) ) . '&ecc=L&qzone=1&data=' . rawurlencode( $siteUrl );
+$qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=' . absint( $dimension ) . 'x' . absint( $dimension ) . '&color=' . rawurlencode( $qrHex( $color, '000' ) ) . '&bgcolor=' . rawurlencode( $qrHex( $bgColor, 'fff' ) ) . '&ecc=L&qzone=1&data=' . rawurlencode( $siteUrl );
 
 // The CSS goes to the page through WordPress (wp_add_inline_style), after the block's own stylesheet.
 wp_register_style( 'b-blocks-qr-code-inline', false, wp_style_is( 'b-blocks-qr-code-style', 'registered' ) ? [ 'b-blocks-qr-code-style' ] : [], B_BLOCKS_VERSION );

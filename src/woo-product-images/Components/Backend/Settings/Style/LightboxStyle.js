@@ -13,7 +13,7 @@ const LightboxStyle = ( { attributes, updateObj } ) => {
 
 	return <PanelBody className='bPlPanelBody' title={ __( 'Lightbox', 'b-blocks' ) } initialOpen={ false }>
 		<ColorControl label={ __( 'Overlay Color:', 'b-blocks' ) } value={ lightbox.overlay } defaultColor={ defaults.overlay } onChange={ ( val ) => updateObj( 'lightbox', val, 'overlay' ) } />
-		<ColorControl className='mt20' label={ __( 'Icon & Text Color:', 'b-blocks' ) } value={ lightbox.color } defaultColor={ defaults.color } onChange={ ( val ) => updateObj( 'lightbox', val, 'color' ) } />
+		<ColorControl className='bPlMT20' label={ __( 'Icon & Text Color:', 'b-blocks' ) } value={ lightbox.color } defaultColor={ defaults.color } onChange={ ( val ) => updateObj( 'lightbox', val, 'color' ) } />
 	</PanelBody>;
 };
 

@@ -41,7 +41,7 @@ const ItemSettings = ({ attributes, setAttributes, clientId, arrKey, index, setA
 		</PanelRow>
 		<small>{__('You can also change the content position by dragging element.', 'b-blocks')}</small>
 
-		<PanelRow className='mt20'>
+		<PanelRow className='bPlMT20'>
 			<Label className=''>{__('Title:', 'b-blocks')}</Label>
 			<TextControl value={title} onChange={val => updateSlide(index, 'title', val)} placeholder={__('Slide title', 'b-blocks')} />
 		</PanelRow>
@@ -53,7 +53,7 @@ const ItemSettings = ({ attributes, setAttributes, clientId, arrKey, index, setA
 
 		<ColorControl label={__('Description Color:', 'b-blocks')} value={descColor} onChange={val => updateSlide(index, 'descColor', val)} defaultColor='#fff' />
 
-		<PanelRow className='mt20'>
+		<PanelRow className='bPlMT20'>
 			<Label className=''>{__('Button Text:', 'b-blocks')}</Label>
 			<TextControl value={btnText} onChange={val => updateSlide(index, 'btnText', val)} placeholder={__('Button label', 'b-blocks')} />
 		</PanelRow>

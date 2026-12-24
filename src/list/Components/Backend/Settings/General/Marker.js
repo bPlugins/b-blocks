@@ -11,13 +11,13 @@ const Marker = (props) => {
   const { markerType} = marker;
   return <PanelBody className='bPlPanelBody' title={__('Marker', 'b-blocks')} initialOpen={false}>
     <Flex align='center'>
-      <Label className='flex1 mt0'>{__('Marker Type', 'b-blocks')}</Label>
+      <Label className='flex1 bPlMT0'>{__('Marker Type', 'b-blocks')}</Label>
       <SelectControl className='flex1' options={markerOptions} value={markerType} onChange={(val)=>updateObj('marker', val, 'markerType')} />
     </Flex>
 
     {/* { 
       markerType === 'icon' && <>
-        <Flex align='center' className='mt10'>
+        <Flex align='center' className='bPlMT10'>
           <Label className='flex1'>{__('Icon Alignment', 'b-blocks')}</Label>
           <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={align} onChange={(val) => updateObj('marker', val, 'align')} >
             <ToggleGroupControlOptionIcon label="Top" value="top" icon={VerticalTopIcon} />

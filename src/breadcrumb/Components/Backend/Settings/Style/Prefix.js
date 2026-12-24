@@ -11,7 +11,7 @@ const Prefix = ({ attributes, updateObj, device }) => {
 
     {prefixOptions.type === 'library' && <>
       <Flex>
-        <Label className='flex2 mb0'>{__('Size', 'b-blocks')}<Device/></Label>
+        <Label className='flex2 bPlMB0'>{__('Size', 'b-blocks')}<Device/></Label>
         <UnitControl className='flex1' value={prefix.library[device].size} onChange={(val) => updateObj('styles', val, 'prefix', 'library', device, 'size')} />
       </Flex>
     </>}
@@ -19,12 +19,12 @@ const Prefix = ({ attributes, updateObj, device }) => {
     {
       prefixOptions.type === 'image' && <>
         <Flex>
-          <Label className='flex2 mb0'>{__('Height', 'b-blocks')}</Label>
+          <Label className='flex2 bPlMB0'>{__('Height', 'b-blocks')}</Label>
           <UnitControl className='flex1' value={prefix.image.height} onChange={(val) => updateObj('styles', val, 'prefix', 'image', 'height')} />
         </Flex>
 
-        <Flex className='mt10'>
-          <Label className='flex2 mb0'>{__('Width', 'b-blocks')}</Label>
+        <Flex className='bPlMT10'>
+          <Label className='flex2 bPlMB0'>{__('Width', 'b-blocks')}</Label>
           <UnitControl className='flex1' value={prefix.image.width} onChange={(val) => updateObj('styles', val, 'prefix', 'image', 'width')} />
         </Flex>
 
@@ -34,7 +34,7 @@ const Prefix = ({ attributes, updateObj, device }) => {
 
     {/* <UnitControl label={__('Right Gap', 'b-blocks')} value={prefix[device].rightGap} onChange={(val) => updateObj('styles', val, 'prefix', device, 'rightGap')} /> */}
 
-    <BoxControl className='mt10' label={__('Padding', 'b-blocks')} values={prefix[device].padding} onChange={(val) => updateObj('styles', val, 'prefix', device, 'padding')} />
+    <BoxControl className='bPlMT10' label={__('Padding', 'b-blocks')} values={prefix[device].padding} onChange={(val) => updateObj('styles', val, 'prefix', device, 'padding')} />
 
     {prefixOptions.type === 'text' && <ColorControl label={__('Color', 'b-blocks')} value={prefix.color} onChange={(val) => updateObj('styles', val, 'prefix', 'color')} />}
 
@@ -44,7 +44,7 @@ const Prefix = ({ attributes, updateObj, device }) => {
 
     <BorderBoxControl label={__('Border', 'b-blocks')} value={prefix.border} onChange={(val) => updateObj('styles', val, 'prefix', 'border')} />
 
-    <BoxControl className='mt10' label={__('Border Radius', 'b-blocks')} values={prefix[device].radius} onChange={(val) => updateObj('styles', val, 'prefix', device, 'radius')} />
+    <BoxControl className='bPlMT10' label={__('Border Radius', 'b-blocks')} values={prefix[device].radius} onChange={(val) => updateObj('styles', val, 'prefix', device, 'radius')} />
   </PanelBody>
 };
 

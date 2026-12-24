@@ -28,7 +28,7 @@ const ThumbnailsStyle = ({ attributes, updateObj, device }) => {
 		/>
 
 		<RangeControl
-			className='mt20'
+			className='bPlMT20'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={__('Transition Duration (ms)', 'b-blocks')}
@@ -43,7 +43,7 @@ const ThumbnailsStyle = ({ attributes, updateObj, device }) => {
 		/>
 
 		<SelectControl
-			className='mt20'
+			className='bPlMT20'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={__('Transition Easing', 'b-blocks')}
@@ -53,14 +53,14 @@ const ThumbnailsStyle = ({ attributes, updateObj, device }) => {
 			onChange={(val) => updateObj('thumbs', val, 'transition', 'easing')}
 		/>
 
-		<div className='mt20'>
+		<div className='bPlMT20'>
 			<Label className=''>{__('Thumbnails Background & Border', 'b-blocks')}</Label>
-			<TabPanel className='bPlTabPanel small mt5' activeClass='activeTab' tabs={normalHoverTabs} onSelect={tabController}>
+			<TabPanel className='bPlTabPanel small bPlMT5' activeClass='activeTab' tabs={normalHoverTabs} onSelect={tabController}>
 				{({ name: state }) => <>
-					<Background className='mt10' label={__('Background', 'b-blocks')} value={thumbs[state]?.bg} defaults={defaults.thumbs[state]?.bg} isImage={false} onChange={(val) => updateObj('thumbs', val, state, 'bg')} />
+					<Background className='bPlMT10' label={__('Background', 'b-blocks')} value={thumbs[state]?.bg} defaults={defaults.thumbs[state]?.bg} isImage={false} onChange={(val) => updateObj('thumbs', val, state, 'bg')} />
 
 					<BorderBoxControl
-						className='mt10'
+						className='bPlMT10'
 						__next40pxDefaultSize
 						label={__('Border', 'b-blocks')}
 						withSlider
@@ -69,24 +69,24 @@ const ThumbnailsStyle = ({ attributes, updateObj, device }) => {
 						onChange={(val) => updateObj('thumbs', val || {}, state, 'border')}
 					/>
 
-					<BoxControl label={<Flex className='mb5'>{__('Border Radius', 'b-blocks')}<Device /></Flex>} values={thumbs[state]?.radius?.[device]} onChange={(val) => updateObj('thumbs', val, state, 'radius', device)} />
+					<BoxControl label={<Flex className='bPlMB5'>{__('Border Radius', 'b-blocks')}<Device /></Flex>} values={thumbs[state]?.radius?.[device]} onChange={(val) => updateObj('thumbs', val, state, 'radius', device)} />
 
-					<BoxControl className='mt20' label={<Flex>{__('Padding', 'b-blocks')}<Device /></Flex>} values={thumbs[state]?.padding?.[device]} onChange={(val) => updateObj('thumbs', val, state, 'padding', device)} />
+					<BoxControl className='bPlMT20' label={<Flex>{__('Padding', 'b-blocks')}<Device /></Flex>} values={thumbs[state]?.padding?.[device]} onChange={(val) => updateObj('thumbs', val, state, 'padding', device)} />
 
-					<ShadowControl className='mt20' label={__('Box Shadow', 'b-blocks')} value={thumbs[state]?.shadow || []} onChange={(val) => updateObj('thumbs', val, state, 'shadow')} />
+					<ShadowControl className='bPlMT20' label={__('Box Shadow', 'b-blocks')} value={thumbs[state]?.shadow || []} onChange={(val) => updateObj('thumbs', val, state, 'shadow')} />
 
 				</>}
 			</TabPanel>
 		</div>
 
-		<div className='mt20'>
+		<div className='bPlMT20'>
 			<Label className=''>{__('Active Thumbnail Background & Border', 'b-blocks')}</Label>
-			<TabPanel className='bPlTabPanel small mt5' activeClass='activeTab' tabs={normalHoverTabs} onSelect={tabController}>
+			<TabPanel className='bPlTabPanel small bPlMT5' activeClass='activeTab' tabs={normalHoverTabs} onSelect={tabController}>
 				{({ name: state }) => <>
-					<Background className='mt10' label={__('Background', 'b-blocks')} value={activeThumbs[state]?.bg} defaults={defaults.activeThumbs[state]?.bg} isImage={false} onChange={(val) => updateObj('activeThumbs', val, state, 'bg')} />
+					<Background className='bPlMT10' label={__('Background', 'b-blocks')} value={activeThumbs[state]?.bg} defaults={defaults.activeThumbs[state]?.bg} isImage={false} onChange={(val) => updateObj('activeThumbs', val, state, 'bg')} />
 
 					<BorderBoxControl
-						className='mt10'
+						className='bPlMT10'
 						__next40pxDefaultSize
 						label={__('Border', 'b-blocks')}
 						withSlider
@@ -95,11 +95,11 @@ const ThumbnailsStyle = ({ attributes, updateObj, device }) => {
 						onChange={(val) => updateObj('activeThumbs', val || {}, state, 'border')}
 					/>
 
-					<BoxControl className='mt20' label={<Flex >{__('Border Radius', 'b-blocks')}<Device /></Flex>} values={activeThumbs[state]?.radius?.[device]} onChange={(val) => updateObj('activeThumbs', val, state, 'radius', device)} />
+					<BoxControl className='bPlMT20' label={<Flex >{__('Border Radius', 'b-blocks')}<Device /></Flex>} values={activeThumbs[state]?.radius?.[device]} onChange={(val) => updateObj('activeThumbs', val, state, 'radius', device)} />
 
-					<BoxControl className='mt20' label={<Flex>{__('Padding', 'b-blocks')}<Device /></Flex>} values={activeThumbs[state]?.padding?.[device]} onChange={(val) => updateObj('activeThumbs', val, state, 'padding', device)} />
+					<BoxControl className='bPlMT20' label={<Flex>{__('Padding', 'b-blocks')}<Device /></Flex>} values={activeThumbs[state]?.padding?.[device]} onChange={(val) => updateObj('activeThumbs', val, state, 'padding', device)} />
 
-					<ShadowControl className='mt20' label={__('Box Shadow', 'b-blocks')} value={activeThumbs[state]?.shadow || []} onChange={(val) => updateObj('activeThumbs', val, state, 'shadow')} />
+					<ShadowControl className='bPlMT20' label={__('Box Shadow', 'b-blocks')} value={activeThumbs[state]?.shadow || []} onChange={(val) => updateObj('activeThumbs', val, state, 'shadow')} />
 				</>}
 			</TabPanel>
 		</div>

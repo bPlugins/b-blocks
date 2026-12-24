@@ -9,7 +9,7 @@ const LayoutSettings = ({ attributes, setAttributes, device }) => {
 
 	return <PanelBody className='bPlPanelBody' title={__('Layout Settings', 'b-blocks')} initialOpen={false}>
 		<PanelRow>
-			<Label className='mb5'>{__('Columns:', 'b-blocks')}</Label>
+			<Label className='bPlMB5'>{__('Columns:', 'b-blocks')}</Label>
 			<Device />
 		</PanelRow>
 		<RangeControl value={columns?.[device]} onChange={val => setAttributes({ columns: { ...columns, [device]: val } })} min={1} max={6} step={1} beforeIcon='grid-view' />
@@ -17,9 +17,9 @@ const LayoutSettings = ({ attributes, setAttributes, device }) => {
 		<Label>{__('Column Gap:', 'b-blocks')}</Label>
 		<RangeControl value={columnGap} onChange={val => setAttributes({ columnGap: val })} min={0} max={250} step={1} beforeIcon='arrow-right-alt' />
 
-		<UnitControl className='mt20' label={__('Width:', 'b-blocks')} labelPosition='left' value={sliderWidth} onChange={val => setAttributes({ sliderWidth: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+		<UnitControl className='bPlMT20' label={__('Width:', 'b-blocks')} labelPosition='left' value={sliderWidth} onChange={val => setAttributes({ sliderWidth: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-		<UnitControl className='mt20' label={__('Height:', 'b-blocks')} labelPosition='left' value={sliderHeight} onChange={val => setAttributes({ sliderHeight: val })} units={[pxUnit(), emUnit(), vhUnit()]} />
+		<UnitControl className='bPlMT20' label={__('Height:', 'b-blocks')} labelPosition='left' value={sliderHeight} onChange={val => setAttributes({ sliderHeight: val })} units={[pxUnit(), emUnit(), vhUnit()]} />
 	</PanelBody>;
 };
 export default LayoutSettings;

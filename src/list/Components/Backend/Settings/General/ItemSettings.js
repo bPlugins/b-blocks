@@ -8,14 +8,14 @@ const ItemSettings = (props) => {
   const item = items[index]
   return <>
     <TextControl label={__('Text', 'b-blocks')} value={item.text} onChange={(val) => updateObj('items', val, index, 'text')} />
-    <IconLibrary className='mt10' label={__('Icon', 'b-blocks')} value={item.icon} onChange={(val) => updateObj('items', val, index, 'icon')} />
+    <IconLibrary className='bPlMT10' label={__('Icon', 'b-blocks')} value={item.icon} onChange={(val) => updateObj('items', val, index, 'icon')} />
     
     <TextControl label={__('Link', 'b-blocks')} value={item.link} onChange={(val) => updateObj('items', val, index, 'link')} />
     
     <CheckboxControl label={__('Open in new window', 'b-blocks')} checked={item.newWindow} onChange={(val) => updateObj('items', val, index, 'newWindow')} />
     
-    {/* <ColorControl className='mt10' label={__('Text Color', 'b-blocks')} value={item.textColor} onChange={(val) => updateObj('items', val, index, 'textColor')} />
-    <ColorControl className='mt10' label={__('Marker Color', 'b-blocks')} value={item.markerColor} onChange={(val) => updateObj('items', val, index, 'markerColor')} /> */}
+    {/* <ColorControl className='bPlMT10' label={__('Text Color', 'b-blocks')} value={item.textColor} onChange={(val) => updateObj('items', val, index, 'textColor')} />
+    <ColorControl className='bPlMT10' label={__('Marker Color', 'b-blocks')} value={item.markerColor} onChange={(val) => updateObj('items', val, index, 'markerColor')} /> */}
 	</>
 }
 

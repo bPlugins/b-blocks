@@ -17,7 +17,7 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 	};
 
 	const toggle = (key, label) => <ToggleControl
-		className='mt10'
+		className='bPlMT10'
 		label={label}
 		checked={!!elements[key]}
 		onChange={(val) => updateObj('elements', val, key)}
@@ -32,7 +32,7 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 		</Flex>
 
 		{'list' !== layout.type && <RangeControl
-			className='mt10'
+			className='bPlMT10'
 			label={<Flex>{__('Columns', 'b-blocks')} <Device /></Flex>}
 			value={parseInt(at(layout, device, 'columns'), 10) || columnFallback[device]}
 			onChange={(val) => updateObj('layout', val || columnFallback[device], device, 'columns')}
@@ -48,7 +48,7 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 		{toggle('rating', __('Show Rating', 'b-blocks'))}
 
 		{elements.rating && <ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Show When Unreviewed', 'b-blocks')}
 			help={__('Empty stars for products nobody has reviewed yet.', 'b-blocks')}
 			checked={false !== rating.showEmpty}
@@ -58,7 +58,7 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 		{elements.rating && <SelectControl
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
-			className='mt10'
+			className='bPlMT10'
 			label={__('Rating Style', 'b-blocks')}
 			labelPosition='edge'
 			value={rating.style}
@@ -82,7 +82,7 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 			/>
 
 			<TextControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				label={__('Suffix', 'b-blocks')}
@@ -91,7 +91,7 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 			/>
 
 			{elements.progressBar && <>
-				<Label className='mt20 mb5'>{__('Without Stock Value (%):', 'b-blocks')}</Label>
+				<Label className='bPlMT20 bPlMB5'>{__('Without Stock Value (%):', 'b-blocks')}</Label>
 
 				<NumberControl
 					__next40pxDefaultSize
@@ -108,14 +108,14 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 		{toggle('title', __('Show Title', 'b-blocks'))}
 
 		{elements.title && <>
-			<Label className='mt20 mb5'>{__('Title Tag:', 'b-blocks')}</Label>
+			<Label className='bPlMT20 bPlMB5'>{__('Title Tag:', 'b-blocks')}</Label>
 			<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={layout.titleTag} onChange={(val) => updateObj('layout', val || 'h4', 'titleTag')}>
 				{titleTagOptions.map((o) => <ToggleGroupControlOption key={o.value} label={o.label} value={o.value} />)}
 			</ToggleGroupControl>
 		</>}
 
 		{(elements.cart || elements.viewButton) && <>
-			<Label className='mt20 mb5'>{__('Buttons:', 'b-blocks')}</Label>
+			<Label className='bPlMT20 bPlMB5'>{__('Buttons:', 'b-blocks')}</Label>
 
 			{elements.image && <Flex>
 				<Label className='flex2'>{__('Position:', 'b-blocks')}</Label>
@@ -124,14 +124,14 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 				</ToggleGroupControl>
 			</Flex>}
 
-			{elements.image && !['below', 'split'].includes(layout.actionPosition) && <Flex className='mt10'>
+			{elements.image && !['below', 'split'].includes(layout.actionPosition) && <Flex className='bPlMT10'>
 				<Label className='flex2'>{__('Align:', 'b-blocks')}</Label>
 				<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={layout.actionAlign} onChange={(val) => updateObj('layout', val || 'center', 'actionAlign')}>
 					{actionAlignOptions.map((o) => <ToggleGroupControlOption key={o.value} label={o.label} value={o.value} />)}
 				</ToggleGroupControl>
 			</Flex>}
 
-			{elements.cart && elements.viewButton && 'split' !== layout.actionPosition && <Flex className='mt10'>
+			{elements.cart && elements.viewButton && 'split' !== layout.actionPosition && <Flex className='bPlMT10'>
 				<Label className='flex2'>{__('First:', 'b-blocks')}</Label>
 				<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={layout.actionOrder} onChange={(val) => updateObj('layout', val || 'cart', 'actionOrder')}>
 					{actionOrderOptions.map((o) => <ToggleGroupControlOption key={o.value} label={o.label} value={o.value} />)}
@@ -139,14 +139,14 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 			</Flex>}
 
 			{'split' !== layout.actionPosition && <ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Full Width Buttons', 'b-blocks')}
 				checked={!!layout.actionFull}
 				onChange={(val) => updateObj('layout', val, 'actionFull')}
 			/>}
 
 			<ToggleControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Icon Only', 'b-blocks')}
 				help={__('Hides the button text. The label is kept for screen readers.', 'b-blocks')}
 				checked={!!layout.actionIconOnly}
@@ -155,7 +155,7 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 		</>}
 
 		{elements.image && <SelectControl
-			className='mt10'
+			className='bPlMT10'
 			labelPosition='edge'
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom

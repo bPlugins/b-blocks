@@ -13,7 +13,7 @@ const Model = ({ attributes, setAttributes }) => {
 		<InlineDetailMediaUpload types={['model/gltf-binary', 'model/gltf+json']} value={model} onChange={val => setAttributes({ model: val, animationName: '', variantName: '' })} placeholder={__('Enter Model URL', 'b-blocks')} />
 
 		{/* <PanelRow>
-			<Label className='mb5'>{__('Source Type:', 'b-blocks')}</Label>
+			<Label className='bPlMB5'>{__('Source Type:', 'b-blocks')}</Label>
 			<BtnGroup value={sourceType} onChange={val => setAttributes({ sourceType: val })} options={sourceTypes} />
 		</PanelRow>
 		{'upload' === sourceType && <small>{__('Please refresh the page first, if you install the plugin for the first time from gutenberg editor', 'b-blocks')}</small>}
@@ -41,20 +41,20 @@ const Model = ({ attributes, setAttributes }) => {
 			<TextControl value={modelLink} onChange={val => setAttributes({ modelLink: val })} />
 		</>} */}
 
-		<UnitControl className='mt20' label={__('Width:', 'b-blocks')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+		<UnitControl className='bPlMT20' label={__('Width:', 'b-blocks')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 		<small>{__('Keep width 0, to auto width.', 'b-blocks')}</small>
 
-		<UnitControl className='mt20' label={__('Height:', 'b-blocks')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+		<UnitControl className='bPlMT20' label={__('Height:', 'b-blocks')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 		<small>{__('Keep height 0, to 350px height.', 'b-blocks')}</small>
 
-		<ToggleControl className='mt20' label={__('Controls via mouse/touch', 'b-blocks')} checked={isTouchMove} onChange={val => setAttributes({ isTouchMove: val })} />
+		<ToggleControl className='bPlMT20' label={__('Controls via mouse/touch', 'b-blocks')} checked={isTouchMove} onChange={val => setAttributes({ isTouchMove: val })} />
 
 		{isTouchMove && <>
-			<ToggleControl className='mt20' label={__('Zoom', 'b-blocks')} checked={isZoom} onChange={val => setAttributes({ isZoom: val })} />
+			<ToggleControl className='bPlMT20' label={__('Zoom', 'b-blocks')} checked={isZoom} onChange={val => setAttributes({ isZoom: val })} />
 			<small>{__("Enable 'Controls via mouse/touch' to work Zoom!", 'b-blocks')}</small>
 		</>}
 
-		<PanelRow className='mt20'>
+		<PanelRow className='bPlMT20'>
 			<Label className=''>{__('Loading Type:', 'b-blocks')}</Label>
 			<SelectControl value={loadingType} onChange={val => setAttributes({ loadingType: val })} options={loadingTypes} />
 		</PanelRow>

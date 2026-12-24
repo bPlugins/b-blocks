@@ -38,8 +38,8 @@ const ItemSettings = ({ attributes, setAttributes, index, updateObj }) => {
 
   return <>
     <ToggleControl label={__('Initial Active', 'b-blocks')} checked={tab.isDefault} value={tab.isDefault} onChange={handleInitialActive} />
-    <TextControl type='text' className='mt10' label={__('Title', 'b-blocks')} value={tab.title} onChange={val => updateObj('tabLists', val, index, 'title')} />
-    <TextareaControl rows={2} className='mt10' label={__('Sub Title', 'b-blocks')} value={tab.subTitle} onChange={val => updateObj('tabLists', val, index, 'subTitle')} />
+    <TextControl type='text' className='bPlMT10' label={__('Title', 'b-blocks')} value={tab.title} onChange={val => updateObj('tabLists', val, index, 'title')} />
+    <TextareaControl rows={2} className='bPlMT10' label={__('Sub Title', 'b-blocks')} value={tab.subTitle} onChange={val => updateObj('tabLists', val, index, 'subTitle')} />
 
     <Label>{__('Icon Type', 'b-blocks')}</Label>
 
@@ -49,10 +49,10 @@ const ItemSettings = ({ attributes, setAttributes, index, updateObj }) => {
       <ToggleGroupControlOption label='Upload SVG' value='svg' />
     </ToggleGroupControl>
 
-    {tab.iconType === 'library' && <IconLibrary className='mt10' label={__('Icon Library', 'b-blocks')} value={tab.library} onChange={val => updateObj('tabLists', val, index, 'library')} />}
+    {tab.iconType === 'library' && <IconLibrary className='bPlMT10' label={__('Icon Library', 'b-blocks')} value={tab.library} onChange={val => updateObj('tabLists', val, index, 'library')} />}
     {
       tab.iconType === 'svg' && <>
-        <MediaArea className='mt10' label={__('Upload SVG', 'b-blocks')} types={['image/svg+xml']} onClick={enableSVGUpload} value={{ url: tab.svg }} onChange={async (value) => {
+        <MediaArea className='bPlMT10' label={__('Upload SVG', 'b-blocks')} types={['image/svg+xml']} onClick={enableSVGUpload} value={{ url: tab.svg }} onChange={async (value) => {
           const svgStr = value?.url ? await svgSanitizer.sanitizeFile(value?.url) : '';
           updateObj('tabLists', svgStr, index, 'svg');
         }} isSvgEnabled={true} />

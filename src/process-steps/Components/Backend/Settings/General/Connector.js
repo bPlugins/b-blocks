@@ -22,13 +22,13 @@ const Connector = ({ attributes, updateObj }) => {
 
 
 
-			<Flex className='mt10'>
-				<Label className='mb0 flex2'>{__('Connector width', 'b-blocks')}</Label>
+			<Flex className='bPlMT10'>
+				<Label className='bPlMB0 flex2'>{__('Connector width', 'b-blocks')}</Label>
 
 				<UnitControl className='flex1' labelPosition='edge' isUnitSelectTabbable value={width} onChange={(val) => updateObj('connector', val, 'width')} min={1} max={8} />
 			</Flex>
 
-			<SelectControl className='mt10' label={__('Connector style', 'b-blocks')} labelPosition='edge' value={style} options={CONNECTOR_STYLE_OPTIONS} onChange={(val) => updateObj('connector', val, 'style')} __nextHasNoMarginBottom />
+			<SelectControl className='bPlMT10' label={__('Connector style', 'b-blocks')} labelPosition='edge' value={style} options={CONNECTOR_STYLE_OPTIONS} onChange={(val) => updateObj('connector', val, 'style')} __nextHasNoMarginBottom />
 		</>}
 	</PanelBody>;
 };

@@ -45,7 +45,7 @@ const General = (props) => {
                     }} isSvgEnabled={true} />}
 
                     {icon.type.iconType === 'library' && (
-                        <IconLibrary className='mt10' label={__('Icon Library', 'b-blocks')} value={icon.library} onChange={(value) => setAttributes({ icon: updateData(icon, value, 'library') })} />
+                        <IconLibrary className='bPlMT10' label={__('Icon Library', 'b-blocks')} value={icon.library} onChange={(value) => setAttributes({ icon: updateData(icon, value, 'library') })} />
                     )}
                 </>
             )}
@@ -56,14 +56,14 @@ const General = (props) => {
             <NumberControl label={__('Fill Duration', 'b-blocks')} labelPosition='edge' value={options.duration} onChange={(value) => setAttributes({ options: updateData(options, value, 'duration') })} />
 
             <small>Duration on SVG files (in ms)</small>
-            <NumberControl className='mt10' label={__('Delay', 'b-blocks')} labelPosition='edge' value={options.delay} onChange={(value) => setAttributes({ options: updateData(options, value, 'delay') })} />
+            <NumberControl className='bPlMT10' label={__('Delay', 'b-blocks')} labelPosition='edge' value={options.delay} onChange={(value) => setAttributes({ options: updateData(options, value, 'delay') })} />
 
             <small>Duration on SVG draws (in ms)</small>
-            <SelectControl className='mt10 mb10' label={__('Direction', 'b-blocks')} labelPosition='edge' options={[{ label: 'Normal', value: 'normal' }, { label: 'Reverse', value: 'reverse' }, { label: 'Alternate', value: 'alternate' },]} value={options.direction} onChange={(value) => setAttributes({ options: updateData(options, value, 'direction'), })} />
+            <SelectControl className='bPlMT10 bPlMB10' label={__('Direction', 'b-blocks')} labelPosition='edge' options={[{ label: 'Normal', value: 'normal' }, { label: 'Reverse', value: 'reverse' }, { label: 'Alternate', value: 'alternate' },]} value={options.direction} onChange={(value) => setAttributes({ options: updateData(options, value, 'direction'), })} />
 
             <ToggleControl label={__('Repeat Drawing', 'b-blocks')} checked={options.repeat} value={options.repeat} onChange={(value) => setAttributes({ options: updateData(options, value, 'repeat') })} />
 
-            <SelectControl className='mt10' label={__('Animation Easing', 'b-blocks')} labelPosition='edge' options={easingOptions} value={options.easing} onChange={(value) => setAttributes({ options: updateData(options, value, 'easing') })} />
+            <SelectControl className='bPlMT10' label={__('Animation Easing', 'b-blocks')} labelPosition='edge' options={easingOptions} value={options.easing} onChange={(value) => setAttributes({ options: updateData(options, value, 'easing') })} />
         </PanelBody>
     </>
 };

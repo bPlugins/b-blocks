@@ -280,11 +280,11 @@ const aiContentEditorControls = createHigherOrderComponent((BlockEdit) => {
                                 </Flex>
 
                                 {contents && !isLoading && (
-                                    <div className="bBlocksContentGenerateAiPreview mt10">
+                                    <div className="bBlocksContentGenerateAiPreview bPlMT10">
                                         <h4>{__('Generated Content Preview:', 'b-blocks')}</h4>
                                         <div className="bBlocksAiContentPreview" > {contents}  </div>
 
-                                        <Flex className='mt10'>
+                                        <Flex className='bPlMT10'>
                                             <Button
                                                 size='medium'
                                                 onClick={() => replaceCurrentContent('replace')}

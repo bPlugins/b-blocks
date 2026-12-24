@@ -1,7 +1,7 @@
 import { InspectorControls } from '@wordpress/block-editor';
 import { TabPanel } from '@wordpress/components';
 
-import Advanced from '../../../../../../bpl-tools/Advanced/Free'
+import Advanced from '../../../../../../bpl-tools/Advanced'
 import { tabController } from '../../../../../../bpl-tools/utils/functions';
 
 import { generalStyleTabs } from '../../../utils/options';
@@ -11,10 +11,8 @@ import Style from './Style/Style';
 const defEnabled = {
 	dimension: ['padding', 'margin', 'width','height'],
 	// dimension: ['padding', 'margin', 'width', 'minWidth', 'maxWidth', 'height', 'minHeight', 'maxHeight'],
-	transform: true,
 	background: ['normal', 'hover', 'overlay'],
 	borderShadow: ['normal', 'hover', 'border', 'shadow'],
-	mask: true,
 	animation: true,
 	visibility: ['zIndex', 'overflow'],
 	responsive: true,

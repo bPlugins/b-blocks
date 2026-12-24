@@ -7,7 +7,7 @@ import { at } from '../../../utils/functions';
 
 const ButtonIcon = ( { group, value = {}, updateObj, device = 'desktop' } ) => <>
 	<ToggleControl
-		className='mt10'
+		className='bPlMT10'
 		label={ __( 'Show Icon', 'b-blocks' ) }
 		checked={ false !== value.showIcon }
 		onChange={ ( val ) => updateObj( group, val, 'showIcon' ) }
@@ -15,21 +15,21 @@ const ButtonIcon = ( { group, value = {}, updateObj, device = 'desktop' } ) => <
 
 	{ false !== value.showIcon && <>
 		<IconLibrary
-			className='mt10'
+			className='bPlMT10'
 			label={ __( 'Icon', 'b-blocks' ) }
 			value={ value.icon }
 			onChange={ ( val ) => updateObj( group, val, 'icon' ) }
 		/>
 
 		<ColorControl
-			className='mt10'
+			className='bPlMT10'
 			label={ __( 'Icon Color:', 'b-blocks' ) }
 			value={ value.iconColor }
 			onChange={ ( val ) => updateObj( group, val, 'iconColor' ) }
 		/>
 
 		<UnitControl
-			className='mt10'
+			className='bPlMT10'
 			__next40pxDefaultSize
 			label={ <Flex>{ __( 'Icon Size', 'b-blocks' ) } <Device /></Flex> }
 			labelPosition='edge'
@@ -39,7 +39,7 @@ const ButtonIcon = ( { group, value = {}, updateObj, device = 'desktop' } ) => <
 			onChange={(val) => updateObj(group, val || '', device, 'iconSize')}
 		/>
 
-		<Flex className='mt10'>
+		<Flex className='bPlMT10'>
 			<Label className='flex2'>{ __( 'Icon Position:', 'b-blocks' ) }</Label>
 			<ToggleGroupControl
 				className='flex1'

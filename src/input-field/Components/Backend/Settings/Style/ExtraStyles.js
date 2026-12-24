@@ -19,7 +19,7 @@ const ExtraStyles = ({ attributes, updateObj }) => {
 		{isChoice && <>
 			<ColorControl label={__('Choice Text Color', 'b-blocks')} value={choice.color} onChange={(val) => updateObj('fieldStyles', val, 'choice', 'color')} />
 			<ColorControl label={__('Checked Color', 'b-blocks')} value={choice.accent} onChange={(val) => updateObj('fieldStyles', val, 'choice', 'accent')} />
-			{'consent' !== type && <UnitControl className='mt10' label={__('Gap Between Choices', 'b-blocks')} labelPosition='edge' value={choice.gap} onChange={(val) => updateObj('fieldStyles', val, 'choice', 'gap')} />}
+			{'consent' !== type && <UnitControl className='bPlMT10' label={__('Gap Between Choices', 'b-blocks')} labelPosition='edge' value={choice.gap} onChange={(val) => updateObj('fieldStyles', val, 'choice', 'gap')} />}
 			<Typography label={__('Choice Typography', 'b-blocks')} value={Array.isArray(choice.typo) ? {} : choice.typo || {}} onChange={(val) => updateObj('fieldStyles', val, 'choice', 'typo')} />
 		</>}
 		{'textarea' === type && typeOptions?.textarea?.counter && <ColorControl label={__('Counter Color', 'b-blocks')} value={counter.color} onChange={(val) => updateObj('fieldStyles', val, 'counter', 'color')} />}

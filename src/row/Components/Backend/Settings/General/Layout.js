@@ -21,18 +21,18 @@ const Layout = (props) => {
     return <PanelBody className='bPlPanelBody' title={__('Layout', 'b-blocks')} initialOpen={true}>
         {/* <SelectControl label={__('Layout Type', 'b-blocks')} labelPosition='edge' value={layout.type} onChange={val => updateObj('layout', val, 'type')} options={[{ label: __('Flexbox', 'b-blocks'), value: 'flex', defaultChecked: true }, { label: __('Grid', 'b-blocks'), value: 'grid' }]} /> */}
 
-        <PanelRow className='mt20'>
+        <PanelRow className='bPlMT20'>
             <Label className=''>{__('Height:', 'b-blocks')}</Label>
             <SelectControl value={heightType} onChange={val => {
                 setAttributes({ heightType: val, height: 'window' === val ? '100vh' : 'auto' === val ? 'auto' : 'initial' })
             }} options={heightTypes} />
         </PanelRow>
 
-        {'custom' === heightType && <UnitControl className='mt10' label={__('Min Height:', 'b-blocks')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), emUnit(), vhUnit()]} />}
+        {'custom' === heightType && <UnitControl className='bPlMT10' label={__('Min Height:', 'b-blocks')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), emUnit(), vhUnit()]} />}
 
         {/* Flex */}
         {layout.type === 'flex' && <>
-            <Label className='flex1 mt10'>{<Flex justify='flex-start' gap={0}>{__('Direction', 'b-blocks')} <Device /></Flex>}</Label>
+            <Label className='flex1 bPlMT10'>{<Flex justify='flex-start' gap={0}>{__('Direction', 'b-blocks')} <Device /></Flex>}</Label>
             <ToggleGroupControl className='flex1' size='small' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={layout[device]?.direction} onChange={(val) => updateObj('layout', val, device, 'direction')}>
 
                 <ToggleGroupControlOptionIcon label="Row" value="row" icon={arrowRightIcon} />
@@ -41,7 +41,6 @@ const Layout = (props) => {
                 <ToggleGroupControlOptionIcon label="Column Reverse" value="column-reverse" icon={arrowUpIcon} />
 
             </ToggleGroupControl>
-
 
             <Label><Flex>{__('Justify Content', 'b-blocks')} <Device /></Flex></Label>
             <ToggleGroupControl className='flex1' size='small' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={layout[device]?.justify} onChange={(val) => updateObj('layout', val, device, 'justify')}>
@@ -55,7 +54,7 @@ const Layout = (props) => {
 
             </ToggleGroupControl>
 
-            <Label className='flex1 mt10'>{<Flex justify='flex-start' gap={0}>{__('Align Items', 'b-blocks')} <Device /></Flex>}</Label>
+            <Label className='flex1 bPlMT10'>{<Flex justify='flex-start' gap={0}>{__('Align Items', 'b-blocks')} <Device /></Flex>}</Label>
             <ToggleGroupControl className='flex1' size='small' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={layout[device]?.alignItems} onChange={(val) => updateObj('layout', val, device, 'alignItems')}>
 
                 <ToggleGroupControlOptionIcon label="Start" value="flex-start" icon={<AlignStartIcon style={{ rotate: layout[device]?.direction === 'column' || layout[device]?.direction === 'column-reverse' ? '-90deg' : '0deg' }} />} />
@@ -66,7 +65,7 @@ const Layout = (props) => {
             </ToggleGroupControl>
 
             {!columnVal.includes(layout[device]?.direction) &&
-                <Flex align="center" className="mt10">
+                <Flex align="center" className="bPlMT10">
                     <Label className='flex1'>{<Flex gap={0}>{__('Wrap', 'b-blocks')} <Device /></Flex>}</Label>
                     <ToggleGroupControl className='flex1' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={layout[device]?.wrap} onChange={(val) => updateObj('layout', val, device, 'wrap')}>
 
@@ -76,8 +75,8 @@ const Layout = (props) => {
 
                     </ToggleGroupControl>
                 </Flex>}
-            <Flex className="mt10">
-                <Label className='mb0 flex2'>{<Flex gap={5} justify='flex-start'>{__('Gap:', 'b-blocks')}<Device /></Flex>}</Label>
+            <Flex className="bPlMT10">
+                <Label className='bPlMB0 flex2'>{<Flex gap={5} justify='flex-start'>{__('Gap:', 'b-blocks')}<Device /></Flex>}</Label>
                 {device === 'desktop' && <UnitControl className='flex1' labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit()]} />}
                 {
                     device !== 'desktop' && <UnitControl className='flex1' labelPosition='left' value={layout[device]?.columnGap} onChange={val => updateObj('layout', val, device, 'columnGap')} units={[pxUnit()]} />
@@ -115,7 +114,7 @@ const Layout = (props) => {
 
             </ToggleGroupControl>
 
-            <Label className='flex1 mt10'>{<Flex justify='flex-start' gap={0}>{__('Align Items', 'b-blocks')} <Device /></Flex>}</Label>
+            <Label className='flex1 bPlMT10'>{<Flex justify='flex-start' gap={0}>{__('Align Items', 'b-blocks')} <Device /></Flex>}</Label>
             <ToggleGroupControl className='flex1' size='small' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={layout[device]?.gridAlignItems} onChange={(val) => updateObj('layout', val, device, 'gridAlignItems')}>
 
                 <ToggleGroupControlOptionIcon label="Start" value="flex-start" icon={<AlignStartIcon />} />
@@ -125,7 +124,7 @@ const Layout = (props) => {
 
             </ToggleGroupControl>
 
-            <RangeControl className='mt10' label={__('Columns', 'b-blocks')} min={0} max={12} value={layout[device]?.gridColumns} onChange={(val) => updateObj('layout', val, device, 'gridColumns')} />
+            <RangeControl className='bPlMT10' label={__('Columns', 'b-blocks')} min={0} max={12} value={layout[device]?.gridColumns} onChange={(val) => updateObj('layout', val, device, 'gridColumns')} />
 
             <RangeControl label={__('Rows', 'b-blocks')} min={0} max={12} value={layout[device]?.gridRows} onChange={(val) => updateObj('layout', val, device, 'gridRows')} />
         </>}

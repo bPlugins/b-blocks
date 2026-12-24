@@ -27,25 +27,25 @@ const Settings = ({ attributes, setAttributes }) => {
 						<SelectControl value={shape} onChange={val => setAttributes({ shape: val })} options={shapes} />
 					</PanelRow>
 
-					<PanelRow className='mt20'>
+					<PanelRow className='bPlMT20'>
 						<Label className=''>{__('Position:', 'b-blocks')}</Label>
 
 						<SelectControl value={shapePosition} options={[{ label: __('Top', 'b-blocks'), value: 'top' }, { label: __('Bottom', 'b-blocks'), value: 'bottom' },]} onChange={newPosition => setAttributes({ shapePosition: newPosition })} />
 					</PanelRow>
 
-					<ToggleControl className='mt10' label={__('Shape Splite','b-blocks')} checked={isShapeSplite} value={isShapeSplite} onChange={val=>setAttributes({isShapeSplite:val})} />
+					<ToggleControl className='bPlMT10' label={__('Shape Splite','b-blocks')} checked={isShapeSplite} value={isShapeSplite} onChange={val=>setAttributes({isShapeSplite:val})} />
 
 					<Label>{__('Width:', 'b-blocks')}</Label>
 					<RangeControl value={shapeWidth} onChange={val => setAttributes({ shapeWidth: val })} min={100} max={300} />
 
-					<UnitControl className='mt20' label={__('Height:', 'b-blocks')} labelPosition='left' value={shapeHeight.desktop} onChange={val => setAttributes({ shapeHeight: { desktop: val, tablet: val, mobile: val } })} units={[pxUnit(150), emUnit(10)]} isResetValueOnUnitChange={true} />
+					<UnitControl className='bPlMT20' label={__('Height:', 'b-blocks')} labelPosition='left' value={shapeHeight.desktop} onChange={val => setAttributes({ shapeHeight: { desktop: val, tablet: val, mobile: val } })} units={[pxUnit(150), emUnit(10)]} isResetValueOnUnitChange={true} />
 				</PanelBody>
 			</>}
 
 
 			{'style' === tab.name && <>
 				<PanelBody className='bPlPanelBody' title={__('Section', 'b-blocks')}>
-					<Background className='mb20' label={__('Background', 'b-blocks')} value={background} onChange={val => setAttributes({ background: val })} />
+					<Background className='bPlMB20' label={__('Background', 'b-blocks')} value={background} onChange={val => setAttributes({ background: val })} />
 
 					<BoxControl label={__('Padding:', 'b-blocks')} values={padding} resetValues={{ top: '100px', right: '0px', bottom: '100px', left: '0px' }} onChange={val => setAttributes({ padding: val })} />
 				</PanelBody>

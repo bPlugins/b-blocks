@@ -6,10 +6,10 @@ import { UNITS, EMPTY_BOX } from '../../../../utils/options';
 const Title = ({ title = {}, updateObj, device = 'desktop' }) => (
 	<PanelBody className='bPlPanelBody' title={__('Track Title', 'b-blocks')} initialOpen={false}>
 		<ColorControl label={__('Color:', 'b-blocks')} value={title.color || '#ffffff'} onChange={(val) => updateObj('title', val, 'color')} defaultColor='#ffffff' />
-		<Background className='mt10' label={__('Background:', 'b-blocks')} value={title.bg} onChange={(val) => updateObj('title', val, 'bg')} />
-		<Typography className='mt10' label={__('Typography', 'b-blocks')} value={title.typo} onChange={(val) => updateObj('title', val, 'typo')} />
+		<Background className='bPlMT10' label={__('Background:', 'b-blocks')} value={title.bg} onChange={(val) => updateObj('title', val, 'bg')} />
+		<Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={title.typo} onChange={(val) => updateObj('title', val, 'typo')} />
 		<BoxControl
-			className='mt10'
+			className='bPlMT10'
 			label={<Flex justify='flex-start'>{__('Margin', 'b-blocks')} <Device /></Flex>}
 			units={UNITS}
 			values={title.margin?.[device]}
@@ -17,7 +17,7 @@ const Title = ({ title = {}, updateObj, device = 'desktop' }) => (
 			onChange={(val) => updateObj('title', val, 'margin', device)}
 		/>
 		<BoxControl
-			className='mt10'
+			className='bPlMT10'
 			label={<Flex justify='flex-start'>{__('Padding', 'b-blocks')} <Device /></Flex>}
 			units={UNITS}
 			values={title.padding?.[device]}
@@ -26,7 +26,7 @@ const Title = ({ title = {}, updateObj, device = 'desktop' }) => (
 		/>
 		<BorderControl label={__('Border', 'b-blocks')} value={title.border} onChange={(val) => updateObj('title', val || {}, 'border')} withSlider __next40pxDefaultSize />
 		<BoxControl
-			className='mt10'
+			className='bPlMT10'
 			label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')} <Device /></Flex>}
 			units={UNITS}
 			values={title.borderRadius?.[device]}

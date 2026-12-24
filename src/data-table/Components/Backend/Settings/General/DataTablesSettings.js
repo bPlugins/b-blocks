@@ -78,7 +78,7 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 
 			{ dt.enabled && <>
 				{ /* ── Core Features ── */ }
-				<PanelBody className='mt10' title={ __( 'Core Features', 'b-blocks' ) } initialOpen={ true }>
+				<PanelBody className='bPlMT10' title={ __( 'Core Features', 'b-blocks' ) } initialOpen={ true }>
 
 					<ToggleControl
 						label={ __( 'Pagination', 'b-blocks' ) }
@@ -87,7 +87,7 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 					/>
 					{ dt.paging.enabled && <>
 						<NumberControl
-							className='mt10'
+							className='bPlMT10'
 							label={ __( 'Default Page Length', 'b-blocks' ) }
 							value={ dt.paging.pageLength }
 							onChange={ ( val ) => upPaging( { pageLength: Math.max( 1, Number( val ) || 10 ) } ) }
@@ -95,7 +95,7 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 							max={ 500 }
 						/>
 						<SelectControl
-							className='mt10'
+							className='bPlMT10'
 							label={ __( 'Pagination Style', 'b-blocks' ) }
 							value={ dt.paging.pagingType }
 							onChange={ ( val ) => upPaging( { pagingType: val } ) }
@@ -104,27 +104,27 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 					</> }
 
 					<ToggleControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Search', 'b-blocks' ) }
 						checked={ dt.searching.enabled }
 						onChange={ ( val ) => upSearching( { enabled: val } ) }
 					/>
 					{ dt.searching.enabled && <>
 						<ToggleControl
-							className='mt10'
+							className='bPlMT10'
 							label={ __( 'Smart Search', 'b-blocks' ) }
 							checked={ dt.searching.smart }
 							onChange={ ( val ) => upSearching( { smart: val } ) }
 							help={ __( 'Matches keywords in any order across the row.', 'b-blocks' ) }
 						/>
 						<ToggleControl
-							className='mt10'
+							className='bPlMT10'
 							label={ __( 'Case Insensitive', 'b-blocks' ) }
 							checked={ dt.searching.caseInsensitive }
 							onChange={ ( val ) => upSearching( { caseInsensitive: val } ) }
 						/>
 						<ToggleControl
-							className='mt10'
+							className='bPlMT10'
 							label={ __( 'Regex Search', 'b-blocks' ) }
 							checked={ dt.searching.regex }
 							onChange={ ( val ) => upSearching( { regex: val } ) }
@@ -133,14 +133,14 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 					</> }
 
 					<ToggleControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Column Sorting', 'b-blocks' ) }
 						checked={ dt.ordering.enabled }
 						onChange={ ( val ) => upOrdering( { enabled: val } ) }
 					/>
 					{ dt.ordering.enabled && (
 						<ToggleControl
-							className='mt10'
+							className='bPlMT10'
 							label={ __( 'Multi-Column Sort', 'b-blocks' ) }
 							checked={ dt.ordering.multiColumn }
 							onChange={ ( val ) => upOrdering( { multiColumn: val } ) }
@@ -149,7 +149,7 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 					) }
 
 					<ToggleControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Show Record Info', 'b-blocks' ) }
 						checked={ dt.info }
 						onChange={ ( val ) => upDt( { info: val } ) }
@@ -163,28 +163,28 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 						{ __( 'Choose which control appears in each toolbar position.', 'b-blocks' ) }
 					</p>
 					<SelectControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Top Left', 'b-blocks' ) }
 						value={ dt.layout.topStart }
 						onChange={ ( val ) => upLayout( { topStart: val } ) }
 						options={ LAYOUT_OPTIONS }
 					/>
 					<SelectControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Top Right', 'b-blocks' ) }
 						value={ dt.layout.topEnd }
 						onChange={ ( val ) => upLayout( { topEnd: val } ) }
 						options={ LAYOUT_OPTIONS }
 					/>
 					<SelectControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Bottom Left', 'b-blocks' ) }
 						value={ dt.layout.bottomStart }
 						onChange={ ( val ) => upLayout( { bottomStart: val } ) }
 						options={ LAYOUT_OPTIONS }
 					/>
 					<SelectControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Bottom Right', 'b-blocks' ) }
 						value={ dt.layout.bottomEnd }
 						onChange={ ( val ) => upLayout( { bottomEnd: val } ) }
@@ -201,7 +201,7 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 				<PanelBody title={ __( 'Extensions', 'b-blocks' ) } initialOpen={ false }>
 
 					<ToggleControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Responsive', 'b-blocks' ) }
 						checked={ dt.responsive }
 						onChange={ ( val ) => upDt( { responsive: val } ) }
@@ -209,7 +209,7 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 					/>
 
 					<ToggleControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Fixed Header', 'b-blocks' ) }
 						checked={ dt.fixedHeader }
 						onChange={ ( val ) => upDt( { fixedHeader: val } ) }
@@ -217,14 +217,14 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 					/>
 
 					<ToggleControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Row Selection', 'b-blocks' ) }
 						checked={ dt.select.enabled }
 						onChange={ ( val ) => upSelect( { enabled: val } ) }
 					/>
 					{ dt.select.enabled && (
 						<SelectControl
-							className='mt10'
+							className='bPlMT10'
 							label={ __( 'Selection Style', 'b-blocks' ) }
 							value={ dt.select.style }
 							onChange={ ( val ) => upSelect( { style: val } ) }
@@ -233,7 +233,7 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 					) }
 
 					<ToggleControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Export Buttons', 'b-blocks' ) }
 						checked={ dt.buttons.enabled }
 						onChange={ ( val ) => upButtons( { enabled: val } ) }
@@ -242,12 +242,12 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 						<p style={ { fontSize: 11, color: '#757575', margin: '4px 0 6px' } }>
 							{ __( 'Select which export actions to display:', 'b-blocks' ) }
 						</p>
-						<ToggleControl className='mt10' label={ __( 'Copy',              'b-blocks' ) } checked={ dt.buttons.copy   } onChange={ ( v ) => upButtons( { copy:   v } ) } />
-						<ToggleControl className='mt10' label={ __( 'CSV',               'b-blocks' ) } checked={ dt.buttons.csv    } onChange={ ( v ) => upButtons( { csv:    v } ) } />
-						<ToggleControl className='mt10' label={ __( 'Excel',             'b-blocks' ) } checked={ dt.buttons.excel  } onChange={ ( v ) => upButtons( { excel:  v } ) } />
-						<ToggleControl className='mt10' label={ __( 'PDF',               'b-blocks' ) } checked={ dt.buttons.pdf    } onChange={ ( v ) => upButtons( { pdf:    v } ) } />
-						<ToggleControl className='mt10' label={ __( 'Print',             'b-blocks' ) } checked={ dt.buttons.print  } onChange={ ( v ) => upButtons( { print:  v } ) } />
-						<ToggleControl className='mt10' label={ __( 'Column Visibility', 'b-blocks' ) } checked={ dt.buttons.colvis } onChange={ ( v ) => upButtons( { colvis: v } ) } />
+						<ToggleControl className='bPlMT10' label={ __( 'Copy',              'b-blocks' ) } checked={ dt.buttons.copy   } onChange={ ( v ) => upButtons( { copy:   v } ) } />
+						<ToggleControl className='bPlMT10' label={ __( 'CSV',               'b-blocks' ) } checked={ dt.buttons.csv    } onChange={ ( v ) => upButtons( { csv:    v } ) } />
+						<ToggleControl className='bPlMT10' label={ __( 'Excel',             'b-blocks' ) } checked={ dt.buttons.excel  } onChange={ ( v ) => upButtons( { excel:  v } ) } />
+						<ToggleControl className='bPlMT10' label={ __( 'PDF',               'b-blocks' ) } checked={ dt.buttons.pdf    } onChange={ ( v ) => upButtons( { pdf:    v } ) } />
+						<ToggleControl className='bPlMT10' label={ __( 'Print',             'b-blocks' ) } checked={ dt.buttons.print  } onChange={ ( v ) => upButtons( { print:  v } ) } />
+						<ToggleControl className='bPlMT10' label={ __( 'Column Visibility', 'b-blocks' ) } checked={ dt.buttons.colvis } onChange={ ( v ) => upButtons( { colvis: v } ) } />
 						{/* { ( dt.buttons.excel || dt.buttons.pdf ) && (
 							<Notice status='warning' isDismissible={ false } style={ { marginTop: 4 } }>
 								{ __( 'Excel and PDF export require jszip and pdfmake. Run: npm install jszip pdfmake', 'b-blocks' ) }
@@ -265,13 +265,13 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 						help={ __( 'Persists the user\'s search, sort, and page in localStorage between visits.', 'b-blocks' ) }
 					/>
 					<ToggleControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Auto Column Width', 'b-blocks' ) }
 						checked={ dt.autoWidth }
 						onChange={ ( val ) => upDt( { autoWidth: val } ) }
 					/>
 					<NumberControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Search Delay (ms)', 'b-blocks' ) }
 						value={ dt.searchDelay }
 						onChange={ ( val ) => upDt( { searchDelay: Math.max( 0, Number( val ) || 400 ) } ) }
@@ -284,7 +284,7 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 				{ /* ── Server-Side Processing ── */ }
 				<PanelBody title={ __( 'Server-Side Processing', 'b-blocks' ) } initialOpen={ false }>
 					<ToggleControl
-						className='mt10'
+						className='bPlMT10'
 						label={ __( 'Enable Server-Side Processing', 'b-blocks' ) }
 						checked={ dt.serverSide.enabled }
 						onChange={ ( val ) => upServerSide( { enabled: val } ) }
@@ -292,7 +292,7 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 					/>
 					{ dt.serverSide.enabled && <>
 						<TextControl
-							className='mt10'
+							className='bPlMT10'
 							label={ __( 'API Endpoint URL', 'b-blocks' ) }
 							value={ dt.serverSide.endpoint }
 							onChange={ ( val ) => upServerSide( { endpoint: val } ) }

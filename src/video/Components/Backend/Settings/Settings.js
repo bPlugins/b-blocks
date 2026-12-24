@@ -33,15 +33,15 @@ const Settings = ({ attributes, setAttributes }) => {
 
 					<InlineMediaUpload value={poster} types={['image']} onChange={val => setAttributes({ poster: val })} placeholder={__('Poster url', 'b-blocks')} />
 
-					<ToggleControl className='mt20' label={__('Repeat', 'b-blocks')} checked={repeat} onChange={val => setAttributes({ repeat: val })} />
+					<ToggleControl className='bPlMT20' label={__('Repeat', 'b-blocks')} checked={repeat} onChange={val => setAttributes({ repeat: val })} />
 
-					<ToggleControl className='mt20' label={__('Autoplay', 'b-blocks')} checked={autoplay} onChange={val => setAttributes({ autoplay: val })} />
+					<ToggleControl className='bPlMT20' label={__('Autoplay', 'b-blocks')} checked={autoplay} onChange={val => setAttributes({ autoplay: val })} />
 
-					<ToggleControl className='mt20' label={__('Muted', 'b-blocks')} checked={muted} onChange={val => setAttributes({ muted: val })} />
+					<ToggleControl className='bPlMT20' label={__('Muted', 'b-blocks')} checked={muted} onChange={val => setAttributes({ muted: val })} />
 
-					<ToggleControl className='mt20' label={__('Reset On End', 'b-blocks')} checked={resetOnEnd} onChange={val => setAttributes({ resetOnEnd: val })} />
+					<ToggleControl className='bPlMT20' label={__('Reset On End', 'b-blocks')} checked={resetOnEnd} onChange={val => setAttributes({ resetOnEnd: val })} />
 
-					<ToggleControl className='mt20' label={__('Auto Hide Control', 'b-blocks')} checked={autoHideControl} onChange={val => setAttributes({ autoHideControl: val })} />
+					<ToggleControl className='bPlMT20' label={__('Auto Hide Control', 'b-blocks')} checked={autoHideControl} onChange={val => setAttributes({ autoHideControl: val })} />
 				</PanelBody>
 			</>}
 
@@ -49,40 +49,40 @@ const Settings = ({ attributes, setAttributes }) => {
 			{'controls' === tab.name && <PanelBody className='bPlPanelBody'>
 				<ToggleControl label={__('Play Large', 'b-blocks')} checked={controls['play-large']} onChange={val => updateControls('play-large', val)} />
 
-				<ToggleControl className='mt20' label={__('Restart', 'b-blocks')} checked={restart} onChange={val => updateControls('restart', val)} />
+				<ToggleControl className='bPlMT20' label={__('Restart', 'b-blocks')} checked={restart} onChange={val => updateControls('restart', val)} />
 
-				<ToggleControl className='mt20' label={__('Rewind', 'b-blocks')} checked={rewind} onChange={val => updateControls('rewind', val)} />
+				<ToggleControl className='bPlMT20' label={__('Rewind', 'b-blocks')} checked={rewind} onChange={val => updateControls('rewind', val)} />
 
-				<ToggleControl className='mt20' label={__('Play', 'b-blocks')} checked={play} onChange={val => updateControls('play', val)} />
+				<ToggleControl className='bPlMT20' label={__('Play', 'b-blocks')} checked={play} onChange={val => updateControls('play', val)} />
 
-				<ToggleControl className='mt20' label={__('Fast Forward', 'b-blocks')} checked={controls['fast-forward']} onChange={val => updateControls('fast-forward', val)} />
+				<ToggleControl className='bPlMT20' label={__('Fast Forward', 'b-blocks')} checked={controls['fast-forward']} onChange={val => updateControls('fast-forward', val)} />
 
-				<ToggleControl className='mt20' label={__('Progress', 'b-blocks')} checked={progress} onChange={val => updateControls('progress', val)} />
+				<ToggleControl className='bPlMT20' label={__('Progress', 'b-blocks')} checked={progress} onChange={val => updateControls('progress', val)} />
 
-				<ToggleControl className='mt20' label={__('Current Time', 'b-blocks')} checked={controls['current-time']} onChange={val => updateControls('current-time', val)} />
+				<ToggleControl className='bPlMT20' label={__('Current Time', 'b-blocks')} checked={controls['current-time']} onChange={val => updateControls('current-time', val)} />
 
-				<ToggleControl className='mt20' label={__('Duration', 'b-blocks')} checked={duration} onChange={val => updateControls('duration', val)} />
+				<ToggleControl className='bPlMT20' label={__('Duration', 'b-blocks')} checked={duration} onChange={val => updateControls('duration', val)} />
 
-				<ToggleControl className='mt20' label={__('Mute', 'b-blocks')} checked={mute} onChange={val => updateControls('mute', val)} />
+				<ToggleControl className='bPlMT20' label={__('Mute', 'b-blocks')} checked={mute} onChange={val => updateControls('mute', val)} />
 
-				<ToggleControl className='mt20' label={__('Volume', 'b-blocks')} checked={volume} onChange={val => updateControls('volume', val)} />
+				<ToggleControl className='bPlMT20' label={__('Volume', 'b-blocks')} checked={volume} onChange={val => updateControls('volume', val)} />
 
-				<ToggleControl className='mt20' label={__('PIP', 'b-blocks')} checked={pip} onChange={val => updateControls('pip', val)} />
+				<ToggleControl className='bPlMT20' label={__('PIP', 'b-blocks')} checked={pip} onChange={val => updateControls('pip', val)} />
 
-				<ToggleControl className='mt20' label={__('Airplay', 'b-blocks')} checked={airplay} onChange={val => updateControls('airplay', val)} />
+				<ToggleControl className='bPlMT20' label={__('Airplay', 'b-blocks')} checked={airplay} onChange={val => updateControls('airplay', val)} />
 
-				<ToggleControl className='mt20' label={__('Settings', 'b-blocks')} checked={settings} onChange={val => updateControls('settings', val)} />
+				<ToggleControl className='bPlMT20' label={__('Settings', 'b-blocks')} checked={settings} onChange={val => updateControls('settings', val)} />
 
-				<ToggleControl className='mt20' label={__('Download', 'b-blocks')} checked={download} onChange={val => updateControls('download', val)} />
+				<ToggleControl className='bPlMT20' label={__('Download', 'b-blocks')} checked={download} onChange={val => updateControls('download', val)} />
 
-				<ToggleControl className='mt20' label={__('Fullscreen', 'b-blocks')} checked={fullscreen} onChange={val => updateControls('fullscreen', val)} />
+				<ToggleControl className='bPlMT20' label={__('Fullscreen', 'b-blocks')} checked={fullscreen} onChange={val => updateControls('fullscreen', val)} />
 			</PanelBody>}
 
 
 			{'style' === tab.name && <PanelBody className='bPlPanelBody'>
 				<UnitControl label={__('Width:', 'b-blocks')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), emUnit(), perUnit()]} />
 
-				<UnitControl className='mt20' label={__('Round Corner:', 'b-blocks')} labelPosition='left' value={radius} onChange={val => setAttributes({ radius: val })} units={[pxUnit()]} />
+				<UnitControl className='bPlMT20' label={__('Round Corner:', 'b-blocks')} labelPosition='left' value={radius} onChange={val => setAttributes({ radius: val })} units={[pxUnit()]} />
 			</PanelBody>}
 		</>}</TabPanel>
 	</InspectorControls>;

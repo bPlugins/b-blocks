@@ -9,7 +9,7 @@ const BasicOptions = ({ attributes, setAttributes }) => {
 	return <PanelBody className='bPlPanelBody' title={__('Basic Options', 'b-blocks')}>
 		<ToggleControl label={__('Enable Loop', 'b-blocks')} checked={isLoop} onChange={val => setAttributes({ isLoop: val })} />
 
-		<ToggleControl className='mt10' label={__('Enable Touch Move', 'b-blocks')} checked={isTouchMove} onChange={val => setAttributes({ isTouchMove: val })} />
+		<ToggleControl className='bPlMT10' label={__('Enable Touch Move', 'b-blocks')} checked={isTouchMove} onChange={val => setAttributes({ isTouchMove: val })} />
 		<small>{__('Switch slide with grab in anywhere in slide', 'b-blocks')}</small>
 		<small>{__('Touch Move will not work in backend', 'b-blocks')}</small>
 

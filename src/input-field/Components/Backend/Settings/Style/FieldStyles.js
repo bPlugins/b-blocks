@@ -13,11 +13,11 @@ const FieldStyles = ({ attributes, updateObj, device }) => {
 
     <ColorControl label={__('Placeholder Color', 'b-blocks')} value={inputField.colors.placeholder} onChange={val => updateObj('styles', val, 'inputField', 'colors', 'placeholder')} />
 
-    <BoxControl className='mt10' label={<Flex>{__('Padding', 'b-blocks')} <Device/></Flex>} values={inputField[device].padding} onChange={val => updateObj('styles', val, 'inputField', device, 'padding')} />
+    <BoxControl className='bPlMT10' label={<Flex>{__('Padding', 'b-blocks')} <Device/></Flex>} values={inputField[device].padding} onChange={val => updateObj('styles', val, 'inputField', device, 'padding')} />
     
     <Typography label={__('Typography', 'b-blocks')} value={inputField.typo} onChange={val=>updateObj('styles',val,'inputField','typo')} />
     
-    <ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={group} onChange={(val) => { setGroup(val) }} className="mt10" >
+    <ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={group} onChange={(val) => { setGroup(val) }} className="bPlMT10" >
       <ToggleGroupControlOption label="Normal" value="normal" />
       <ToggleGroupControlOption label="Hover" value="hover" />
       <ToggleGroupControlOption label="Focus" value="focus" />
@@ -25,9 +25,9 @@ const FieldStyles = ({ attributes, updateObj, device }) => {
 
     <Background label={__('Background', 'b-blocks')} value={inputField[group].bg} onChange={val => updateObj('styles', val, 'inputField', group, 'bg')} isImage={false} />
 
-    <BorderBoxControl className='mt10' label={__('Border', 'b-blocks')} value={inputField[group].border} onChange={val => updateObj('styles', val, 'inputField', group, 'border')} />
+    <BorderBoxControl className='bPlMT10' label={__('Border', 'b-blocks')} value={inputField[group].border} onChange={val => updateObj('styles', val, 'inputField', group, 'border')} />
     
-    <BoxControl className='mt10' label={<Flex>{__('Border Radius', 'b-blocks')}<Device/></Flex>} values={inputField[group].radius[device]} onChange={val => updateObj('styles', val, 'inputField',  group,'radius', device)} />
+    <BoxControl className='bPlMT10' label={<Flex>{__('Border Radius', 'b-blocks')}<Device/></Flex>} values={inputField[group].radius[device]} onChange={val => updateObj('styles', val, 'inputField',  group,'radius', device)} />
 
     <ShadowControl label={__('Shadow', 'b-blocks')} value={inputField[group].shadow} onChange={val => updateObj('styles', val, 'inputField', group, 'shadow')} />
 

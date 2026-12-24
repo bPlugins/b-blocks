@@ -20,7 +20,7 @@ const ItemSettings = ({ attributes, index, updateMember }) => {
 
         <Label>{__('Photo:', 'b-blocks')}</Label>
         <InlineDetailMediaUpload value={photo} onChange={val => updateMember(index, 'photo', val)} placeholder={__('Enter Image URL', 'b-blocks')} />
-        <ChangeImageData className='mt20' value={photo} onChange={val => updateMember(index, 'photo', val)} />
+        <ChangeImageData className='bPlMT20' value={photo} onChange={val => updateMember(index, 'photo', val)} />
 
         <BorderControl label={__('Photo Border:', 'b-blocks')} value={photoBorder} onChange={val => updateMember(index, 'photoBorder', val)} defaults={{ radius: '50%' }} />
 

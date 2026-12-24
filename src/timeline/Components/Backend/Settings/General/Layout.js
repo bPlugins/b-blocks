@@ -61,13 +61,13 @@ const Layout = ( { attributes, device, updateObj } ) => {
 			) ) }
 		</ToggleGroupControl>
 
-		<UnitControl label={ <Flex>{ __( 'Gap Between Entries', 'b-blocks' ) } <Device /></Flex> } className='mt10' units={ [ pxUnit(), emUnit(), perUnit() ] } isUnitSelectTabbable value={ layout[ device ].itemGap } onChange={ ( value ) => updateObj( 'layout', value, device, 'itemGap' ) } />
+		<UnitControl label={ <Flex>{ __( 'Gap Between Entries', 'b-blocks' ) } <Device /></Flex> } className='bPlMT10' units={ [ pxUnit(), emUnit(), perUnit() ] } isUnitSelectTabbable value={ layout[ device ].itemGap } onChange={ ( value ) => updateObj( 'layout', value, device, 'itemGap' ) } />
 
-		<UnitControl label={ <Flex>{ __( 'Card Width', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='mt10' units={ [ perUnit(), pxUnit(), emUnit() ] } isUnitSelectTabbable value={ layout[ device ].cardWidth } onChange={ ( value ) => updateObj( 'layout', value, device, 'cardWidth' ) } />
+		<UnitControl label={ <Flex>{ __( 'Card Width', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='bPlMT10' units={ [ perUnit(), pxUnit(), emUnit() ] } isUnitSelectTabbable value={ layout[ device ].cardWidth } onChange={ ( value ) => updateObj( 'layout', value, device, 'cardWidth' ) } />
 
-		<UnitControl label={ <Flex>{ __( 'Card Offset From Line', 'b-blocks' ) } <Device /></Flex> } className='mt10' units={ [ pxUnit(), emUnit(), perUnit() ] } isUnitSelectTabbable value={ layout[ device ].cardGap } onChange={ ( value ) => updateObj( 'layout', value, device, 'cardGap' ) } />
+		<UnitControl label={ <Flex>{ __( 'Card Offset From Line', 'b-blocks' ) } <Device /></Flex> } className='bPlMT10' units={ [ pxUnit(), emUnit(), perUnit() ] } isUnitSelectTabbable value={ layout[ device ].cardGap } onChange={ ( value ) => updateObj( 'layout', value, device, 'cardGap' ) } />
 
-		<UnitControl label={ <Flex>{ __( 'Marker Spacing', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='mt10' units={ [ pxUnit(), emUnit() ] } isUnitSelectTabbable value={ layout[ device ].markerGap } onChange={ ( value ) => updateObj( 'layout', value, device, 'markerGap' ) } />
+		<UnitControl label={ <Flex>{ __( 'Marker Spacing', 'b-blocks' ) } <Device /></Flex> } labelPosition='edge' className='bPlMT10' units={ [ pxUnit(), emUnit() ] } isUnitSelectTabbable value={ layout[ device ].markerGap } onChange={ ( value ) => updateObj( 'layout', value, device, 'markerGap' ) } />
 
 	</PanelBody>;
 };

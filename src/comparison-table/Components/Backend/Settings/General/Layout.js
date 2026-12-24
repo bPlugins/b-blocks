@@ -23,8 +23,8 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 			__nextHasNoMarginBottom
 		/>
 
-		<Flex align='center' className='mt10'>
-			<Label className='flex1 mb0'>{__('Table alignment', 'b-blocks')}</Label>
+		<Flex align='center' className='bPlMT10'>
+			<Label className='flex1 bPlMB0'>{__('Table alignment', 'b-blocks')}</Label>
 
 			<ToggleGroupControl
 				className='flex1'
@@ -42,7 +42,7 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 			</ToggleGroupControl>
 		</Flex>
 
-		<Label className='mt10 mb5'><Flex justify='flex-start' gap={0}>{__('Header icon position', 'b-blocks')} <Device /></Flex></Label>
+		<Label className='bPlMT10 bPlMB5'><Flex justify='flex-start' gap={0}>{__('Header icon position', 'b-blocks')} <Device /></Flex></Label>
 		<ToggleGroupControl
 			className='flex1'
 			size='small'
@@ -61,19 +61,19 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 			<ToggleGroupControlOption label={__('Hide', 'b-blocks')} value='hidden' />
 		</ToggleGroupControl>
 
-		<small className='mb10' style={{ display: 'block', opacity: 0.7 }}>
+		<small className='bPlMB10' style={{ display: 'block', opacity: 0.7 }}>
 			{__('Set each column’s icon under Columns (Plans). Leave tablet and mobile unset to inherit.', 'b-blocks')}
 		</small>
 
 		<ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Row stripes', 'b-blocks')}
 			checked={!!table.showRowStripes}
 			onChange={(val) => updateObj('table', val, 'showRowStripes')}
 		/>
 
 		<ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Sticky header row', 'b-blocks')}
 			checked={!!table.stickyHeader}
 			onChange={(val) => updateObj('table', val, 'stickyHeader')}
@@ -81,7 +81,7 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 		/>
 
 		<ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Sticky first column', 'b-blocks')}
 			checked={false !== table.stickyFirstColumn}
 			onChange={(val) => updateObj('table', val, 'stickyFirstColumn')}
@@ -89,7 +89,7 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 		/>
 
 		<ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Stack columns on mobile', 'b-blocks')}
 			checked={!!table.stackOnMobile}
 			onChange={(val) => updateObj('table', val, 'stackOnMobile')}

@@ -14,10 +14,10 @@ const Filter = ({ attributes, setAttributes }) => {
 		<ToggleControl label={__('Show filter bar', 'b-blocks')} help={__('Give images categories (Images panel); visitors filter them with buttons above the gallery.', 'b-blocks')} checked={isFilter} onChange={val => setAttributes({ isFilter: val })} __nextHasNoMarginBottom />
 
 		{isFilter && <>
-			<p className='mt20 mb5'><strong>{__('Categories', 'b-blocks')}</strong></p>
+			<p className='bPlMT20 bPlMB5'><strong>{__('Categories', 'b-blocks')}</strong></p>
 			{!categories.length && <p>{__('No categories yet. Add the first one below.', 'b-blocks')}</p>}
 
-			{categories.map(({ slug, label }, index) => <Flex key={slug} className='mb5' gap={1}>
+			{categories.map(({ slug, label }, index) => <Flex key={slug} className='bPlMB5' gap={1}>
 				<FlexBlock>
 					<TextControl aria-label={__('Category name', 'b-blocks')} value={label} onChange={val => setAttributes({ galleryCategories: categories.map((cat, i) => (i === index ? { ...cat, label: val } : cat)) })} __next40pxDefaultSize __nextHasNoMarginBottom />
 				</FlexBlock>
@@ -31,7 +31,7 @@ const Filter = ({ attributes, setAttributes }) => {
 				})} />
 			</Flex>)}
 
-			<Flex className='mt10' gap={1} align='flex-start'>
+			<Flex className='bPlMT10' gap={1} align='flex-start'>
 				<FlexBlock>
 					<TextControl aria-label={__('New category name', 'b-blocks')} placeholder={__('New category name', 'b-blocks')} value={newLabel} onChange={setNewLabel} __next40pxDefaultSize __nextHasNoMarginBottom />
 				</FlexBlock>
@@ -48,11 +48,11 @@ const Filter = ({ attributes, setAttributes }) => {
 				}}>{__('Add', 'b-blocks')}</Button>
 			</Flex>
 
-			<ToggleControl className='mt20' label={__('Show "All" button', 'b-blocks')} checked={false !== isAll} onChange={val => setAttributes({ filterOptions: { ...filterOptions, isAll: val } })} __nextHasNoMarginBottom />
+			<ToggleControl className='bPlMT20' label={__('Show "All" button', 'b-blocks')} checked={false !== isAll} onChange={val => setAttributes({ filterOptions: { ...filterOptions, isAll: val } })} __nextHasNoMarginBottom />
 
-			{false !== isAll && <TextControl className='mt10' label={__('"All" button text', 'b-blocks')} placeholder={__('All', 'b-blocks')} value={allLabel} onChange={val => setAttributes({ filterOptions: { ...filterOptions, allLabel: val } })} __next40pxDefaultSize __nextHasNoMarginBottom />}
+			{false !== isAll && <TextControl className='bPlMT10' label={__('"All" button text', 'b-blocks')} placeholder={__('All', 'b-blocks')} value={allLabel} onChange={val => setAttributes({ filterOptions: { ...filterOptions, allLabel: val } })} __next40pxDefaultSize __nextHasNoMarginBottom />}
 
-			<SelectControl className='mt10' label={__('Show first', 'b-blocks')} help={__('The category selected when the page opens.', 'b-blocks')} value={defaultCat} onChange={val => setAttributes({ filterOptions: { ...filterOptions, defaultCat: val } })} options={[
+			<SelectControl className='bPlMT10' label={__('Show first', 'b-blocks')} help={__('The category selected when the page opens.', 'b-blocks')} value={defaultCat} onChange={val => setAttributes({ filterOptions: { ...filterOptions, defaultCat: val } })} options={[
 				{ label: false !== isAll ? (allLabel || __('All', 'b-blocks')) : __('First category', 'b-blocks'), value: '' },
 				...categories.map(({ slug, label }) => ({ label: label || slug, value: slug }))
 			]} __next40pxDefaultSize __nextHasNoMarginBottom />

@@ -4,7 +4,7 @@ import { SelectControl } from '@wordpress/components';
 const ClickEffectOptions = ({ value, onChange }) => {
   return <>
 
-    <SelectControl className='mt10' label="Effect Type" labelPosition='edge' value={value?.type} onChange={(val) => onChange({ ...value, type: val })} options={cursorEffectsOptions} />
+    <SelectControl className='bPlMT10' label="Effect Type" labelPosition='edge' value={value?.type} onChange={(val) => onChange({ ...value, type: val })} options={cursorEffectsOptions} />
     </>
 };
 

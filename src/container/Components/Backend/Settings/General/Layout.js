@@ -31,20 +31,20 @@ const Layout = ({ attributes, setAttributes, device }) => {
 			<ToggleControl label={__('Enable Full Width', 'b-blocks')} checked={isFullWidth} onChange={val => setAttributes({ content: updateData(content, val, 'isFullWidth') })} />
 
 			{!isFullWidth && <>
-				<PanelRow className='mt20'>
+				<PanelRow className='bPlMT20'>
 					<Label className=''>{__('Width:', 'b-blocks')}</Label>
 					<Device />
 				</PanelRow>
 				<UnitControl label={__('Width', 'b-blocks')} hideLabelFromVision value={width[device]} onChange={val => setAttributes({ content: updateData(content, val, 'width', device) })} beforeIcon='grid-view'></UnitControl>
 			</>}
 
-			<SelectControl className='mt20' label={__('Height', 'b-blocks')} labelPosition='left' value={height} onChange={val => { setAttributes({ content: updateData(content, val, 'height') }) }} options={heights} />
+			<SelectControl className='bPlMT20' label={__('Height', 'b-blocks')} labelPosition='left' value={height} onChange={val => { setAttributes({ content: updateData(content, val, 'height') }) }} options={heights} />
 
-			<SelectControl className='mt20' label={__('Vertical Align', 'b-blocks')} labelPosition='left' value={verticalAlign} options={verticalAlignOptions} onChange={(val) => { setAttributes({ content: updateData(content, val, 'verticalAlign') }) }} />
+			<SelectControl className='bPlMT20' label={__('Vertical Align', 'b-blocks')} labelPosition='left' value={verticalAlign} options={verticalAlignOptions} onChange={(val) => { setAttributes({ content: updateData(content, val, 'verticalAlign') }) }} />
 
-			<SelectControl className='mt20' label={__('Horizontal Align', 'b-blocks')} labelPosition='left' value={horizontalAlign} options={horizontalAlignOptions} onChange={(val) => { setAttributes({ content: updateData(content, val, 'horizontalAlign') }) }} />
+			<SelectControl className='bPlMT20' label={__('Horizontal Align', 'b-blocks')} labelPosition='left' value={horizontalAlign} options={horizontalAlignOptions} onChange={(val) => { setAttributes({ content: updateData(content, val, 'horizontalAlign') }) }} />
 
-			<PanelRow className='mt20'>
+			<PanelRow className='bPlMT20'>
 				<Label className=''>{__('Direction', 'b-blocks')}</Label>
 				<Device />
 			</PanelRow>
@@ -53,7 +53,7 @@ const Layout = ({ attributes, setAttributes, device }) => {
 			</ToggleGroupControl>
 			{inherited('direction', itemsDirectionOptions)}
 
-			<PanelRow className='mt20'>
+			<PanelRow className='bPlMT20'>
 				<Label className=''>{__('Justify Content', 'b-blocks')}</Label>
 				<Device />
 			</PanelRow>
@@ -62,7 +62,7 @@ const Layout = ({ attributes, setAttributes, device }) => {
 			</ToggleGroupControl>
 			{inherited('justify', itemsJustifyOptions)}
 
-			<PanelRow className='mt20'>
+			<PanelRow className='bPlMT20'>
 				<Label className=''>{__('Align Items', 'b-blocks')}</Label>
 				<Device />
 			</PanelRow>
@@ -71,7 +71,7 @@ const Layout = ({ attributes, setAttributes, device }) => {
 			</ToggleGroupControl>
 			{inherited('align', itemsAlignOptions)}
 
-			<PanelRow className='mt20'>
+			<PanelRow className='bPlMT20'>
 				<Label className=''>{__('Wrap', 'b-blocks')}</Label>
 				<Device />
 			</PanelRow>
@@ -80,14 +80,14 @@ const Layout = ({ attributes, setAttributes, device }) => {
 			</ToggleGroupControl>
 			{inherited('wrap', itemsWrapOptions)}
 
-			<PanelRow className='mt20'>
+			<PanelRow className='bPlMT20'>
 				<Label className=''>{__('Column Gap', 'b-blocks')}</Label>
 				<Device />
 			</PanelRow>
 			<UnitControl label={__('Column Gap', 'b-blocks')} hideLabelFromVision __next40pxDefaultSize min={0} value={columnGap} units={[{ value: 'px', label: 'px' }, { value: 'em', label: 'em' }, { value: 'rem', label: 'rem' }, { value: '%', label: '%' }, { value: 'vw', label: 'vw' }]} onChange={val => set('columnGap', val)} />
 			{inherited('columnGap')}
 
-			<PanelRow className='mt20'>
+			<PanelRow className='bPlMT20'>
 				<Label className=''>{__('Row Gap', 'b-blocks')}</Label>
 				<Device />
 			</PanelRow>

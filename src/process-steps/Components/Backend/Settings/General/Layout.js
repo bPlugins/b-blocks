@@ -19,9 +19,9 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 		</ToggleGroupControl>
 
 
-		<SelectControl className='mt10' label={__('Theme', 'b-blocks')} value={theme || 'classic'} options={THEME_OPTIONS} onChange={(val) => setAttributes(applyThemePreset(attributes, val))} help={__('Applies a preset color & feel to the badge, card, connector and text. You can still fine-tune each in the Style tab afterwards.', 'b-blocks')} __nextHasNoMarginBottom />
+		<SelectControl className='bPlMT10' label={__('Theme', 'b-blocks')} value={theme || 'classic'} options={THEME_OPTIONS} onChange={(val) => setAttributes(applyThemePreset(attributes, val))} help={__('Applies a preset color & feel to the badge, card, connector and text. You can still fine-tune each in the Style tab afterwards.', 'b-blocks')} __nextHasNoMarginBottom />
 
-		<SelectControl className='mt10' label={__('Text alignment', 'b-blocks')} value={alignment || 'center'} options={ALIGNMENT_OPTIONS} labelPosition='edge' onChange={(val) => updateObj('layout', val, 'alignment')} __nextHasNoMarginBottom />
+		<SelectControl className='bPlMT10' label={__('Text alignment', 'b-blocks')} value={alignment || 'center'} options={ALIGNMENT_OPTIONS} labelPosition='edge' onChange={(val) => updateObj('layout', val, 'alignment')} __nextHasNoMarginBottom />
 
 		{type !== 'vertical' && <>
 			<Label><Flex>{__('Columns', 'b-blocks')} <Device /></Flex></Label>
@@ -35,8 +35,8 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 			/>
 		</>}
 
-		<Flex className='mt10'>
-			<Label className='mb0 flex2'>{__('Gap', 'b-blocks')} <Device /></Label>
+		<Flex className='bPlMT10'>
+			<Label className='bPlMB0 flex2'>{__('Gap', 'b-blocks')} <Device /></Label>
 
 			<UnitControl className='flex1' labelPosition='edge' isUnitSelectTabbable value={gap?.[device] || ''} onChange={(val) => updateObj('layout', val, 'gap', device)} />
 		</Flex>

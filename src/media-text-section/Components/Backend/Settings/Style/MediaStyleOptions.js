@@ -17,11 +17,11 @@ const MediaStyleOptions = (props) => {
 
             <BorderBoxControl label={__('Border', 'b-blocks')} value={media.border} onChange={val => updateObj('styles', val, 'media', 'border')} />
 
-            <BoxControl className='mt10' label={__('Border Radius', 'b-blocks')} values={media.radius} onChange={val => updateObj('styles', val, 'media', 'radius')} />
+            <BoxControl className='bPlMT10' label={__('Border Radius', 'b-blocks')} values={media.radius} onChange={val => updateObj('styles', val, 'media', 'radius')} />
 
             <ShadowControl label={__('Shadow', 'b-blocks')} value={media.shadow} onChange={val => updateObj('styles', val, 'media', 'shadow')} />
 
-            <ToggleControl className='mt10' label={__('Overlay', 'b-blocks')} checked={media.overlay.isOverlay} onChange={val => updateObj('styles', val, 'media', 'overlay', 'isOverlay')} />
+            <ToggleControl className='bPlMT10' label={__('Overlay', 'b-blocks')} checked={media.overlay.isOverlay} onChange={val => updateObj('styles', val, 'media', 'overlay', 'isOverlay')} />
 
             {media.overlay.isOverlay && <>
                 <Background label={__('Overlay Color', 'b-blocks')} value={media.overlay.bg} onChange={val => updateObj('styles', val, 'media', 'overlay', 'bg')} />

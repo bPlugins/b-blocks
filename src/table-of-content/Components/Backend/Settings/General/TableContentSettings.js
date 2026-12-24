@@ -22,7 +22,7 @@ const TableContentSettings = ({ attributes, setAttributes }) => {
     return <PanelBody className='bPlPanelBody' title={__('Table of Contents', 'b-blocks')} initialOpen={true}>
         <TextControl label={__('Title', 'b-blocks')} value={title.text} onChange={(value) => updateTitle('text', value)} />
 
-        <PanelRow className='mt20'>
+        <PanelRow className='bPlMT20'>
             <Label className=''>{__('Title Tag', 'b-blocks')}</Label>
             <SelectControl value={title.tag} onChange={(value) => setAttributes({ title: { ...title, tag: value } })} options={htmlTags} />
         </PanelRow>
@@ -32,13 +32,13 @@ const TableContentSettings = ({ attributes, setAttributes }) => {
         <br />
         <ToggleControl help="Headings are displayed in a hierarchical structure." label={__('Enable Nesting','b-blocks')} checked={isNested} onChange={(value) => setAttributes({ isNested: value })} />
         
-        {/* <PanelRow className='mt20'>
+        {/* <PanelRow className='bPlMT20'>
         <Label className=''>Theme</Label>
         <SelectControl value={theme} onChange={(value) => setAttributes({ theme: value })} options={themes} />
       </PanelRow> */}
 
         {'default' === theme && <>
-            <PanelRow className='mt20'>
+            <PanelRow className='bPlMT20'>
                 <Label className=''>Markup view</Label>
                 <SelectControl value={markup.view} options={markups} onChange={(value) => setAttributes({ markup: { ...markup, view: value, icon: value === 'disc' && 'fa-solid fa-circle' } })} />
             </PanelRow>

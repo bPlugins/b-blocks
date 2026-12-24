@@ -24,11 +24,11 @@ const General = (props) => {
 			</PanelRow>
 
 			{["first", "last"].map((part) => (
-				<InputControl key={part} className="mt20" label={('first' === part ? __('First Part', 'b-blocks') : __('Last Part', 'b-blocks'))} value={heading[part].text} onChange={(value) => setAttributes({ heading: { ...heading, [part]: { ...heading[part], text: value }, }, })} />
+				<InputControl key={part} className="bPlMT20" label={('first' === part ? __('First Part', 'b-blocks') : __('Last Part', 'b-blocks'))} value={heading[part].text} onChange={(value) => setAttributes({ heading: { ...heading, [part]: { ...heading[part], text: value }, }, })} />
 			))}
 
-		<Flex className="mt10">
-			<Label className='flex1 mb0'>{__('Alignment', 'b-blocks')}</Label>
+		<Flex className="bPlMT10">
+			<Label className='flex1 bPlMB0'>{__('Alignment', 'b-blocks')}</Label>
 			<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={heading?.align} onChange={(val) => updateObj('heading', val, 'align')} isDeselectable >
 					<ToggleGroupControlOptionIcon label="Left" value="left" icon={LeftIcon} />
 					<ToggleGroupControlOptionIcon label="Center" value="center" icon={CenterIcon} />
@@ -49,7 +49,7 @@ const General = (props) => {
 				</PanelRow>
 
 				{separator.type === "icon" && <>
-					<BButtonGroup className='mt10' options={[{ label: "Library", value: "library" }, { label: "Upload", value: "upload" },]} value={separator.iconType} label={__("Icon Type", "b-blocks")} onChange={(value) => updateObj('separator', value, 'iconType')} />
+					<BButtonGroup className='bPlMT10' options={[{ label: "Library", value: "library" }, { label: "Upload", value: "upload" },]} value={separator.iconType} label={__("Icon Type", "b-blocks")} onChange={(value) => updateObj('separator', value, 'iconType')} />
 
 					{separator.iconType === "library" && <IconLibrary label={__("Icon Library", "b-blocks")} value={separator.icon.library} onChange={(value) => updateObj('separator', value, 'icon', 'library')} />}
 

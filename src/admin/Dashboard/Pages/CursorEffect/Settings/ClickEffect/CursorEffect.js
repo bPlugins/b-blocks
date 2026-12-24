@@ -6,7 +6,7 @@ const CursorEffect = ({ bBlocksCursor, setBBlocksCursor }) => {
 
   return (
     <>
-      <TabPanel className='bPlTabPanel mini mt10' activeClass='activeTab' tabs={[
+      <TabPanel className='bPlTabPanel mini bPlMT10' activeClass='activeTab' tabs={[
         { name: 'effect', title: 'Effect Type' },
         { name: 'style', title: 'Effect Style' },
       ]}

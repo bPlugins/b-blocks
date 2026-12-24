@@ -15,7 +15,7 @@ const ViewButton = ( { attributes, updateObj, device = 'desktop' } ) => {
 
 		{ elements.viewButton && <>
 			<TextControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				label={ __( 'Button Text', 'b-blocks' ) }

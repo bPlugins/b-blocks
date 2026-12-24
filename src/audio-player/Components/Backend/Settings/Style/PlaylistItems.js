@@ -14,11 +14,11 @@ const PlaylistItems = ({ playlistStyle = {}, updateObj, device = 'desktop' }) =>
 
 		<ColorControl label={__('Active Color:', 'b-blocks')} value={playlistStyle.activeColor} onChange={(val) => updateObj('playlistStyle', val, 'activeColor')} />
 
-		<BoxControl className='mt10' label={<Flex justify='flex-start'>{__('Item Padding', 'b-blocks')} <Device /></Flex>} units={UNITS} values={playlistStyle.itemPadding?.[device]} resetValues={EMPTY_BOX} onChange={(val) => updateObj('playlistStyle', val, 'itemPadding', device)} />
+		<BoxControl className='bPlMT10' label={<Flex justify='flex-start'>{__('Item Padding', 'b-blocks')} <Device /></Flex>} units={UNITS} values={playlistStyle.itemPadding?.[device]} resetValues={EMPTY_BOX} onChange={(val) => updateObj('playlistStyle', val, 'itemPadding', device)} />
 
 		<BorderControl label={__('Item Border', 'b-blocks')} value={playlistStyle.border} onChange={(val) => updateObj('playlistStyle', val, 'border')} withSlider __next40pxDefaultSize />
 
-		<BoxControl className='mt10' label={<Flex justify='flex-start'>{__('Item Border Radius', 'b-blocks')} <Device /></Flex>} units={UNITS} values={playlistStyle.borderRadius?.[device]} resetValues={EMPTY_BOX} onChange={(val) => updateObj('playlistStyle', val, 'borderRadius', device)} />
+		<BoxControl className='bPlMT10' label={<Flex justify='flex-start'>{__('Item Border Radius', 'b-blocks')} <Device /></Flex>} units={UNITS} values={playlistStyle.borderRadius?.[device]} resetValues={EMPTY_BOX} onChange={(val) => updateObj('playlistStyle', val, 'borderRadius', device)} />
 
 	</PanelBody>
 );

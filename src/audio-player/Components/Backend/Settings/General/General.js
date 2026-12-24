@@ -30,10 +30,10 @@ const General = ({ attributes, updateObj, setAttributes, device = 'desktop', act
 				placeholder={__('Audio file URL', 'b-blocks')}
 			/>
 
-			<TextControl className='mt10' label={__('Track Title', 'b-blocks')} value={trackTitle || ''} onChange={(val) => updateObj('audio', val, 'trackTitle')} placeholder={__('Episode title or leave empty', 'b-blocks')} __nextHasNoMarginBottom />
-			<TextControl className='mt10' label={__('Artist / Speaker', 'b-blocks')} value={artistName || ''} onChange={(val) => updateObj('audio', val, 'artistName')} placeholder={__('Author or speaker name', 'b-blocks')} __nextHasNoMarginBottom />
+			<TextControl className='bPlMT10' label={__('Track Title', 'b-blocks')} value={trackTitle || ''} onChange={(val) => updateObj('audio', val, 'trackTitle')} placeholder={__('Episode title or leave empty', 'b-blocks')} __nextHasNoMarginBottom />
+			<TextControl className='bPlMT10' label={__('Artist / Speaker', 'b-blocks')} value={artistName || ''} onChange={(val) => updateObj('audio', val, 'artistName')} placeholder={__('Author or speaker name', 'b-blocks')} __nextHasNoMarginBottom />
 
-			<Label className='mt10'>{__('Album Art:', 'b-blocks')}</Label>
+			<Label className='bPlMT10'>{__('Album Art:', 'b-blocks')}</Label>
 			<InlineMediaUpload
 				value={albumArt?.url}
 				types={['image']}
@@ -75,7 +75,7 @@ const General = ({ attributes, updateObj, setAttributes, device = 'desktop', act
 					{alignmentOptions.map((o) => <ToggleGroupControlOptionIcon key={o.value} label={o.label} value={o.value} icon={`editor-align${o.value}`} />)}
 				</ToggleGroupControl>
 			</PanelRow>
-			<Flex className='mt10'>
+			<Flex className='bPlMT10'>
 				<Label className='flex2'><Flex justify='flex-start' gap={0}>{__('Max Width', 'b-blocks')} <Device /></Flex></Label>
 				<UnitControl className='flex1' value={maxWidth?.[device]} units={UNITS} onChange={setMaxWidth} __next40pxDefaultSize />
 			</Flex>
@@ -86,15 +86,15 @@ const General = ({ attributes, updateObj, setAttributes, device = 'desktop', act
 			{showSkip !== false && (
 				<RangeControl label={__('Skip seconds', 'b-blocks')} value={skipSeconds} onChange={(val) => updateObj('behavior', val, 'skipSeconds')} min={5} max={60} step={5} __nextHasNoMarginBottom />
 			)}
-			<ToggleControl className='mt10' label={__('Restart', 'b-blocks')} checked={!!showRestart} onChange={(val) => updateObj('behavior', !!val, 'showRestart')} />
-			<ToggleControl className='mt10' label={__('Stop', 'b-blocks')} checked={!!showStop} onChange={(val) => updateObj('behavior', !!val, 'showStop')} />
-			<ToggleControl className='mt10' label={__('Repeat', 'b-blocks')} checked={!!showRepeat} onChange={(val) => updateObj('behavior', !!val, 'showRepeat')} />
-			<ToggleControl className='mt10' label={__('Playback Speed', 'b-blocks')} checked={!!showSpeed} onChange={(val) => updateObj('behavior', !!val, 'showSpeed')} />
-			<ToggleControl className='mt10' label={__('Seek Bar / Progress', 'b-blocks')} checked={showSeek !== false} onChange={(val) => updateObj('behavior', !!val, 'showSeek')} />
-			<ToggleControl className='mt10' label={__('Timecode', 'b-blocks')} checked={showTimecode !== false} onChange={(val) => updateObj('behavior', !!val, 'showTimecode')} />
-			<ToggleControl className='mt10' label={__('Remaining Time', 'b-blocks')} checked={!!showRemaining} onChange={(val) => updateObj('behavior', !!val, 'showRemaining')} />
-			<ToggleControl className='mt10' label={__('Volume Slider', 'b-blocks')} checked={showVolume !== false} onChange={(val) => updateObj('behavior', !!val, 'showVolume')} />
-			<ToggleControl className='mt10' label={__('Download Link', 'b-blocks')} checked={showDownload !== false} onChange={(val) => updateObj('behavior', !!val, 'showDownload')} />
+			<ToggleControl className='bPlMT10' label={__('Restart', 'b-blocks')} checked={!!showRestart} onChange={(val) => updateObj('behavior', !!val, 'showRestart')} />
+			<ToggleControl className='bPlMT10' label={__('Stop', 'b-blocks')} checked={!!showStop} onChange={(val) => updateObj('behavior', !!val, 'showStop')} />
+			<ToggleControl className='bPlMT10' label={__('Repeat', 'b-blocks')} checked={!!showRepeat} onChange={(val) => updateObj('behavior', !!val, 'showRepeat')} />
+			<ToggleControl className='bPlMT10' label={__('Playback Speed', 'b-blocks')} checked={!!showSpeed} onChange={(val) => updateObj('behavior', !!val, 'showSpeed')} />
+			<ToggleControl className='bPlMT10' label={__('Seek Bar / Progress', 'b-blocks')} checked={showSeek !== false} onChange={(val) => updateObj('behavior', !!val, 'showSeek')} />
+			<ToggleControl className='bPlMT10' label={__('Timecode', 'b-blocks')} checked={showTimecode !== false} onChange={(val) => updateObj('behavior', !!val, 'showTimecode')} />
+			<ToggleControl className='bPlMT10' label={__('Remaining Time', 'b-blocks')} checked={!!showRemaining} onChange={(val) => updateObj('behavior', !!val, 'showRemaining')} />
+			<ToggleControl className='bPlMT10' label={__('Volume Slider', 'b-blocks')} checked={showVolume !== false} onChange={(val) => updateObj('behavior', !!val, 'showVolume')} />
+			<ToggleControl className='bPlMT10' label={__('Download Link', 'b-blocks')} checked={showDownload !== false} onChange={(val) => updateObj('behavior', !!val, 'showDownload')} />
 		</PanelBody>
 
 		<PanelBody className='bPlPanelBody' title={__('Behavior', 'b-blocks')} initialOpen={false}>
@@ -104,7 +104,7 @@ const General = ({ attributes, updateObj, setAttributes, device = 'desktop', act
 					{__('Most browsers block autoplay with sound; the player starts muted. The visitor must interact to hear audio.', 'b-blocks')}
 				</Notice>
 			)}
-			<ToggleControl className='mt20' label={__('Loop', 'b-blocks')} checked={!!loop} onChange={(val) => updateObj('behavior', !!val, 'loop')} />
+			<ToggleControl className='bPlMT20' label={__('Loop', 'b-blocks')} checked={!!loop} onChange={(val) => updateObj('behavior', !!val, 'loop')} />
 		</PanelBody>
 	</>;
 };

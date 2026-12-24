@@ -48,7 +48,7 @@ const General = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =
 
 			{isCustomHeight && (
 				<UnitControl
-					className='mt10'
+					className='bPlMT10'
 					label={__('Custom min-height', 'b-blocks')}
 					value={minHeight}
 					units={[
@@ -63,20 +63,20 @@ const General = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =
 				/>
 			)}
 
-			<Flex align='center' className='mt10'>
+			<Flex align='center' className='bPlMT10'>
 				<Label className='flex1'><Flex justify='flex-start' gap={0}>{__('Vertical Align', 'b-blocks')} <Device /></Flex></Label>
 				<ToggleGroupControl className='flex1' size='small' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={respVal(verticalAlign)} onChange={(val) => setResp('verticalAlign', val || '')}>
 					{VALIGN_OPTIONS.map((o) => <ToggleGroupControlOptionIcon key={o.value} label={o.label} value={o.value} icon={o.value === 'top' ? 'arrow-up-alt2' : o.value === 'bottom' ? 'arrow-down-alt2' : 'minus'} />)}
 				</ToggleGroupControl>
 			</Flex>
 
-			<Flex align='center' className='mt10'>
+			<Flex align='center' className='bPlMT10'>
 				<Label className='flex1'><Flex justify='flex-start' gap={0}>{__('Text Align', 'b-blocks')} <Device /></Flex></Label>
 				<ToggleGroupControl className='flex1' size='small' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={respVal(contentAlign)} onChange={(val) => setResp('contentAlign', val || '')}>
 					{ALIGN_OPTIONS.map((o) => <ToggleGroupControlOptionIcon key={o.value} label={o.label} value={o.value} icon={`editor-align${o.value}`} />)}
 				</ToggleGroupControl>
 			</Flex>
-			<Flex className='mt10'>
+			<Flex className='bPlMT10'>
 				<Label className='flex2'><Flex justify='flex-start' gap={0}>{__('Gap between buttons', 'b-blocks')} <Device /></Flex></Label>
 				<UnitControl className='flex1' value={respVal(btnGap)} units={UNITS} onChange={(val) => setResp('btnGap', val)} __next40pxDefaultSize />
 			</Flex>
@@ -108,7 +108,7 @@ const General = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =
 			/>
 
 			<SelectControl
-				className='mt10'
+				className='bPlMT10'
 				label={__('Heading HTML tag', 'b-blocks')}
 				labelPosition='edge'
 				value={heading.tag || 'h1'}
@@ -124,7 +124,7 @@ const General = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =
 
 			{!!subHeading.show && (
 				<TextareaControl
-					className='mt10'
+					className='bPlMT10'
 					label={__('Sub-headline text', 'b-blocks')}
 					value={subHeading.text || ''}
 					onChange={(val) => updateObj('subHeading', val, 'text')}
@@ -141,9 +141,9 @@ const General = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =
 
 			{!!button.show && (
 				<>
-					<TextControl className='mt10' label={__('Primary button label', 'b-blocks')} value={button.text || ''} onChange={(val) => updateObj('button', val, 'text')} placeholder={__('Get Started', 'b-blocks')} __nextHasNoMarginBottom />
-					<TextControl className='mt10' label={__('Primary button URL', 'b-blocks')} type='url' value={button.url || ''} onChange={(val) => updateObj('button', val, 'url')} placeholder='https://…' __nextHasNoMarginBottom />
-					<ToggleControl className='mt10' label={__('Open primary in new tab', 'b-blocks')} checked={!!button.newTab} onChange={(val) => updateObj('button', !!val, 'newTab')} />
+					<TextControl className='bPlMT10' label={__('Primary button label', 'b-blocks')} value={button.text || ''} onChange={(val) => updateObj('button', val, 'text')} placeholder={__('Get Started', 'b-blocks')} __nextHasNoMarginBottom />
+					<TextControl className='bPlMT10' label={__('Primary button URL', 'b-blocks')} type='url' value={button.url || ''} onChange={(val) => updateObj('button', val, 'url')} placeholder='https://…' __nextHasNoMarginBottom />
+					<ToggleControl className='bPlMT10' label={__('Open primary in new tab', 'b-blocks')} checked={!!button.newTab} onChange={(val) => updateObj('button', !!val, 'newTab')} />
 				</>
 			)}
 		</PanelBody>

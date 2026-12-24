@@ -4,7 +4,7 @@ import BPLTemplateLibrary from '../../../../bpl-tools/TemplateLibrary';
 import { pluginIcon } from '../../utils/icons';
 import './TemplateLibrary.scss';
 
-// The shared bpl-tools library, free version (TemplateLibrary/Free): no Pro filter, Pro styles or "Get Access"
+// The shared bpl-tools library, free version: no Pro filter, Pro styles or "Get Access"
 // button. The endpoints it calls are in includes/Templates/Templates.php, which sends no Pro templates.
 const TemplateLibrary = () => <BPLTemplateLibrary
 	prefix='bblocks'

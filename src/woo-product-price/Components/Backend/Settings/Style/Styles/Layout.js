@@ -16,7 +16,7 @@ const Layout = ( { attributes, updateObj, device } ) => {
 	const { layout = {} } = attributes;
 
 	return <>
-		<Flex className='mb5'>
+		<Flex className='bPlMB5'>
 			<Flex justify='flex-start'><Label className=''>{ __( 'Alignment', 'b-blocks' ) }</Label><Device /></Flex>
 			<ToggleGroupControl
 				className='flex1'
@@ -36,7 +36,7 @@ const Layout = ( { attributes, updateObj, device } ) => {
 			</ToggleGroupControl>
 		</Flex>
 
-		<Flex className='mb5 mt10'>
+		<Flex className='bPlMB5 bPlMT10'>
 			<Label className=''>{ __( 'Layout', 'b-blocks' ) }<Device position='vertical' /></Label>
 			<ToggleGroupControl
 				className='flex1'
@@ -56,7 +56,7 @@ const Layout = ( { attributes, updateObj, device } ) => {
 		</Flex>
 
 		<UnitControl
-			className='mt10'
+			className='bPlMT10'
 			__next40pxDefaultSize
 			label={ <Flex justify='flex-start'>{ __( 'Gap', 'b-blocks' ) }<Device /></Flex> }
 			labelPosition='edge'
@@ -67,7 +67,7 @@ const Layout = ( { attributes, updateObj, device } ) => {
 		/>
 
 		<UnitControl
-			className='mt10 mb20'
+			className='bPlMT10 bPlMB20'
 			__next40pxDefaultSize
 			label={ <Flex justify='flex-start'>{ __( 'Price Gap', 'b-blocks' ) }<Device /></Flex> }
 			labelPosition='edge'

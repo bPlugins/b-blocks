@@ -7,7 +7,7 @@ const Player = ({ player = {}, updateObj, device = 'desktop' }) => (
 	<PanelBody className='bPlPanelBody' title={__('Player Container', 'b-blocks')} initialOpen={true}>
 		<Background label={__('Background', 'b-blocks')} value={player.bg} onChange={(val) => updateObj('player', val, 'bg')} />
 		<BoxControl
-			className='mt10'
+			className='bPlMT10'
 			label={<Flex justify='flex-start'>{__('Margin', 'b-blocks')} <Device /></Flex>}
 			units={UNITS}
 			values={player.margin?.[device]}
@@ -15,7 +15,7 @@ const Player = ({ player = {}, updateObj, device = 'desktop' }) => (
 			onChange={(val) => updateObj('player', val, 'margin', device)}
 		/>
 		<BoxControl
-			className='mt10'
+			className='bPlMT10'
 			label={<Flex justify='flex-start'>{__('Padding', 'b-blocks')} <Device /></Flex>}
 			units={UNITS}
 			values={player.padding?.[device]}
@@ -24,7 +24,7 @@ const Player = ({ player = {}, updateObj, device = 'desktop' }) => (
 		/>
 		<BorderControl label={__('Border', 'b-blocks')} value={player.border} onChange={(val) => updateObj('player', val || {}, 'border')} withSlider __next40pxDefaultSize />
 		<BoxControl
-			className='mt10'
+			className='bPlMT10'
 			label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')} <Device /></Flex>}
 			units={UNITS}
 			values={player.borderRadius?.[device]}

@@ -14,13 +14,13 @@ const PlayBtn = ({ playBtnStyle = {}, updateObj, device = 'desktop' }) => (
 
 		<Background label={__('Hover Background:', 'b-blocks')} value={playBtnStyle.hoverBg} onChange={(val) => updateObj('playBtnStyle', val, 'hoverBg')} />
 		
-		<Flex className='mt10'>
+		<Flex className='bPlMT10'>
 			<Label className='flex2'><Flex justify='flex-start' gap={0}>{__('Icon Size', 'b-blocks')} <Device /></Flex></Label>
 			<UnitControl className='flex1' value={playBtnStyle.iconSize?.[device]} units={UNITS} onChange={(val) => updateObj('playBtnStyle', val, 'iconSize', device)} __next40pxDefaultSize />
 		</Flex>
 
 		<BoxControl
-			className='mt10'
+			className='bPlMT10'
 			label={<Flex justify='flex-start'>{__('Margin', 'b-blocks')} <Device /></Flex>}
 			units={UNITS}
 			values={playBtnStyle.margin?.[device]}
@@ -29,7 +29,7 @@ const PlayBtn = ({ playBtnStyle = {}, updateObj, device = 'desktop' }) => (
 		/>
 
 		<BoxControl
-			className='mt10'
+			className='bPlMT10'
 			label={<Flex justify='flex-start'>{__('Padding', 'b-blocks')} <Device /></Flex>}
 			units={UNITS}
 			values={playBtnStyle.padding?.[device]}
@@ -40,7 +40,7 @@ const PlayBtn = ({ playBtnStyle = {}, updateObj, device = 'desktop' }) => (
 		<BorderControl label={__('Border', 'b-blocks')} value={playBtnStyle.border} onChange={(val) => updateObj('playBtnStyle', val, 'border')} withSlider __next40pxDefaultSize />
 		
 		<BoxControl
-			className='mt10'
+			className='bPlMT10'
 			label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')} <Device /></Flex>}
 			units={UNITS}
 			values={playBtnStyle.borderRadius?.[device]}

@@ -12,9 +12,9 @@ const LightboxStyle = ({ attributes, setAttributes }) => {
 
 	return <PanelBody className='bPlPanelBody' title={__('Lightbox', 'b-blocks')} initialOpen={false}>
 		<ColorControl label={__('Background:', 'b-blocks')} value={lightboxStyle?.bg} onChange={val => setStyle('bg', val)} />
-		<ColorControl className='mt10' label={__('Buttons and Text:', 'b-blocks')} value={lightboxStyle?.color} onChange={val => setStyle('color', val)} />
-		<ColorControl className='mt10' label={__('Button Background:', 'b-blocks')} value={lightboxStyle?.btnBg} onChange={val => setStyle('btnBg', val)} />
-		<p className='mt10'><small>{__('A styled lightbox shows this gallery only.', 'b-blocks')}</small></p>
+		<ColorControl className='bPlMT10' label={__('Buttons and Text:', 'b-blocks')} value={lightboxStyle?.color} onChange={val => setStyle('color', val)} />
+		<ColorControl className='bPlMT10' label={__('Button Background:', 'b-blocks')} value={lightboxStyle?.btnBg} onChange={val => setStyle('btnBg', val)} />
+		<p className='bPlMT10'><small>{__('A styled lightbox shows this gallery only.', 'b-blocks')}</small></p>
 	</PanelBody>;
 };
 export default LightboxStyle;

@@ -42,7 +42,7 @@ const Icons = ({ attributes, updateObj }) => {
 		/>
 
 		<IconLibrary
-			className='mt10'
+			className='bPlMT10'
 			label={__('Custom “No” Icon', 'b-blocks')}
 			value={icons.crossSvg}
 			onChange={(val) => updateObj('icons', val, 'crossSvg')}

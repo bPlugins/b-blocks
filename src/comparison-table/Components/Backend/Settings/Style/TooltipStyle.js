@@ -16,14 +16,14 @@ const TooltipStyle = ({ attributes, updateObj, device = 'desktop' }) => {
 			{__('No row has a tooltip yet — add one under General → Feature Rows to see these styles.', 'b-blocks')}
 		</Notice>}
 
-		<Background className='mt10' label={__('Background', 'b-blocks')} value={tooltip.bg || {}} onChange={(val) => updateObj('tooltip', val, 'bg')} />
+		<Background className='bPlMT10' label={__('Background', 'b-blocks')} value={tooltip.bg || {}} onChange={(val) => updateObj('tooltip', val, 'bg')} />
 
-		<ColorControl className='mt10' label={__('Text Color:', 'b-blocks')} value={tooltip.color} onChange={(val) => updateObj('tooltip', val, 'color')} />
+		<ColorControl className='bPlMT10' label={__('Text Color:', 'b-blocks')} value={tooltip.color} onChange={(val) => updateObj('tooltip', val, 'color')} />
 
-		<Typography className='mt10' label={__('Typography', 'b-blocks')} value={tooltip.typo || {}} onChange={(val) => updateObj('tooltip', val, 'typo')} />
+		<Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={tooltip.typo || {}} onChange={(val) => updateObj('tooltip', val, 'typo')} />
 
-		<Flex className='mt10'>
-			<Label className='flex2 mb0'><Flex justify='flex-start' gap={0}>{__('Max Width', 'b-blocks')} <Device /></Flex></Label>
+		<Flex className='bPlMT10'>
+			<Label className='flex2 bPlMB0'><Flex justify='flex-start' gap={0}>{__('Max Width', 'b-blocks')} <Device /></Flex></Label>
 			<UnitControl className='flex1' value={tooltip?.[device]?.width} onChange={(val) => updateObj('tooltip', val, device, 'width')} __next40pxDefaultSize />
 		</Flex>
 
@@ -31,10 +31,10 @@ const TooltipStyle = ({ attributes, updateObj, device = 'desktop' }) => {
 
 		<BoxControl label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')} <Device /></Flex>} values={tooltip?.[device]?.radius} resetValues={EMPTY_BOX} onChange={(val) => updateObj('tooltip', val, device, 'radius')} />
 
-		<ShadowControl className='mt10' label={__('Box Shadow', 'b-blocks')} value={tooltip.shadow || []} onChange={(val) => updateObj('tooltip', val, 'shadow')} />
+		<ShadowControl className='bPlMT10' label={__('Box Shadow', 'b-blocks')} value={tooltip.shadow || []} onChange={(val) => updateObj('tooltip', val, 'shadow')} />
 
 		<ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Show arrow', 'b-blocks')}
 			checked={false !== tooltip.arrow}
 			onChange={(val) => updateObj('tooltip', !!val, 'arrow')}
@@ -42,7 +42,7 @@ const TooltipStyle = ({ attributes, updateObj, device = 'desktop' }) => {
 		/>
 
 		<ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Underline the label', 'b-blocks')}
 			checked={false !== tooltip.underline}
 			onChange={(val) => updateObj('tooltip', !!val, 'underline')}

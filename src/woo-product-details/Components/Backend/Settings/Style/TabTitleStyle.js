@@ -12,7 +12,7 @@ const TabTitleStyle = ({ attributes, updateObj, device }) => {
 
 	return <PanelBody className='bPlPanelBody' title={__('Tab Title', 'b-blocks')} initialOpen={true}>
 		<BoxControl
-			className='mt20'
+			className='bPlMT20'
 			label={<Flex justify='flex-start'>{__('Padding', 'b-blocks')}<Device /></Flex>}
 			values={tabTitle[device]?.padding}
 			units={UNITS}
@@ -20,7 +20,7 @@ const TabTitleStyle = ({ attributes, updateObj, device }) => {
 		/>
 
 		<BoxControl
-			className='mt20'
+			className='bPlMT20'
 			label={<Flex justify='flex-start'>{__('Margin', 'b-blocks')}<Device /></Flex>}
 			values={tabTitle[device]?.margin}
 			units={UNITS}
@@ -29,7 +29,7 @@ const TabTitleStyle = ({ attributes, updateObj, device }) => {
 
 		<BorderControl
 			__next40pxDefaultSize
-			className='mt20'
+			className='bPlMT20'
 			label={__('Divider', 'b-blocks')}
 			withSlider
 			enableStyle
@@ -43,10 +43,10 @@ const TabTitleStyle = ({ attributes, updateObj, device }) => {
 			onChange={(val) => updateObj('tabTitle', val, 'typo')}
 		/>
 
-		<TabPanel className='bPlTabPanel small mt20' activeClass='activeTab' tabs={normalHoverTabs} onSelect={tabController}>
+		<TabPanel className='bPlTabPanel small bPlMT20' activeClass='activeTab' tabs={normalHoverTabs} onSelect={tabController}>
 			{({ name: state }) => <>
 				<ColorControl
-					className='mt10'
+					className='bPlMT10'
 					label={__('Text', 'b-blocks')}
 					value={tabTitle[state]?.color?.text}
 					defaultColor={tabTitle[state]?.color?.text ? '__clear__' : undefined}
@@ -54,7 +54,7 @@ const TabTitleStyle = ({ attributes, updateObj, device }) => {
 				/>
 
 				<Background
-					className='mt10'
+					className='bPlMT10'
 					label={__('Background', 'b-blocks')}
 					value={tabTitle[state]?.color?.bg}
 					isImage={false}
@@ -62,7 +62,7 @@ const TabTitleStyle = ({ attributes, updateObj, device }) => {
 				/>
 
 				<ColorControl
-					className='mt10'
+					className='bPlMT10'
 					label={__('Active Tab Text', 'b-blocks')}
 					value={tabTitle[state]?.color?.activeText}
 					defaultColor={tabTitle[state]?.color?.activeText ? '__clear__' : undefined}
@@ -70,7 +70,7 @@ const TabTitleStyle = ({ attributes, updateObj, device }) => {
 				/>
 
 				<Background
-					className='mt10'
+					className='bPlMT10'
 					label={__('Active Tab Background', 'b-blocks')}
 					value={tabTitle[state]?.color?.activeBg}
 					isImage={false}
@@ -79,7 +79,7 @@ const TabTitleStyle = ({ attributes, updateObj, device }) => {
 
 				<BorderBoxControl
 					__next40pxDefaultSize
-					className='mt10'
+					className='bPlMT10'
 					label={__('Border', 'b-blocks')}
 					withSlider
 					enableStyle
@@ -88,7 +88,7 @@ const TabTitleStyle = ({ attributes, updateObj, device }) => {
 				/>
 
 				<BoxControl
-					className='mt10'
+					className='bPlMT10'
 					label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')}<Device /></Flex>}
 					values={tabTitle[state]?.[device]?.radius}
 					units={UNITS}
@@ -96,7 +96,7 @@ const TabTitleStyle = ({ attributes, updateObj, device }) => {
 				/>
 
 				<ShadowControl
-					className='mt20'
+					className='bPlMT20'
 					label={__('Box Shadow', 'b-blocks')}
 					value={tabTitle[state]?.shadow || []}
 					onChange={(val) => updateObj('tabTitle', val, state, 'shadow')}

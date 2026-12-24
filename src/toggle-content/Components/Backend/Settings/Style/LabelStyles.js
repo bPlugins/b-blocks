@@ -12,7 +12,7 @@ const LabelStyles = (props) => {
   
   return <PanelBody className='bPlPanelBody' title={__('Label Styles', 'b-blocks')} initialOpen={false}>
     <Typography value={label.typo} onChange={val=>updateObj('styles', val, 'label', 'typo')} />
-          <ToggleGroupControl className='flex1 mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={active} onChange={(val) => setActive(val)} >
+          <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={active} onChange={(val) => setActive(val)} >
             <ToggleGroupControlOption label='Normal' value='inactive' />
             <ToggleGroupControlOption label='Active' value='active' />
     </ToggleGroupControl>

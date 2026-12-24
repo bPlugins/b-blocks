@@ -47,7 +47,7 @@ const Style = ({ attributes, updateObj }) => {
 
 			<ColorControl label={__('Text Color:', 'b-blocks')} value={quoteColor || ''} onChange={(val) => updateObj('quote', val || '', 'color')} defaultColor='' />
 
-			<Typography className='mt10' label={__('Typography', 'b-blocks')} value={quoteTypo} onChange={(val) => updateObj('quote', val, 'typography')} />
+			<Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={quoteTypo} onChange={(val) => updateObj('quote', val, 'typography')} />
 
 			<Background label={__('Background:', 'b-blocks')} value={quoteBg} onChange={(val) => updateObj('quote', val, 'bg')} />
 
@@ -65,7 +65,7 @@ const Style = ({ attributes, updateObj }) => {
 
 			<ColorControl label={__('Name Color', 'b-blocks')} value={nameColor} onChange={(val) => updateObj('authorName', val || '', 'color')} defaultColor='' />
 
-			<Typography className='mt10' label={__('Typography', 'b-blocks')} value={nameTypo} onChange={(val) => updateObj('authorName', val, 'typography')} />
+			<Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={nameTypo} onChange={(val) => updateObj('authorName', val, 'typography')} />
 
 			<BoxStyle attrKey='authorName' value={authorName} updateObj={updateObj} />
 		</PanelBody>
@@ -74,7 +74,7 @@ const Style = ({ attributes, updateObj }) => {
 
 			<ColorControl label={__('Role Color:', 'b-blocks')} value={roleColor} onChange={(val) => updateObj('authorRole', val || '', 'color')} defaultColor='' />
 
-			<Typography className='mt10' label={__('Typography', 'b-blocks')} value={roleTypo} onChange={(val) => updateObj('authorRole', val, 'typography')} />
+			<Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={roleTypo} onChange={(val) => updateObj('authorRole', val, 'typography')} />
 
 			<BoxStyle attrKey='authorRole' value={authorRole} updateObj={updateObj} />
 		</PanelBody>
@@ -83,7 +83,7 @@ const Style = ({ attributes, updateObj }) => {
 			<PanelBody className='bPlPanelBody' title={__('Quote Icon', 'b-blocks')} initialOpen={false}>
 				<SelectControl label={__('Icon Alignment', 'b-blocks')} labelPosition='edge' value={iconAlign} options={ALIGN_OPTIONS} onChange={(val) => updateObj('icon', val, 'align')} __nextHasNoMarginBottom />
 
-				<UnitControl label={__('Icon Size', 'b-blocks')} className='mt10' labelPosition='edge' units={UNITS} isUnitSelectTabbable value={iconSize || '48px'} onChange={(val) => updateObj('icon', val, 'size')} />
+				<UnitControl label={__('Icon Size', 'b-blocks')} className='bPlMT10' labelPosition='edge' units={UNITS} isUnitSelectTabbable value={iconSize || '48px'} onChange={(val) => updateObj('icon', val, 'size')} />
 
 				<ColorControl label={__('Icon Color', 'b-blocks')} value={iconColor} onChange={(val) => updateObj('icon', val, 'color')} defaultColor='#6366f1' />
 
@@ -95,7 +95,7 @@ const Style = ({ attributes, updateObj }) => {
 
 			<UnitControl label={__('Avatar Size', 'b-blocks')} labelPosition='edge' units={UNITS} isUnitSelectTabbable value={avatarSize || '48px'} onChange={(val) => updateObj('avatar', val, 'size')} />
 
-			<SelectControl label={__('Avatar Shape', 'b-blocks')} labelPosition='edge' className='mt10' value={avatarShape} options={SHAPE_OPTIONS} onChange={(val) => updateObj('avatar', val, 'shape')} __nextHasNoMarginBottom />
+			<SelectControl label={__('Avatar Shape', 'b-blocks')} labelPosition='edge' className='bPlMT10' value={avatarShape} options={SHAPE_OPTIONS} onChange={(val) => updateObj('avatar', val, 'shape')} __nextHasNoMarginBottom />
 
 			<BoxStyle attrKey='avatar' value={avatar} updateObj={updateObj} />
 

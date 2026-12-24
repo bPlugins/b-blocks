@@ -12,7 +12,7 @@ const BodyStyleOptions = ({ attributes, updateObj }) => {
   return <>
     <PanelBody className='bPlPanelBody' title={__('Body', 'b-blocks')} initialOpen={false}>
 
-      <ToggleGroupControl className='flex1 mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => {
+      <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => {
         setNormal(val)
       }}>
         <ToggleGroupControlOption label='Normal' value='normal' />

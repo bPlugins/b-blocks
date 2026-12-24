@@ -9,7 +9,7 @@ const LoadMore = ( { attributes, updateObj } ) => {
 
 	return <PanelBody className='bPlPanelBody' title={ __( 'Load More Settings', 'b-blocks' ) } initialOpen={ false }>
 		<ToggleControl
-			className='mt10'
+			className='bPlMT10'
 			label={ __( 'Enable Load More Option?', 'b-blocks' ) }
 			checked={ !! pager.enable }
 			onChange={ ( val ) => updateObj( 'pager', val, 'enable' ) }
@@ -17,7 +17,7 @@ const LoadMore = ( { attributes, updateObj } ) => {
 
 		{ pager.enable && <>
 			<RadioControl
-				className='mt10'
+				className='bPlMT10'
 				label={ __( 'More Posts Type', 'b-blocks' ) }
 				selected={ pager.type }
 				options={ morePostsTypeOptions }
@@ -25,7 +25,7 @@ const LoadMore = ( { attributes, updateObj } ) => {
 			/>
 
 			{ 'button' === pager.type && <TextControl
-				className='mt10'
+				className='bPlMT10'
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
 				label={ __( 'Button Text', 'b-blocks' ) }
@@ -33,7 +33,7 @@ const LoadMore = ( { attributes, updateObj } ) => {
 				onChange={ ( val ) => updateObj( 'pager', val, 'text' ) }
 			/> }
 
-			<Flex className='mt20'>
+			<Flex className='bPlMT20'>
 				<Label className='flex2'>{ __( 'Alignment:', 'b-blocks' ) }</Label>
 				<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={ pager.align } onChange={ ( val ) => updateObj( 'pager', val || 'center', 'align' ) }>
 					{ alignOptions.map( ( o ) => <ToggleGroupControlOptionIcon key={ o.value } label={ o.label } value={ o.value } icon={ o.icon } /> ) }

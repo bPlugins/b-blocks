@@ -18,7 +18,7 @@ const CtaStyle = ({ attributes, updateObj, device = 'desktop' }) => {
 			{__('No column has a CTA yet — add a button label under Columns (Plans) to see these styles.', 'b-blocks')}
 		</Notice>}
 
-		<Label className='mb5'>{__('Position', 'b-blocks')}</Label>
+		<Label className='bPlMB5'>{__('Position', 'b-blocks')}</Label>
 		<ToggleGroupControl
 			className='flex1'
 			size='small'
@@ -33,7 +33,7 @@ const CtaStyle = ({ attributes, updateObj, device = 'desktop' }) => {
 			<ToggleGroupControlOption label={__('Column bottom', 'b-blocks')} value='bottom' />
 		</ToggleGroupControl>
 
-		<Flex className='mt10'>
+		<Flex className='bPlMT10'>
 			<Label className='flex1'><Flex justify='flex-start' gap={0}>{__('Alignment', 'b-blocks')} <Device /></Flex></Label>
 			<ToggleGroupControl
 				className='flex1'
@@ -47,18 +47,18 @@ const CtaStyle = ({ attributes, updateObj, device = 'desktop' }) => {
 			</ToggleGroupControl>
 		</Flex>
 
-		<Typography className='mt10' label={__('Typography', 'b-blocks')} value={cta.typo || {}} onChange={(val) => updateObj('cta', val, 'typo')} />
+		<Typography className='bPlMT10' label={__('Typography', 'b-blocks')} value={cta.typo || {}} onChange={(val) => updateObj('cta', val, 'typo')} />
 
-		<ToggleGroupControl className='flex1 mt10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={state} onChange={setState}>
+		<ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={state} onChange={setState}>
 			<ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
 			<ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
 		</ToggleGroupControl>
 
-		<Background className='mt10' label={__('Background', 'b-blocks')} value={cta?.[state]?.bg || {}} onChange={(val) => updateObj('cta', val, state, 'bg')} />
+		<Background className='bPlMT10' label={__('Background', 'b-blocks')} value={cta?.[state]?.bg || {}} onChange={(val) => updateObj('cta', val, state, 'bg')} />
 
-		<ColorControl className='mt10' label={__('Text Color:', 'b-blocks')} value={cta?.[state]?.color} onChange={(val) => updateObj('cta', val, state, 'color')} />
+		<ColorControl className='bPlMT10' label={__('Text Color:', 'b-blocks')} value={cta?.[state]?.color} onChange={(val) => updateObj('cta', val, state, 'color')} />
 
-		<BorderBoxControl className='mt10' label={__('Border', 'b-blocks')} value={cta.border || {}} onChange={(val) => updateObj('cta', val, 'border')} />
+		<BorderBoxControl className='bPlMT10' label={__('Border', 'b-blocks')} value={cta.border || {}} onChange={(val) => updateObj('cta', val, 'border')} />
 
 		<BoxControl
 			label={<Flex justify='flex-start'>{__('Margin', 'b-blocks')} <Device /></Flex>}
@@ -72,7 +72,7 @@ const CtaStyle = ({ attributes, updateObj, device = 'desktop' }) => {
 		<BoxControl label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')} <Device /></Flex>} values={cta?.[device]?.radius} resetValues={EMPTY_BOX} onChange={(val) => updateObj('cta', val, device, 'radius')} />
 
 		{'hover' === state && <RangeControl
-			className='mt10'
+			className='bPlMT10'
 			label={__('Transition', 'b-blocks')}
 			value={cta.transition ?? 0.2}
 			min={0}

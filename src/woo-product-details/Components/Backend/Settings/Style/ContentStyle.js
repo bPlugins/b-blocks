@@ -19,7 +19,7 @@ const ContentStyle = ({ attributes, updateObj, device }) => {
 		/>
 
 		<BoxControl
-			className='mt20'
+			className='bPlMT20'
 			label={<Flex justify='flex-start'>{__('Margin', 'b-blocks')}<Device /></Flex>}
 			values={content[device]?.margin}
 			units={UNITS}
@@ -27,17 +27,17 @@ const ContentStyle = ({ attributes, updateObj, device }) => {
 		/>
 
 		<BoxControl
-			className='mt20'
+			className='bPlMT20'
 			label={<Flex justify='flex-start'>{__('Padding', 'b-blocks')}<Device /></Flex>}
 			values={content[device]?.padding}
 			units={UNITS}
 			onChange={(val) => updateObj('content', val, device, 'padding')}
 		/>
 
-		<TabPanel className='bPlTabPanel small mt5' activeClass='activeTab' tabs={normalHoverTabs} onSelect={tabController}>
+		<TabPanel className='bPlTabPanel small bPlMT5' activeClass='activeTab' tabs={normalHoverTabs} onSelect={tabController}>
 			{({ name: state }) => <>
 				<ColorControl
-					className='mt10'
+					className='bPlMT10'
 					label={__('Text', 'b-blocks')}
 					value={content[state]?.color?.text}
 					defaultColor={content[state]?.color?.text ? '__clear__' : undefined}
@@ -45,7 +45,7 @@ const ContentStyle = ({ attributes, updateObj, device }) => {
 				/>
 
 				<Background
-					className='mt10'
+					className='bPlMT10'
 					label={__('Background', 'b-blocks')}
 					value={content[state]?.color?.bg}
 					isImage={false}
@@ -54,7 +54,7 @@ const ContentStyle = ({ attributes, updateObj, device }) => {
 
 				<BorderBoxControl
 					__next40pxDefaultSize
-					className='mt10'
+					className='bPlMT10'
 					label={__('Border', 'b-blocks')}
 					withSlider
 					enableStyle
@@ -63,7 +63,7 @@ const ContentStyle = ({ attributes, updateObj, device }) => {
 				/>
 
 				<BoxControl
-					className='mt10'
+					className='bPlMT10'
 					label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')}<Device /></Flex>}
 					values={content[state]?.[device]?.radius}
 					units={UNITS}
@@ -71,7 +71,7 @@ const ContentStyle = ({ attributes, updateObj, device }) => {
 				/>
 
 				<ShadowControl
-					className='mt20'
+					className='bPlMT20'
 					label={__('Box Shadow', 'b-blocks')}
 					value={content[state]?.shadow || []}
 					onChange={(val) => updateObj('content', val, state, 'shadow')}

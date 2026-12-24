@@ -29,7 +29,7 @@ const ItemSettings = (props) => {
 
 
     return <>
-        <Flex align="center" className='mt10' gap={10}>
+        <Flex align="center" className='bPlMT10' gap={10}>
             <Label className='flex1'>{__('Direction', 'b-blocks')}</Label>
             <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={boxes[index].direction} onChange={(val) => updateFlipBox('direction', val)}>
 
@@ -57,20 +57,20 @@ const ItemSettings = (props) => {
                         <Label>{__('Icon:', 'b-blocks')}</Label>
                         <InlineDetailMediaUpload value={upFrontIcon} onChange={val => updateFlipBox('upFrontIcon', val)} placeholder={__('Enter Icon URL', 'b-blocks')} />
 
-                        <UnitControl className='mt20' label={__('Icon Width:', 'b-blocks')} labelPosition='left' value={frontIconWidth} onChange={val => updateFlipBox('frontIconWidth', val)} units={[pxUnit(), perUnit(), emUnit()]} />
+                        <UnitControl className='bPlMT20' label={__('Icon Width:', 'b-blocks')} labelPosition='left' value={frontIconWidth} onChange={val => updateFlipBox('frontIconWidth', val)} units={[pxUnit(), perUnit(), emUnit()]} />
 
                     </> : <IconControl value={frontIcon} onChange={val => updateFlipBox('frontIcon', val)} defaults={{ class: 'fa fa-sync-alt', fontSize: 70, color: '#fff' }} />}
                 </PanelBody>}
 
                 <PanelBody className='bPlPanelBody' title={__('Front Title', 'b-blocks')} initialOpen={false}>
-                    <Label className='mb5'>{__('Text:', 'b-blocks')}</Label>
+                    <Label className='bPlMB5'>{__('Text:', 'b-blocks')}</Label>
                     <TextControl value={frontTitle} onChange={val => updateFlipBox('frontTitle', val)} />
 
                     <ColorControl label={__('Color:', 'b-blocks')} value={frontTitleColor} onChange={val => updateFlipBox('frontTitleColor', val)} defaultColor='#fff' />
                 </PanelBody>
 
                 <PanelBody className='bPlPanelBody' title={__('Description', 'b-blocks')} initialOpen={false}>
-                    <Label className='mb5'>{__('Text:', 'b-blocks')}</Label>
+                    <Label className='bPlMB5'>{__('Text:', 'b-blocks')}</Label>
                     <TextareaControl value={desc} onChange={val => updateFlipBox('desc', val)} />
 
                     <ColorControl label={__('Color:', 'b-blocks')} value={descColor} onChange={val => updateFlipBox('descColor', val)} defaultColor='#fff' />
@@ -89,20 +89,20 @@ const ItemSettings = (props) => {
                         <Label>{__('Icon:', 'b-blocks')}</Label>
                         <InlineDetailMediaUpload value={upBackIcon} onChange={val => updateFlipBox('upBackIcon', val)} placeholder={__('Enter Icon URL', 'b-blocks')} />
 
-                        <UnitControl className='mt20' label={__('Icon Width:', 'b-blocks')} labelPosition='left' value={backIconWidth} onChange={val => updateFlipBox('backIconWidth', val)} units={[pxUnit(), perUnit(), emUnit()]} />
+                        <UnitControl className='bPlMT20' label={__('Icon Width:', 'b-blocks')} labelPosition='left' value={backIconWidth} onChange={val => updateFlipBox('backIconWidth', val)} units={[pxUnit(), perUnit(), emUnit()]} />
 
                     </> : <IconControl value={backIcon} onChange={val => updateFlipBox('backIcon', val)} defaults={{ class: 'fa fa-wordpress', fontSize: 70, color: '#fff' }} />}
                 </PanelBody>}
 
                 <PanelBody className='bPlPanelBody' title={__('Back Title', 'b-blocks')} initialOpen={false}>
-                    <Label className='mb5'>{__('Text:', 'b-blocks')}</Label>
+                    <Label className='bPlMB5'>{__('Text:', 'b-blocks')}</Label>
                     <TextControl value={backTitle} onChange={val => updateFlipBox('backTitle', val)} />
 
                     <ColorControl label={__('Color:', 'b-blocks')} value={backTitleColor} onChange={val => updateFlipBox('backTitleColor', val)} defaultColor='#fff' />
                 </PanelBody>
 
                 <PanelBody className='bPlPanelBody' title={__('Button', 'b-blocks')} initialOpen={false}>
-                    <Label className='mb5'>{__('Text:', 'b-blocks')}</Label>
+                    <Label className='bPlMB5'>{__('Text:', 'b-blocks')}</Label>
                     <TextControl value={btn} onChange={val => updateFlipBox('btn', val)} />
 
                     <Label>{__('Link:', 'b-blocks')}</Label>
