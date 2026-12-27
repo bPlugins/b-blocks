@@ -30,7 +30,7 @@ const Box = (props) => {
 	const { is, boxClass, digit, isLabels, label } = props;
 
 	return is && <div className={`countdownItem ${boxClass}`}>
-		<span className='digit'>{digit}</span>
-		{(isLabels && label) && <label className='label' dangerouslySetInnerHTML={{ __html: sanitizeHTML(label) }} />}
+		<span className='bBlocksCountdownDigit digit'>{digit}</span>
+		{(isLabels && label) && <label className='bBlocksCountdownLabel label' dangerouslySetInnerHTML={{ __html: sanitizeHTML(label) }} />}
 	</div>;
 };

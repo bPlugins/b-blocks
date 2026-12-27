@@ -22,7 +22,8 @@ const mount = () => {
 
 		const nonce = parse(el?.dataset?.nonce, '');
 
-		const ajaxUrl = el.dataset.ajaxUrl || '';
+		// Printed by WooProductGrid::scriptData(), never read from the element.
+		const ajaxUrl = window.bBlocksWooGrid?.ajaxUrl || '';
 
 		const firstData = parse(el.dataset.firstProducts, {});
 
@@ -32,7 +33,6 @@ const mount = () => {
 
 		el.removeAttribute('data-attributes');
 		el.removeAttribute('data-nonce');
-		el.removeAttribute('data-ajax-url');
 		el.removeAttribute('data-first-products');
 	});
 };

@@ -17,7 +17,7 @@ const FacebookBackend = ({ attributes, facebookKey }) => {
     return (
         <div className={`b-blocks-facebookEmbed-wrapper ${facebook.alignment}`}>
             {facebook.type === "video" && (
-                <div className="fb-video-container">
+                <div className="bBlocksFacebookEmbedVideo fb-video-container">
                     <iframe
                         src={videoSrc}
                         width={facebook.width || "500"}
@@ -31,7 +31,7 @@ const FacebookBackend = ({ attributes, facebookKey }) => {
                 </div>
             )}
             {facebook.type === "post" && (
-                <div className="fb-post-container">
+                <div className="bBlocksFacebookEmbedPost fb-post-container">
                     <iframe
                         src={postSrc}
                         width={facebook.width || "500"}

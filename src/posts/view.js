@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	postsEls.forEach(postsEl => {
 		const attributes = JSON.parse(postsEl.dataset.attributes);
 
-		const firstPostsText = postsEl.querySelector('pre#firstPosts').innerText;
+		const firstPostsText = postsEl.querySelector('pre.bBlocksPostsFirst').innerText;
 		const firstPosts = firstPostsText ? JSON.parse(firstPostsText?.replace(/\n/g, ' ')?.replace(/\s+/g, ' ')?.trim()) : [];
 
 		createRoot(postsEl).render(<Posts firstPosts={firstPosts} attributes={attributes} id={postsEl.id} />);

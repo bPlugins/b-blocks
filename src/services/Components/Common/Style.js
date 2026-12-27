@@ -19,7 +19,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		__html: `
 		${getTypoCSS('', titleTypo)?.googleFontLink}
 		${getTypoCSS('', descTypo)?.googleFontLink}
-		${getTypoCSS(`${serviceSl} .title`, titleTypo)?.styles}
+		${getTypoCSS(`${serviceSl} .bBlocksServiceTitle`, titleTypo)?.styles}
 		${getTypoCSS(`${serviceSl} .description`, descTypo)?.styles}
 
 		${servicesSl}{
@@ -37,11 +37,11 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		${serviceSl} .bgLayer{
 			border-radius: ${sanitizeCSSValue(itemBorder?.radius || '15px')}
 		}
-		${serviceSl} .icon{
+		${serviceSl} .bBlocksServiceIcon{
 			padding: ${getSpaceCSS(iconPadding)};
 			margin: ${getSpaceCSS(iconMargin)};
 		}
-		${serviceSl} .title{
+		${serviceSl} .bBlocksServiceTitle{
 			margin: ${getSpaceCSS(titleMargin)};
 		}
 		`.replace(/\s+/g, ' ')

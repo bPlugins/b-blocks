@@ -76,6 +76,15 @@ class WooProductGrid {
 		add_action( 'wp_ajax_nopriv_bblocks_wpg_query', [ $this, 'ajaxQuery' ] );
 
 		add_action( 'wp_ajax_bblocks_wpg_search', [ $this, 'ajaxSearch' ] );
+
+		add_action( 'wp_enqueue_scripts', [ $this, 'scriptData' ] );
+	}
+
+	/** Where the page script asks for products: printed with the script, so no markup on the page can point it elsewhere. */
+	public function scriptData() {
+		$data = [ 'ajaxUrl' => admin_url( 'admin-ajax.php' ) ];
+
+		wp_add_inline_script( generate_block_asset_handle( 'b-blocks/woo-product-grid', 'viewScript' ), 'window.bBlocksWooGrid = ' . wp_json_encode( $data, JSON_HEX_TAG ) . ';', 'before' );
 	}
 
 	const NESTED_MAP = [
@@ -1252,7 +1261,8 @@ class WooProductGrid {
 			return 'product_cat';
 		}
 
-		return in_array( $taxonomy, get_object_taxonomies( 'product' ), true ) ? $taxonomy : 'product_cat';
+		// Only taxonomies visitors may view: never shipping classes or the catalog visibility flags.
+		return in_array( $taxonomy, get_object_taxonomies( 'product' ), true ) && is_taxonomy_viewable( $taxonomy ) ? $taxonomy : 'product_cat';
 	}
 
 	/* ----------------------------------------------------------------------
@@ -1307,6 +1317,7 @@ class WooProductGrid {
 		$args = [
 			'post_type'           => 'product',
 			'post_status'         => 'publish',
+			'has_password'        => false,
 			'posts_per_page'      => $perPage,
 			'ignore_sticky_posts' => true,
 		];
@@ -1482,6 +1493,7 @@ class WooProductGrid {
 			[
 				'post_type'           => 'product',
 				'post_status'         => 'publish',
+				'has_password'        => false,
 				'posts_per_page'      => $perPage,
 				'post__in'            => ! empty( $slice ) ? $slice : [ 0 ],
 				'orderby'             => 'post__in',
@@ -1517,7 +1529,20 @@ class WooProductGrid {
 		$limit   = (int) min( 100, max( $a['productsPerPage'] * 5, $a['productsPerPage'] ) );
 		$exclude = array_merge( [ $productId ], $a['excludeProducts'] );
 
-		return array_map( 'absint', (array) wc_get_related_products( $productId, $limit, $exclude ) );
+		$ids = array_map( 'absint', (array) wc_get_related_products( $productId, $limit, $exclude ) );
+
+		// WooCommerce also lists password-protected products. Out here, they are not counted as pages either.
+		return $ids ? get_posts(
+			[
+				'post_type'      => 'product',
+				'post_status'    => 'publish',
+				'has_password'   => false,
+				'post__in'       => $ids,
+				'orderby'        => 'post__in',
+				'posts_per_page' => count( $ids ),
+				'fields'         => 'ids',
+			]
+		) : [];
 	}
 
 	/* ----------------------------------------------------------------------
@@ -2060,8 +2085,10 @@ class WooProductGrid {
 	 * @return array
 	 */
 	protected static function postedAttributes() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- callers verify the nonce; the JSON is decoded then fully sanitized by resolveAttributes().
-		$raw = isset( $_POST['queryAttr'] ) ? json_decode( wp_unslash( $_POST['queryAttr'] ), true ) : [];
+		// Every value is cleaned as it is read (the icons are SVG, so not with sanitize_text_field()); resolveAttributes()
+		// then keeps only the block's own settings, each checked by its kind.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- callers verify the nonce; Sanitize::attributes() cleans every decoded value.
+		$raw = \BBlocks\Inc\Sanitize::attributes( json_decode( wp_unslash( $_POST['queryAttr'] ?? '' ), true ) );
 
 		return self::resolveAttributes( is_array( $raw ) ? $raw : [] );
 	}

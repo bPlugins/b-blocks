@@ -2,6 +2,7 @@ import { useId, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 
 import { prefix } from '../../utils/data';
+import { sanitizeHtml } from '../../../utils/sanitizeHtml';
 
 const Mailto = ({ attributes }) => {
 	const { receiverMail, btn, icon, iconPosition } = attributes;
@@ -25,7 +26,7 @@ const Mailto = ({ attributes }) => {
 		e.preventDefault();
 		setCopied(false);
 		dialogRef.current.showModal();
-		dialogRef.current.querySelector('.mailtoui-button')?.focus();
+		dialogRef.current.querySelector('.bBlocksMailtoClient')?.focus();
 	};
 
 	const onCopy = () => {
@@ -47,42 +48,42 @@ const Mailto = ({ attributes }) => {
 	};
 
 	return <div className={prefix}>
-		<a ref={buttonRef} href={`mailto:${receiverMail}`} className='mailtoui mailtoButton' onClick={onOpen}>
+		<a ref={buttonRef} href={`mailto:${receiverMail}`} className='bBlocksMailtoButton mailtoui mailtoButton' onClick={onOpen}>
 			{'left' === iconPosition && icon?.class && <><i className={icon?.class}></i> </>}
 
-			<span dangerouslySetInnerHTML={{ __html: btn }} />
+			<span dangerouslySetInnerHTML={{ __html: sanitizeHtml(btn) }} />
 
 			{'right' === iconPosition && icon?.class && <> <i className={icon?.class}></i></>}
 		</a>
 
 		{/* The email chooser: a native modal dialog (Esc, focus kept inside, the page behind out of reach). A click
 		    on the dimmed backdrop lands on the dialog itself and closes it. */}
-		<dialog ref={dialogRef} className='mailtoui-modal' aria-labelledby={titleId} onClick={(e) => e.target === dialogRef.current && dialogRef.current.close()} onClose={() => buttonRef.current?.focus()}>
-			<div className='mailtoui-modal-content'>
-				<div className='mailtoui-modal-head'>
-					<h2 id={titleId} className='mailtoui-modal-title'>{__('Compose new email with', 'b-blocks')}</h2>
-					<button type='button' className='mailtoui-modal-close' aria-label={__('Close', 'b-blocks')} onClick={() => dialogRef.current.close()}>&times;</button>
+		<dialog ref={dialogRef} className='bBlocksMailtoModal mailtoui-modal' aria-labelledby={titleId} onClick={(e) => e.target === dialogRef.current && dialogRef.current.close()} onClose={() => buttonRef.current?.focus()}>
+			<div className='bBlocksMailtoModalContent mailtoui-modal-content'>
+				<div className='bBlocksMailtoModalHead mailtoui-modal-head'>
+					<h2 id={titleId} className='bBlocksMailtoModalTitle mailtoui-modal-title'>{__('Compose new email with', 'b-blocks')}</h2>
+					<button type='button' className='bBlocksMailtoModalClose mailtoui-modal-close' aria-label={__('Close', 'b-blocks')} onClick={() => dialogRef.current.close()}>&times;</button>
 				</div>
 
-				<div className='mailtoui-modal-body'>
-					<div className='mailtoui-clients'>
-						{clients.map(({ label, href, newTab }) => <a key={href} className='mailtoui-button' href={href} target={newTab ? '_blank' : '_self'} rel={newTab ? 'noopener noreferrer' : undefined} onClick={() => dialogRef.current.close()}>
-							<span className='mailtoui-button-content'>
-								<span className='mailtoui-button-icon' aria-hidden='true'>
+				<div className='bBlocksMailtoModalBody mailtoui-modal-body'>
+					<div className='bBlocksMailtoClients mailtoui-clients'>
+						{clients.map(({ label, href, newTab }) => <a key={href} className='bBlocksMailtoClient mailtoui-button' href={href} target={newTab ? '_blank' : '_self'} rel={newTab ? 'noopener noreferrer' : undefined} onClick={() => dialogRef.current.close()}>
+							<span className='bBlocksMailtoClientContent mailtoui-button-content'>
+								<span className='bBlocksMailtoIcon mailtoui-button-icon' aria-hidden='true'>
 									{newTab ? <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'><rect x='3' y='5' width='18' height='14' rx='2' /><path d='m3 7 9 6 9-6' /></svg>
 										: <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'><rect x='3' y='4' width='18' height='12' rx='2' /><path d='M8 20h8M12 16v4' /></svg>}
 								</span>
-								<span className='mailtoui-button-text'>{label}</span>
+								<span className='bBlocksMailtoText mailtoui-button-text'>{label}</span>
 							</span>
 						</a>)}
 					</div>
 
-					{receiverMail && <div className='mailtoui-copy'>
-						<button type='button' className={`mailtoui-button-copy${copied ? ' mailtoui-button-copy-clicked' : ''}`} onClick={onCopy}>
-							{!copied && <span className='mailtoui-button-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'><rect x='9' y='9' width='12' height='12' rx='2' /><path d='M5 15V5a2 2 0 0 1 2-2h10' /></svg></span>}
-							<span className='mailtoui-button-text' aria-live='polite'>{copied ? __('Copied!', 'b-blocks') : __('Copy', 'b-blocks')}</span>
+					{receiverMail && <div className='bBlocksMailtoCopy mailtoui-copy'>
+						<button type='button' className={`bBlocksMailtoCopyButton mailtoui-button-copy${copied ? ' bBlocksMailtoCopied mailtoui-button-copy-clicked' : ''}`} onClick={onCopy}>
+							{!copied && <span className='bBlocksMailtoIcon mailtoui-button-icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'><rect x='9' y='9' width='12' height='12' rx='2' /><path d='M5 15V5a2 2 0 0 1 2-2h10' /></svg></span>}
+							<span className='bBlocksMailtoText mailtoui-button-text' aria-live='polite'>{copied ? __('Copied!', 'b-blocks') : __('Copy', 'b-blocks')}</span>
 						</button>
-						<div ref={addressRef} className='mailtoui-email-address'>{receiverMail}</div>
+						<div ref={addressRef} className='bBlocksMailtoAddress mailtoui-email-address'>{receiverMail}</div>
 					</div>}
 				</div>
 			</div>

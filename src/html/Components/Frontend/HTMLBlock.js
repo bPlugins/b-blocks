@@ -1,16 +1,9 @@
-import { useRunJs } from '../hooks/useRunJs';
+import { sanitizeHtml } from '../../../utils/sanitizeHtml';
 
-/**
- * `htmlCode` arrives already filtered: render.php runs it through
- * Sanitize::userHtml(), which returns it untouched only when the post author
- * holds `unfiltered_html` and hands back a wp_kses_post() copy otherwise. So
- * the activation pass below finds scripts to run only for content an author
- * was entitled to publish, and finds none in anything else.
- */
+// render.php (Sanitize::userHtml) already took scripts and event attributes out of `htmlCode`; this cleans it again
+// where it goes into the page.
 const HTMLBlock = ({ attributes }) => {
 	const { htmlCode } = attributes;
-	const htmlRef = useRunJs(htmlCode, 10);
-	return <div ref={htmlRef} dangerouslySetInnerHTML={{ __html: htmlCode }}>
-	</div>;
+	return <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(htmlCode, { isHtmlBlock: true }) }}></div>;
 }
 export default HTMLBlock;

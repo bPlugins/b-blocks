@@ -58,7 +58,7 @@ const TestimonialsDir = ({ attributes }) => {
 		}
 	})
 
-	return <div className="btbTestimonialsDir">
+	return <div className="bBlocksTestimonialsDir btbTestimonialsDir">
 		<Layout attributes={attributes} itemsEls={itemsEls} />
 	</div>
 }

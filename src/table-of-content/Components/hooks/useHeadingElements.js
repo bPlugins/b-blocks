@@ -3,18 +3,15 @@ import { sanitizeHtml } from '../../../utils/sanitizeHtml';
 
 const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingSl, blockWrapper) => {
   const [content, setContent] = useState([]);
-  const [savedElements, setSavedElements] = useState([]);
+  const [savedElements, setSavedElements] = useState(null); // null: the headings are not read yet
 
   const processHeadingElement = useCallback((headingElement) => {
     if (headingElement.className === titleHeadingSl) return null;
 
-    // Remove all children except the first one
-    Array.from(headingElement.children).slice(1).forEach(child => child.remove());
-
     return {
       contents: headingElement.textContent,
       tag: headingElement.tagName,
-      id: headingElement.children[0]?.getAttribute("id"),
+      id: headingElement.querySelector('[id^="bppb-heading-anchor-"]')?.getAttribute("id"),
     };
   }, []);
 
@@ -30,10 +27,11 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
     Array.from(headingElements).forEach((headingElement, index) => {
       if (headingElement.className == titleHeadingSl) return;
       if (headingElement?.children) {
-        const hasExistingId = Array.from(headingElement?.children).some(child => child.getAttribute("id")?.startsWith("bppb-heading-anchor-"))
-        if (!hasExistingId) {
-          const span = document.createElement("span");
-          span.setAttribute("id", `bppb-heading-anchor-${index}`);
+        const anchors = Array.from(headingElement.children).filter(child => child.getAttribute("id")?.startsWith("bppb-heading-anchor-"));
+        const span = anchors[0] || headingElement.ownerDocument.createElement("span");
+        span.setAttribute("id", `bppb-heading-anchor-${index}`);
+        anchors.slice(1).forEach(anchor => anchor.remove());
+        if (!anchors.length) {
           headingElement.insertAdjacentElement("afterbegin", span);
         }
       }
@@ -73,13 +71,20 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
       // addAnchorsToHeadings(headingElements);
 
       // const root = document.querySelector(".wp-block-post-content");
-      const doc = blockWrapper?.ownerDocument || blockWrapper || document;
-      const root = doc?.querySelector(".wp-block-post-content");
-      if (!root && !blockWrapper) return;
+      const doc = blockWrapper?.current?.ownerDocument || document;
+      const root = doc.querySelector(".wp-block-post-content");
+      if (!root) return;
 
       const selectorString = tagName.join(", ");
-      const headingElements = root?.querySelectorAll(selectorString);
-      if (!headingElements?.length) return;
+      const headingElements = selectorString ? root.querySelectorAll(selectorString) : [];
+      if (!headingElements.length) {
+        setSavedElements([]);
+        setContent([]);
+        return;
+      }
+
+      // The anchors come first, so the list is read once, with its ids
+      addAnchorsToHeadings(headingElements);
 
       // Process heading elements
       const elements = Array.from(headingElements)
@@ -87,7 +92,6 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
         .filter(Boolean);
 
       setSavedElements(elements);
-      addAnchorsToHeadings(headingElements);
 
       // Process title
       const title = document.querySelector(titleSl);

@@ -2,7 +2,7 @@
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
     "name": "b-blocks/facebook-embed",
-    "version": "2.2.0",
+    "version": "2.2.1",
     "title": "Facebook Embed",
     "category": "bBlocks",
     "description": "Facebook Embed  allows you to facebook posts, videos on your website or blog.",
@@ -23,8 +23,8 @@
                 "alignment": "center",
                 "type": "post",
                 "url": {
-                    "post": "https://www.facebook.com/photo/?fbid=1113142977483877&set=a.520898976708283",
-                    "video": "https://www.facebook.com/bPluginsLLC/videos/281067148325015"
+                    "post": "",
+                    "video": ""
                 },
                 "fullScreen": false,
                 "autoPlay": false,

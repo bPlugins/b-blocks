@@ -88,15 +88,21 @@ class BBlocksFormHandler{
 		// Every field of the form is checked like a Contact & Lead form's field (required, length, pattern, choices,
 		// consent, dates, email domains, confirm email) before the account
 		// exists. Passwords are never returned, so they are never stored.
-		// Only the fields this saved form has are read from the request, each by its name; check_fields() then
-		// sanitizes and validates each one by its field type (ContactHandler::check_field()). Choices are compared
-		// exactly with the saved ones, so the values are only unslashed here.
+		// Only the fields this saved form has are read from the request, each by its name and sanitized by its field
+		// type; check_fields() then validates each one (ContactHandler::check_field()).
 		$checked = [ 'values' => [], 'errors' => [] ];
 		if ( BBlocksFormContactHandler::$instance && ! empty( $block_data['block'] ) ) {
 			$input = [];
-			foreach ( BBlocksFormContactHandler::$instance->field_names( $block_data['block'] ) as $key ) {
-				if ( isset( $_POST[ $key ] ) ) {
-					$input[ $key ] = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by field type in ContactHandler::check_field().
+			foreach ( BBlocksFormContactHandler::$instance->field_types( $block_data['block'] ) as $key => $type ) {
+				if ( ! isset( $_POST[ $key ] ) || 'password' === $type ) {
+					continue;
+				}
+				if ( 'url' === $type ) {
+					$input[ $key ] = map_deep( wp_unslash( $_POST[ $key ] ), 'sanitize_url' );
+				} elseif ( 'textarea' === $type ) {
+					$input[ $key ] = map_deep( wp_unslash( $_POST[ $key ] ), 'sanitize_textarea_field' );
+				} else {
+					$input[ $key ] = map_deep( wp_unslash( $_POST[ $key ] ), 'sanitize_text_field' );
 				}
 			}
 			$checked = BBlocksFormContactHandler::$instance->check_fields( $block_data['block'], $input, [ 'postId' => $payload['current_post_id'], 'pageId' => $payload['page_id'] ] );

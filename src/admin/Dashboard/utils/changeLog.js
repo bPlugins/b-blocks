@@ -1,5 +1,16 @@
 export const changeLog = [
     {
+        version: '2.2.1 - 27 December 2026',
+        list: [
+            'Security: The HTML block no longer runs scripts, on… attributes or javascript: links for anyone; CSS, forms and iframes still work for users allowed to post unfiltered HTML. Template Library content is cleaned on import, page scripts accept settings only from real blocks, List links are checked, and the Woo Product Grid no longer shows password-protected products or private taxonomies.',
+            'Fixed: Opening a saved post with a Navigation or Table of Contents block no longer marks it as changed, Table of Contents links always reach their heading, and the Navigation block\'s Open on Click setting works in WordPress 7.',
+            'Changed: The QR Code block draws its code in the browser (goQR.me is no longer used), and the Lottie Player runs on lottie-web 5.13 and also opens version 2 .lottie files. Pictures, fonts, videos and animations a template keeps on other sites are no longer imported.',
+            'Changed: The bBlocks category comes last in the block inserter. More class names have a bBlocks prefix, for example in Container, Testimonials, Countdown, Flip Boxes, Pricing Table, Price Lists, Mail To and Dual Color Heading; the old names stay for this release.',
+            'Changed: Updated Chart.js 4.6.4, Font Awesome 7.3.1, anime.js 5.1.0 and Easy Ticker 3.5.0. Some icons, such as arrows and the close sign, look slightly different.',
+            'Fixed: Masonry layouts of the Posts and Testimonials blocks keep their columns and gap.',
+        ]
+    },
+    {
         version: '2.2.0 - 20 December 2026',
         list: [
             'Changed: Every feature in the free plugin works without a licence. Pro-only blocks and code are removed from the free plugin, and the Template Library lists only templates it can import.',

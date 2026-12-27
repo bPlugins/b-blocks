@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
 	
 	tickers.forEach(function(ticker) {
 		const speed = ticker.dataset.speed || 50;
-		const items = ticker.querySelector('.news-ticker-items');
+		const items = ticker.querySelector('.bBlocksNewsTickerItems');
 		
 		if (items) {
 			items.style.setProperty('--ticker-speed', speed + 's');

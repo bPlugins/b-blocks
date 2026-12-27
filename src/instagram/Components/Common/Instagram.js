@@ -36,7 +36,8 @@ const Instagram = ({ attributes, id = '', isBackend = false }) => {
 		setState((previous) => ({ ...previous, status: 'loading', error: '' }));
 
 		fetchFeed({ account, limit, cacheMinutes })
-			.then((data) => live && setState({ status: 'ready', user: data?.user || {}, media: data?.media || [], error: '' }))
+			// The server sends a "<" typed in a caption as "&lt;". React shows text as it is, so it is turned back here.
+			.then((data) => live && setState({ status: 'ready', user: data?.user || {}, media: (data?.media || []).map((post) => ({ ...post, caption: (post.caption || '').replace(/&lt;/g, '<') })), error: '' }))
 			.catch((error) => live && setState({ status: 'error', user: {}, media: [], error: error.message }));
 
 		// A cancelled request must not overwrite the state of the one after it.

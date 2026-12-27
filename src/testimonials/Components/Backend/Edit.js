@@ -62,7 +62,7 @@ const Edit = props => {
 		<div {...useBlockProps()} onClick={() => selectBlock(clientId)}>
 			<Style attributes={attributes} id={`block-${clientId}`} />
 
-			<div className="btbTestimonialsDir">
+			<div className="bBlocksTestimonialsDir btbTestimonialsDir">
 				<Layout itemsEls={itemsEls} ToolbarButton={ToolbarButton} MediaUpload={MediaUpload} MediaUploadCheck={MediaUploadCheck} isBackend={true} attributes={attributes} activeIndex={activeIndex} setActiveIndex={setActiveIndex} updateItem={updateItem} __={__} RichText={RichText} />
 			</div>
 		</div>

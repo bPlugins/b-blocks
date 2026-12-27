@@ -24,11 +24,11 @@ $skeletonAllowedTags = [
 ?>
 <div
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
-	<?php echo get_block_wrapper_attributes( [ 'class' => "free align$align" ] ); ?>
+	<?php echo get_block_wrapper_attributes( [ 'class' => "bBlocksFree align$align" ] ); ?>
 	id='<?php echo esc_attr( $id ); ?>'
 	data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes ) ); ?>'
 >
-	<pre id='firstPosts' style='display: none;'>
+	<pre class='bBlocksPostsFirst' style='display: none;'>
 		<?php echo esc_html( BBlocks\Inc\Sanitize::json( Posts::getPosts( $attributes ) ) ) ?>
 	</pre>
 

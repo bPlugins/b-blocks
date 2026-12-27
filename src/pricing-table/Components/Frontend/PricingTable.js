@@ -9,7 +9,7 @@ const PricingTable = ({ attributes, id, isBasic, isStandard, isUltimate }) => {
 	const { pricingTables, columns } = attributes;
 
 	useEffect(() => {
-		const priceFeaturesAll = document.querySelectorAll(`#${id} .priceItem .priceFeatures`);
+		const priceFeaturesAll = document.querySelectorAll(`#${id} .bBlocksPricingTableItem .priceFeatures`);
 		const priceFeaturesHeight = [];
 
 		priceFeaturesAll?.forEach(priceFeatures => {
@@ -42,7 +42,7 @@ const PricingTable = ({ attributes, id, isBasic, isStandard, isUltimate }) => {
 		const pricePeriodEl = <span className='pricePeriod' dangerouslySetInnerHTML={{ __html: sanitizeHTML(period) }} />;
 
 		return <div key={index} id={`priceItem-${index}`}>
-			<div className='priceItem' ref={priceTableEl}>
+			<div className='bBlocksPricingTableItem priceItem' ref={priceTableEl}>
 				<h3 className='priceName' dangerouslySetInnerHTML={{ __html: sanitizeHTML(name) }} />
 
 				{isStandard || isUltimate ? <div className='priceAmountWrap' ref={priceAmountWrapEl}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}

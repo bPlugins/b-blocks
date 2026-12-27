@@ -1,16 +1,17 @@
+import { useMemo } from 'react';
 import { useBlockProps } from '@wordpress/block-editor';
 
 import Settings from './Settings/Settings';
 import { prefix } from '../../utils/data';
+import { qrImage } from '../../utils/functions';
 import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId } = props;
 	const { qrAlign, url, dimension, color, bgColor } = attributes;
 
-	// goQR takes hex colours only (render.php does the same).
-	const hex = (value, fallback) => /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value || '') ? value.replace('#', '') : fallback;
-	const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${dimension}x${dimension}&color=${hex(color, '000')}&bgcolor=${hex(bgColor, 'fff')}&ecc=L&qzone=1&data=${encodeURIComponent(url || window.bBlocksGlobal?.homeUrl || '')}`;
+	const siteUrl = url || window.bBlocksGlobal?.homeUrl || '';
+	const qrUrl = useMemo(() => qrImage(siteUrl, color, bgColor), [siteUrl, color, bgColor]);
 
 	const id = `block-${clientId}`;
 
@@ -26,7 +27,7 @@ const Edit = props => {
 			`}} />
 
 			<div className={prefix}>
-				<img src={qrUrl} alt={url} />
+				<img src={qrUrl} alt={siteUrl} width={dimension} height={dimension} />
 			</div>
 		</div>
 	</>;

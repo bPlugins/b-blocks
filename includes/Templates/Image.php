@@ -13,6 +13,61 @@ class Image {
     public function __construct() {
     }
 
+	// The servers a template's own files are on.
+	private static function hosts() {
+		return [ 'templates.bplugins.com', 'forum.bplugins.com', strtolower( (string) wp_parse_url( apply_filters( 'b_blocks_templates_api_base', 'https://templates.bplugins.com' ), PHP_URL_HOST ) ) ];
+	}
+
+	/**
+	 * Some templates use files kept on other sites (image hosts, test sites). Nothing may load from there: an image
+	 * becomes this plugin's placeholder, a Lottie file its demo animation, a video's address is emptied (the Video block
+	 * then asks for a video), and a stylesheet's @import is removed. Normal links stay. The address is replaced as text,
+	 * so a block's settings and its saved HTML still match.
+	 */
+	public static function without_outside_files( $content ) {
+		$hosts = self::hosts();
+		// In a block comment, & is written \u0026 and -- as \u002d\u002d; a quote (\u0022) ends the address.
+		$url   = '(?:https?:)?(?:\\\\?/){2}[a-z0-9.-]+(?::\d+)?(?:\\\\?/|\?)(?:[^\s"\'<>()\\\\]|\\\\u0026|\\\\u002d|\\\\/)*';
+		$quote = '(?:["\']|\\\\?&quot;|\\\\u002[27])';
+
+		$parse = static function ( $address ) use ( $hosts ) {
+			$parts = wp_parse_url( str_replace( [ '\\/', '\u0026', '\u002d' ], [ '/', '&', '-' ], $address ) );
+			return empty( $parts['host'] ) || in_array( strtolower( $parts['host'] ), $hosts, true ) ? null : $parts;
+		};
+		$image = B_BLOCKS_ASSETS . 'images/template-image.svg';
+
+		$rules = [
+			// @import url( "https://…" ); the address itself may hold semicolons.
+			"#@import\s+(?:url\(\s*)?{$quote}?($url){$quote}?\s*\)?[^;{}]*;?#i" => static function ( $m ) use ( $parse ) {
+				return $parse( $m[1] ) ? '' : $m[0];
+			},
+			// The video of a Video block (YouTube too: the block plays only video files), or of a background.
+			"#((?:<!-- wp:b-blocks/video\s(?:(?!-->).)*?\"source\"|\"video\":\{[^{}]*?\"url\"):\")($url)#is" => static function ( $m ) use ( $parse ) {
+				return $parse( $m[2] ) ? $m[1] : $m[0];
+			},
+			// An image whose address has no file name ending: the src of an <img>, or the "url" of an image setting.
+			"#((?:<|\\\\u003c)img\b(?:(?!>|\\\\u003e).)*?\ssrc={$quote}|\"[a-z]*(?:image|img|photo|avatar|logo)[a-z]*\":\{[^{}]*?\"url\":\")($url)#is" => static function ( $m ) use ( $parse, $image ) {
+				return $parse( $m[2] ) ? $m[1] . $image : $m[0];
+			},
+			// Any other address of a picture or an animation file.
+			"#$url#i" => static function ( $m ) use ( $parse, $image ) {
+				$parts = $parse( $m[0] );
+				$type  = $parts ? strtolower( pathinfo( $parts['path'] ?? '', PATHINFO_EXTENSION ) ) : '';
+				if ( in_array( $type, [ 'png', 'jpg', 'jpeg', 'gif', 'webp', 'avif', 'svg', 'bmp', 'ico' ], true ) ) {
+					return $image;
+				}
+				return in_array( $type, [ 'json', 'lottie' ], true ) ? B_BLOCKS_ASSETS . 'lottie/bouncing-ball.json' : $m[0];
+			},
+		];
+
+		foreach ( $rules as $pattern => $replace ) {
+			$content = preg_replace_callback( $pattern, $replace, (string) $content );
+		}
+
+		// Null when a pattern could not run: no template is better than one that loads from another site.
+		return (string) $content;
+	}
+
     public function maybe_import_images( $content ) {
       // Extract all links.
       preg_match_all( '#\bhttps?://[^,\s()<>]+(?:\([\w\d]+\)|([^,[:punct:]\s]|/))#', $content, $match );
@@ -31,7 +86,7 @@ class Image {
 
       // Only images of the bPlugins Template Library are copied into the Media Library. An image from any other
       // address keeps its link: the posted markup could name any server.
-      $allowed_hosts = [ 'templates.bplugins.com', 'forum.bplugins.com', wp_parse_url( apply_filters( 'b_blocks_templates_api_base', 'https://templates.bplugins.com' ), PHP_URL_HOST ) ];
+      $allowed_hosts = self::hosts();
 
       // // Extract normal and image links.
       foreach ( $all_links as $key => $link ) {

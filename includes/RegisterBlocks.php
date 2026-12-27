@@ -13,7 +13,8 @@ class RegisterBlocks
 		add_action( 'init', [$this, 'registerBlocks'] );
 		add_filter( 'block_categories_all', [$this, 'registerCategories'] );
 		add_filter( 'block_type_metadata', [$this, 'demoFiles'] );
-		add_filter( 'content_save_pre', [$this, 'customCSS'] );
+		add_filter( 'wp_insert_post_data', [$this, 'customCSS'], PHP_INT_MAX, 2 );
+		add_filter( 'wp_insert_attachment_data', [$this, 'customCSS'], PHP_INT_MAX, 2 );
 		// do_blocks() runs on the_content at priority 9: note whose post content is rendering around it.
 		add_filter( 'the_content', [$this, 'contentStart'], 8 );
 		add_filter( 'the_content', [$this, 'contentEnd'], 10 );
@@ -26,41 +27,83 @@ class RegisterBlocks
 	/**
 	 * Custom CSS (the addCSS field of the Button, Countdown and PDF Embed blocks, and Advanced → Custom CSS of every
 	 * block with Advanced settings) goes onto the page as it is written. Like core's own HTML filter, only users who
-	 * may post unfiltered HTML (administrators and editors) keep it: for anyone else it is taken out when the post is
-	 * saved. Content saved before that rule is handled when it renders (customCSSRender).
+	 * may post unfiltered HTML (administrators and editors) can add or change it. When anyone else saves the post, it
+	 * keeps the CSS it has: changed CSS goes back to what was saved, new CSS is left out. Content saved before that
+	 * rule is handled when it renders (customCSSRender).
 	 */
-	function customCSS( $content )
+	function customCSS( $data, $postarr )
 	{
-		if ( ! is_string( $content ) || ( false === strpos( $content, 'addCSS' ) && false === strpos( $content, '"css"' ) ) || current_user_can( 'unfiltered_html' ) ) {
-			return $content;
+		if ( false === strpos( $data['post_content'], 'wp:b-blocks/' ) || current_user_can( 'unfiltered_html' ) ) {
+			return $data;
+		}
+
+		$postId  = 'revision' === $data['post_type'] ? $data['post_parent'] : ( $postarr['ID'] ?? 0 );
+		$post    = $postId ? get_post( $postId ) : null;
+		$content = wp_unslash( $data['post_content'] );
+		$saved   = [];
+		$sent    = [];
+
+		// By block and field. WordPress saves ">" as "&gt;" for these users, so CSS is compared in that form.
+		$this->eachCustomCSS( $post ? $post->post_content : '', function( $css, $field ) use ( &$saved ) {
+			if ( is_string( $css ) ) {
+				$saved[ $field ][ wp_kses( $css, 'post' ) ] = $css;
+			}
+			return $css;
+		} );
+		$this->eachCustomCSS( $content, function( $css, $field ) use ( &$sent ) {
+			if ( is_string( $css ) ) {
+				$sent[ $field ][ wp_kses( $css, 'post' ) ] = $css;
+			}
+			return $css;
+		} );
+
+		$missing = [];
+		foreach ( $saved as $field => $list ) {
+			$missing[ $field ] = array_diff_key( $list, $sent[ $field ] ?? [] );
 		}
 
 		$changed = false;
-		$blocks  = $this->removeCustomCSS( parse_blocks( wp_unslash( $content ) ), $changed );
-
-		return $changed ? wp_slash( serialize_blocks( $blocks ) ) : $content;
-	}
-
-	private function removeCustomCSS( $blocks, &$changed )
-	{
-		foreach ( $blocks as $i => $block ) {
-			if ( 0 === strpos( (string) $block['blockName'], 'b-blocks/' ) ) {
-				if ( ! empty( $block['attrs']['addCSS'] ) ) {
-					unset( $blocks[ $i ]['attrs']['addCSS'] );
-					$changed = true;
-				}
-				if ( ! empty( $block['attrs']['advanced']['css'] ) ) {
-					unset( $blocks[ $i ]['attrs']['advanced']['css'] );
-					$changed = true;
-				}
+		$content = $this->eachCustomCSS( $content, function( $css, $field ) use ( $saved, &$missing, &$changed ) {
+			$keep = is_string( $css ) ? $saved[ $field ][ wp_kses( $css, 'post' ) ] ?? null : null;
+			if ( null === $keep && ! empty( $missing[ $field ] ) ) {
+				$keep = array_shift( $missing[ $field ] );
 			}
 
-			if ( ! empty( $block['innerBlocks'] ) ) {
-				$blocks[ $i ]['innerBlocks'] = $this->removeCustomCSS( $block['innerBlocks'], $changed );
-			}
+			$changed = $changed || $keep !== $css;
+			return $keep;
+		} );
+
+		if ( $changed ) {
+			$data['post_content'] = wp_slash( $content );
 		}
 
-		return $blocks;
+		return $data;
+	}
+
+	/** Runs $callback( $css, $field ) on each Custom CSS in the content and puts what it returns in its place (null: none). */
+	private function eachCustomCSS( $content, $callback )
+	{
+		return traverse_and_serialize_blocks( parse_blocks( $content ), function( &$block ) use ( $callback ) {
+			$name = (string) $block['blockName'];
+
+			if ( 0 !== strpos( $name, 'b-blocks/' ) ) {
+				return;
+			}
+
+			if ( ! empty( $block['attrs']['addCSS'] ) ) {
+				$block['attrs']['addCSS'] = $callback( $block['attrs']['addCSS'], "$name addCSS" );
+				if ( null === $block['attrs']['addCSS'] ) {
+					unset( $block['attrs']['addCSS'] );
+				}
+			}
+
+			if ( ! empty( $block['attrs']['advanced']['css'] ) ) {
+				$block['attrs']['advanced']['css'] = $callback( $block['attrs']['advanced']['css'], "$name advanced" );
+				if ( null === $block['attrs']['advanced']['css'] ) {
+					unset( $block['attrs']['advanced']['css'] );
+				}
+			}
+		} );
 	}
 
 	function contentStart( $content )
@@ -289,6 +332,8 @@ class RegisterBlocks
 	}
 
 	/**
+	 * The version of every block, and the demo files.
+	 *
 	 * The demo files of the Lottie Player, 3D Viewer and Service blocks ship in assets/ (nothing loads from another server).
 	 * block.json can't hold this site's plugin URL, so it is set as their default here; the editor
 	 * reads the same defaults from the server. A block that keeps the default stores no URL, so it
@@ -297,6 +342,12 @@ class RegisterBlocks
 	function demoFiles( $metadata )
 	{
 		$name = $metadata['name'] ?? '';
+
+		// The ?ver= of a block's CSS. The block.json files name no version, and WordPress would then use its own: after a
+		// plugin update browsers would keep the old CSS.
+		if ( is_string( $name ) && 0 === strpos( $name, 'b-blocks/' ) && empty( $metadata['version'] ) ) {
+			$metadata['version'] = B_BLOCKS_VERSION;
+		}
 
 		if ( 'b-blocks/lottie-player' === $name && isset( $metadata['attributes']['file'] ) ) {
 			$metadata['attributes']['file']['default'] = B_BLOCKS_ASSETS . 'lottie/bouncing-ball.json';
@@ -316,12 +367,13 @@ class RegisterBlocks
 
 	function registerCategories($categories)
 	{
-		return array_merge([
+		// After the categories of WordPress and other plugins, not before them.
+		return array_merge( $categories, [
 			[
 				'slug' => 'bBlocks',
 				'title' => __('bBlocks', 'b-blocks'),
 			]
-		], $categories);
+		] );
 	} // Register categories
 }
 

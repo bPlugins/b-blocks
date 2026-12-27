@@ -16,7 +16,7 @@ const Style = ({ attributes, id, isStandard }) => {
 			text-align: ${sanitizeCSSValue(textAlign)};
 			padding: ${sanitizeCSSValue(isStandard ? '30px 0' : '0')}
 		}
-		${tableSl} .priceItem{
+		${tableSl} .bBlocksPricingTableItem{
 			padding: ${getSpaceCSS(padding)};
 			box-shadow: ${sanitizeCSSValue(getShadowCSS(shadow))};
 		}
@@ -24,8 +24,8 @@ const Style = ({ attributes, id, isStandard }) => {
 		${pricingTables?.map((priceTable, index) => {
 			const { color } = priceTable;
 
-			const defPriceTableSelect = `${tableSl} #priceItem-${index} .priceItem`;
-			const priceTableSelect = hasClass => `${mainSl}.is-style-${hasClass} .${prefix} #priceItem-${index} .priceItem`;
+			const defPriceTableSelect = `${tableSl} #priceItem-${index} .bBlocksPricingTableItem`;
+			const priceTableSelect = hasClass => `${mainSl}.is-style-${hasClass} .${prefix} #priceItem-${index} .bBlocksPricingTableItem`;
 
 			return `
 				${defPriceTableSelect} .priceName,

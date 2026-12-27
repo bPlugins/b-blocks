@@ -6,7 +6,7 @@
 	}
 
 	&.horizontal {
-		.priceItem {
+		.bBlocksPriceListsItem {
 			display: flex;
 			align-items: center;
 
@@ -21,7 +21,7 @@
 	}
 
 	&.vertical {
-		.priceItem {
+		.bBlocksPriceListsItem {
 			.productDetails {
 				padding: 0 20px;
 			}
@@ -33,7 +33,7 @@
 		}
 	}
 
-	.priceItem {
+	.bBlocksPriceListsItem {
 		position: relative;
 
 		.productImage {

@@ -6,12 +6,12 @@ import { getBoxCSS, getTypoCSS, isValidCSS } from "../../../../../bpl-tools/util
 const Style = ({ attributes, id, isBackend = false }) => {
 	const { heading, alignment, icon, subHeading, separator, advanced } = attributes;
 	const mainSl = `#${id}`;
-	const blockSl = `${mainSl} .dch-dual-color-container`;
-	const titleSl = `${blockSl} .dch-dual-color-title`;
-	const subContentSl = `${blockSl} .dch-dual-color-subcontent`;
-	const sepWrapSl = `${mainSl} .dch-separator-wrapper`;
-	const separatorIcon = `${sepWrapSl} .dch-separator-icon`;
-	const iconSl = `${blockSl} .dch-dual-color-icon-svg`
+	const blockSl = `${mainSl} .bBlocksDualColorHeadingContainer`;
+	const titleSl = `${blockSl} .bBlocksDualColorHeadingTitle`;
+	const subContentSl = `${blockSl} .bBlocksDualColorHeadingSubHeading`;
+	const sepWrapSl = `${mainSl} .bBlocksDualColorHeadingSeparator`;
+	const separatorIcon = `${sepWrapSl} .bBlocksDualColorHeadingSeparatorIcon`;
+	const iconSl = `${blockSl} .bBlocksDualColorHeadingIcon`
 
 	const justifyItems = (device) =>
 		`justify-items: ${alignment[device] === "left"
@@ -43,7 +43,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 
             ${["left", "right"]
                         .map(
-                            (side) => `${mainSl} .separator-${side}{
+                            (side) => `${mainSl} .bBlocksDualColorHeadingSeparator-${side}{
                             ${isValidCSS('width', separator[side].width)}
                             ${isValidCSS('height', separator[side].height)}
                             ${isValidCSS('background', separator[side].color)}
@@ -98,7 +98,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 
 			${["first", "last"]
 				.map(
-					(part) => `${titleSl} .heading-${part}{
+					(part) => `${titleSl} .bBlocksDualColorHeading-${part}{
 						${heading[part].color
 							? `color:${sanitizeCSSValue(heading[part].colorType === "solid" && heading[part].color)
 							};`

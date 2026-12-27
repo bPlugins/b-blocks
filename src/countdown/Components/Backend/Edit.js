@@ -32,7 +32,7 @@ const Box = (props) => {
 	const { is, boxClass, digit, isLabels, label, onChange } = props;
 
 	return is && <div className={`countdownItem ${boxClass}`}>
-		<span className='digit'>{digit}</span>
-		{isLabels && <RichText className='label' tagName='span' value={label} onChange={val => onChange(val)} placeholder={__('Label', 'b-blocks')} />}
+		<span className='bBlocksCountdownDigit digit'>{digit}</span>
+		{isLabels && <RichText className='bBlocksCountdownLabel label' tagName='span' value={label} onChange={val => onChange(val)} placeholder={__('Label', 'b-blocks')} />}
 	</div>;
 };

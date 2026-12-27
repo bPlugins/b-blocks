@@ -8,7 +8,7 @@ const Style = ({ attributes, id }) => {
 
 	const mainSl = `#${id}`;
 	const serviceSl = `${mainSl} .${childPrefix}`;
-	const iconSl = `${serviceSl} .icon`;
+	const iconSl = `${serviceSl} .bBlocksServiceIcon`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
@@ -19,7 +19,7 @@ const Style = ({ attributes, id }) => {
 			${getBackgroundCSS(hoverBG)}
 		}
 
-		${serviceSl} .title{
+		${serviceSl} .bBlocksServiceTitle{
 			color: ${sanitizeCSSValue(titleColor)};
 		}
 		${iconSl}{

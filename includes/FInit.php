@@ -97,6 +97,20 @@ if ( ! function_exists( 'b_blocks_fs' ) ) {
 			return $own ? $show : false;
 		}
 	);
+	// Without an opt-in the SDK still answers the addresses of its hidden Pricing and Contact pages (no menu links to
+	// them). The first asks Freemius for prices, the second leads to freemius.com with the site's address: both open
+	// bBlocks' own pages instead. Runs before the SDK's own admin_init redirect.
+	add_action(
+		'admin_init',
+		static function () {
+			$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only reads which page is asked for
+			if ( in_array( $page, [ 'b-blocks-pricing', 'b-blocks-contact' ], true ) && ! b_blocks_fs()->is_registered() ) {
+				wp_safe_redirect( admin_url( 'admin.php?page=b-blocks' . ( 'b-blocks-pricing' === $page ? '#/pricing' : '' ) ) );
+				exit;
+			}
+		},
+		1
+	);
 	// Signal that SDK was initiated.
 	do_action( 'b_blocks_fs_loaded' );
 }

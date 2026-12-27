@@ -19,7 +19,6 @@ export const filterObject = (obj, callback) => Object.fromEntries(Object.entries
 
 export const omit = ({ [key]: __, ...obj }, key) => obj;
 
-export const filterSelected = (taxonomy, selected) => taxonomy?.map(tax => tax.id)?.filter(tax => selected.indexOf(tax) !== -1);
 
 export const dateFormat = (format, date) => {
 	const suffix = {

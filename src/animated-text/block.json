@@ -1,7 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/animated-text",
-	"version": "2.2.0",
+	"version": "2.2.1",
 	"title": "Animated Text",
 	"description": "Apply animation on any text.",
 	"category": "bBlocks",

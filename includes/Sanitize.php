@@ -29,6 +29,9 @@ class Sanitize
 
 		try {
 			$clean = $sanitizer->sanitize( $markup );
+			if ( ! is_string( $clean ) || '' === trim( $clean ) ) {
+				$clean = $sanitizer->sanitize( self::xmlAttributes( $markup ) );
+			}
 		} catch ( \Throwable $e ) {
 			$clean = false;
 		}
@@ -40,7 +43,24 @@ class Sanitize
 		return self::$cache[ $key ] = $clean;
 	}
 
-	public static function markup( $text )
+	// The sanitizer reads XML, where <svg data-icon width=24>, fine in HTML, is an error: every attribute gets a quoted value.
+	private static function xmlAttributes( $markup )
+	{
+		$tags = new \WP_HTML_Tag_Processor( $markup );
+		while ( $tags->next_tag() ) {
+			foreach ( (array) $tags->get_attribute_names_with_prefix( '' ) as $name ) {
+				// Names come in lower case: viewBox and the like keep their own spelling.
+				if ( false !== strpos( $markup, $name ) ) {
+					$value = $tags->get_attribute( $name );
+					$tags->set_attribute( $name, true === $value ? '' : $value );
+				}
+			}
+		}
+
+		return $tags->get_updated_html();
+	}
+
+	public static function markup( $text, $extra = [] )
 	{
 		if ( ! is_string( $text ) || false === strpos( $text, '<' ) ) {
 			return $text;
@@ -48,7 +68,7 @@ class Sanitize
 
 		if ( false !== stripos( $text, '<svg' ) ) {
 			$text = preg_replace_callback(
-				'#<svg\b[^>]*>.*?</svg\s*>#is',
+				isset( $extra['style'] ) ? self::SVG_OUTSIDE_STYLE : self::SVG,
 				static function ( $matches ) {
 					return self::svg( $matches[0] );
 				},
@@ -60,21 +80,40 @@ class Sanitize
 			}
 		}
 
-		return self::html( $text );
+		return self::html( $text, $extra );
 	}
+
+	const SVG = '#<svg\b[^>]*>.*?</svg\s*>#is';
+
+	// An <svg> written inside <style> (a CSS data: image) is CSS text, not an icon.
+	const SVG_OUTSIDE_STYLE = '#<style\b[^>]*>.*?</style\b[^>]*>(*SKIP)(*FAIL)|<svg\b[^>]*>.*?</svg\s*>#is';
 
 	const DROP_WITH_CONTENT = [ 'SCRIPT', 'STYLE', 'IFRAME', 'FRAME', 'FRAMESET', 'OBJECT', 'EMBED', 'APPLET', 'TEMPLATE', 'NOSCRIPT', 'NOEMBED', 'NOFRAMES', 'XMP', 'TEXTAREA', 'SELECT', 'TITLE', 'MATH', 'SVG', 'BASE', 'META', 'LINK' ];
 
 	const URL_ATTRIBUTES = [ 'href', 'src', 'cite', 'action', 'formaction', 'poster', 'background', 'longdesc', 'usemap', 'xlink:href' ];
 
-	public static function html( $html )
+	// What the HTML block may hold on top of post markup when its author may post unfiltered HTML: their own CSS, form
+	// fields and iframes. Scripts and on… attributes are not here: they are taken out for every author, administrators too.
+	const HTML_BLOCK_TAGS = [
+		'style'    => [ 'media' => true ],
+		'iframe'   => [ 'src' => true, 'width' => true, 'height' => true, 'name' => true, 'allow' => true, 'allowfullscreen' => true, 'frameborder' => true, 'loading' => true, 'referrerpolicy' => true, 'sandbox' => true, 'scrolling' => true ],
+		'form'     => [ 'action' => true, 'method' => true, 'target' => true, 'name' => true, 'enctype' => true, 'autocomplete' => true, 'novalidate' => true ],
+		'input'    => [ 'type' => true, 'name' => true, 'value' => true, 'placeholder' => true, 'checked' => true, 'disabled' => true, 'readonly' => true, 'required' => true, 'min' => true, 'max' => true, 'step' => true, 'minlength' => true, 'maxlength' => true, 'pattern' => true, 'size' => true, 'multiple' => true, 'accept' => true, 'autocomplete' => true, 'inputmode' => true, 'list' => true, 'tabindex' => true ],
+		'textarea' => [ 'name' => true, 'rows' => true, 'cols' => true, 'placeholder' => true, 'disabled' => true, 'readonly' => true, 'required' => true, 'minlength' => true, 'maxlength' => true, 'tabindex' => true ],
+		'select'   => [ 'name' => true, 'multiple' => true, 'size' => true, 'disabled' => true, 'required' => true, 'tabindex' => true ],
+		'optgroup' => [ 'label' => true, 'disabled' => true ],
+		'option'   => [ 'value' => true, 'label' => true, 'selected' => true, 'disabled' => true ],
+		'datalist' => [],
+	];
+
+	public static function html( $html, $extra = [] )
 	{
 		// Only markup: "a < b" in plain text is not a tag.
 		if ( ! is_string( $html ) || ! preg_match( '#<[a-z!/?]#i', $html ) ) {
 			return $html;
 		}
 
-		$key = 'html' . md5( $html );
+		$key = ( $extra ? 'block' : 'html' ) . md5( $html );
 		if ( isset( self::$cache[ $key ] ) ) {
 			return self::$cache[ $key ];
 		}
@@ -82,7 +121,7 @@ class Sanitize
 		$icons = [];
 		$token = 'bblockssvg' . wp_generate_password( 12, false ) . 'x';
 		$html  = preg_replace_callback(
-			'#<svg\b[^>]*>.*?</svg\s*>#is',
+			isset( $extra['style'] ) ? self::SVG_OUTSIDE_STYLE : self::SVG,
 			static function ( $matches ) use ( &$icons, $token ) {
 				$icons[] = $matches[0];
 				return $token . ( count( $icons ) - 1 ) . 'x';
@@ -94,10 +133,16 @@ class Sanitize
 		}
 
 		$allowed = array_merge( wp_kses_allowed_html( 'post' ), [ 'bdi' => [ 'dir' => true ], 'bdo' => [ 'dir' => true ] ] );
+		foreach ( $extra as $tag => $attributes ) {
+			// With the attributes every post tag has: id, class, style, aria-*, data-*…
+			$allowed[ $tag ] = $attributes + ( $allowed[ $tag ] ?? [] ) + $allowed['div'];
+		}
+		$drop = array_diff( self::DROP_WITH_CONTENT, array_map( 'strtoupper', array_keys( $extra ) ) );
 
-		$clean = self::domClean( $html, $allowed );
+		$clean = self::domClean( $html, $allowed, $drop );
 		if ( null === $clean ) {
-			$clean = wp_kses( $html, $allowed );
+			// Markup the HTML API can't follow. wp_kses() leaves the text of a script or style on the page, so these go first.
+			$clean = wp_kses( (string) preg_replace( '#<(script|style)\b[^>]*>.*?(?:</\1\b[^>]*>|$)#is', '', $html ), $allowed );
 		}
 
 		foreach ( $icons as $i => $icon ) {
@@ -107,7 +152,7 @@ class Sanitize
 		return self::$cache[ $key ] = $clean;
 	}
 
-	private static function domClean( $html, $allowed )
+	private static function domClean( $html, $allowed, $drop )
 	{
 		if ( ! class_exists( '\WP_HTML_Processor' ) || ! method_exists( '\WP_HTML_Processor', 'next_token' ) ) {
 			return null;
@@ -121,7 +166,7 @@ class Sanitize
 		$clean = '';
 		while ( $tags->next_token() ) {
 
-			if ( array_intersect( $tags->get_breadcrumbs(), self::DROP_WITH_CONTENT ) || in_array( (string) $tags->get_tag(), self::DROP_WITH_CONTENT, true ) ) {
+			if ( array_intersect( $tags->get_breadcrumbs(), $drop ) || in_array( (string) $tags->get_tag(), $drop, true ) ) {
 				continue;
 			}
 
@@ -167,12 +212,10 @@ class Sanitize
 				$value = (string) $value;
 
 				if ( in_array( $name, self::URL_ATTRIBUTES, true ) ) {
-					$url    = trim( $value );
-					$image  = 'img' === $tag && 'src' === $name && preg_match( '#^data:image/(png|jpe?g|gif|webp|avif);#i', $url );
-					if ( ! $image && wp_kses_bad_protocol( $url, wp_allowed_protocols() ) !== $url ) {
+					if ( ! self::isSafeUrl( $value, strtoupper( $tag ), $name ) ) {
 						continue;
 					}
-				} elseif ( 'style' === $name ) {
+				} elseif ( 'style' === $name && in_array( 'STYLE', $drop, true ) ) {
 					$value = safecss_filter_attr( $value );
 					if ( '' === $value ) {
 						continue;
@@ -182,19 +225,106 @@ class Sanitize
 				$clean .= " {$name}=\"" . htmlspecialchars( $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' ) . '"';
 			}
 			$clean .= '>';
+
+			// The HTML API gives these three as one piece, with their text and without a closing tag.
+			if ( 'style' === $tag ) {
+				$clean .= $tags->get_modifiable_text() . '</style>';
+			} elseif ( 'textarea' === $tag ) {
+				$clean .= htmlspecialchars( $tags->get_modifiable_text(), ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8' ) . '</textarea>';
+			} elseif ( 'iframe' === $tag ) {
+				$clean .= '</iframe>';
+			}
 		}
 
 		return null === $tags->get_last_error() ? $clean : null;
 	}
 
+	/**
+	 * The HTML block's markup. No script runs from it, whoever wrote it: <script>, on… attributes and javascript: links
+	 * are taken out for every author. An author who may post unfiltered HTML also keeps HTML_BLOCK_TAGS.
+	 */
 	public static function userHtml( $html, $authorId = null )
 	{
 		if ( ! is_string( $html ) || '' === trim( $html ) ) {
 			return '';
 		}
 
-		return self::authorCanUnfilteredHtml( $authorId ) ? $html : wp_kses_post( $html );
+		return self::markup( $html, self::authorCanUnfilteredHtml( $authorId ) ? self::HTML_BLOCK_TAGS : [] );
 	}
+
+	/**
+	 * Block content from the Template Library, cleaned before it reaches the editor: scripts, on… attributes,
+	 * javascript: links, <link>, <object> and <embed> are taken out of the saved HTML and out of the block settings.
+	 * Everything else stays as it is, so the blocks still match their saved HTML.
+	 */
+	public static function blocks( $content )
+	{
+		$parts = preg_split( '#(<!--\s+/?wp:.*?-->)#s', (string) $content, -1, PREG_SPLIT_DELIM_CAPTURE );
+		if ( ! $parts ) {
+			return '';
+		}
+
+		// HTML, block comment, HTML, block comment…
+		foreach ( $parts as $i => $part ) {
+			$parts[ $i ] = $i % 2 ? self::blockComment( $part ) : self::savedHtml( $part );
+		}
+
+		return implode( '', $parts );
+	}
+
+	private static function blockComment( $comment )
+	{
+		if ( ! preg_match( '#^(<!--\s+wp:(\S+)\s+)(\{.*\})(\s+/?-->)$#s', $comment, $match ) ) {
+			return $comment;
+		}
+
+		// Decoded as objects: as arrays, an empty {} would come back as [].
+		$attributes = json_decode( $match[3] );
+		if ( ! is_object( $attributes ) ) {
+			return $match[1] . trim( $match[4] );
+		}
+
+		$saved = serialize_block_attributes( $attributes );
+		$html  = 'b-blocks/html' === $match[2] ? self::userHtml( $attributes->htmlCode ?? '', get_current_user_id() ) : '';
+		$clean = self::attributes( $attributes );
+		if ( isset( $clean->htmlCode ) && 'b-blocks/html' === $match[2] ) {
+			$clean->htmlCode = $html;
+		}
+		$clean = serialize_block_attributes( $clean );
+
+		return $saved === $clean ? $comment : $match[1] . $clean . $match[4];
+	}
+
+	private static function savedHtml( $html )
+	{
+		if ( false === strpos( $html, '<' ) ) {
+			return $html;
+		}
+
+		$html = (string) preg_replace( '#<(script|object|applet)\b[^>]*>.*?(?:</\1\b[^>]*>|$)|<(?:embed|base|meta|link)\b[^>]*>#is', '', $html );
+		$tags = new \WP_HTML_Tag_Processor( $html );
+		while ( $tags->next_tag() ) {
+			if ( in_array( $tags->get_tag(), [ 'SCRIPT', 'OBJECT', 'APPLET', 'EMBED', 'BASE', 'META', 'LINK' ], true ) ) {
+				return '';
+			}
+			foreach ( (array) $tags->get_attribute_names_with_prefix( '' ) as $name ) {
+				if ( 0 === strpos( $name, 'on' ) || 'srcdoc' === $name || ( in_array( $name, self::URL_ATTRIBUTES, true ) && ! self::isSafeUrl( $tags->get_attribute( $name ), $tags->get_tag(), $name ) ) ) {
+					$tags->remove_attribute( $name );
+				}
+			}
+		}
+
+		return $tags->get_updated_html();
+	}
+
+	// An allowed scheme, or an image written into <img src> as data.
+	private static function isSafeUrl( $url, $tag, $name )
+	{
+		$url = trim( (string) $url );
+
+		return ( 'IMG' === $tag && 'src' === $name && preg_match( '#^data:image/(png|jpe?g|gif|webp|avif);#i', $url ) ) || wp_kses_bad_protocol( $url, wp_allowed_protocols() ) === $url;
+	}
+
 	public static function authorCanUnfilteredHtml( $authorId = null )
 	{
 		if ( null === $authorId ) {
@@ -236,6 +366,10 @@ class Sanitize
 		if ( is_array( $attributes ) ) {
 			foreach ( $attributes as $key => $value ) {
 				$attributes[ $key ] = in_array( $key, $text, true ) && is_string( $value ) ? $value : self::attributes( $value, $text );
+			}
+		} elseif ( $attributes instanceof \stdClass ) {
+			foreach ( get_object_vars( $attributes ) as $key => $value ) {
+				$attributes->{$key} = self::attributes( $value, $text );
 			}
 		}
 

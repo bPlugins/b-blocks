@@ -1,7 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/button",
-	"version": "2.2.0",
+	"version": "2.2.1",
 	"title": "Button",
 	"description": "Implement multi-functional button.",
 	"category": "bBlocks",

@@ -8,8 +8,8 @@ const Style = ({ attributes, id, isBackend = false }) => {
 	const { normal, hover } = colors;
 
 	const mainSl = `#${id}`;
-	const blockSl = `${mainSl} .svdr-icon-draw-wrapper`;
-	const svgWrapper = `${blockSl} .svdr-svg-wrapper`;
+	const blockSl = `${mainSl} .bBlocksSvgDrawWrap`;
+	const svgWrapper = `${blockSl} .bBlocksSvgDrawIcon`;
 	const svgSl = `${svgWrapper} svg`;
 	return <style
 		dangerouslySetInnerHTML={{

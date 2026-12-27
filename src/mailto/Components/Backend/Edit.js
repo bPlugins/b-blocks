@@ -17,7 +17,7 @@ const Edit = props => {
 				<Style attributes={attributes} id={`block-${clientId}`} />
 
 				<div className={prefix}>
-					<a href='#' className='mailtoui mailtoButton'>
+					<a href='#' className='bBlocksMailtoButton mailtoui mailtoButton'>
 						{'left' === iconPosition && icon?.class && <i className={icon?.class}></i>}
 
 						<RichText tagName='span' value={btn} onChange={val => setAttributes({ btn: val })} placeholder={__('Send E-mail', 'b-blocks')} inlineToolbar />

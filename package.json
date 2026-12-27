@@ -1,6 +1,6 @@
 {
   "name": "b-blocks",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Gutenberg blocks, patterns and templates for the WordPress block editor.",
   "author": "Wasek Bellah",
   "license": "GPL-3.0-or-later",
@@ -30,7 +30,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@wordpress/icons": "^21.2.1",
     "ace-builds": "^1.45.2",
-    "animejs": "^3.2.1",
+    "animejs": "^5.1.0",
     "datatables.net": "^3.1.8",
     "datatables.net-buttons": "^4.1.4",
     "datatables.net-buttons-dt": "^4.1.4",
@@ -42,8 +42,10 @@
     "datatables.net-select": "^4.1.1",
     "datatables.net-select-dt": "^4.1.1",
     "dompurify": "^3.5.2",
-    "immer": "^11.2.15",
+    "fflate": "^0.8.4",
+    "immer": "^11.2.26",
     "jszip": "^3.10.2",
+    "lottie-web": "^5.13.0",
     "pdfmake": "^0.3.16",
     "qrcode-generator": "^2.0.4",
     "react-ace": "^15.0.0",
@@ -127,6 +129,11 @@
       "no-unsafe-optional-chaining": "off",
       "object-shorthand": "warn",
       "class-methods-use-this": "off"
+    }
+  },
+  "overrides": {
+    "react-ace": {
+      "fast-equals": "^6.4.4"
     }
   }
 }

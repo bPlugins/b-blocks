@@ -71,13 +71,10 @@ const SiteScanner = ({ nonce }) => {
 	const scanning = isLoading && 'scan' === request.do;
 	const open = checks.filter((c) => !c.passed && !c.ignored);
 	const pills = [
-		/* translators: %d: number of findings to fix. */
-		{ id: 'toFix', label: sprintf(__('To fix (%d)', 'b-blocks'), counts.toFix) },
+		{ id: 'toFix', label: sprintf(/* translators: %d: number of findings to fix. */ __('To fix (%d)', 'b-blocks'), counts.toFix) },
 		...[...new Set(open.map((c) => c.category))].map((id) => ({ id, label: categories.find((cat) => cat.id === id)?.label || id })),
-		/* translators: %d: number of passing checks. */
-		{ id: 'passing', label: sprintf(__('Passing (%d)', 'b-blocks'), counts.passing) },
-		/* translators: %d: number of ignored findings. */
-		...(counts.ignored ? [{ id: 'ignored', label: sprintf(__('Ignored (%d)', 'b-blocks'), counts.ignored) }] : []),
+		{ id: 'passing', label: sprintf(/* translators: %d: number of passing checks. */ __('Passing (%d)', 'b-blocks'), counts.passing) },
+		...(counts.ignored ? [{ id: 'ignored', label: sprintf(/* translators: %d: number of ignored findings. */ __('Ignored (%d)', 'b-blocks'), counts.ignored) }] : []),
 	];
 	// A category pill disappears once its last finding is fixed: fall back to "To fix".
 	const active = pills.some((p) => p.id === filter) ? filter : 'toFix';
@@ -98,8 +95,7 @@ const SiteScanner = ({ nonce }) => {
 					width='130'
 					height='130'
 					role='img'
-					/* translators: 1: site score out of 100, 2: letter grade. */
-					aria-label={sprintf(__('Site score %1$d out of 100, grade %2$s', 'b-blocks'), score, grade)}
+					aria-label={sprintf(/* translators: 1: site score out of 100, 2: letter grade. */ __('Site score %1$d out of 100, grade %2$s', 'b-blocks'), score, grade)}
 				>
 					<circle className='bBlocksSiteScanner__ringTrack' cx='65' cy='65' r='56' />
 					<circle className='bBlocksSiteScanner__ringArc' cx='65' cy='65' r='56' strokeDasharray={`${(ring * score) / 100} ${ring}`} transform='rotate(-90 65 65)' />

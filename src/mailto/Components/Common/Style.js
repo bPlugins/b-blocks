@@ -11,18 +11,18 @@ const Style = ({ attributes, id }) => {
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 		${getTypoCSS('', btnTypo)?.googleFontLink}
-		${getTypoCSS(`${mailtoSl} a.mailtoButton`, btnTypo)?.styles}
+		${getTypoCSS(`${mailtoSl} a.bBlocksMailtoButton`, btnTypo)?.styles}
 
 		${mailtoSl}{
 			text-align: ${sanitizeCSSValue(mailtoAlign)};
 		}
-		${mailtoSl} a.mailtoButton{
+		${mailtoSl} a.bBlocksMailtoButton{
 			${getColorsCSS(btnColors)}
 			padding: ${getSpaceCSS(btnPadding)};
 			${getBorderCSS(btnBorder)}
 			box-shadow: 0px 5px 20px 0px ${sanitizeCSSValue(btnColors?.bg)};
 		}
-		${mailtoSl} a.mailtoButton:hover{
+		${mailtoSl} a.bBlocksMailtoButton:hover{
 			${getColorsCSS(btnHovColors)}
 			box-shadow: 0px 5px 20px 0px ${sanitizeCSSValue(btnHovColors?.bg)};
 		}

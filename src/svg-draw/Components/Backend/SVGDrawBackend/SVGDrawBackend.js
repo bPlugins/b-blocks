@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import anime from 'animejs';
 // import SVG from 'react-inlinesvg';
 
+import { drawLines } from '../../../utils/drawLines';
 import { cloudIcon } from '../../../utils/icons';
 import { sanitizeHtml } from '../../../../utils/sanitizeHtml';
 
@@ -14,31 +14,17 @@ const SVGDrawBackend = ({ attributes }) => {
 	const [animationSettings, setAnimationSettings] = useState(options);
 	// const [iconProps, setIconProps] = useState(icon);
 
-	const { duration, repeat, direction, delay, easing } = options;
-	const animation = () => {
-		anime({
-			targets: svgRef.current?.querySelectorAll('svg path'),
-			strokeDashoffset: [anime.setDashoffset, 0],
-			easing: ['linear', 'easeInOutElastic', 'easeInQuad'].includes(easing) ? easing : 'linear',
-			duration,
-			delay(el, i) {
-				return i * Number(delay);
-			},
-			loop: repeat,
-			autoplay: true,
-			direction,
-		});
-	};
 	// useEffect(() => {
 	// 	if (icon.type !== iconProps) {
 	// 		setIconProps(icon.type);
-	// 		animation();
+	// 		drawLines(svgRef.current, options);
 	// 	}
 	// }, [iconProps, icon]);
 
 
 	useEffect(() => {
-		animation();
+		const animation = drawLines(svgRef.current, options);
+		return () => { animation?.cancel(); };
 	}, [svgRef.current?.querySelectorAll('svg'), options, animationSettings]);
 
 	const SVGStyle = {
@@ -47,21 +33,21 @@ const SVGDrawBackend = ({ attributes }) => {
 		strokeWidth,
 	};
 
-	return <div className='svdr-icon-draw-wrapper'>
+	return <div className='bBlocksSvgDrawWrap svdr-icon-draw-wrapper'>
 		{type.svgType === 'icon' &&
 			type.iconType === 'library' &&
 			icon.library && (
-				<div ref={svgRef} className='react-svg-drawing svdr-svg-wrapper' style={SVGStyle} dangerouslySetInnerHTML={{ __html: sanitizeHtml( icon.library ) }} ></div>
+				<div ref={svgRef} className='bBlocksSvgDrawIcon react-svg-drawing svdr-svg-wrapper' style={SVGStyle} dangerouslySetInnerHTML={{ __html: sanitizeHtml( icon.library ) }} ></div>
 			)}
 		{type.svgType === 'icon' && type.iconType === 'upload' && (
-			<div ref={svgRef} className='react-svg-drawing svdr-svg-wrapper' style={SVGStyle} 
+			<div ref={svgRef} className='bBlocksSvgDrawIcon react-svg-drawing svdr-svg-wrapper' style={SVGStyle} 
 			dangerouslySetInnerHTML={{ __html: sanitizeHtml( icon.upload || cloudIcon ) }} 
 			>
 				{/* <SVG src={icon.upload || defaultSvg} height='auto' /> */}
 			</div>
 		)}
 		{type.svgType === 'custom' && (
-			<div ref={svgRef} className='react-svg-drawing svdr-svg-wrapper' style={SVGStyle} dangerouslySetInnerHTML={{ __html: sanitizeHtml( icon.custom ) }} ></div>
+			<div ref={svgRef} className='bBlocksSvgDrawIcon react-svg-drawing svdr-svg-wrapper' style={SVGStyle} dangerouslySetInnerHTML={{ __html: sanitizeHtml( icon.custom ) }} ></div>
 		)}
 	</div>
 };

@@ -125,13 +125,18 @@ const Navigation = ({ attributes, clientId }) => {
 	useEffect(() => {
 		if (parentBlocks?.innerBlocks) {
 			parentBlocks?.innerBlocks.forEach((block) => {
-				updateBlockAttributes(block.clientId, {
-					openSubmenusOnClick: layout.isOpenOnClick,
+				const newAttributes = {
+					// Newer WordPress versions keep this in submenuVisibility, and no longer save openSubmenusOnClick.
+					...(select('core/blocks').getBlockType('core/navigation')?.attributes?.submenuVisibility ? { submenuVisibility: layout.isOpenOnClick ? 'click' : 'hover' } : { openSubmenusOnClick: layout.isOpenOnClick }),
 					showSubmenuIcon: layout.isMenuIcon,
 					overlayMenu: hamburger.displayMenu,
 					hasIcon: hamburger.buttonType === 'icon' ? true : false,
 					icon: hamburger.buttonType === 'icon' ? 'handle' : 'text'
-				});
+				};
+				// Only when a value differs: writing the same values again marks the post as changed.
+				if (Object.keys(newAttributes).some(key => newAttributes[key] !== block.attributes[key])) {
+					updateBlockAttributes(block.clientId, newAttributes);
+				}
 			});
 		}
 	}, [layout.isOpenOnClick, layout.isMenuIcon, hamburger.displayMenu, hamburger.buttonType, parentBlocks]);

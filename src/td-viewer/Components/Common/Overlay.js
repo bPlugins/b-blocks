@@ -106,7 +106,7 @@ const Overlay = ({ attributes, viewer }) => {
 
 			{isScreenshotBtn && <button type='button' className='bBlocks3DViewerBtn' title={__('Save screenshot', 'b-blocks')} aria-label={__('Save screenshot', 'b-blocks')} onClick={onScreenshot}>{cameraIcon}</button>}
 
-			{isDownloadBtn && src && <a className='bBlocks3DViewerBtn' href={src} download title={__('Download 3D model', 'b-blocks')} aria-label={__('Download 3D model', 'b-blocks')}>{downloadIcon}</a>}
+			{isDownloadBtn && src && <a className='bBlocks3DViewerBtn' href={sanitizeURL(src)} download title={__('Download 3D model', 'b-blocks')} aria-label={__('Download 3D model', 'b-blocks')}>{downloadIcon}</a>}
 		</div>}
 	</>;
 }

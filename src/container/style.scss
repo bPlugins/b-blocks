@@ -15,7 +15,7 @@
 		justify-content: center;
 		margin:0px;
 
-		.shaped {
+		.bBlocksContainerShape {
 			width: 100%;
 			display: grid;
 			position: absolute;
@@ -26,12 +26,12 @@
 			}
 		}
 
-		.topShaped {
+		.bBlocksContainerShapeTop {
 			top: 0;
 			left: 0;
 		}
 
-		.bottomShaped {
+		.bBlocksContainerShapeBottom {
 			left: 0;
 			bottom: 0;
 		}

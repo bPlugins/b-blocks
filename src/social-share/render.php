@@ -25,11 +25,11 @@ $id = wp_unique_id( "$prefix-" );
 			$upIconAlt = $upIcon['alt'] ?? '';
 			$iconClass = $icon['class'] ?? '';
 
-			$upIconEl = !empty( $upIconUrl ) ? "<img src='$upIconUrl' alt='$upIconAlt' />" : '';
-			$iconEl = !empty( $iconClass ) ? "<i class='$iconClass'></i>" : '';
+			$upIconEl = is_string( $upIconUrl ) && $upIconUrl ? "<img src='" . esc_url( $upIconUrl ) . "' alt='" . esc_attr( $upIconAlt ) . "' />" : '';
+			$iconEl = is_string( $iconClass ) && $iconClass ? "<i class='" . esc_attr( $iconClass ) . "'></i>" : '';
 			$filterIconEl = $isUpIcon ? $upIconEl : $iconEl; ?>
 
-			<li class='icon icon-<?php echo esc_attr( $index ); ?>' data-social='<?php echo esc_attr( $network ); ?>'>
+			<li class='<?php echo esc_attr( "{$prefix}Icon {$prefix}Icon-$index icon icon-$index" ); ?>' data-social='<?php echo esc_attr( $network ); ?>'>
 				<?php echo wp_kses_post( $filterIconEl ); ?>
 			</li>
 		<?php } ?>

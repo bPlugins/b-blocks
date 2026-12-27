@@ -16,8 +16,8 @@ containerEls?.forEach(containerEl => {
 	styleEl.innerHTML = shapeCSS(shape, containerEl.id) + ` ` + generateCSS(containerEl.id, advanced, false, false);
 	containerEl.prepend(styleEl);
 
-	const topShapedEl = containerEl.querySelector('.topShaped');
-	const bottomShapedEl = containerEl.querySelector('.bottomShaped');
+	const topShapedEl = containerEl.querySelector('.bBlocksContainerShapeTop');
+	const bottomShapedEl = containerEl.querySelector('.bBlocksContainerShapeBottom');
 
 	if (topShapedEl) {
 		createRoot(topShapedEl).render(<SVGShape data={top} />);

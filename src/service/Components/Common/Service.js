@@ -11,7 +11,7 @@ const Service = ({ attributes, children }) => {
 
 		<div className='bgLayer'></div>
 
-		{isIcon && <div className='icon'>
+		{isIcon && <div className='bBlocksServiceIcon icon'>
 			{isUpIcon ? <img src={upIcon?.url} alt={upIcon?.alt} /> : icon?.class && <i className={icon?.class}></i>}
 		</div>}
 

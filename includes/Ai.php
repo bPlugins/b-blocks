@@ -58,7 +58,7 @@ class BBlocksAi{
 				'Authorization' => 'Bearer ' . $api_key,
 				'Content-Type' => 'application/json'
 			],
-			'body' => json_encode( [
+			'body' => wp_json_encode( [
 				'model' => $model,
 				'messages' => [
 					[
@@ -219,7 +219,7 @@ class BBlocksAi{
 				'Authorization' => 'Bearer ' . $api_key,
 				'Content-Type' => 'application/json'
 			],
-			'body' => json_encode( $body )
+			'body' => wp_json_encode( $body )
 		] );
 		
 		if ( is_wp_error( $response ) ) {

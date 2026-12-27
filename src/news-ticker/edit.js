@@ -339,14 +339,14 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 				) : (
-					<div className="news-ticker-wrapper">
-						<div className="news-ticker-label" style={ { backgroundColor: 'rgba(0, 0, 0, 0.2)', color: textColor } }>
+					<div className="bBlocksNewsTickerWrapper news-ticker-wrapper">
+						<div className="bBlocksNewsTickerLabel news-ticker-label" style={ { backgroundColor: 'rgba(0, 0, 0, 0.2)', color: textColor } }>
 							{ headingText || __( 'News:', 'b-blocks' ) }
 						</div>
-						<div className="news-ticker-content">
-							<div className="news-ticker-items">
+						<div className="bBlocksNewsTickerContent news-ticker-content">
+							<div className="bBlocksNewsTickerItems news-ticker-items">
 								{ selectedPostObjects.map( ( post ) => (
-									<span key={ post.id } className="news-ticker-item" style={ { color: textColor, fontSize: fontSize + 'px', fontWeight, fontFamily: fontFamily || undefined } }>
+									<span key={ post.id } className="bBlocksNewsTickerItem news-ticker-item" style={ { color: textColor, fontSize: fontSize + 'px', fontWeight, fontFamily: fontFamily || undefined } }>
 										{ post.title.rendered || __( '(no title)', 'b-blocks' ) }
 									</span>
 								) ) }

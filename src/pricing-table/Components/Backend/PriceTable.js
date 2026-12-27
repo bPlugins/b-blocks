@@ -30,7 +30,7 @@ const PriceTable = ({ priceTable, index, className, activeIndex, setActiveIndex,
 	const pricePeriodEl = <RichText className='pricePeriod' tagName='span' value={period} onChange={val => updatePriceTable('period', val)} placeholder={__('Period', 'b-blocks')} inlineToolbar />;
 
 	return <div key={index} onClick={() => setActiveIndex(index)} className={`${index === activeIndex ? 'bPlNowEditing' : ''}`} id={`priceItem-${index}`}>
-		<div className='priceItem' ref={priceItem}>
+		<div className='bBlocksPricingTableItem priceItem' ref={priceItem}>
 			<RichText className='priceName' tagName='h3' value={name} onChange={val => updatePriceTable('name', val)} placeholder={__('Plan Name', 'b-blocks')} inlineToolbar />
 
 			{isStandard || isUltimate ? <div className='priceAmountWrap' ref={priceAmountWrap}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}

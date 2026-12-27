@@ -1,6 +1,39 @@
 === bBlocks changelog ===
 
-The changes in 2.1.19 and later are in readme.txt.
+Every release, newest first. readme.txt lists only the latest ones.
+
+= 2.2.1 - 27 December 2026 =
+* Security: The HTML block no longer runs scripts, on* attributes or javascript: links for anyone; CSS, forms and iframes still work for users allowed to post unfiltered HTML. Template Library content is cleaned on import, page scripts accept settings only from real blocks, List links are checked, and the Woo Product Grid no longer shows password-protected products or private taxonomies.
+* Fixed: Opening a saved post with a Navigation or Table of Contents block no longer marks it as changed, Table of Contents links always reach their heading, and the Navigation block's Open on Click setting works in WordPress 7.
+* Changed: The QR Code block draws its code in the browser (goQR.me is no longer used), and the Lottie Player runs on lottie-web 5.13 and also opens version 2 .lottie files. Pictures, fonts, videos and animations a template keeps on other sites are no longer imported.
+* Changed: The bBlocks category comes last in the block inserter. More class names have a bBlocks prefix, for example in Container, Testimonials, Countdown, Flip Boxes, Pricing Table, Price Lists, Mail To and Dual Color Heading; the old names stay for this release.
+* Changed: Updated Chart.js 4.6.4, Font Awesome 7.3.1, anime.js 5.1.0 and Easy Ticker 3.5.0. Some icons, such as arrows and the close sign, look slightly different.
+* Fixed: Masonry layouts of the Posts and Testimonials blocks keep their columns and gap.
+* Fixed: Table of Contents keeps the bold and italic words of a heading, and the cursor settings no longer cause a PHP notice on the Widgets screen and in the Customizer.
+* Changed: Two Posts or Form blocks on one page no longer share the same id, and the slider and table styles (Swiper, DataTables) apply only inside bBlocks blocks.
+* Security: A custom cursor image from another site is removed when the user who saves it may not post unfiltered HTML, and only administrators can clear the Instagram cache.
+* Security: After the Freemius opt-in is skipped, the addresses of its hidden Pricing and Contact pages open bBlocks' own pages without contacting Freemius.
+
+= 2.2.0 - 20 December 2026 =
+* Changed: Every feature in the free plugin works without a licence. Pro-only blocks and code are removed from the free plugin, and the Template Library lists only templates it can import.
+* Changed: Nothing contacts an outside server until an administrator opts in (Google Fonts, Template Library, Freemius usage tracking). The readme's External Services section lists every service, what is sent and when.
+* Changed: Updated the bundled libraries (Chart.js 4.6.3, Swiper 14.5.0, Plyr 3.8.5, model-viewer 4.4.0, PDF.js 6.5.438, svg-sanitize 1.1.1, Animate.css 4.1.1, Font Awesome 6.7.2, DataTables 3.1.8). GSAP, dFlip and its old three.js are gone.
+* Changed: Entrance animations (Button, Advanced > Animation) and Animated Text use bBlocks' own code in place of AOS and textillate.js; saved effects play the same. Free blocks no longer apply saved Motion, Floating, Position, Transform, Mask or video background settings (Pro features).
+* Changed: Form entries, form fields and request names use the bblocks_ prefix. Entries saved by older versions move to the new names once, on the first page load after the update.
+* Removed: Fancybox. The Image Gallery lightbox now uses PeekBox (MIT). Custom CSS that targets `.fancybox__*` must target `.peekbox` now.
+* Changed: Default block images, the 3D Viewer's decoders and the video player's icons ship with the plugin, so nothing loads from imgur.com, gstatic.com or cdn.plyr.io.
+* Security: Custom CSS (the old field and Advanced > Custom CSS) is saved and printed only for posts by users allowed to post unfiltered HTML, and block style values (including shadows, overlays, transforms and masks) are checked before they go into the page CSS.
+* Security: Register forms always give the site's default role, Lottie animation files can no longer run script (expressions are off), and a full code review added nonces per screen, escaped output, sanitized input, rate limits and direct-access guards.
+* Fixed: The shadow settings of WhatsApp Chat and Team Members now apply on the page.
+* Changed: While bBlocks Pro is active, the free plugin stays idle and its notice on the Plugins screen can be hidden. Activation stays on the Plugins screen, and bBlocks' Freemius notices show only on bBlocks screens and the Plugins screen.
+* Changed: Performance features start off on new installs, page caching needs WordPress 6.9 or later, cached headers and footers are used only for logged-out visitors, and the cache now lives in the uploads folder (uploads/b-blocks/cache).
+* Changed: New Facebook Page and Embed blocks start empty, the WeChat share button shows a QR code drawn in the browser, and the custom cursor loads only on pages that use it.
+
+= 2.1.19 - 3 December 2026 =
+* Added: Contact, Newsletter, Multi-step (Pro) and Custom forms to the Form block, with ready-made templates.
+* Added: Form Submissions page in the dashboard to read, search, filter and delete entries, with Forms settings.
+* Added: New Input Field types: phone, number, textarea, hidden, dropdown, radio, checkboxes, consent, date, time and range.
+* Added: New Image Gallery Block layouts: Masonry, Justified (Pro), Mosaic, Hexagon (Pro), Carousel, and Slider with thumbnails.
 
 = 2.1.18 - 22 November 2026 =
 * Added: Advanced Search Block (Pro).

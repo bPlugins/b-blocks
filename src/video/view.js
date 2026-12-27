@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	const videoEls = document.querySelectorAll('.wp-block-b-blocks-video');
 	videoEls.forEach(videoEl => {
 		const attributes = JSON.parse(videoEl.dataset.attributes);
+		if (!attributes.source) return; // No video chosen yet: no empty player.
 
 		createRoot(videoEl).render(<>
 			<Style attributes={attributes} id={videoEl.id} />

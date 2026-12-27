@@ -70,36 +70,36 @@ export const collapseIcons = [
     {
         label: "Chevron Up",
         value: "fa-solid fa-chevron-up",
-        icon: <ChevronDown className="tbcnb-rotate180deg" />
+        icon: <ChevronDown className="bblocks-tbcn-rotate180deg" />
     },
     {
         label: "Circle Chevron Up",
         value: "fa-solid fa-circle-chevron-up",
-        icon: <CircleChevronDown className="tbcnb-rotate180deg" />
+        icon: <CircleChevronDown className="bblocks-tbcn-rotate180deg" />
     },
     {
         label: "Angel Up",
         value: "fa-solid fa-angle-up",
-        icon: <AngleDown className="tbcnb-rotate180deg" />
+        icon: <AngleDown className="bblocks-tbcn-rotate180deg" />
     },
     {
         label: "Angel Double Up",
         value: "fa-solid fa-angles-up",
-        icon: <AnglesDown className="tbcnb-rotate180deg" />
+        icon: <AnglesDown className="bblocks-tbcn-rotate180deg" />
     },
     {
         label: "Caret Up",
         value: "fa-solid fa-caret-up",
-        icon: <CaretDown className="tbcnb-rotate180deg" />
+        icon: <CaretDown className="bblocks-tbcn-rotate180deg" />
     },
     {
         label: "Squire Caret Up",
         value: "fa-solid fa-square-caret-up",
-        icon: <SquareCaretDown className="tbcnb-rotate180deg" />
+        icon: <SquareCaretDown className="bblocks-tbcn-rotate180deg" />
     },
     {
         label: "Squire Caret Up",
         value: "fa-regular fa-square-caret-up",
-        icon: <SquareCaretStrokeDown className="tbcnb-rotate180deg" />
+        icon: <SquareCaretStrokeDown className="bblocks-tbcn-rotate180deg" />
     },
 ];

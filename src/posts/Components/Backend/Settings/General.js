@@ -1,14 +1,14 @@
 import { __ } from '@wordpress/i18n';
 import { withSelect } from '@wordpress/data';
-import { PanelBody, SelectControl, RangeControl, ToggleControl, PanelRow, __experimentalNumberControl as NumberControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { decodeEntities } from '@wordpress/html-entities';
+import { PanelBody, SelectControl, RangeControl, ToggleControl, PanelRow, FormTokenField, __experimentalNumberControl as NumberControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
-import { Label, Device, BtnGroup, HelpPanel, SelectPureControl } from '../../../../../../bpl-tools/Components';
+import { Label, Device, BtnGroup, HelpPanel } from '../../../../../../bpl-tools/Components';
 import { pxUnit, emUnit, vhUnit } from '../../../../../../bpl-tools/utils/options';
 import { primaryColor, secondaryColor } from '../../../../../../bpl-tools/utils/data';
 
 import { pluginSlug } from '../../../../utils/data';
 import { layouts, effects, postsOrdersBy, postsOrders, subLayouts, contentHeights } from '../../../utils/options';
-import { filterSelected } from '../../../utils/functions';
 import { Notice } from '@wordpress/components';
 
 const SliderOptions = ({ attributes, setAttributes }) => {
@@ -58,6 +58,12 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 	const isGrid1 = 'grid1' === layout;
 	const isSlider = 'slider' === layout;
 	const isTicker = 'ticker' === layout;
+
+	// The category field works with names: two categories with one name get their ID added.
+	const categories = (getTaxonomy('category') || []).map((cat, i, all) => ({
+		id: cat.id,
+		label: decodeEntities(cat.name) + (all.some(other => other.id !== cat.id && other.name === cat.name) ? ` (#${cat.id})` : '')
+	}));
 
 	const props = { attributes, setAttributes }
 
@@ -158,12 +164,17 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 				<SelectControl value={postType} onChange={val => setAttributes({ postType: val, selectedTaxonomies: [] })} options={postTypes} />
 			</PanelRow>
 
-			{'post' === postType && getTaxonomy('category')?.length ? <>
-				<Label>{__('Select Categories:', 'b-blocks')}</Label>
-				<SelectPureControl
-					value={filterSelected(getTaxonomy('category'), selectedCategories).map(cat => cat.toString())}
-					onChange={val => setAttributes({ selectedCategories: val.map(cat => parseInt(cat)) })}
-					options={getTaxonomy('category').map(cat => ({ label: cat.name, value: cat.id.toString() }))}
+			{'post' === postType && categories.length ? <>
+				<FormTokenField
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+					__experimentalExpandOnFocus
+					__experimentalShowHowTo={false}
+					label={__('Select Categories:', 'b-blocks')}
+					value={categories.filter(cat => selectedCategories.includes(cat.id)).map(cat => cat.label)}
+					suggestions={categories.map(cat => cat.label)}
+					maxSuggestions={100}
+					onChange={val => setAttributes({ selectedCategories: categories.filter(cat => val.includes(cat.label)).map(cat => cat.id) })}
 				/>
 			</> : null}
 

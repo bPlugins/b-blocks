@@ -35,7 +35,7 @@ const Edit = props => {
 					{products?.map((item, index) => {
 						const { img, name, desc, price } = item;
 
-						return <div key={index} onClick={() => setActiveIndex(index)} className={`priceItem ${index === activeIndex ? 'bPlNowEditing' : ''}`} id={`priceItem-${index}`}>
+						return <div key={index} onClick={() => setActiveIndex(index)} className={`bBlocksPriceListsItem priceItem ${index === activeIndex ? 'bPlNowEditing' : ''}`} id={`priceItem-${index}`}>
 							{img?.url ? <>
 								<img className={`productImage ${img?.id ? `wp-image-${img?.id}` : null}`} src={img?.url} alt={img?.alt} />
 								{isBlobURL(img?.url) && <Spinner />}

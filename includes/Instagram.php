@@ -100,6 +100,8 @@ class BBlocksInstagram {
 					[
 						'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 						'nonce'   => wp_create_nonce( self::NONCE_ACTION ),
+						// Shows "Clear Cached Feed" in the editor; clear_cache() checks it again.
+						'canClear' => current_user_can( 'manage_options' ),
 					]
 				);
 			}
@@ -416,22 +418,55 @@ class BBlocksInstagram {
 
 		return [
 			'user'  => [
-				'id'                  => $user['id'] ?? '',
-				'username'            => $user['username'] ?? '',
-				'name'                => $user['name'] ?? '',
-				'profile_picture_url' => $user['profile_picture_url'] ?? '',
-				'followers_count'     => $user['followers_count'] ?? 0,
-				'mediaCount'          => $user['media_count'] ?? 0,
-				'accountType'         => $user['account_type'] ?? '',
+				'id'                  => sanitize_text_field( $user['id'] ?? '' ),
+				'username'            => sanitize_text_field( $user['username'] ?? '' ),
+				'name'                => sanitize_text_field( $user['name'] ?? '' ),
+				'profile_picture_url' => esc_url_raw( $user['profile_picture_url'] ?? '', [ 'http', 'https' ] ),
+				'followers_count'     => absint( $user['followers_count'] ?? 0 ),
+				'mediaCount'          => absint( $user['media_count'] ?? 0 ),
+				'accountType'         => sanitize_text_field( $user['account_type'] ?? '' ),
 			],
-			'media' => array_values( $media['data'] ?? [] ),
+			'media' => $this->media_items( $media['data'] ?? [] ),
 		];
+	}
+
+	/**
+	 * Instagram's posts, cleaned before they are cached: only the fields the block shows, each sanitized by its kind.
+	 */
+	private function media_items( $items ) {
+		$clean = [];
+
+		foreach ( is_array( $items ) ? $items : [] as $item ) {
+			if ( ! is_array( $item ) ) {
+				continue;
+			}
+
+			$post = [
+				'id'            => sanitize_text_field( $item['id'] ?? '' ),
+				'username'      => sanitize_text_field( $item['username'] ?? '' ),
+				'media_type'    => in_array( $item['media_type'] ?? '', [ 'IMAGE', 'VIDEO', 'CAROUSEL_ALBUM' ], true ) ? $item['media_type'] : 'IMAGE',
+				'media_url'     => esc_url_raw( $item['media_url'] ?? '', [ 'http', 'https' ] ),
+				'thumbnail_url' => esc_url_raw( $item['thumbnail_url'] ?? '', [ 'http', 'https' ] ),
+				'permalink'     => esc_url_raw( $item['permalink'] ?? '', [ 'http', 'https' ] ),
+				'caption'       => sanitize_textarea_field( $item['caption'] ?? '' ),
+				'timestamp'     => sanitize_text_field( $item['timestamp'] ?? '' ),
+			];
+
+			// The pictures of a carousel post, which have no posts of their own inside.
+			if ( ! empty( $item['children']['data'] ) ) {
+				$post['children'] = [ 'data' => $this->media_items( $item['children']['data'] ) ];
+			}
+
+			$clean[] = $post;
+		}
+
+		return $clean;
 	}
 
 	public function clear_cache() {
 		$nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
 
-		if ( ! wp_verify_nonce( $nonce, self::NONCE_ACTION ) || ! current_user_can( 'edit_posts' ) ) {
+		if ( ! wp_verify_nonce( $nonce, self::NONCE_ACTION ) || ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( __( 'Invalid request.', 'b-blocks' ) );
 		}
 

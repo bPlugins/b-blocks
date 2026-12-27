@@ -6,7 +6,7 @@ $secondaryColor: #FF7A00;
 		box-sizing: border-box;
 	}
 
-	a.mailtoButton {
+	a.bBlocksMailtoButton {
 		display: inline-block;
 
 		&:hover {
@@ -25,7 +25,7 @@ $secondaryColor: #FF7A00;
 	}
 }
 
-:where(.wp-block-b-blocks-mailto) .mailtoui-modal {
+:where(.wp-block-b-blocks-mailto) .bBlocksMailtoModal {
 	--bblocks-mailto-primary: #{$primaryColor};
 	--bblocks-mailto-secondary: #{$secondaryColor};
 	box-sizing: border-box;
@@ -61,13 +61,13 @@ $secondaryColor: #FF7A00;
 		text-decoration: none !important;
 	}
 
-	.mailtoui-modal-head {
+	.bBlocksMailtoModalHead {
 		display: flex;
 		align-items: center;
 		padding: 10px 20px;
 		background-color: #fff;
 
-		.mailtoui-modal-title {
+		.bBlocksMailtoModalTitle {
 			flex: 1;
 			margin: 0;
 			padding: 0;
@@ -81,7 +81,7 @@ $secondaryColor: #FF7A00;
 			white-space: nowrap;
 		}
 
-		.mailtoui-modal-close {
+		.bBlocksMailtoModalClose {
 			margin: 0 0 0 20px;
 			padding: 0;
 			border: 0;
@@ -98,10 +98,10 @@ $secondaryColor: #FF7A00;
 		}
 	}
 
-	.mailtoui-modal-body {
+	.bBlocksMailtoModalBody {
 		padding: 20px;
 
-		.mailtoui-button {
+		.bBlocksMailtoClient {
 			display: block;
 			margin-bottom: 20px;
 			outline: 0;
@@ -111,8 +111,8 @@ $secondaryColor: #FF7A00;
 			}
 		}
 
-		.mailtoui-button-content,
-		.mailtoui-button-copy {
+		.bBlocksMailtoClientContent,
+		.bBlocksMailtoCopyButton {
 			display: block;
 			padding: 15px 20px;
 			overflow: hidden;
@@ -126,16 +126,16 @@ $secondaryColor: #FF7A00;
 			white-space: nowrap;
 		}
 
-		.mailtoui-button:hover .mailtoui-button-content,
-		.mailtoui-button:focus .mailtoui-button-content,
-		.mailtoui-button-copy:hover,
-		.mailtoui-button-copy:focus {
+		.bBlocksMailtoClient:hover .bBlocksMailtoClientContent,
+		.bBlocksMailtoClient:focus .bBlocksMailtoClientContent,
+		.bBlocksMailtoCopyButton:hover,
+		.bBlocksMailtoCopyButton:focus {
 			color: #fff;
 			background-color: var(--bblocks-mailto-primary);
 			outline: 0;
 		}
 
-		.mailtoui-button-icon {
+		.bBlocksMailtoIcon {
 			display: inline-block;
 			vertical-align: middle;
 
@@ -146,20 +146,20 @@ $secondaryColor: #FF7A00;
 			}
 		}
 
-		.mailtoui-button-text {
+		.bBlocksMailtoText {
 			display: inline-block;
 			margin-left: 5px;
 			vertical-align: middle;
 		}
 
-		.mailtoui-copy {
+		.bBlocksMailtoCopy {
 			display: flex;
 			margin-top: 20px;
 			border-radius: 8px;
 			box-shadow: 0 2px 4px rgba(0, 0, 0, .18);
 			background-color: #fff;
 
-			.mailtoui-button-copy {
+			.bBlocksMailtoCopyButton {
 				flex: none;
 				width: 120px;
 				border-radius: 8px 0 0 8px;
@@ -168,14 +168,14 @@ $secondaryColor: #FF7A00;
 			}
 		}
 
-		.mailtoui-button-copy-clicked,
-		.mailtoui-button-copy-clicked:hover,
-		.mailtoui-button-copy-clicked:focus {
+		.bBlocksMailtoCopied,
+		.bBlocksMailtoCopied:hover,
+		.bBlocksMailtoCopied:focus {
 			background-color: #1F9D55;
 			color: #fff;
 		}
 
-		.mailtoui-email-address {
+		.bBlocksMailtoAddress {
 			flex: 1;
 			min-width: 0;
 			padding: 15px 20px;
@@ -190,7 +190,7 @@ $secondaryColor: #FF7A00;
 }
 
 // The page behind does not scroll while the chooser is open.
-html:has(.wp-block-b-blocks-mailto .mailtoui-modal[open]) {
+html:has(.wp-block-b-blocks-mailto .bBlocksMailtoModal[open]) {
 	overflow: hidden;
 }
 

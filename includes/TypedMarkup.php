@@ -1,0 +1,144 @@
+<?php
+namespace BBlocks\Inc;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * The page scripts build a block from the settings its render.php prints in data-attributes (and data-bblocks-advanced).
+ * WordPress keeps data-* on any element for every author, so a Contributor could type such an element by hand and have it
+ * built like a real block, with settings no render.php has cleaned. When a page is shown, those attributes are taken out
+ * of the HTML saved in the post. The saved post is not changed, and no bBlocks block saves them in its own HTML.
+ */
+class TypedMarkup
+{
+	const SETTINGS  = '/data-(?:attributes|bblocks-advanced)/i';
+	// What else the page scripts read from the same element. A copy of a real block with one of these changed is typed markup.
+	const VALUES    = [ 'id', 'data-auth', 'data-column-gap', 'data-columns', 'data-content', 'data-crumbs', 'data-extra', 'data-facebookkey', 'data-featured_image_url', 'data-first-products', 'data-info', 'data-lead', 'data-mapkey' ];
+	const FIRST_TAG = '/^\s*(<[a-z](?:[^>"\']++|"[^"]*+"|\'[^\']*+\')*+>)/i';
+
+	private $rendered = [];
+
+	function __construct()
+	{
+		add_filter( 'render_block_data', [ $this, 'blockData' ], 10, 3 );
+		add_filter( 'render_block', [ $this, 'remember' ], 10, 2 );
+		add_filter( 'get_the_excerpt', [ $this, 'clean' ] );
+	}
+
+	/** Runs for each top-level block (with its inner blocks), before anything of it renders. */
+	function blockData( $block, $source = null, $parent = null )
+	{
+		return $parent ? $block : $this->cleanBlock( $block );
+	}
+
+	// The settings too: a text or HTML setting goes into the page as markup.
+	private function cleanSettings( $value )
+	{
+		return is_array( $value ) ? array_map( [ $this, 'cleanSettings' ], $value ) : $this->clean( $value );
+	}
+
+	private function cleanBlock( $block )
+	{
+		foreach ( $block['innerContent'] ?? [] as $i => $html ) {
+			$block['innerContent'][ $i ] = $this->clean( $html );
+		}
+		$block['innerHTML'] = $this->clean( $block['innerHTML'] ?? '' );
+		$block['attrs']     = $this->cleanSettings( $block['attrs'] ?? [] );
+
+		foreach ( $block['innerBlocks'] ?? [] as $i => $inner ) {
+			$block['innerBlocks'][ $i ] = $this->cleanBlock( $inner );
+		}
+
+		return $block;
+	}
+
+	/**
+	 * Settings our blocks printed on this page. Some themes and plugins run do_blocks() on content that is rendered
+	 * already: a real block looks like typed markup then, and is known by its class and settings. Only the block's own
+	 * element is read, the first tag it prints: whatever follows can hold text an author typed.
+	 */
+	function remember( $html, $block )
+	{
+		if ( 0 !== strpos( (string) ( $block['blockName'] ?? '' ), 'b-blocks/' ) || ! is_string( $html ) || ! preg_match( self::FIRST_TAG, $html, $first ) ) {
+			return $html;
+		}
+
+		$tags  = new \WP_HTML_Tag_Processor( $first[1] );
+		$names = implode( '|', array_merge( [ 'data-attributes', 'data-bblocks-advanced' ], self::VALUES ) );
+		if ( $tags->next_tag() && $this->blockClasses( $tags ) && preg_match_all( '/\s(' . $names . ')=(["\'])(.*?)\2/s', $first[1], $found, PREG_SET_ORDER ) ) {
+			$values = [];
+			foreach ( $found as $one ) {
+				// Not get_attribute(): it decodes in PHP, which is slow for the long settings of every block on the page.
+				// The first one counts when a name is there twice, as in the browser.
+				$values[ $one[1] ] = $values[ $one[1] ] ?? html_entity_decode( $one[3], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			}
+			foreach ( array_intersect_key( $values, [ 'data-attributes' => 1, 'data-bblocks-advanced' => 1 ] ) as $name => $value ) {
+				$this->rendered[ $this->key( $tags, $name, $value, $values ) ] = true;
+			}
+		}
+
+		return $html;
+	}
+
+	function clean( $html )
+	{
+		if ( ! is_string( $html ) || ! preg_match( self::SETTINGS, $html ) ) {
+			return $html;
+		}
+
+		$tags = new \WP_HTML_Tag_Processor( $html );
+		while ( $tags->next_tag() ) {
+			// data-bblocks-advanced works on any element, data-attributes on one with a bBlocks block class.
+			$classes  = $this->blockClasses( $tags );
+			$settings = $classes ? $tags->get_attribute( 'data-attributes' ) : null;
+			$advanced = $tags->get_attribute( 'data-bblocks-advanced' );
+
+			if ( null === $settings && null === $advanced ) {
+				continue;
+			}
+
+			$values = [];
+			foreach ( self::VALUES as $name ) {
+				$values[ $name ] = $tags->get_attribute( $name );
+			}
+
+			// Both are looked up before a class goes: the class is part of the key.
+			$dropSettings = null !== $settings && ! isset( $this->rendered[ $this->key( $tags, 'data-attributes', $settings, $values ) ] );
+			$dropAdvanced = null !== $advanced && ! isset( $this->rendered[ $this->key( $tags, 'data-bblocks-advanced', $advanced, $values ) ] );
+
+			if ( $dropSettings ) {
+				$tags->remove_attribute( 'data-attributes' );
+				// Without its settings the page script must not find the element.
+				foreach ( $classes as $class ) {
+					$tags->remove_class( $class );
+				}
+			}
+			if ( $dropAdvanced ) {
+				$tags->remove_attribute( 'data-bblocks-advanced' );
+			}
+		}
+
+		return $tags->get_updated_html();
+	}
+
+	private function blockClasses( $tags )
+	{
+		$classes = $tags->get_attribute( 'class' );
+
+		return is_string( $classes ) ? array_values( preg_grep( '/^wp-block-b-blocks-/i', preg_split( '/\s+/', $classes ) ) ) : [];
+	}
+
+	private function key( $tags, $name, $value, $values )
+	{
+		$key = implode( ' ', $this->blockClasses( $tags ) ) . "|$name|$value";
+		foreach ( self::VALUES as $other ) {
+			$key .= "|$other=" . ( $values[ $other ] ?? '' );
+		}
+
+		return md5( $key );
+	}
+}
+
+new TypedMarkup();

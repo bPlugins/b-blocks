@@ -1,7 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/container",
-	"version": "2.2.0",
+	"version": "2.2.1",
 	"title": "Container",
 	"description": "A versatile block for grouping and styling multiple blocks.",
 	"category": "bBlocks",

@@ -14,24 +14,24 @@
 		max-width: 100%;
 	}
 
-	.dch-dual-color-container {
+	.bBlocksDualColorHeadingContainer {
 		display: grid;
 		padding: 10px;
 
-		.dch-dual-color-title {
+		.bBlocksDualColorHeadingTitle {
 			margin: 10px 0;
 		}
 
-		.dch-separator-wrapper {
+		.bBlocksDualColorHeadingSeparator {
 			display: flex;
 			width: -webkit-fill-available;
 
-			.dch-separator-icon {
+			.bBlocksDualColorHeadingSeparatorIcon {
 				display: flex;
 			}
 		}
 
-		.dch-dual-color-icon-svg {
+		.bBlocksDualColorHeadingIcon {
 			display: flex;
 			margin: 10px 0px;
 		}

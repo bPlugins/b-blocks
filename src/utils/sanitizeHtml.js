@@ -20,7 +20,10 @@ if ( purifier?.isSupported ) {
 	} );
 }
 
-export const sanitizeHtml = ( html ) => {
+// The HTML block also keeps its author's CSS, form fields and iframes; scripts never run there either.
+const FORBID_TAGS = [ 'object', 'embed', 'frame', 'base', 'meta', 'link', 'template', 'noscript', 'math' ];
+
+export const sanitizeHtml = ( html, { isHtmlBlock = false } = {} ) => {
 	if ( 'string' !== typeof html || '' === html ) {
 		return '';
 	}
@@ -35,10 +38,14 @@ export const sanitizeHtml = ( html ) => {
 
 	return purifier.sanitize( html, {
 		USE_PROFILES: { html: true, svg: true, svgFilters: true },
-		ADD_TAGS: [ 'bdi', 'bdo' ],
-		ADD_ATTR: [ 'target' ],
-		FORBID_TAGS: [ 'style', 'form', 'input', 'textarea', 'select', 'iframe', 'frame', 'object', 'embed', 'base', 'meta', 'link', 'template', 'noscript', 'math' ],
+		ADD_TAGS: [ 'bdi', 'bdo', ...( isHtmlBlock ? [ 'iframe' ] : [] ) ],
+		ADD_ATTR: [ 'target', ...( isHtmlBlock ? [ 'allow', 'allowfullscreen', 'frameborder', 'referrerpolicy', 'sandbox', 'scrolling' ] : [] ) ],
+		FORBID_TAGS: isHtmlBlock ? FORBID_TAGS : [ ...FORBID_TAGS, 'style', 'form', 'input', 'textarea', 'select', 'iframe' ],
+		// Keeps a <style> the markup starts with.
+		FORCE_BODY: isHtmlBlock,
 		ALLOW_DATA_ATTR: true,
+		// The page scripts build a block from these: only a block's render.php prints them (includes/TypedMarkup.php).
+		FORBID_ATTR: [ 'data-attributes', 'data-bblocks-advanced' ],
 	} );
 };
 

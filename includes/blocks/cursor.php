@@ -19,8 +19,38 @@ class BBlocksCustomCursor{
 			'show_in_rest' => true,
 			'single' => true,
 			'type' => 'string',
-			'sanitize_callback' => 'sanitize_text_field',
+			'sanitize_callback' => [ $this, 'bBlocksSanitizeCursorData' ],
 		] );
+	}
+
+	/**
+	 * A post's own cursor, a JSON string. Its cursor image must be on this site when the user may not post unfiltered
+	 * HTML: an image on another server would let the author see who visits the page.
+	 */
+	function bBlocksSanitizeCursorData( $value ){
+		$value = sanitize_text_field( $value );
+		$data  = json_decode( $value, true );
+
+		if ( empty( $data['shape']['customImg'] ) || ! is_array( $data['shape']['customImg'] ) || current_user_can( 'unfiltered_html' ) ) {
+			return $value;
+		}
+
+		$hosts = array_filter( [ wp_parse_url( home_url(), PHP_URL_HOST ), wp_parse_url( site_url(), PHP_URL_HOST ), wp_parse_url( wp_get_upload_dir()['baseurl'], PHP_URL_HOST ) ] );
+		foreach ( [ 'url', 'img' ] as $key ) {
+			$image = $data['shape']['customImg'][ $key ] ?? '';
+			if ( ! $image ) {
+				continue;
+			}
+			// It goes into cursor: url(…), so a character that could end the url() is refused too.
+			$own = is_string( $image ) && ! preg_match( '/[\s()\'"\\\\]/', $image )
+				&& ( preg_match( '#^/(?!/)#', $image ) || in_array( wp_parse_url( $image, PHP_URL_HOST ), $hosts, true ) || attachment_url_to_postid( $image ) );
+			if ( ! $own ) {
+				$data['shape']['customImg'][ $key ] = '';
+				$value = wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+			}
+		}
+
+		return $value;
 	}
 
 	function bBlocksTheContent( $content ){
@@ -118,6 +148,13 @@ class BBlocksCustomCursor{
 	}
 
 	function bBlocksEnqueueBlockEditorAssets(){
+		// The cursor panel belongs to a post. The Widgets screen and the Customizer have none, and WordPress warns when a
+		// script that needs wp-editor loads there.
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( is_customize_preview() || ( $screen && in_array( $screen->base, [ 'widgets', 'customize' ], true ) ) ) {
+			return;
+		}
+
 		$asset = $this->asset( 'settings' );
 		wp_enqueue_script('bBlocks-cursor-settings', B_BLOCKS_DIR_URL . 'build/cursor/settings.js', $asset['dependencies'], $asset['version'], true);
 		wp_set_script_translations( 'bBlocks-cursor-settings', 'b-blocks', B_BLOCKS_DIR_PATH . 'languages' );

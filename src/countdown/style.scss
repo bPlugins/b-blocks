@@ -26,12 +26,12 @@
 			align-items: center;
 			justify-content: center;
 
-			.digit {
+			.bBlocksCountdownDigit {
 				display: block;
 				font-weight: 400;
 			}
 
-			.label {
+			.bBlocksCountdownLabel {
 				text-transform: none;
 				font-style: normal;
 				text-decoration: initial;
@@ -43,20 +43,20 @@
 				flex-direction: row;
 				justify-content: center;
 
-				.digit {
+				.bBlocksCountdownDigit {
 					display: flex;
 					flex: 1 1 0%;
 					justify-content: center;
 				}
 
-				.label {
+				.bBlocksCountdownLabel {
 					display: flex;
 					flex: 1 1 0%;
 				}
 			}
 		}
 
-		.separator {
+		.bBlocksCountdownSeparator {
 			position: relative;
 
 			&::before {
@@ -67,7 +67,7 @@
 			}
 		}
 
-		.countdownItem.inline~.separator {
+		.countdownItem.inline~.bBlocksCountdownSeparator {
 			&::before {
 				transform: translate(-50%, -60%);
 			}
@@ -78,7 +78,7 @@
 		.countdownItems.bBlocksCountdownResponsive {
 			flex-direction: column;
 
-			.separator {
+			.bBlocksCountdownSeparator {
 				transform: rotate(90deg);
 			}
 		}

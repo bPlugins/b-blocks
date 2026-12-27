@@ -39,10 +39,11 @@ jobs:
             echo "::error::Version mismatch: tag, plugin.php Version, readme Stable tag and B_BLOCKS_VERSION must all be $TAG"
             exit 1
           fi
-          # Every block.json "version" too: WordPress uses it as the ?ver= of the block's CSS, so a stale one keeps old CSS in caches.
-          stale=$(grep -L "\"version\": \"$TAG\"" $(find src -name block.json) || true)
+          # The blocks get B_BLOCKS_VERSION as their version (includes/RegisterBlocks.php): it is the ?ver= of their CSS. A
+          # block.json that names a version itself must name this one, or browsers keep old CSS.
+          stale=$(find src -name block.json -exec grep -H '"version"[[:space:]]*:' {} + | grep -vF "\"$TAG\"" || true)
           if [ -n "$stale" ]; then
-            echo "::error::These block.json files do not have \"version\": \"$TAG\": $stale"
+            echo "::error::These block.json files name another version than $TAG: $stale"
             exit 1
           fi
 

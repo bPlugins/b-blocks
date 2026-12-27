@@ -18,7 +18,7 @@ const TableContents = ({ attributes, setAttributes, id }) => {
     const titleRef = useRef();
     const accordionPanel = useRef();
 
-    const { content, savedElements } = useHeadingElements(tagName, title.tag, title.text, '.bblocks-tbcn-accordion-title', 'bblocks-tbcn-content-table-title',accordion?.current);
+    const { content, savedElements } = useHeadingElements(tagName, title.tag, title.text, '.bblocks-tbcn-accordion-title', 'bblocks-tbcn-content-table-title', accordion);
 
 
     useEffect(() => {
@@ -53,7 +53,7 @@ const TableContents = ({ attributes, setAttributes, id }) => {
         <Style attributes={attributes} id={id} />
         <div ref={accordion} className={`bblocks-tbcn-accordion ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}  `}>
             <div ref={titleRef} className="bblocks-tbcn-accordion-title">
-                <DynamicTag className="bblocks-tbcn-content-table-title" style={{ margin: "0", color: header.txtColor }} tagName={title?.tag} dangerouslySetInnerHTML={{ __html: sanitizeHtml( title?.text ) }} />
+                <DynamicTag className="bblocks-tbcn-content-table-title" style={{ margin: "0", color: header.txtColor }} tagName={['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span'].includes(title?.tag) ? title.tag : 'h3'} dangerouslySetInnerHTML={{ __html: sanitizeHtml( title?.text ) }} />
                 {/* {minimize.toggle && <>{toggle ? <i style={{ color: header.iconColor }} className={minimize.collapseIcon}></i> : <i style={{ color: header.iconColor }} className={minimize.expandIcon}></i>}</>} */}
 
                 {minimize.toggle && <>{toggle ? collapseIcons.map(({ value: val, icon }, idx) => val === minimize.collapseIcon && <span key={`expand-${idx}`}>{icon}</span>) : expandIcons.map(({ value: val, icon }, idx) => val === minimize.expandIcon && <span key={`expand-${idx}`}>{icon}</span>)}</>}

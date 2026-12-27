@@ -90,17 +90,17 @@ $item_style = ( $text_color ? 'color: ' . $text_color . ';' : '' )
 	. ( $font_weight ? ' font-weight: ' . $font_weight . ';' : '' )
 	. ( $font_family ? ' font-family: ' . $font_family . ';' : '' );
 
-$item_class = $enable_click ? 'news-ticker-item' : 'news-ticker-item no-click';
+$item_class = $enable_click ? 'bBlocksNewsTickerItem news-ticker-item' : 'bBlocksNewsTickerItem news-ticker-item bBlocksNewsTickerNoClick no-click';
 ?>
 
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>>
 
-	<div class="news-ticker-wrapper">
-		<div class="news-ticker-label" style="background-color: rgba(0, 0, 0, 0.2);<?php echo $text_color ? esc_attr( ' color: ' . $text_color . ';' ) : ''; ?>">
+	<div class="bBlocksNewsTickerWrapper news-ticker-wrapper">
+		<div class="bBlocksNewsTickerLabel news-ticker-label" style="background-color: rgba(0, 0, 0, 0.2);<?php echo $text_color ? esc_attr( ' color: ' . $text_color . ';' ) : ''; ?>">
 			<?php echo esc_html( $heading_text ); ?>
 		</div>
-		<div class="news-ticker-content">
-			<div class="news-ticker-items" style="--ticker-speed: <?php echo esc_attr( $speed ); ?>s;">
+		<div class="bBlocksNewsTickerContent news-ticker-content">
+			<div class="bBlocksNewsTickerItems news-ticker-items" style="--ticker-speed: <?php echo esc_attr( $speed ); ?>s;">
 				<?php
 				while ( $query->have_posts() ) {
 					$query->the_post();

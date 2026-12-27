@@ -19,7 +19,7 @@ const CountdownBoxes = ({ attributes, Box, isBackend = false, custom = {} }) => 
 			label={daysLabel}
 			onChange={val => isBackend && custom.setAttributes({ daysLabel: val })}
 		/>
-		{isSep && isDays && (isHours || isMinutes || isSeconds) && <span className='separator'></span>}
+		{isSep && isDays && (isHours || isMinutes || isSeconds) && <span className='bBlocksCountdownSeparator separator'></span>}
 
 		<Box
 			is={isHours}
@@ -29,7 +29,7 @@ const CountdownBoxes = ({ attributes, Box, isBackend = false, custom = {} }) => 
 			label={hoursLabel}
 			onChange={val => isBackend && custom.setAttributes({ hoursLabel: val })}
 		/>
-		{isSep && isHours && (isMinutes || isSeconds) && <span className='separator'></span>}
+		{isSep && isHours && (isMinutes || isSeconds) && <span className='bBlocksCountdownSeparator separator'></span>}
 
 		<Box
 			is={isMinutes}
@@ -39,7 +39,7 @@ const CountdownBoxes = ({ attributes, Box, isBackend = false, custom = {} }) => 
 			label={minutesLabel}
 			onChange={val => isBackend && custom.setAttributes({ minutesLabel: val })}
 		/>
-		{isSep && isMinutes && isSeconds && <span className='separator'></span>}
+		{isSep && isMinutes && isSeconds && <span className='bBlocksCountdownSeparator separator'></span>}
 
 		<Box
 			is={isSeconds}

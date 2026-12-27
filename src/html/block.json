@@ -2,14 +2,13 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "b-blocks/html",
-	"version": "2.2.0",
+	"version": "2.2.1",
 	"title": "HTML",
 	"category": "bBlocks",
 	"description": "Use the HTML block to add and preview HTML code in your posts or pages, enhancing your website's content and functionality.",
 	"keywords": [
 		"html",
 		"custom code",
-		"js",
 		"css"
 	],
 	"textdomain": "b-blocks",

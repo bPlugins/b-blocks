@@ -1,17 +1,15 @@
 $primaryColor: #146EF5;
 $primaryColor300: #85b4fa;
 
-@for $i from 1 through 12 {
-	.columns-#{$i} {
-		>.block-editor-inner-blocks>.block-editor-block-list__layout {
-			grid-template-columns: repeat(#{$i}, 1fr);
-		}
-	}
-}
-
 // Services
 .wp-block-b-blocks-services .bBlocksServices {
 	display: block !important;
+
+	@for $i from 1 through 12 {
+		&.columns-#{$i}>.block-editor-inner-blocks>.block-editor-block-list__layout {
+			grid-template-columns: repeat(#{$i}, 1fr);
+		}
+	}
 
 	>.block-editor-inner-blocks>.block-editor-block-list__layout {
 		display: grid;

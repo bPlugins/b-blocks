@@ -1,11 +1,11 @@
 $primaryColor: #4527a4;
 
 // Custom
-.btbNowEditing {
-	outline: 2px solid $primaryColor;
-}
-
 .wp-block-b-blocks-testimonials {
+	.bBlocksTestimonialsNowEditing {
+		outline: 2px solid $primaryColor;
+	}
+
 	.layoutSection {
 		.authorImg {
 			.img {

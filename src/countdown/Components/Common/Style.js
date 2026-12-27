@@ -15,10 +15,10 @@ const Style = ({ attributes, id }) => {
 	const singleStyle = (condition, className, bg, digit, label) => condition ? `${itemsSl} .${className}{
 		${getBackgroundCSS(bg)}
 	}
-	${itemsSl} .${className} .digit{
+	${itemsSl} .${className} .bBlocksCountdownDigit{
 		color: ${sanitizeCSSValue(digit)};
 	}
-	${itemsSl} .${className} .label{
+	${itemsSl} .${className} .bBlocksCountdownLabel{
 		color: ${sanitizeCSSValue(label)};
 	}`: '';
 
@@ -26,8 +26,8 @@ const Style = ({ attributes, id }) => {
 		__html: `
 		${getTypoCSS('', digitTypo)?.googleFontLink}
 		${getTypoCSS('', labelTypo)?.googleFontLink}
-		${getTypoCSS(`${itemSl} .digit`, digitTypo)?.styles}
-		${getTypoCSS(`${itemSl} .label`, labelTypo)?.styles}
+		${getTypoCSS(`${itemSl} .bBlocksCountdownDigit`, digitTypo)?.styles}
+		${getTypoCSS(`${itemSl} .bBlocksCountdownLabel`, labelTypo)?.styles}
 
 		${mainSl}{
 			align-items: ${sanitizeCSSValue(alignment)};
@@ -53,10 +53,10 @@ const Style = ({ attributes, id }) => {
 			${getBorderCSS(boxBorder)}
 			box-shadow: ${sanitizeCSSValue(getShadowCSS(boxShadow))};
 		}
-		${itemSl} .digit{
+		${itemSl} .bBlocksCountdownDigit{
 			color: ${sanitizeCSSValue(digitColor)};
 		}
-		${itemSl} .label{
+		${itemSl} .bBlocksCountdownLabel{
 			color: ${sanitizeCSSValue(labelColor)};
 		}
 		${singleStyle(isDaysSingleStyle, 'countdownDays', daysBG, daysDigitColor, daysLabelColor)}
@@ -64,7 +64,7 @@ const Style = ({ attributes, id }) => {
 		${singleStyle(isMinutesSingleStyle, 'countdownMinutes', minutesBG, minutesDigitColor, minutesLabelColor)}
 		${singleStyle(isSecondsSingleStyle, 'countdownSeconds', secondsBG, secondsDigitColor, secondsLabelColor)}
 
-		${itemsSl} .separator::before{
+		${itemsSl} .bBlocksCountdownSeparator::before{
 			content: '${sanitizeCSSValue(sepType)}';
 			font-size: ${sanitizeCSSValue(sepSize)}px;
 			color: ${sanitizeCSSValue(sepColor)};

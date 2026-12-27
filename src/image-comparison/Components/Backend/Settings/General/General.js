@@ -11,7 +11,7 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 	const { beforeImg, afterImg, orientation, isSwap, isLabel, label, beforeLabel, afterLabel, isCap, cap } = attributes;
 
 	return <>
-		<HelpPanel slug='before-after-image-compare' docsLink='https://bblockswp.com/docs/image-compare' />
+		<HelpPanel slug='b-blocks' docsLink='https://bblockswp.com/docs/image-compare' />
 
 		<PanelBody className='bPlPanelBody' title={__('Image Comparison', 'b-blocks')} initialOpen={true}>
 

@@ -31,7 +31,8 @@ class Functions{
 
 		$excerptLength = (int)$excerptLength;
 
-		$taxOfPostType = array_diff( get_object_taxonomies( $postType ), array( 'post_format', 'category' ) );
+		// Only taxonomies visitors may view.
+		$taxOfPostType = array_filter( array_diff( get_object_taxonomies( $postType ), array( 'post_format', 'category' ) ), 'is_taxonomy_viewable' );
 
 		foreach( $posts as $post ){
 			$id = $post->ID;

@@ -1,17 +1,21 @@
 import { useBlockProps } from '@wordpress/block-editor';
+import { sanitizeColor } from '../utils/functions';
+
+// Goes into style="" as it is, so only a colour may pass. An empty value stays as it was: saved blocks keep matching.
+const safeColor = (color) => color && sanitizeColor(color, null);
+
 export default function save({ attributes }) {
 	const {
 		skills,
 		theme,
 		template,
-		columns,
-		customBackgroundColor,
-		customTitleColor,
-		customPercentageColor,
-		// customBarBackgroundColor,
-		customBarProgressColor,
-		customBarRemainingColor
+		columns
 	} = attributes;
+	const customBackgroundColor = safeColor(attributes.customBackgroundColor);
+	const customTitleColor = safeColor(attributes.customTitleColor);
+	const customPercentageColor = safeColor(attributes.customPercentageColor);
+	const customBarProgressColor = safeColor(attributes.customBarProgressColor);
+	const customBarRemainingColor = safeColor(attributes.customBarRemainingColor);
 
 	const isCustomizable = theme === 'customizable';
 
@@ -43,8 +47,8 @@ export default function save({ attributes }) {
 						barBgStyle.backgroundColor = customBarRemainingColor;
 					}
 
-					const barFillColor = isCustomizable && customBarProgressColor ? customBarProgressColor : skill.color;
-					const circularStroke = isCustomizable && customBarProgressColor ? customBarProgressColor : skill.color;
+					const barFillColor = isCustomizable && customBarProgressColor ? customBarProgressColor : safeColor(skill.color);
+					const circularStroke = isCustomizable && customBarProgressColor ? customBarProgressColor : safeColor(skill.color);
 					const circularBgStroke = isCustomizable && customBarRemainingColor ? customBarRemainingColor : '#e0e0e0';
 
 					return (

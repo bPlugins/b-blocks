@@ -1,4 +1,6 @@
 import './style.scss'
+import { sanitizeColor } from '../utils/functions';
+
 document.addEventListener('DOMContentLoaded', function () {
 	const skillBlocks = document.querySelectorAll('.wp-block-b-blocks-skill-bar');
 
@@ -39,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
 				item.style.setProperty('--b-blocks-skill-bar-skill-percentage', percentage + '%');
 				
 				// Get the color from data attribute
-				const fillColor = fillBar.dataset.color;
+				const fillColor = sanitizeColor(fillBar.dataset.color);
 				
 				// Animate width
 				setTimeout(function() {
@@ -55,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
 				item.style.setProperty('--b-blocks-skill-bar-skill-percentage', percentage);
 				
 				// Get the color from data attribute
-				const strokeColor = circularProgress.dataset.color;
+				const strokeColor = sanitizeColor(circularProgress.dataset.color);
 				
 				// Calculate stroke-dashoffset for circular progress
 				const circumference = 2 * Math.PI * 45;

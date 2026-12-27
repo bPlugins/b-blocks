@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { sanitizeURL } from '../../../bpl-tools/utils/common';
@@ -30,13 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
 const RenderLottiePlayer = ({ attributes }) => {
 	const { link, isLinkInNewTab = false } = attributes;
 
-	const lottieEl = useRef(null);
-
 	return <div className={prefix}>
 		{link ?
 			<a href={sanitizeURL(link)} target={isLinkInNewTab ? '_blank' : '_self'} rel='noreferrer'>
-				<DotLottiePlayer ref={lottieEl} attributes={attributes} />
+				<DotLottiePlayer attributes={attributes} />
 			</a> :
-			<DotLottiePlayer ref={lottieEl} attributes={attributes} />}
+			<DotLottiePlayer attributes={attributes} />}
 	</div>
 }

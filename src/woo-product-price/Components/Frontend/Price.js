@@ -26,7 +26,7 @@ const Price = ( { attributes } ) => {
 
 	return <div className={ [ BOX, 'before' === options.salePosition && `${ BOX }--sale-before` ].filter( Boolean ).join( ' ' ) }>
 		{ part( prefix, 'prefix' ) }
-		<span className={ `${ BOX }-price` } dangerouslySetInnerHTML={ { __html: product.priceHtml } } />
+		<span className={ `${ BOX }-price` } dangerouslySetInnerHTML={ { __html: sanitizeHtml( product.priceHtml ) } } />
 		{ savingsText && <span className={ `${ BOX }-savings` }>{ savingsText }</span> }
 		{ part( suffix, 'suffix' ) }
 	</div>;

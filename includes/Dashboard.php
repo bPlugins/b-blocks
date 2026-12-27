@@ -26,8 +26,7 @@ class BBlocksDashboard{
 			wp_send_json_error( 'Unauthorized' );
 		}
 
-		$raw    = isset( $_POST['data'] ) ? wp_unslash( $_POST['data'] ) : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below after json_decode
-		$data   = is_string( $raw ) ? json_decode( $raw, true ) : null;
+		$data    = isset( $_POST['data'] ) ? json_decode( sanitize_text_field( wp_unslash( $_POST['data'] ) ), true ) : null;
 		$db_data = get_option( 'bBlocksDisabledBlocks', [] );
 
 		if ( ! isset( $data ) && $db_data ) {
@@ -36,7 +35,7 @@ class BBlocksDashboard{
 
 		// Sanitize: the value is an array of block-name strings (e.g. "b-blocks/alert").
 		if ( is_array( $data ) ) {
-			$data = array_map( 'sanitize_text_field', $data );
+			$data = array_values( array_map( 'sanitize_text_field', array_filter( $data, 'is_string' ) ) );
 		} else {
 			$data = [];
 		}

@@ -13,9 +13,9 @@ const Style = ({ attributes, id }) => {
 		${getTypoCSS('', degTypo)?.googleFontLink}
 		${getTypoCSS('', textTypo)?.googleFontLink}
 		${getTypoCSS('', expandedTypo)?.googleFontLink}
-		${getTypoCSS(`${mainEl} .layoutSection .single .name`, nameTypo)?.styles}
-		${getTypoCSS(`${mainEl} .layoutSection .single .deg`, degTypo)?.styles}
-		${getTypoCSS(`${mainEl} .layoutSection .single .reviewText`, textTypo)?.styles}
+		${getTypoCSS(`${mainEl} .layoutSection .bBlocksTestimonialsItem .name`, nameTypo)?.styles}
+		${getTypoCSS(`${mainEl} .layoutSection .bBlocksTestimonialsItem .deg`, degTypo)?.styles}
+		${getTypoCSS(`${mainEl} .layoutSection .bBlocksTestimonialsItem .reviewText`, textTypo)?.styles}
 
 		${mainEl} .slider-layout .swiper-slide {
 			 
@@ -25,45 +25,45 @@ const Style = ({ attributes, id }) => {
 			grid-gap: ${sanitizeCSSValue(rowGap)} ${sanitizeCSSValue(columnGap)};
 		}
 
-		${mainEl} .theme_2 .single .top, ${mainEl} .masonry .single .top {
+		${mainEl} .theme_2 .bBlocksTestimonialsItem .bBlocksTestimonialsTop, ${mainEl} .masonry .bBlocksTestimonialsItem .bBlocksTestimonialsTop {
 			background:${sanitizeCSSValue(grid2Bg)};
 			padding:${sanitizeCSSValue(getBoxValue(grid2Padding))};
 		}
 
-		${mainEl} .masonry .single .top::after {
+		${mainEl} .masonry .bBlocksTestimonialsItem .bBlocksTestimonialsTop::after {
 			border-right: 27px solid ${sanitizeCSSValue(grid2Bg)};
 		}
 
-		${mainEl} .theme_4 .single .bottom{
+		${mainEl} .theme_4 .bBlocksTestimonialsItem .bBlocksTestimonialsBottom{
 			border-top:${sanitizeCSSValue(border?.width)} ${sanitizeCSSValue(border?.style)} ${sanitizeCSSValue(border?.color)};
 		}
 
-		${mainEl} .theme_4 .single .info {
+		${mainEl} .theme_4 .bBlocksTestimonialsItem .bBlocksTestimonialsInfo {
 			border-left: ${sanitizeCSSValue(border?.width)} ${sanitizeCSSValue(border?.style)} ${sanitizeCSSValue(border?.color)};
 		}
 
-		${mainEl} .layoutSection .single {
+		${mainEl} .layoutSection .bBlocksTestimonialsItem {
 			background:${sanitizeCSSValue(background)};
 			padding:${sanitizeCSSValue(getBoxValue(padding))};
 			${getBorderCSS(border)};
 			box-shadow: ${sanitizeCSSValue(getShadowCSS(shadow))};
 		}
  
-		${mainEl} .layoutSection .single .img{
+		${mainEl} .layoutSection .bBlocksTestimonialsItem .img{
 			width:${sanitizeCSSValue(image?.width)}px;
 			height:${sanitizeCSSValue(image?.height)}px;
 			${getBorderCSS(imgBorder)};
 		}
 
-		${mainEl} .layoutSection .single .name{
+		${mainEl} .layoutSection .bBlocksTestimonialsItem .name{
 			color:${sanitizeCSSValue(nameColor)};
 		}
 
-		${mainEl} .layoutSection .single .deg{
+		${mainEl} .layoutSection .bBlocksTestimonialsItem .deg{
 			color:${sanitizeCSSValue(degColor)};
 		}
 
-		${mainEl} .layoutSection .single .reviewText{
+		${mainEl} .layoutSection .bBlocksTestimonialsItem .reviewText{
 			color:${sanitizeCSSValue(textColor)};
 		}
 

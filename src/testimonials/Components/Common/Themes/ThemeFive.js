@@ -8,18 +8,18 @@ const ThemeFive = ({ itemEls, item, index, attributes, activeIndex, setActiveInd
     const { starIconColor } = attributes;
     const { img, reviewText, rating } = item;
 
-    return <div key={index} className={`single ${isBackend && index === activeIndex ? "btbNowEditing" : ""}`} onClick={() => isBackend && setActiveIndex(index)}>
+    return <div key={index} className={`bBlocksTestimonialsItem single ${isBackend && index === activeIndex ? "bBlocksTestimonialsNowEditing" : ""}`} onClick={() => isBackend && setActiveIndex(index)}>
 
-        <div className="top">
+        <div className="bBlocksTestimonialsTop top">
             <Image attributes={attributes} img={img}>{itemEls.img}</Image>
 
-            <div className="right">
+            <div className="bBlocksTestimonialsRight right">
                 <ReviewText attributes={attributes} itemEls={itemEls} isBackend={isBackend} reviewText={reviewText} />
             </div>
         </div>
 
-        <div className="bottom">
-            <div className='info'>
+        <div className="bBlocksTestimonialsBottom bottom">
+            <div className='bBlocksTestimonialsInfo info'>
                 {itemEls.name}
                 {itemEls.deg}
             </div>

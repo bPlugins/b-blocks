@@ -25,7 +25,7 @@ class BBlocksEnqueueScripts{
 		wp_enqueue_style( 'b-blocks-template-library-style', B_BLOCKS_BUILD . 'template-library.css', [], B_BLOCKS_VERSION );
 
 		$asset = include B_BLOCKS_DIR_PATH . 'build/index.asset.php';
-		wp_enqueue_script( 'b-blocks-index-script', B_BLOCKS_BUILD . 'index.js', array_unique( array_merge( $asset['dependencies'], [ 'wp-api', 'wp-blob', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-date', 'wp-element', 'wp-i18n', 'wp-rich-text', 'wp-util', 'jquery', 'jquery-ui-draggable', 'bblocks-reveal', 'bblocks-model-viewer', 'bblocks-easy-ticker', 'bblocks-dotlottie-player', 'bblocks-chartjs', 'bblocks-plyr', 'bblocks-goodshare' ] ) ), $asset['version'], false );
+		wp_enqueue_script( 'b-blocks-index-script', B_BLOCKS_BUILD . 'index.js', array_unique( array_merge( $asset['dependencies'], [ 'wp-api', 'wp-blob', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-date', 'wp-element', 'wp-i18n', 'wp-rich-text', 'wp-util', 'jquery', 'jquery-ui-draggable', 'bblocks-reveal', 'bblocks-model-viewer', 'bblocks-easy-ticker', 'bblocks-chartjs', 'bblocks-plyr', 'bblocks-goodshare' ] ) ), $asset['version'], false );
 		wp_set_script_translations( 'b-blocks-index-script', 'b-blocks', B_BLOCKS_DIR_PATH . 'languages' );
 
 		// Settings → Privacy → Load Google Fonts, for the blocks' Typography controls (setGoogleFonts() in src/index.js).
@@ -41,12 +41,9 @@ class BBlocksEnqueueScripts{
 		$disabledBlocks = is_array( $disabledBlocks ) ? $disabledBlocks : [];
 		wp_localize_script( 'b-blocks-index-script', 'bBlocksDisabledBlocks', $disabledBlocks );
 
-		// `canUnfilteredHtml` gates the HTML block's script activation in the
-		// editor preview (see src/html/Components/hooks/useRunJs.js). Note
-		// that wp_localize_script() casts scalars to strings, so this
-		// arrives in JS as '1' or '' - read it for truthiness, not === true.
 		wp_localize_script( 'b-blocks-index-script', 'bBlocksGlobal', [
 			'assetsUrl'         => B_BLOCKS_ASSETS,
+			// Opens the Button block's Additional CSS box ('1' or '' in JS). RegisterBlocks::customCSS() checks it on save.
 			'canUnfilteredHtml' => current_user_can( 'unfiltered_html' ),
 			// The nonce for the blocks' editor requests (Woo product previews and search). Editors can't
 			// read bBlocksUtils from /wp/v2/settings, which only administrators may read; each handler
@@ -68,14 +65,8 @@ class BBlocksEnqueueScripts{
 	}
 
 	function enqueueBockAssets(){
-		wp_register_script( 'bblocks-easy-ticker', B_BLOCKS_ASSETS . 'js/easy-ticker.min.js', [ 'jquery' ], '3.2.1', true ); // Posts
-		wp_register_script( 'bblocks-dotlottie-player', B_BLOCKS_ASSETS . 'js/dotlottie-player.js', [], '1.4.0-bblocks2', true ); // Lottie Player (-bblocks2: expressions off, see the file header)
-		// The editor content is in an iframe, which only gets scripts enqueued here. Load the Lottie player there too,
-		// otherwise the Lottie Player block cannot render in the editor (a player made by the parent window cannot style itself inside the iframe).
-		if ( is_admin() ) {
-			wp_enqueue_script( 'bblocks-dotlottie-player' );
-		}
-		wp_register_script( 'bblocks-chartjs', B_BLOCKS_ASSETS . 'js/chart.min.js', [], '4.6.3', true ); // Chart
+		wp_register_script( 'bblocks-easy-ticker', B_BLOCKS_ASSETS . 'js/easy-ticker.js', [ 'jquery' ], '3.5.0', true ); // Posts
+		wp_register_script( 'bblocks-chartjs', B_BLOCKS_ASSETS . 'js/chart.min.js', [], '4.6.4', true ); // Chart
 		wp_register_script( 'bblocks-plyr', B_BLOCKS_ASSETS . 'js/plyr.js', [], '3.8.5', true ); // Video
 		// Plyr's icons and blank video come from this plugin, never from cdn.plyr.io.
 		wp_add_inline_script( 'bblocks-plyr', 'if ( window.Plyr ) { Plyr.defaults.iconUrl = ' . wp_json_encode( B_BLOCKS_ASSETS . 'plyr.svg' ) . '; Plyr.defaults.blankVideo = ' . wp_json_encode( B_BLOCKS_ASSETS . 'plyr-blank.mp4' ) . '; }' );
@@ -93,7 +84,7 @@ class BBlocksEnqueueScripts{
 
 		//Accordion
 
-		wp_register_style( 'bblocks-font-awesome', B_BLOCKS_ASSETS . 'css/font-awesome.min.css', [], '6.7.2' ); // Icon
+		wp_register_style( 'bblocks-font-awesome', B_BLOCKS_ASSETS . 'css/font-awesome.min.css', [], '7.3.1' ); // Icon
 		wp_register_style( 'bblocks-animate', B_BLOCKS_ASSETS . 'css/animate.min.css', [], '4.1.1' ); // Animated Text (animate.compat.css: class names without animate__)
 		// Names Animate.css 4 changed (shake → shakeX / shakeY, lightSpeedIn/Out → …Right): text saved with the old
 		// names keeps the same movement.

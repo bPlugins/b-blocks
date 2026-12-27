@@ -59,7 +59,7 @@ const Edit = props => {
 
 			<Shape attributes={attributes} />
 
-			<div className='shapeContent'>
+			<div className='bBlocksShapeDividerContent shapeContent'>
 				<InnerBlocks renderAppender={() => <Inserter rootClientId={clientId} isAppender renderToggle={({ onToggle, disabled }) => <Button onClick={onToggle} disabled={disabled} icon='plus-alt'> </Button>} />}/>
 			</div>
 		</div>

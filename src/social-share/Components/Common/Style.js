@@ -14,7 +14,7 @@ const Style = ({ attributes, id }) => {
 		${mainSl}{
 			text-align: ${sanitizeCSSValue(alignment)};
 		}
-		${ssSl} li.icon{
+		${ssSl} li.${prefix}Icon{
 			font-size: ${sanitizeCSSValue(size)};
 			${getBackgroundCSS(background)}
 			width: calc( ${sanitizeCSSValue(size)} + ${sanitizeCSSValue(padding)} + ${sanitizeCSSValue(padding)} );
@@ -23,12 +23,12 @@ const Style = ({ attributes, id }) => {
 			${getBorderCSS(border)}
 			box-shadow: ${sanitizeCSSValue(getShadowCSS(shadow) || 'none')};
 		}
-		${ssSl} li.icon img{
+		${ssSl} li.${prefix}Icon img{
 			width: ${sanitizeCSSValue(size)};
 		}
 
 		${socials?.map((item, index) => `
-			${ssSl} li.icon-${index} i{
+			${ssSl} li.${prefix}Icon-${index} i{
 				${getIconCSS({ ...item?.icon, gradient: item?.icon?.gradient && sanitizeCSSValue(item?.icon.gradient) })}
 				font-size: inherit;
 			}`

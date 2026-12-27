@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
+import { sanitizeURL } from '../../../../../bpl-tools/utils/common';
 
 const Frontend = ({ attributes }) => {
 	const { items = [], marker, styles } = attributes;
@@ -24,7 +25,7 @@ const Frontend = ({ attributes }) => {
 			<div className='bBlocksListContainer'>
 				{
 					items.length > 0 && items.map((item, index) => <Fragment key={index}>
-						<a className='bBlocksListItem' rel='noopener noreferrer' {...(item.link ? {href: item.link, target: item.newWindow ? '_blank' : '_self'} : {})}>
+						<a className='bBlocksListItem' rel='noopener noreferrer' {...(sanitizeURL(item.link) ? {href: sanitizeURL(item.link), target: item.newWindow ? '_blank' : '_self'} : {})}>
 							{getMarkerEl(item.icon)}
 							<span className='bBlocksListItemText' placeholder='Write your list text' dangerouslySetInnerHTML={{__html: sanitizeHtml( item.text )}} /> </a>
 						{(index < items.length - 1 && divider.isEnabled) && <div className="bBlocksListItemDivider"></div>}

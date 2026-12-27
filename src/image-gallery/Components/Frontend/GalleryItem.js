@@ -1,3 +1,6 @@
+import { sanitizeURL } from '../../../../../bpl-tools/utils/common';
+import { sanitizeHtml } from '../../../utils/sanitizeHtml';
+
 // One image of the gallery: its link (Link to), the file shown and its size, the caption overlay, and in the editor the
 // image's own buttons (renderControls).
 const GalleryItem = ({ image, index, place, layout, tiles, tileSpan, isSwiper, eager, files, positions, itemRefs, setLoadedRatios, captionOf, lightboxCaptions, openLightbox, isOwnLightbox, linkTo, isCap, isPreview, isBackend, renderControls, bbTexts }) => {
@@ -32,8 +35,8 @@ const GalleryItem = ({ image, index, place, layout, tiles, tileSpan, isSwiper, e
 	// Link to: '' = today's (Show Caption and Preview Image decide), none, lightbox (the whole image), media (the file).
 	const linkProps = {
 		none: {},
-		media: { href: url },
-		lightbox: { href: url, onClick: openLightbox(place) }
+		media: { href: sanitizeURL(url) },
+		lightbox: { href: sanitizeURL(url), onClick: openLightbox(place) }
 	}[linkTo] || (isCap ? {} : { href: '#', ...(isOwnLightbox ? { onClick: openLightbox(place) } : peekbox) });
 	// The caption overlay: today's rule (Show Caption and Preview Image), else with Show Caption and a caption text.
 	const isOverlay = '' === linkTo ? (isCap && isPreview) : (isCap && !!(captionOf ? sourceText : (alt || title || description)));
@@ -72,9 +75,9 @@ const GalleryItem = ({ image, index, place, layout, tiles, tileSpan, isSwiper, e
 
 		{isOverlay && <div className='bBlockImageGalleryImgCaption'>
 			<div className='bBlockImageGalleryCaptionContent'>
-				{captionOf ? (sourceText && ('caption' === captionOf ? <h4 dangerouslySetInnerHTML={{ __html: caption }} /> : <h4>{sourceText}</h4>)) : <>
-					{imgAlt ? <h4 dangerouslySetInnerHTML={{ __html: caption }} /> : null}
-					{description ? <p dangerouslySetInnerHTML={{ __html: description }} /> : null}
+				{captionOf ? (sourceText && ('caption' === captionOf ? <h4 dangerouslySetInnerHTML={{ __html: sanitizeHtml(caption) }} /> : <h4>{sourceText}</h4>)) : <>
+					{imgAlt ? <h4 dangerouslySetInnerHTML={{ __html: sanitizeHtml(caption) }} /> : null}
+					{description ? <p dangerouslySetInnerHTML={{ __html: sanitizeHtml(description) }} /> : null}
 				</>}
 
 				{'' === linkTo && <button className='bBlockImageGalleryPreviewBtn' {...(isOwnLightbox ? { onClick: openLightbox(place) } : peekbox)}>

@@ -1,7 +1,4 @@
 
-import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
-
-
 import Default from '../Themes/Default';
 import ThemeOne from '../Themes/ThemeOne';
 import ThemeTwo from '../Themes/ThemeTwo';
@@ -10,9 +7,10 @@ import ThemeFour from '../Themes/ThemeFour';
 import ThemeFive from '../Themes/ThemeFive';
 import ThemeSix from '../Themes/ThemeSix';
 import Slider from './Slider';
+import WindowMasonry from '../../../../utils/WindowMasonry';
 
 const Layout = ({ itemsEls, ToolbarButton, MediaUpload, MediaUploadCheck, attributes, setActiveIndex, activeIndex, updateItem, isBackend = false, __, RichText }) => {
-    const { items, columnGap, rowGap, layout, theme, columns } = attributes;
+    const { items, layout, theme, columns } = attributes;
     const { desktop, tablet, mobile } = columns;
 
     const itemProps = { attributes, setActiveIndex, activeIndex, updateItem, isBackend, __, RichText, MediaUpload, MediaUploadCheck, ToolbarButton }
@@ -46,13 +44,11 @@ const Layout = ({ itemsEls, ToolbarButton, MediaUpload, MediaUploadCheck, attrib
                 switch (layout) {
                     case 'masonry':
                         return (
-                            <ResponsiveMasonry columnsCountBreakPoints={{ 0: mobile, 576: tablet, 768: desktop }}>
-                                <Masonry columnsCount={3} gutter={`${rowGap} ${columnGap}`}>
-                                    {items.map((item, index) => {
-                                        return themeSelect(item, index);
-                                    })}
-                                </Masonry>
-                            </ResponsiveMasonry>
+                            <WindowMasonry columns={columns}>
+                                {items.map((item, index) => {
+                                    return themeSelect(item, index);
+                                })}
+                            </WindowMasonry>
                         );
                     case 'slider':
 

@@ -1,4 +1,5 @@
 import { prefix } from '../../utils/data';
+import { sanitizeHtml } from '../../../utils/sanitizeHtml';
 
 const FeatureBoxes = ({ attributes }) => {
 	const { features = [], columns, isIcon, isTitle, isSep, isDesc } = attributes;
@@ -13,11 +14,11 @@ const FeatureBoxes = ({ attributes }) => {
 				</div>}
 
 				<div className='featureDetails'>
-					{isTitle && title && <h4 className='featureTitle' dangerouslySetInnerHTML={{ __html: title }} />}
+					{isTitle && title && <h4 className='featureTitle' dangerouslySetInnerHTML={{ __html: sanitizeHtml(title) }} />}
 
 					{isSep && <span className='featureSeparator'></span>}
 
-					{isDesc && desc && <p className='featureDescription' dangerouslySetInnerHTML={{ __html: desc }} />}
+					{isDesc && desc && <p className='featureDescription' dangerouslySetInnerHTML={{ __html: sanitizeHtml(desc) }} />}
 				</div>
 			</div>;
 		})}

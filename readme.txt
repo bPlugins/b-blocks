@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, editor, gutenberg blocks, page builder, gutenberg page builder
 Requires at least: 6.7
 Tested up to: 7.2
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -131,7 +131,7 @@ Please report security bugs found in the source code of the bBlocks plugin throu
 bBlocks contacts no outside service when you install or activate it. Each service below is used only in the case described.
 
 **bPlugins Template Library** (`https://templates.bplugins.com`, `https://forum.bplugins.com`)
-Off until an administrator clicks **Connect** in the Template Library or turns it on in **bBlocks → Settings → Privacy & Data**. While connected, it sends the plugin version and what you browse or search (template type, category, search words, page). Importing a template downloads its images into your Media Library.
+Off until an administrator clicks **Connect** in the Template Library or turns it on in **bBlocks → Settings → Privacy & Data**. While connected, it sends the plugin version and what you browse or search (template type, category, search words, page). Importing a template copies its images into your Media Library. Pictures, fonts, videos and animations a template keeps on other sites are left out or replaced by files of the plugin. A template's demo video, an image that cannot be copied, or any image when your role may not upload files, stays on templates.bplugins.com and loads from there for your visitors until you replace it.
 Terms of Service: https://bplugins.com/terms-of-service/
 Privacy Policy: https://bplugins.com/privacy-policy/
 
@@ -164,7 +164,7 @@ Meta Platform Terms: https://developers.facebook.com/terms/
 Instagram Privacy Policy: https://privacycenter.instagram.com/policy/
 
 **Facebook** (`https://connect.facebook.net`, `https://www.facebook.com`)
-The Facebook Page and Facebook Embed blocks show Facebook content in an iframe and load Facebook's SDK, only on pages (and in the editor) that use them. Facebook receives the visitor's IP address and may set cookies. New blocks start empty until you enter a page, post or video address; a block added before 2.2.0 that never got its own address keeps showing the bPlugins Facebook page it was created with.
+The Facebook Page and Facebook Embed blocks show Facebook content in an iframe and load Facebook's SDK, only on pages (and in the editor) that use them. Facebook receives the visitor's IP address and may set cookies. Nothing loads from Facebook until you enter a page, post or video address.
 Meta Terms of Service: https://www.facebook.com/terms.php
 Meta Privacy Policy: https://www.facebook.com/privacy/policy/
 
@@ -179,10 +179,10 @@ Dropbox Privacy Policy: https://www.dropbox.com/privacy
 Box Terms of Service: https://www.box.com/legal/termsofservice
 Box Privacy Notice: https://www.box.com/legal/privacypolicy
 
-**goQR.me QR Code API** (`https://api.qrserver.com`)
-Draws the QR Code block's image: visitors' browsers load the QR image from goQR, which receives the text or URL to encode, the size and colors, and the visitor's IP address. By default the block encodes your home page address.
-goQR.me API Terms of Service: https://goqr.me/legal/tos-api.html
-goQR.me Privacy Policy: https://goqr.me/privacy-safety-security/
+**Google Scene Viewer** (`https://arvr.google.com/scene-viewer`)
+Used by the 3D Viewer block, only when its AR option is on (off by default) and a visitor on an Android phone taps the AR button. The phone then opens Google's Scene Viewer app, which receives the address of the 3D model and loads the model from it. Nothing is sent before that tap.
+Google Terms of Service: https://policies.google.com/terms
+Google Privacy Policy: https://policies.google.com/privacy
 
 **GIPHY** (`https://api.giphy.com`, `https://media.giphy.com`)
 Used by the GIF block, only after an administrator adds their own API key. The GIPHY key is sent to the browsers of users who open the editor, and the editor asks GIPHY for trending GIFs and search results (the key and search words are sent). The chosen GIF loads from GIPHY for visitors.
@@ -200,7 +200,7 @@ Freemius Terms of Service: https://freemius.com/terms/
 Freemius Privacy Policy: https://freemius.com/privacy/
 
 **Social Share block**
-The share buttons are plain links: a network receives the page address and title only when a visitor clicks its button. The WeChat button draws a QR code of the page in the visitor's browser and sends nothing.
+The share buttons are plain links: a network receives the page address and title only when a visitor clicks its button. The WeChat button and the QR Code block draw their QR codes in the visitor's browser and send nothing.
 Google Terms of Service: https://policies.google.com/terms
 Google Privacy Policy: https://policies.google.com/privacy
 
@@ -215,22 +215,23 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 
 **In `assets` and `vendor`**
 
-* Chart.js 4.6.3 (MIT): https://github.com/chartjs/Chart.js
+* Chart.js 4.6.4 (MIT): https://github.com/chartjs/Chart.js
 * Plyr 3.8.5 (MIT): https://github.com/sampotts/plyr
 * model-viewer 4.4.0 (Apache-2.0), with three.js (MIT): https://github.com/google/model-viewer
 * Draco and Basis Universal decoders from three.js 0.187.0 (Apache-2.0): https://github.com/mrdoob/three.js/tree/dev/examples/jsm/libs
 * PDF.js 6.5.438 legacy viewer (Apache-2.0), with OpenJPEG (BSD-2-Clause), PDFium JBIG2 (BSD-3-Clause) and qcms (MIT): https://github.com/mozilla/pdf.js
-* dotLottie player 1.4.0 (MIT, modified: After Effects expressions in animation files never run), with lottie-web 5.10.0 (MIT), Lit 2 (BSD-3-Clause) and fflate (MIT). Kept on 1.4.0 because its successor, dotlottie-wc, is a different player with a new element and options, so the Lottie Player block has to be rebuilt for it: https://github.com/dotlottie/player-component
 * Animate.css 4.1.1 (MIT): https://github.com/animate-css/animate.css
-* jQuery Easy Ticker 3.2.1 (MIT, modified: adds the gap option the Posts ticker uses). Kept on this build because 3.5.0 has no gap option: https://github.com/vaakash/jquery-easy-ticker
+* jQuery Easy Ticker 3.5.0 (MIT, modified: adds the gap option the Posts ticker uses): https://github.com/vaakash/jquery-easy-ticker
 * goodshare.js 6.3.0 (MIT). Changed for bBlocks: the share-count requests are removed, so a share button contacts no network until it is clicked. https://github.com/koddr/goodshare.js
-* Font Awesome Free 6.7.2 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT). Kept on 6.7.2, the last 6.x release, because saved blocks store Font Awesome 6 icon classes and version 7 changes how those icons look: https://github.com/FortAwesome/Font-Awesome
+* Font Awesome Free 7.3.1 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT). Its CSS is modified for icons saved with version 6: they keep their width, the version 6 font names still work, and the vector-square icon of 6.7.2 is kept: https://github.com/FortAwesome/Font-Awesome
 * PeekBox 1.1.1 (MIT): https://github.com/bPlugins/peekbox
 * svg-sanitize 1.1.1 (GPL-2.0-or-later): https://github.com/darylldoyle/svg-sanitizer
 * Freemius SDK 2.13.5 (GPL-3.0), in `vendor/freemius`, for the opt-in screen and Account page: https://github.com/Freemius/wordpress-sdk
 
 **Compiled into `build`** (npm packages)
 
+* lottie-web 5.13.0 (MIT), without its expressions, so code in an animation file never runs. It includes BezierEasing and transformation-matrix (MIT): https://github.com/airbnb/lottie-web
+* fflate 0.8.4 (MIT), opens .lottie files: https://github.com/101arrowz/fflate
 * Swiper 14.5.0 (MIT): https://github.com/nolimits4web/swiper
 * DataTables 3.1.8 with Buttons 4.1.4, FixedHeader 5.1.2, Responsive 4.1.1 and Select 4.1.1 (MIT): https://github.com/DataTables/DataTables
 * pdfmake 0.3.16 (MIT), with PDFKit 0.21.0, linebreak 2.2.0, xmldoc 2.0.3, svg-to-pdfkit 0.2.0, fflate 0.8.4 (all MIT) and Roboto (SIL OFL 1.1): https://github.com/bpampuch/pdfmake
@@ -238,16 +239,15 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 * DOMPurify 3.5.2 (MPL-2.0 or Apache-2.0): https://github.com/cure53/DOMPurify
 * Ace 1.45.2 (BSD-3-Clause): https://github.com/ajaxorg/ace-builds
 * react-ace 15.0.0 (MIT): https://github.com/securingsincity/react-ace, with diff-match-patch 1.0.5 (Apache-2.0): https://github.com/JackuB/diff-match-patch
-* anime.js 3.2.2 (MIT). Kept on 3.2.2, the last 3.x release, because version 4 replaced the API the SVG Draw block uses to draw its lines: https://github.com/juliangarnier/anime
-* Immer 11.2.15 (MIT): https://github.com/immerjs/immer
-* React Router 7.18.8 (MIT): https://github.com/remix-run/react-router, with cookie 1.1.1 (MIT): https://github.com/jshttp/cookie and set-cookie-parser 2.7.3 (MIT): https://github.com/nfriedly/set-cookie-parser
+* anime.js 5.1.0 (MIT): https://github.com/juliangarnier/anime
+* Immer 11.2.26 (MIT): https://github.com/immerjs/immer
+* React Router 7.18.8 (MIT), the last version for React 18, which WordPress 6.7 ships (version 8 needs React 19.2.7): https://github.com/remix-run/react-router
 * react-hot-toast 2.6.1 (MIT): https://github.com/timolins/react-hot-toast, with goober 2.2.0 (MIT): https://github.com/cristianbote/goober
 * react-inlinesvg 4.6.0 (MIT): https://github.com/gilbarbara/react-inlinesvg, with react-from-dom 0.7.5 (MIT): https://github.com/gilbarbara/react-from-dom
 * react-responsive-masonry 2.9.1 (MIT): https://github.com/cedricdelpoux/react-responsive-masonry
 * dnd kit core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 (MIT): https://github.com/clauderic/dnd-kit
-* select-pure 0.6.3 (MIT), used by a bpl-tools select control. Kept on 0.6.x until 2.x, a rewrite as a web component, is tested with that control: https://www.npmjs.com/package/select-pure
-* qrcode-generator 2.0.4 (MIT), for the Social Share WeChat QR code: https://github.com/kazuhikoarase/qrcode-generator
-* fast-equals 5.4.8 (MIT): https://github.com/planttheidea/fast-equals
+* qrcode-generator 2.0.4 (MIT), draws the QR Code block and the Social Share WeChat QR code: https://github.com/kazuhikoarase/qrcode-generator
+* fast-equals 6.4.4 (MIT): https://github.com/planttheidea/fast-equals
 * prop-types 15.8.1 (MIT): https://github.com/facebook/prop-types, with react-is 16.13.1 (MIT): https://github.com/facebook/react/tree/v16.13.1/packages/react-is and object-assign 4.1.1 (MIT): https://github.com/sindresorhus/object-assign
 * tslib 2.8.1 (0BSD): https://github.com/microsoft/tslib
 * @wordpress/icons 21.2.1 (GPL-2.0-or-later): https://github.com/WordPress/gutenberg/tree/trunk/packages/icons
@@ -255,9 +255,9 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 
 == Source Code ==
 
-The `build` folder is compiled. Its source ships in `src`, with the build files (`package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js`, `composer.json`, `composer.lock`).
+The `build` folder is compiled. Its full source is public on GitHub: the `src` folder and the build files (`package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js`, `composer.json`, `composer.lock`). Each release from 2.2.0 on has its own tag there; older versions are only in the WordPress.org repository.
 
-* **Plugin source:** [github.com/bPlugins/b-blocks](https://github.com/bPlugins/b-blocks), tag [2.2.0](https://github.com/bPlugins/b-blocks/tree/2.2.0)
+* **Plugin source:** [github.com/bPlugins/b-blocks](https://github.com/bPlugins/b-blocks), tag [2.2.1](https://github.com/bPlugins/b-blocks/tree/2.2.1)
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), tag [v3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
 
 To build it yourself, with Node.js 20 or later and npm 10 or later:
@@ -335,6 +335,14 @@ To build it yourself, with Node.js 20 or later and npm 10 or later:
 
 == Changelog ==
 
+= 2.2.1 - 27 December 2026 =
+* Security: The HTML block no longer runs scripts, on… attributes or javascript: links for anyone; CSS, forms and iframes still work for users allowed to post unfiltered HTML. Template Library content is cleaned on import, page scripts accept settings only from real blocks, List links are checked, and the Woo Product Grid no longer shows password-protected products or private taxonomies.
+* Fixed: Opening a saved post with a Navigation or Table of Contents block no longer marks it as changed, Table of Contents links always reach their heading, and the Navigation block's Open on Click setting works in WordPress 7.
+* Changed: The QR Code block draws its code in the browser (goQR.me is no longer used), and the Lottie Player runs on lottie-web 5.13 and also opens version 2 .lottie files. Pictures, fonts, videos and animations a template keeps on other sites are no longer imported.
+* Changed: The bBlocks category comes last in the block inserter. More class names have a bBlocks prefix, for example in Container, Testimonials, Countdown, Flip Boxes, Pricing Table, Price Lists, Mail To and Dual Color Heading; the old names stay for this release.
+* Changed: Updated Chart.js 4.6.4, Font Awesome 7.3.1, anime.js 5.1.0 and Easy Ticker 3.5.0. Some icons, such as arrows and the close sign, look slightly different.
+* Fixed: Masonry layouts of the Posts and Testimonials blocks keep their columns and gap.
+
 = 2.2.0 - 20 December 2026 =
 * Changed: Every feature in the free plugin works without a licence. Pro-only blocks and code are removed from the free plugin, and the Template Library lists only templates it can import.
 * Changed: Nothing contacts an outside server until an administrator opts in (Google Fonts, Template Library, Freemius usage tracking). The readme's External Services section lists every service, what is sent and when.
@@ -357,4 +365,4 @@ To build it yourself, with Node.js 20 or later and npm 10 or later:
 * Added: New Image Gallery Block layouts: Masonry, Justified (Pro), Mosaic, Hexagon (Pro), Carousel, and Slider with thumbnails.
 
 = Earlier versions =
-The changes in 2.1.18 and earlier are in [changelog.txt](https://plugins.trac.wordpress.org/browser/b-blocks/trunk/changelog.txt), which ships with the plugin.
+The changes in 2.1.18 and earlier are in [changelog.txt](https://github.com/bPlugins/b-blocks/blob/2.2.1/changelog.txt).

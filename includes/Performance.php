@@ -507,8 +507,9 @@ class BBlocksPerformance {
 		$do = sanitize_key( wp_unslash( $_POST['do'] ?? 'get' ) );
 
 		if ( 'save' === $do ) {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, every value is sanitized in sanitize().
-			$raw = json_decode( wp_unslash( $_POST['settings'] ?? '' ), true );
+			// JSON of plain values, no markup. Not sanitize_text_field(): it deletes the %XX of an address. sanitize() below
+			// then checks every setting by its own kind.
+			$raw = json_decode( wp_strip_all_tags( wp_unslash( $_POST['settings'] ?? '' ) ), true );
 			if ( ! is_array( $raw ) ) {
 				wp_send_json_error( [ 'message' => __( 'Settings could not be read.', 'b-blocks' ) ] );
 			}
@@ -3854,7 +3855,8 @@ class BBlocksPerformance {
 			$ext  = strtolower( pathinfo( (string) wp_parse_url( $m[1], PHP_URL_PATH ), PATHINFO_EXTENSION ) );
 			$name = md5( $m[1] ) . '.' . ( in_array( $ext, [ 'woff2', 'woff', 'ttf', 'otf' ], true ) ? $ext : 'woff2' );
 			if ( ! file_exists( $dir . $name ) ) {
-				$file = wp_remote_get( $m[1], [ 'timeout' => 10, 'limit_response_size' => 5 * MB_IN_BYTES ] );
+				// WordPress's default user agent names the site: a plain one is sent, as for the stylesheet above.
+				$file = wp_remote_get( $m[1], [ 'timeout' => 10, 'limit_response_size' => 5 * MB_IN_BYTES, 'user-agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36' ] );
 				$body   = is_wp_error( $file ) ? '' : wp_remote_retrieve_body( $file );
 				$length = is_wp_error( $file ) ? 0 : (int) wp_remote_retrieve_header( $file, 'content-length' );
 				// Cut short (the size limit, a dropped connection): never stored as if it were the font.

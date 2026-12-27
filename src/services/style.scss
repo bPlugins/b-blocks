@@ -47,7 +47,7 @@ $childPrefix: 'bBlocksService';
 			z-index: -1;
 		}
 
-		.icon {
+		.#{$childPrefix}Icon {
 			display: inline-block;
 			line-height: initial;
 

@@ -6,13 +6,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * HTML block server-side render.
  *
- * `htmlCode` is raw author markup that view.js injects into the page and then
- * activates any <script> inside it. That is exactly the capability WordPress
- * gates behind unfiltered_html, so the attribute is filtered here against the
- * POST AUTHOR's capability before it is ever handed to the frontend. An author
- * who may not publish unfiltered HTML gets a wp_kses_post() copy, which has no
- * <script> and no event-handler attributes left in it - so the activation pass
- * in view.js finds nothing to run.
+ * `htmlCode` is markup only: scripts, event attributes and javascript: links are
+ * taken out here for every author, administrators included. CSS, form fields and
+ * iframes stay only when the POST AUTHOR may publish unfiltered HTML.
  *
  * @package bBlocks
  *

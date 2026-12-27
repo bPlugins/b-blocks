@@ -23,7 +23,7 @@ const renderForms = () => {
 			console.warn('B Form: Invalid attributes JSON', e);
 		}
 
-		const templateEl = bFormEl.querySelector('div#bFormPhpGetContent');
+		const templateEl = bFormEl.querySelector('div.bBlocksFormContent');
 		if (!templateEl) return;
 
 		// Contact & Lead forms only: where the form is shown, REST address, nonce for logged-in visitors.

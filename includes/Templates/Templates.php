@@ -1,6 +1,8 @@
 <?php
 namespace BBlocks\Inc\Templates;
 
+use BBlocks\Inc\Sanitize;
+
 if ( !defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -114,7 +116,8 @@ class Templates {
 			$allFree++;
 
 			foreach ( $itemCats as $c ) {
-				if ( 'free' === $c ) {
+				$c = is_scalar( $c ) ? sanitize_text_field( $c ) : '';
+				if ( '' === $c || 'free' === $c ) {
 					continue;
 				}
 				if ( ! isset( $cats[ $c ] ) ) {
@@ -304,9 +307,15 @@ class Templates {
 				}
 			}
 
+			foreach ( (array) ( $body->patterns ?? [] ) as $template ) {
+				if ( isset( $template->original_content ) ) {
+					$template->original_content = Image::without_outside_files( Sanitize::blocks( $template->original_content ) );
+				}
+			}
+
 			wp_send_json_success( $body );
 		} catch (\Throwable $th) {
-			wp_send_json_error( $th->getMessage() );
+			wp_send_json_error( __( 'The templates could not be loaded. Please try again.', 'b-blocks' ) );
 		}
 	}
 
@@ -380,7 +389,7 @@ class Templates {
 				$page     = is_wp_error( $response ) ? [] : json_decode( wp_remote_retrieve_body( $response ), true );
 				$template = $page['patterns'][0] ?? [];
 				if ( $id === absint( $template['ID'] ?? 0 ) && is_string( $template['original_content'] ?? null ) ) {
-					$content = $template['original_content'];
+					$content = Image::without_outside_files( Sanitize::blocks( $template['original_content'] ) );
 				}
 			}
 
@@ -395,7 +404,7 @@ class Templates {
 			$data = current_user_can( 'upload_files' ) ? Image::instance()->maybe_import_images( $content ) : $content;
 			wp_send_json_success( $data );
 		} catch ( \Throwable $th ) {
-			wp_send_json_error( $th->getMessage() );
+			wp_send_json_error( __( 'The template could not be imported. Please try again.', 'b-blocks' ) );
 		}
 	}
 
@@ -420,8 +429,9 @@ class Templates {
 		$userId = get_current_user_id();
 
 		if ( isset( $_POST['favorites'] ) ) {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a JSON string; every decoded value is cast through absint() below.
-			$raw = json_decode( wp_unslash( $_POST['favorites'] ), true );
+			// Lists of template IDs, sent as JSON: plain text first, then whole numbers only.
+			$raw = json_decode( sanitize_text_field( wp_unslash( $_POST['favorites'] ) ), true );
+			$raw = is_array( $raw ) ? $raw : [];
 
 			$favorites = [
 				'patterns' => array_values( array_unique( array_map( 'absint', (array) ( $raw['patterns'] ?? [] ) ) ) ),

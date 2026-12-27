@@ -1,7 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "b-blocks/column",
-	"version": "2.2.0",
+	"version": "2.2.1",
 	"title": "Column",
 	"description": "Column of the row.",
 	"category": "bBlocks",

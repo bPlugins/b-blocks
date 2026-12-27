@@ -13,7 +13,7 @@ $prefix: 'bBlocksPricingTable';
 		display: grid;
 	}
 
-	.priceItem {
+	.bBlocksPricingTableItem {
 		height: 100%;
 		background-color: #fff;
 		display: flex;
@@ -75,7 +75,7 @@ $prefix: 'bBlocksPricingTable';
 	}
 
 	&.is-style-basic {
-		.priceItem {
+		.bBlocksPricingTableItem {
 			position: relative;
 
 			.priceName {
@@ -130,7 +130,7 @@ $prefix: 'bBlocksPricingTable';
 			}
 		}
 
-		.priceItem {
+		.bBlocksPricingTableItem {
 			position: relative;
 
 			&::before {
@@ -163,7 +163,7 @@ $prefix: 'bBlocksPricingTable';
 			}
 		}
 
-		.priceItem {
+		.bBlocksPricingTableItem {
 			margin-left: 60px;
 
 			.priceName {

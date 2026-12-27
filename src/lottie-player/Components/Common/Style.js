@@ -11,7 +11,7 @@ const Style = ({ attributes, id }) => {
 		${lottiePlayerSl}{
 			text-align: ${sanitizeCSSValue(playerAlign)};
 		}
-		${lottiePlayerSl} dotlottie-player{
+		${lottiePlayerSl}Box{
 			width: ${sanitizeCSSValue(width)};
 			cursor: ${sanitizeCSSValue(link ? 'pointer' : 'auto')};
 			--lottie-player-toolbar-height: ${sanitizeCSSValue(controlsHeight)};

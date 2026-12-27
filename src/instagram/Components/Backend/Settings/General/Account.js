@@ -78,9 +78,9 @@ const Account = ({ attributes, updateObj, instagramKey = '' }) => {
 
 		<small>{__('Zero fetches on every page load, which Instagram rate-limits. Thirty minutes suits most feeds.', 'b-blocks')}</small>
 
-		<Button className='bPlMT10' variant='secondary' onClick={refresh} disabled={'clearing' === status}>
+		{window.bBlocksInstagram?.canClear && <Button className='bPlMT10' variant='secondary' onClick={refresh} disabled={'clearing' === status}>
 			{'clearing' === status ? __('Clearing…', 'b-blocks') : __('Clear Cached Feed', 'b-blocks')}
-		</Button>
+		</Button>}
 
 		{'cleared' === status && <small>{__('Cache cleared. Reload the editor to see the new posts.', 'b-blocks')}</small>}
 	</PanelBody>;

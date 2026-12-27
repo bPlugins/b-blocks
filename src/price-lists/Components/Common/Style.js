@@ -8,7 +8,7 @@ const Style = ({ attributes, id }) => {
 
 	const mainSl = `#${id}`;
 	const priceListsSl = `${mainSl} .${prefix}`;
-	const gPriceSl = `${priceListsSl} .priceItem`;
+	const gPriceSl = `${priceListsSl} .bBlocksPriceListsItem`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `

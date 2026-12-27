@@ -288,24 +288,26 @@ class BBlocksFormContactHandler {
 	}
 
 	/**
-	 * The request names a saved form reads: each field's name and its "Other" answer. The Register form
-	 * (FormHandler.php) reads only these from $_POST.
+	 * What a saved form reads from the request: name => field type, for each field and its "Other" answer. The
+	 * Register form (FormHandler.php) reads only these from $_POST, each sanitized by its type.
 	 *
 	 * @param array $form The saved form block (parse_blocks() shape).
 	 * @return string[]
 	 */
-	public function field_names( $form ) {
+	public function field_types( $form ) {
 		$fields = [];
 		$this->collect_fields( $form['innerBlocks'] ?? [], $fields );
-		$names = [];
+		$types = [];
 		foreach ( $fields as $field ) {
 			$name = (string) ( $field['inputField']['name'] ?? '' );
 			if ( '' !== $name ) {
-				$names[] = $name;
-				$names[] = $name . '__other';
+				$type = (string) ( $field['inputField']['type'] ?? 'text' );
+				// A hidden field that holds the page's or the referrer's address is an address too.
+				$types[ $name ]            = 'hidden' === $type && in_array( $field['typeOptions']['hidden']['source'] ?? '', [ 'pageUrl', 'referrer' ], true ) ? 'url' : $type;
+				$types[ $name . '__other' ] = 'text';
 			}
 		}
-		return $names;
+		return $types;
 	}
 
 	/**
@@ -322,7 +324,7 @@ class BBlocksFormContactHandler {
 		$fields = [];
 		$this->collect_fields( $form['innerBlocks'] ?? [], $fields );
 		// Only this form's own names are read: each field, its "Other" answer.
-		$input  = array_intersect_key( $input, array_flip( $this->field_names( $form ) ) );
+		$input  = array_intersect_key( $input, $this->field_types( $form ) );
 		$values = [];
 		$errors = [];
 		foreach ( $fields as $field ) {
@@ -571,11 +573,12 @@ class BBlocksFormContactHandler {
 		}
 
 		if ( $is_list ) {
-			$list = array_values( array_filter( array_map( fn( $v ) => is_scalar( $v ) ? trim( (string) $v ) : '', (array) $raw ), 'strlen' ) );
+			$list = array_values( array_filter( array_map( fn( $v ) => is_scalar( $v ) ? sanitize_text_field( (string) $v ) : '', (array) $raw ), 'strlen' ) );
 			if ( ! $list ) {
 				return $required ? $err( 'missing' ) : $out( [] );
 			}
-			$allowed = array_map( fn( $c ) => (string) ( $c['value'] ?? '' ), (array) ( $field['choices'] ?? [] ) );
+			// Both sides sanitized: a choice such as "< 18" still matches.
+			$allowed = array_map( fn( $c ) => sanitize_text_field( (string) ( $c['value'] ?? '' ) ), (array) ( $field['choices'] ?? [] ) );
 			if ( array_diff( $list, $allowed ) ) {
 				return $err( 'invalid' );
 			}
@@ -587,7 +590,7 @@ class BBlocksFormContactHandler {
 			if ( null !== $max && count( $list ) > $max ) {
 				return $err( 'maxSelect', $max + 0 );
 			}
-			return $out( array_map( 'sanitize_text_field', array_unique( $list ) ) );
+			return $out( array_unique( $list ) );
 		}
 
 		$value = is_scalar( $raw ) ? trim( (string) $raw ) : '';
@@ -603,13 +606,15 @@ class BBlocksFormContactHandler {
 			case 'textarea':
 				$min = self::num( $opts['minLength'] ?? '' );
 				$max = self::num( $opts['maxLength'] ?? '' );
-				if ( null !== $min && mb_strlen( $value ) < $min ) {
+				// WordPress's sanitizers write a lone "<" as "&lt;": counted as the one character the visitor typed.
+				$typed = str_replace( '&lt;', '<', $value );
+				if ( null !== $min && mb_strlen( $typed ) < $min ) {
 					return $err( 'minLength', $min + 0 );
 				}
-				if ( null !== $max && mb_strlen( $value ) > $max ) {
+				if ( null !== $max && mb_strlen( $typed ) > $max ) {
 					return $err( 'maxLength', $max + 0 );
 				}
-				if ( 'text' === $type && ! empty( $opts['pattern'] ) && ! self::pattern_ok( $opts['pattern'], $value ) ) {
+				if ( 'text' === $type && ! empty( $opts['pattern'] ) && ! self::pattern_ok( $opts['pattern'], $typed ) ) {
 					return $err( 'pattern' );
 				}
 				return $out( BBlocksSanitizer::sanitize( [ $name => 'textarea' === $type ? 'textarea' : 'string' ], [ $name => $value ] )[ $name ] );
@@ -692,7 +697,8 @@ class BBlocksFormContactHandler {
 
 			case 'select':
 			case 'radio':
-				$allowed = array_map( fn( $c ) => (string) ( $c['value'] ?? '' ), (array) ( $field['choices'] ?? [] ) );
+				$value   = sanitize_text_field( $value );
+				$allowed = array_map( fn( $c ) => sanitize_text_field( (string) ( $c['value'] ?? '' ) ), (array) ( $field['choices'] ?? [] ) );
 				if ( 'radio' === $type && ! empty( $opts['other'] ) && '__other' === $value ) {
 					$other_raw = $input[ $name . '__other' ] ?? '';
 					$other     = trim( sanitize_text_field( is_scalar( $other_raw ) ? (string) $other_raw : '' ) );
@@ -705,7 +711,7 @@ class BBlocksFormContactHandler {
 				if ( ! in_array( $value, $allowed, true ) ) {
 					return $err( 'invalid' );
 				}
-				return $out( sanitize_text_field( $value ) );
+				return $out( $value );
 
 			case 'consent':
 				if ( 'yes' !== $value ) {

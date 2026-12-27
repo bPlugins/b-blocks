@@ -6,8 +6,8 @@ export const shapeCSS = (shape, id) => {
 	const { color: tColor, isFlip: tIsFlip, isFront: tIsFront, width: tWidth, height: tHeight } = top || {};
 	const { isUpload: bIsUpload, color: bColor, isFlip: bIsFlip, isFront: bIsFront, width: bWidth, height: bHeight } = bottom || {};
 
-	const tShapedSl = `#${id} .topShaped`;
-	const bShapedSl = `#${id} .bottomShaped`;
+	const tShapedSl = `#${id} .bBlocksContainerShapeTop`;
+	const bShapedSl = `#${id} .bBlocksContainerShapeBottom`;
 
 	return `
 		${tShapedSl}{
