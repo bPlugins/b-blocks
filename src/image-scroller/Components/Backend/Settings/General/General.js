@@ -11,7 +11,7 @@ const General = (props) => {
 	const { image, options } = attributes;
 
 	return <>
-		<HelpPanel slug='b-blocks' docsLink='https://bplugins.com/docs/content-slider-block/guides/general' />
+		<HelpPanel slug='b-blocks' docsLink='https://bblockswp.com/docs/' />
 
 		<PanelBody className='bPlPanelBody' title={__('Image', 'b-blocks')} initialOpen={true} >
 
@@ -37,9 +37,7 @@ const General = (props) => {
 	</>
 };
 export default withSelect((select) => {
-	const { getDeviceType } = select('core/editor');
-
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
 	};
 })(General);

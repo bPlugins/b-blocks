@@ -1,76 +1,14 @@
 import { __ } from '@wordpress/i18n';
-import { alignCenter, alignLeft, alignRight, bottomIcon, leftIcon, rightIcon, topIcon } from './icons';
 
 export const generalStyleTabs = [
 	{ name: 'general', title: __('General', 'b-blocks') },
 	{ name: 'style', title: __('Style', 'b-blocks') }
 ];
 
-export const imagePositionOptions = (device) => device === "desktop" ? [
-	{ label: "Left", value: "row", icon: leftIcon },
-	{ label: "Right", value: "row-reverse", icon: rightIcon },
-] : device === "tablet" ? [
-	{ label: "Left", value: "row", icon: leftIcon },
-	{ label: "Top", value: "column", icon: topIcon },
-	{ label: "Bottom", value: "column-reverse", icon: bottomIcon },
-	{ label: "Right", value: "row-reverse", icon: rightIcon },
-] : [
-	{ label: "Top", value: "column", icon: topIcon },
-	{ label: "Bottom", value: "column-reverse", icon: bottomIcon },
-];
-
-export const logoPositionOptions = [
-	{ label: "left", icon: leftIcon, value: "row" },
-	{ label: "top", icon: topIcon, value: "column" },
-	{ label: "bottom", icon: bottomIcon, value: "column-reverse" },
-	{ label: "right", icon: rightIcon, value: "row-reverse" },
-]
-
 export const imageSizeOptions = [
 	{ label: "Full", value: "full" },
 	{ label: "Custom", value: "custom" },
 ];
-export const inputFieldOptions = [
-	{ label: "Username", value: "username" },
-	{ label: "Email", value: "email" },
-	{ label: "Password", value: "password" },
-	{ label: "Confirm Password", value: "confirmpassword" },
-	{ label: "First Name", value: "firstname" },
-	{ label: "Last Name", value: "lastname" },
-	{ label: "Website", value: "website" },
-];
-export const containerAlignOptions = [
-	{ label: "Left", value: "left", icon: alignLeft },
-	{ label: "Center", value: "center", icon: alignCenter },
-	{ label: "Right", value: "right", icon: alignRight },
-]
-export const addInputFieldOptions = {
-	type: "username",
-	label: { text: "" },
-	placeholder: { text: "" },
-	required: false,
-	width: { desktop: "100%", tablet: "100%", mobile: "100%" },
-	device: "desktop",
-	icon: { url: "", type: "upload", svg: "" },
-};
-
-
-export const containerStyleOptions = [
-	{ title: __("Container", "b-blocks"), name: "containerbox" },
-	{ title: __("Form Wrapper", "b-blocks"), name: "formwrapper" },
-	{ title: __("Form", "b-blocks"), name: "form" },
-]
-
-export const headerStyleOptions = [
-	{ title: __("Header Content", 'b-blocks'), name: "header" },
-	{ title: __("Logo", 'b-blocks'), name: "logo" },
-	{ title: __("Image", 'b-blocks'), name: "image" },
-]
-
-export const headerTitleSubOptions = [
-	{ title: __("Title", 'b-blocks'), name: "title" },
-	{ title: __("Subtitle", 'b-blocks'), name: "subTitle" },
-]
 
 export const justifyContent = [
 	{ label: "Start", value: "start" },
@@ -89,15 +27,6 @@ export const alignItems = [
 	{ label: "Baseline", value: "baseline" },
 	{ label: "Space Evenly", value: "space-evenly" },
 ];
-
-export const defaultUserMail = `<p>Thank you for registering on [site_name]!</p>
-<p>Username: [username]</p>
-<p>You can log in to your account here:</p>
-<p><a href="[login_url]">[login_url]</a></p>`;
-
-export const defaultAdminMail = `<p>New user registration on your site [site_name]</p>
-<p>Username: [username]</p>
-<p>Email: [email]</p>`;
 
 export const animationOptions = [
 	{ label: "None", value: "none" },

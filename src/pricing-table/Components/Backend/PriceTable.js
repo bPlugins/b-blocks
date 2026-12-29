@@ -26,21 +26,21 @@ const PriceTable = ({ priceTable, index, className, activeIndex, setActiveIndex,
 		}
 	}, [className, priceItem, priceAmountWrap]);
 
-	const priceAmountEl = <span className='priceAmount'>{priceCurrency}{price}</span>;
-	const pricePeriodEl = <RichText className='pricePeriod' tagName='span' value={period} onChange={val => updatePriceTable('period', val)} placeholder={__('Period', 'b-blocks')} inlineToolbar />;
+	const priceAmountEl = <span className='bBlocksPricingTableAmount priceAmount'>{priceCurrency}{price}</span>;
+	const pricePeriodEl = <RichText className='bBlocksPricingTablePeriod pricePeriod' tagName='span' value={period} onChange={val => updatePriceTable('period', val)} placeholder={__('Period', 'b-blocks')} inlineToolbar />;
 
 	return <div key={index} onClick={() => setActiveIndex(index)} className={`${index === activeIndex ? 'bPlNowEditing' : ''}`} id={`priceItem-${index}`}>
 		<div className='bBlocksPricingTableItem priceItem' ref={priceItem}>
-			<RichText className='priceName' tagName='h3' value={name} onChange={val => updatePriceTable('name', val)} placeholder={__('Plan Name', 'b-blocks')} inlineToolbar />
+			<RichText className='bBlocksPricingTableName priceName' tagName='h3' value={name} onChange={val => updatePriceTable('name', val)} placeholder={__('Plan Name', 'b-blocks')} inlineToolbar />
 
-			{isStandard || isUltimate ? <div className='priceAmountWrap' ref={priceAmountWrap}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}
+			{isStandard || isUltimate ? <div className='bBlocksPricingTableAmountWrap priceAmountWrap' ref={priceAmountWrap}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}
 
 			<PriceFeatures features={features} />
 
-			{!isStandard && !isUltimate ? <div className='priceAmountWrap'>{priceAmountEl}</div> : ''}
+			{!isStandard && !isUltimate ? <div className='bBlocksPricingTableAmountWrap priceAmountWrap'>{priceAmountEl}</div> : ''}
 			{!isBasic && <br />}
 
-			{linkLabel && <RichText className='priceLink' tagName='a' value={linkLabel} href={sanitizeURL(link)} onChange={val => updatePriceTable('linkLabel', val)} placeholder={__('Link Label', 'b-blocks')} inlineToolbar />}
+			{linkLabel && <RichText className='bBlocksPricingTableLink priceLink' tagName='a' value={linkLabel} href={sanitizeURL(link)} onChange={val => updatePriceTable('linkLabel', val)} placeholder={__('Link Label', 'b-blocks')} inlineToolbar />}
 		</div>
 	</div>;
 }

@@ -1,8 +1,9 @@
 name: Plugin Check
 
-# Builds b-blocks the way release.yml does and runs WordPress Plugin Check on the result, on every push to main and
-# every pull request into it. Unlike the check in release.yml, a Plugin Check error fails this run, so a problem
-# shows before a version is tagged. Nothing is released or uploaded here.
+# Builds b-blocks the way release.yml does and runs WordPress Plugin Check on the result, and the WordPress security
+# rules of PHPCS on the source, on every push to main and every pull request into it. An error fails this run, but it
+# does not stop release.yml, which makes the zip of the same push: look here before you use that zip. Nothing is
+# released or uploaded here.
 on:
   push:
     branches:
@@ -21,6 +22,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Check out b-blocks
         uses: actions/checkout@v6
@@ -68,8 +70,6 @@ jobs:
           rm -f b-blocks/vendor/enshrined/svg-sanitize/src/svg-scanner.php
           find b-blocks \( -name '*.map' -o -name '.DS_Store' \) -delete
           # Same exclusions as make-zip.mjs and release.yml.
-          rm -f b-blocks/build/index-rtl.css b-blocks/build/admin-dashboard-rtl.css b-blocks/build/script-rtl.css b-blocks/build/template-library-rtl.css
-          rm -f b-blocks/build/cursor/cursor-rtl.css b-blocks/build/cursor/settings-rtl.css b-blocks/build/b-blocks-ai/content-generate-ai-rtl.css b-blocks/build/image-gallery/swiper-lazy-rtl.css
           rm -f b-blocks/languages/b-blocks-js.pot b-blocks/build/script.js b-blocks/build/script.asset.php
 
       # Plugin Check ran out of memory at WordPress's 256M cap (WP_MAX_MEMORY_LIMIT) while scanning the full build.
@@ -79,12 +79,36 @@ jobs:
         run: |
           echo '{ "config": { "WP_MEMORY_LIMIT": "1024M", "WP_MAX_MEMORY_LIMIT": "1024M" } }' > .wp-env.override.json
 
-      # An ERROR fails this run (warnings are listed only). The offloading code is ignored: its only hits are the
-      # emoji check in includes/Performance.php and the captcha siteverify URLs in includes/blocks/form/Integrations.php,
-      # which load nothing (explained to the review team). Check by hand that no other file hits it before a release.
+      # An ERROR fails this run (warnings are listed only). No code is ignored here: a line that is safe says why in a
+      # phpcs:ignore comment of its own.
       - name: Plugin Check
         uses: wordpress/plugin-check-action@v1
         with:
           build-dir: ./dist/b-blocks
           slug: b-blocks
-          ignore-codes: PluginCheck.CodeAnalysis.Offloading.OffloadedContent
+
+  # The WordPress security rules of PHPCS (phpcs.xml.dist) on the PHP source: any finding fails the run.
+  phpcs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out b-blocks
+        uses: actions/checkout@v6
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
+
+      # In a folder of its own: composer.json of the plugin ships with it and lists only what the plugin needs.
+      - name: Install the WordPress coding standards
+        run: |
+          mkdir -p "$RUNNER_TEMP/phpcs" && cd "$RUNNER_TEMP/phpcs"
+          composer init --name=bplugins/phpcs --no-interaction --quiet
+          composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer require --dev --no-interaction --no-progress wp-coding-standards/wpcs:^3.1
+
+      - name: PHPCS security rules
+        run: '"$RUNNER_TEMP/phpcs/vendor/bin/phpcs"'

@@ -118,7 +118,7 @@ const Elements = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 				</>}
 			</>}
 			<Notice className='bPlMT20' status='info' isDismissible={false}>
-				{__('Author Link, Author Icon, Date Format, Date Icon, Category Icon and Comment Icon are Pro options.', 'b-blocks')}
+				{__('Turning off the author link, custom author, date, category and comment icons, and the date format are Pro options.', 'b-blocks')}
 			</Notice>
 		</PanelBody>
 

@@ -47,15 +47,14 @@ export default withSelect((select, props) => {
 	const { size } = layout;
 
 	const { getEntityRecord } = select('core');
-	const { getDeviceType, getEditedPostAttribute } = select('core/editor');
 
-	const featureMediaID = getEditedPostAttribute('featured_media');
+	const featureMediaID = select('core/editor')?.getEditedPostAttribute?.('featured_media');
 	const mediaObj = getEntityRecord('postType', 'attachment', featureMediaID, { context: 'view' });
 
 	const featuredImageURL = mediaObj?.media_details?.sizes[size]?.source_url || mediaObj?.source_url;
 
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
 		featuredImageURL
 	}
 })(Edit);

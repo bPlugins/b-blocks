@@ -1,8 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { queryAction, queryAttributes } from '../utils/data';
+import { nonceAction, queryAction, queryAttributes } from '../utils/data';
 
-const useAjaxProducts = ( ajaxUrl, nonce, attributes, pageNumber = 1, termId = 0, skip = false, attempt = 0 ) => {
+const post = ( url, fields ) => fetch( url, {
+	method: 'POST',
+	credentials: 'same-origin',
+	headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+	body: new URLSearchParams( fields ).toString()
+} );
+
+// A cached page can be older than the nonce printed in it: ask for a fresh one once, then try again.
+const query = async ( url, nonce, fields ) => {
+	const res = await post( url, { ...fields, _wpnonce: nonce } );
+	if ( 403 !== res.status ) return res.json();
+
+	const fresh = await post( url, { action: nonceAction } ).then( ( r ) => r.json() );
+
+	return post( url, { ...fields, _wpnonce: fresh?.data?.nonce || '' } ).then( ( r ) => r.json() );
+};
+
+const useAjaxProducts = ( ajaxUrl, nonce, attributes, pageNumber = 1, termId = 0, skip = false, attempt = 0, soldKey = '' ) => {
 	const queryAttr = queryAttributes( attributes );
 
 	const signature = JSON.stringify( queryAttr );
@@ -31,21 +48,13 @@ const useAjaxProducts = ( ajaxUrl, nonce, attributes, pageNumber = 1, termId = 0
 		setIsLoading( true );
 		setHasError( false );
 
-		const body = new URLSearchParams( {
+		query( ajaxUrl, nonce, {
 			action: queryAction,
-			_wpnonce: nonce,
+			soldKey,
 			queryAttr: signatureRef.current,
 			pageNumber: String( pageNumber ),
 			termId: String( termId )
-		} );
-
-		fetch( ajaxUrl, {
-			method: 'POST',
-			credentials: 'same-origin',
-			headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-			body: body.toString()
 		} )
-			.then( ( res ) => res.json() )
 			.then( ( json ) => {
 				if ( ! isLatest() ) return;
 
@@ -62,7 +71,7 @@ const useAjaxProducts = ( ajaxUrl, nonce, attributes, pageNumber = 1, termId = 0
 			.finally( () => {
 				if ( isLatest() ) setIsLoading( false );
 			} );
-	}, [ ajaxUrl, nonce, pageNumber, termId, skip, attempt ] );
+	}, [ ajaxUrl, nonce, soldKey, pageNumber, termId, skip, attempt ] );
 
 	return {
 		respPage: data?.page ?? 0,

@@ -55,13 +55,13 @@ const Slider = ({ attributes, initialSlide = 0, isBackend = false, device = 'des
 		{slides?.map((slide, index) => {
 			const { position, title, description, btnText, btnLink } = slide;
 
-			return <SwiperSlide key={index} className={`slide-${index}`}>
-				<div className={`slideContent ${position?.split(' ')?.join('-') || 'center-center'}`}>
-					{isTitle && title && <h2 className='slideTitle' dangerouslySetInnerHTML={{ __html: sanitizeHTML(title) }} />}
+			return <SwiperSlide key={index} className={`bBlocksSliderSlide slide-${index}`}>
+				<div className={`bBlocksSliderContent slideContent ${position?.split(' ')?.join('-') || 'center-center'}`}>
+					{isTitle && title && <h2 className='bBlocksSliderTitle slideTitle' dangerouslySetInnerHTML={{ __html: sanitizeHTML(title) }} />}
 
-					{isDesc && description && <p className='slideDesc' dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }} />}
+					{isDesc && description && <p className='bBlocksSliderDesc slideDesc' dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }} />}
 
-					{isBtn && btnText && <a href={isBackend ? '#' : sanitizeURL(btnLink)} target={!isBackend && '_blank' === linkTarget ? '_blank' : undefined} rel={!isBackend && '_blank' === linkTarget ? 'noopener noreferrer' : undefined} className='slideBtn' dangerouslySetInnerHTML={{ __html: sanitizeHTML(btnText) }} />}
+					{isBtn && btnText && <a href={isBackend ? '#' : sanitizeURL(btnLink)} target={!isBackend && '_blank' === linkTarget ? '_blank' : undefined} rel={!isBackend && '_blank' === linkTarget ? 'noopener noreferrer' : undefined} className='bBlocksSliderBtn slideBtn' dangerouslySetInnerHTML={{ __html: sanitizeHTML(btnText) }} />}
 				</div>
 			</SwiperSlide>
 		})}

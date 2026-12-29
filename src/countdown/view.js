@@ -11,7 +11,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const countdownEls = document.querySelectorAll('.wp-block-b-blocks-countdown');
+	const countdownEls = document.querySelectorAll('.wp-block-b-blocks-countdown[data-attributes]');
 	countdownEls.forEach(countdownEl => {
 		const attributes = JSON.parse(countdownEl.dataset.attributes);
 
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
 const Box = (props) => {
 	const { is, boxClass, digit, isLabels, label } = props;
 
-	return is && <div className={`countdownItem ${boxClass}`}>
+	return is && <div className={`bBlocksCountdownItem countdownItem ${boxClass}`}>
 		<span className='bBlocksCountdownDigit digit'>{digit}</span>
 		{(isLabels && label) && <label className='bBlocksCountdownLabel label' dangerouslySetInnerHTML={{ __html: sanitizeHTML(label) }} />}
 	</div>;

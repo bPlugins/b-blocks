@@ -22,13 +22,13 @@ const Edit = props => {
 			<Style attributes={attributes} id={`block-${clientId}`} />
 
 			<div className={prefix}>
-				<div className='alert'>
-					{icon?.class && <i className={`alertIcon ${icon?.class}`}></i>}
+				<div className='bBlocksAlertBox alert'>
+					{icon?.class && <i className={`bBlocksAlertIcon alertIcon ${icon?.class}`}></i>}
 
-					<RichText className='alertMessage' tagName='span' value={message} onChange={val => setAttributes({ message: val })} placeholder={__('Alert Message', 'b-blocks')} inlineToolbar />
+					<RichText className='bBlocksAlertMessage alertMessage' tagName='span' value={message} onChange={val => setAttributes({ message: val })} placeholder={__('Alert Message', 'b-blocks')} inlineToolbar />
 
 					{isDismiss && <Tooltip text='Hide will only work in frontend' placement='top' position='top'>
-						<i className='alertClose fa fa-times-circle'></i>
+						<i className='bBlocksAlertClose alertClose fa fa-times-circle'></i>
 					</Tooltip>}
 				</div>
 			</div>

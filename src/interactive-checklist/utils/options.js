@@ -1,8 +1,6 @@
 import { __ } from '@wordpress/i18n';
 
 export const prefix = 'bBlocksInteractiveChecklist';
-export const MAX_ITEMS = 30;
-
 export const UNITS = [
 	{ label: 'px', value: 'px' },
 	{ label: 'em', value: 'em' },

@@ -1,6 +1,5 @@
 import { createRoot } from 'react-dom/client';
 
-import './style.scss';
 import { ImageCompare } from './Components/Common/ImageCompare';
 import Style from './Components/Common/Style';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
@@ -10,7 +9,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const imageCompareEls = document.querySelectorAll('.wp-block-b-blocks-image-comparison');
+	const imageCompareEls = document.querySelectorAll('.wp-block-b-blocks-image-comparison[data-attributes]');
 	imageCompareEls.forEach(imgCompareEl => {
 		const attributes = JSON.parse(imgCompareEl.dataset.attributes);
 		const { isLabel, beforeLabel, afterLabel, isCap, cap, orientation } = attributes;

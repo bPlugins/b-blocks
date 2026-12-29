@@ -677,7 +677,7 @@ class BBlocksPerformance {
 
 		// The query's names first: a name outside "Allowed query parameters" means no cache. Then only the
 		// values of the allowed names are read, each sanitized.
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only cache key.
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- read-only cache key; every $key comes from $_GET.
 		$allowed = array_filter( array_map( 'trim', explode( ',', $c['allowedQuery'] ) ) );
 		if ( array_diff( array_keys( $_GET ), $allowed ) ) {
 			return '';
@@ -686,7 +686,7 @@ class BBlocksPerformance {
 		foreach ( array_keys( $_GET ) as $key ) {
 			$query[ $key ] = sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
 		}
-		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
 
 		foreach ( array_filter( array_map( 'trim', explode( ',', $c['neverCache'] ) ) ) as $pattern ) {
 			$regex = '#^' . str_replace( '\*', '.*', preg_quote( '/' . ltrim( $pattern, '/' ), '#' ) ) . '$#i';
@@ -1296,14 +1296,14 @@ class BBlocksPerformance {
 			// The address as the page cache keys it: the request path, and only "Allowed query parameters".
 			// The query's names (without the message after one of this menu's own actions), and the values of
 			// the allowed names only, each sanitized.
-			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only.
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- read-only; every $key comes from $_GET.
 			$names   = array_diff( array_keys( $_GET ), [ 'bblocks_cache_done', 'bblocks_cache_counts' ] );
 			$allowed = array_filter( array_map( 'trim', explode( ',', $this->s['caching']['allowedQuery'] ) ) );
 			$query   = [];
 			foreach ( array_intersect( $names, $allowed ) as $key ) {
 				$query[ $key ] = sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
 			}
-			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
 			// The address being viewed (…/2/, /comment-page-2/, ?lang=… each have their own copy); the post only for its rules.
 			$post = is_singular() ? get_queried_object() : null;
 			$home = wp_parse_url( home_url() );
@@ -2120,8 +2120,8 @@ class BBlocksPerformance {
 	 * ===================================================================== */
 
 	public function start_buffer() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- debug switch, read only.
 		// AMP pages allow no custom scripts (the delay loader) and validate their own CSS: left exactly as printed.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- debug switch, read only.
 		if ( is_customize_preview() || is_preview() || is_feed() || is_robots() || is_trackback() || is_embed() || isset( $_GET['bblocks-nooptimize'] ) || ( function_exists( 'amp_is_request' ) && amp_is_request() ) ) {
 			return;
 		}
@@ -3409,6 +3409,12 @@ class BBlocksPerformance {
 
 	/** Block editor: after a save, list the images that kept the post from publishing. */
 	public function alt_editor_notice() {
+		// Only a post is saved with this check. The Widgets screen and the Customizer have none, and WordPress warns when a
+		// script that needs wp-editor loads there.
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( is_customize_preview() || ( $screen && in_array( $screen->base, [ 'widgets', 'customize' ], true ) ) ) {
+			return;
+		}
 		$draft = __( 'Saved as a draft, not published: add alt text to these images first —', 'b-blocks' );
 		$live  = __( 'These images have no alt text yet —', 'b-blocks' );
 		wp_register_script( 'bblocks-alt-guard', false, [ 'wp-data', 'wp-notices', 'wp-editor' ], B_BLOCKS_VERSION, true );
@@ -3506,10 +3512,13 @@ class BBlocksPerformance {
 		}
 		return array_values( array_filter( $urls, function ( $url ) use ( $fonts ) {
 			$href = is_array( $url ) ? ( $url['href'] ?? '' ) : $url;
-			if ( $fonts['disableGoogle'] && preg_match( '#fonts\.(googleapis|gstatic)\.com#', $href ) ) {
+			// WordPress gives the hosts of enqueued files without a scheme.
+			$host = strtolower( (string) wp_parse_url( preg_match( '#^(https?:)?//#i', $href ) ? $href : '//' . $href, PHP_URL_HOST ) );
+			if ( $fonts['disableGoogle'] && in_array( $host, [ 'fonts.googleapis.com', 'fonts.gstatic.com' ], true ) ) {
 				return false;
 			}
-			return ! ( $this->s['platform']['disableEmojis'] && false !== strpos( $href, 's.w.org' ) );
+			// WordPress loads its emoji images from a w.org host.
+			return ! ( $this->s['platform']['disableEmojis'] && preg_match( '/(^|\.)w\.org$/', $host ) );
 		} ) );
 	}
 

@@ -66,20 +66,6 @@ class Sanitize
 			return $text;
 		}
 
-		if ( false !== stripos( $text, '<svg' ) ) {
-			$text = preg_replace_callback(
-				isset( $extra['style'] ) ? self::SVG_OUTSIDE_STYLE : self::SVG,
-				static function ( $matches ) {
-					return self::svg( $matches[0] );
-				},
-				$text
-			);
-
-			if ( ! is_string( $text ) ) {
-				return '';
-			}
-		}
-
 		return self::html( $text, $extra );
 	}
 
@@ -118,12 +104,13 @@ class Sanitize
 			return self::$cache[ $key ];
 		}
 
+		// Each icon is cleaned once, as it is taken out: what is left around it can't form a new <svg> that nobody checked.
 		$icons = [];
 		$token = 'bblockssvg' . wp_generate_password( 12, false ) . 'x';
 		$html  = preg_replace_callback(
 			isset( $extra['style'] ) ? self::SVG_OUTSIDE_STYLE : self::SVG,
 			static function ( $matches ) use ( &$icons, $token ) {
-				$icons[] = $matches[0];
+				$icons[] = self::svg( $matches[0] );
 				return $token . ( count( $icons ) - 1 ) . 'x';
 			},
 			$html
@@ -145,6 +132,16 @@ class Sanitize
 			$clean = wp_kses( (string) preg_replace( '#<(script|style)\b[^>]*>.*?(?:</\1\b[^>]*>|$)#is', '', $html ), $allowed );
 		}
 
+		// An icon goes back between tags only: inside an attribute its quotes would end the value and start new attributes.
+		if ( $icons ) {
+			$clean = preg_replace_callback(
+				'#<[a-z/][^>]*>#i',
+				static function ( $matches ) use ( $token ) {
+					return preg_replace( "/{$token}\\d+x/", '', $matches[0] );
+				},
+				$clean
+			);
+		}
 		foreach ( $icons as $i => $icon ) {
 			$clean = str_replace( $token . $i . 'x', $icon, $clean );
 		}
@@ -374,6 +371,57 @@ class Sanitize
 		}
 
 		return $attributes;
+	}
+
+	/** Block settings with script addresses (javascript:, vbscript:, an HTML page as data:) emptied. Text settings stay as they are. */
+	public static function addresses( $attributes )
+	{
+		array_walk_recursive( $attributes, static function ( &$value, $key ) {
+			if ( is_string( $value ) && preg_match( '/(?:url|src|link|source|poster|image|img|photo|avatar|art|file|icon|upload|href)$/i', (string) $key )
+				&& preg_match( '#^(?:javascript|vbscript|data:(?:text|application)/x?html)#i', (string) preg_replace( '/[\x00-\x20]+/', '', $value ) ) ) {
+				$value = '';
+			}
+		} );
+
+		return $attributes;
+	}
+
+	/**
+	 * An uploaded SVG from a block setting. The page script writes that file into the page (src/utils/SafeSVG.js), so it
+	 * must be an .svg file of this site: in the uploads or another content folder, or the Media Library file with that ID
+	 * (its address can be on a CDN). Another web address is only shown as an image. Anything else is dropped.
+	 *
+	 * @return array{0: string, 1: bool} The address, and whether it is a file of this site.
+	 */
+	public static function svgFile( $url, $id = 0 )
+	{
+		$url = is_string( $url ) ? trim( $url ) : '';
+		if ( false !== strpos( $url, '<' ) ) {
+			// The code itself: SVG Draw saves that.
+			return [ self::markup( $url ), false ];
+		}
+
+		$url = esc_url_raw( $url, [ 'http', 'https' ] );
+		if ( '' === $url || ! preg_match( '/\.svg$/i', (string) wp_parse_url( $url, PHP_URL_PATH ) ) ) {
+			return [ $url, false ];
+		}
+
+		// Without the scheme: a site that moved to https still has http addresses in old posts.
+		$bare = static function ( $address ) {
+			return (string) preg_replace( '#^(?:https?:)?//#i', '', $address );
+		};
+		$file = $bare( '/' === $url[0] && '//' !== substr( $url, 0, 2 ) ? home_url( $url ) : $url );
+		if ( preg_match( '#(?:^|/|%2f)(?:\.|%2e){2}(?:/|%2f|$)#i', $file ) ) {
+			return [ $url, false ];
+		}
+
+		foreach ( [ wp_get_upload_dir()['baseurl'], content_url() ] as $folder ) {
+			if ( 0 === strpos( $file, trailingslashit( $bare( $folder ) ) ) ) {
+				return [ $url, true ];
+			}
+		}
+
+		return [ $url, $id && is_numeric( $id ) && $bare( (string) wp_get_attachment_url( (int) $id ) ) === $file ];
 	}
 
 	public static function sanitizer()

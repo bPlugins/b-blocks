@@ -28,11 +28,12 @@ const mount = () => {
 		const firstData = parse(el.dataset.firstProducts, {});
 
 		createRoot(el).render(
-			<ProductGrid firstData={firstData} ajaxUrl={ajaxUrl} nonce={nonce} attributes={attributes} id={el.id} />
+			<ProductGrid firstData={firstData} ajaxUrl={ajaxUrl} nonce={nonce} soldKey={el.dataset.soldKey} attributes={attributes} id={el.id} />
 		);
 
 		el.removeAttribute('data-attributes');
 		el.removeAttribute('data-nonce');
+		el.removeAttribute('data-sold-key');
 		el.removeAttribute('data-first-products');
 	});
 };

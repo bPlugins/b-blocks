@@ -97,11 +97,10 @@ const Style = ({ attributes, setAttributes, updateObj, device, gradients }) => {
 };
 export default compose(
 	withSelect((select) => {
-		const { getDeviceType } = select("core/editor");
 		const { gradients } = select('core/block-editor').getSettings();
 
 		return {
-			device: getDeviceType()?.toLowerCase(),
+			device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
 			gradients: gradients.length > 12 ? gradients.slice(0, 12) : gradients
 		};
 	})

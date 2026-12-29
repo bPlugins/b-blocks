@@ -5,7 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $prefix = 'bBlocksInfographic';
 $attributes = BBlocks\Inc\Sanitize::attributes( $attributes );
-$id     = empty( $attributes['blockId'] ) ? wp_unique_id( "$prefix-" ) : "$prefix-" . $attributes['blockId'];
+// view.js writes this id into its CSS rules as a selector: letters, digits, "-" and "_" only.
+$block_id = is_string( $attributes['blockId'] ?? '' ) ? preg_replace( '/[^\w-]/', '', $attributes['blockId'] ?? '' ) : '';
+$id       = '' === $block_id ? wp_unique_id( "$prefix-" ) : "$prefix-" . $block_id;
 ?>
 <div
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>

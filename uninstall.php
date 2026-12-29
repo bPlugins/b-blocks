@@ -91,10 +91,11 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 		// so Files.php does not remove them one by one).
 		do {
 			$bblocks_ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( %s, %s ) LIMIT 200", 'bblocks_form_entry', 'bb_form_entry' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$bblocks_deleted = 0;
 			foreach ( $bblocks_ids as $bblocks_id ) {
-				wp_delete_post( (int) $bblocks_id, true );
+				$bblocks_deleted += wp_delete_post( (int) $bblocks_id, true ) ? 1 : 0;
 			}
-		} while ( $bblocks_ids );
+		} while ( $bblocks_deleted ); // None deleted: nothing left, or another plugin keeps them.
 
 		// Files: the private form uploads, the saved CSS files and the page cache (with the local fonts). A folder
 		// is removed only when it really lies inside its root, and links are deleted, never followed.

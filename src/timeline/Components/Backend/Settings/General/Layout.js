@@ -73,9 +73,7 @@ const Layout = ( { attributes, device, updateObj } ) => {
 };
 
 export default withSelect( ( select ) => {
-	const { getDeviceType } = select( 'core/editor' );
-
 	return {
-		device: getDeviceType()?.toLowerCase() || 'desktop'
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop'
 	};
 } )( Layout );

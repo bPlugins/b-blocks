@@ -21,18 +21,55 @@ class Image {
 	/**
 	 * Some templates use files kept on other sites (image hosts, test sites). Nothing may load from there: an image
 	 * becomes this plugin's placeholder, a Lottie file its demo animation, a video's address is emptied (the Video block
-	 * then asks for a video), and a stylesheet's @import is removed. Normal links stay. The address is replaced as text,
-	 * so a block's settings and its saved HTML still match.
+	 * then asks for a video), and a stylesheet's @import is removed. The address is replaced as text, so a block's
+	 * settings and its saved HTML still match.
 	 */
 	public static function without_outside_files( $content ) {
 		$hosts = self::hosts();
+		// Old templates name the template server with http://, which only redirects to https://.
+		$content = preg_replace( '#\bhttp:((?:\\\\?/){2}(?:templates|forum)\.bplugins\.com\b)#i', 'https:$1', (string) $content );
+
+		return self::replace_files( $content, static function ( $host ) use ( $hosts ) {
+			return ! in_array( $host, $hosts, true );
+		} );
+	}
+
+	/**
+	 * The last step of an import, after the images were copied to the Media Library: nothing may stay on the template
+	 * server either (its demo videos, an image that could not be copied, every image when the user may not upload).
+	 * Links to that server, to bPlugins' own pages and to the demo sites a template was made on become "#".
+	 */
+	public static function without_template_server( $content ) {
+		// A site that runs the library itself keeps its own files.
+		$hosts   = array_diff( self::hosts(), [ strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ] );
+		$content = self::replace_files( $content, static function ( $host ) use ( $hosts ) {
+			return in_array( $host, $hosts, true );
+		} );
+		$quote   = '(?:["\']|\\\\?&quot;|\\\\u002[27])';
+
+		return (string) preg_replace_callback(
+			"#((?:href|data-id)={$quote}|\"[a-z]*(?:link|url)\":\")(https?:(?:[^\s\"'<>()\\\\]|\\\\u0026|\\\\u002d|\\\\/)+)#i",
+			static function ( $m ) use ( $hosts ) {
+				$parts = wp_parse_url( str_replace( [ '\\/', '\u0026', '\u002d' ], [ '/', '&', '-' ], $m[2] ) );
+				$host  = strtolower( $parts['host'] ?? '' );
+				$demo  = in_array( $host, $hosts, true )
+					|| preg_match( '#(?:^|\.)(?:bplugins\.(?:com|net)|pixellyo\.com|vercel\.app|tastewp\.com|local|localhost)$#', $host )
+					|| preg_match( '#^/(?:company/|@)?b_?plugins#i', $parts['path'] ?? '' );
+				return $demo && strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) !== $host ? $m[1] . '#' : $m[0];
+			},
+			$content
+		);
+	}
+
+	/** Replaces every address of a file on a host $is_remote( $host ) names. */
+	private static function replace_files( $content, $is_remote ) {
 		// In a block comment, & is written \u0026 and -- as \u002d\u002d; a quote (\u0022) ends the address.
 		$url   = '(?:https?:)?(?:\\\\?/){2}[a-z0-9.-]+(?::\d+)?(?:\\\\?/|\?)(?:[^\s"\'<>()\\\\]|\\\\u0026|\\\\u002d|\\\\/)*';
 		$quote = '(?:["\']|\\\\?&quot;|\\\\u002[27])';
 
-		$parse = static function ( $address ) use ( $hosts ) {
+		$parse = static function ( $address ) use ( $is_remote ) {
 			$parts = wp_parse_url( str_replace( [ '\\/', '\u0026', '\u002d' ], [ '/', '&', '-' ], $address ) );
-			return empty( $parts['host'] ) || in_array( strtolower( $parts['host'] ), $hosts, true ) ? null : $parts;
+			return empty( $parts['host'] ) || ! $is_remote( strtolower( $parts['host'] ) ) ? null : $parts;
 		};
 		$image = B_BLOCKS_ASSETS . 'images/template-image.svg';
 
@@ -280,7 +317,7 @@ class Image {
 	}
 
   public function bblocks_is_valid_image( $link = '' ) {
-		return preg_match( '/^((https?:\/\/)|(www\.))([a-z0-9-].?)+(:[0-9]+)?\/[\w\-]+\.(jpg|png|gif|jpeg|webp)\/?$/i', $link );
+		return in_array( strtolower( pathinfo( (string) wp_parse_url( $link, PHP_URL_PATH ), PATHINFO_EXTENSION ) ), [ 'jpg', 'jpeg', 'png', 'gif', 'webp' ], true );
 	}
 }
 new Image();

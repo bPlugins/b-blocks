@@ -11,6 +11,9 @@ setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 document.addEventListener('DOMContentLoaded', () => {
 	const sectionHeadingEls = document.querySelectorAll('.wp-block-b-blocks-section-heading');
 	sectionHeadingEls.forEach(sectionHeadingEl => {
+		// A page cached before 2.2.0 has the whole block in its HTML and no settings here: it stays as it is.
+		if (!sectionHeadingEl.dataset.attributes) return;
+
 		const attributes = JSON.parse(sectionHeadingEl.dataset.attributes);
 		createRoot(sectionHeadingEl).render(<>
 			<Style attributes={attributes} id={sectionHeadingEl.id} />

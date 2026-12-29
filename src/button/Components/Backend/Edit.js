@@ -33,7 +33,7 @@ const Edit = props => {
 			<Style {...{ attributes, id: `block-${clientId}` }} />
 
 			<Button {...{ attributes, ref: buttonEl, isBackend: true }}>
-				<RichText className='btnText' tagName='span' value={text} onChange={val => setAttributes({ text: val })} placeholder={__('Button Text', 'b-blocks')} />
+				<RichText className='bBlocksBtnText btnText' tagName='span' value={text} onChange={val => setAttributes({ text: val })} placeholder={__('Button Text', 'b-blocks')} />
 			</Button>
 		</div>
 	</>;

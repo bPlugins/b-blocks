@@ -15,8 +15,6 @@ export const makeKey = (keyPrefix = 'ct') => `${keyPrefix}-${Date.now()}-${Math.
 export const safeTheme = (value) => (themes.includes(value) ? value : 'default');
 export const safeAlignment = (value) => (alignments.includes(value) ? value : 'center');
 
-export const toPx = (value, fallback) => `${parseInt(value, 10) || fallback}px`;
-
 
 export const bgValue = (bg, fallback = '') => {
 	if (!bg) return fallback;

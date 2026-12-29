@@ -3,7 +3,7 @@ export const prefix = 'bBlocksWooProductGrid';
 export const wrapperClass = 'b-blocks-woo-product-grid';
 
 export const queryAction = 'bblocks_wpg_query';
-export const cartAction = 'bblocks_wpg_add_to_cart';
+export const nonceAction = 'bblocks_wpg_nonce';
 export const searchAction = 'bblocks_wpg_search';
 
 export const contentElements = {
@@ -13,8 +13,6 @@ export const contentElements = {
 	category: 'Category',
 	soldCount: 'Sold Count'
 };
-
-export const defaultContentOrder = [ 'price', 'rating', 'title', 'category', 'soldCount' ];
 
 const pick = ( group, keys ) => Object.fromEntries(
 	keys.filter( ( key ) => group && key in group ).map( ( key ) => [ key, group[ key ] ] )

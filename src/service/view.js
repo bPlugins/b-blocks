@@ -6,7 +6,7 @@ import Style from './Components/Common/Style';
 import Service from './Components/Common/Service';
 
 document.addEventListener('DOMContentLoaded', () => {
-	const serviceEls = document.querySelectorAll('.wp-block-b-blocks-service');
+	const serviceEls = document.querySelectorAll('.wp-block-b-blocks-service[data-attributes]');
 	serviceEls.forEach(serviceEl => {
 		const attributes = JSON.parse(serviceEl.dataset.attributes);
 		const { isTitle, title, isDesc, desc, link, linkIn } = attributes;
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
 						<h3 className='bBlocksServiceTitle title' dangerouslySetInnerHTML={{ __html: sanitizeHTML(title) }} />}
 				</>}
 
-				{isDesc && desc && <p className='description' dangerouslySetInnerHTML={{ __html: sanitizeHTML(desc) }} />}
+				{isDesc && desc && <p className='bBlocksServiceDescription description' dangerouslySetInnerHTML={{ __html: sanitizeHTML(desc) }} />}
 			</Service>
 		</>);
 

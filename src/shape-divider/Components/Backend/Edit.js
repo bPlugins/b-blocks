@@ -1,4 +1,5 @@
 import { useBlockProps, InnerBlocks, Inserter } from '@wordpress/block-editor';
+import { hasBlockSupport } from '@wordpress/blocks';
 import { Button } from '@wordpress/components';
 
 import Settings from './Settings/Settings';
@@ -8,47 +9,19 @@ import useInnerTemplate from '../../../utils/useInnerTemplate';
 
 const innerBlocksTemplate = [
 	['core/heading', { content: 'Creative Shape Divider', textAlign: "center", style: { typography: { fontSize: "52px" } }, textColor: 'white' }],
-	[
-		'core/paragraph', {
-			content: 'The Gutenberg Shape Divider plugin is an innovative tool designed to enhance the visual appeal and creativity of websites built using the WordPress Gutenberg editor. With its intuitive interface and powerful features, this plugin empowers users to create unique and captivating designs by adding customizable shape dividers to their web pages.',
-			align: 'center',
-			style: { typography: { fontSize: '18px' } },
-			textColor: 'white'
-		}
-	],
-	// [
-	// 	'core/buttons',
-	// 	{
-	// 		layout: {
-	// 			type: 'flex',
-	// 			justifyContent: 'center'
-	// 		}
-	// 	},
-	// 	[[
-	// 		'core/button', {
-	// 			text: 'View Demo',
-	// 			textColor: 'wp-block-button__link has-ast-global-color-5-color has-text-color wp-element-button',
-	// 			style: {
-	// 				spacing: {
-	// 					padding: {
-	// 						top: 'var(preset | spacing | 40)',
-	// 						right: 'var(preset | spacing | 40)',
-	// 						bottom: 'var(preset | spacing | 40)',
-	// 						left: 'var(preset | spacing | 40)'
-	// 					}
-	// 				}
-	// 			},
-	// 			// className: 'is-style-outline'
-	// 			className: 'wp-block-button is-style-outline'
-	// 		}
-	// 	]]
-	// ]
+	['core/paragraph', { content: 'Write a short text here. The shape below divides this section from the next one.', align: 'center', style: { typography: { fontSize: '18px' } }, textColor: 'white' }],
+];
+
+// WordPress 7.0 centers a paragraph with style.typography.textAlign: its align attribute is deprecated there.
+const centeredTemplate = [
+	innerBlocksTemplate[0],
+	['core/paragraph', { ...innerBlocksTemplate[1][1], align: undefined, style: { typography: { fontSize: '18px', textAlign: 'center' } } }],
 ];
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId } = props;
 
-	useInnerTemplate(clientId, innerBlocksTemplate);
+	useInnerTemplate(clientId, hasBlockSupport('core/paragraph', 'typography.textAlign') ? centeredTemplate : innerBlocksTemplate);
 
 	return <>
 

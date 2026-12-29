@@ -1,6 +1,7 @@
 <?php
 namespace BBlocks\Inc\Templates;
 
+use BBlocks\Inc\BlocksList;
 use BBlocks\Inc\Sanitize;
 
 if ( !defined( 'ABSPATH' ) ) {
@@ -389,7 +390,7 @@ class Templates {
 				$page     = is_wp_error( $response ) ? [] : json_decode( wp_remote_retrieve_body( $response ), true );
 				$template = $page['patterns'][0] ?? [];
 				if ( $id === absint( $template['ID'] ?? 0 ) && is_string( $template['original_content'] ?? null ) ) {
-					$content = Image::without_outside_files( Sanitize::blocks( $template['original_content'] ) );
+					$content = self::without_unknown_blocks( Image::without_outside_files( Sanitize::blocks( $template['original_content'] ) ) );
 				}
 			}
 
@@ -399,10 +400,10 @@ class Templates {
 				wp_send_json_error( __( 'This template could not be loaded from the Template Library. Close the library, open it again and import the template once more.', 'b-blocks' ) );
 			}
 
-			// Sideloading copies the template's images into the media library, so it is limited to
-			// users who may upload. Everyone else gets the markup with its original image URLs.
+			// Sideloading copies the template's images into the media library, so it is limited to users who may
+			// upload. What is not copied is replaced: an imported template loads nothing from the template server.
 			$data = current_user_can( 'upload_files' ) ? Image::instance()->maybe_import_images( $content ) : $content;
-			wp_send_json_success( $data );
+			wp_send_json_success( Image::without_template_server( $data ) );
 		} catch ( \Throwable $th ) {
 			wp_send_json_error( __( 'The template could not be imported. Please try again.', 'b-blocks' ) );
 		}
@@ -463,6 +464,23 @@ class Templates {
 		\BBlocksSettings::update( [ 'template_consent' => '1' === sanitize_text_field( wp_unslash( $_POST['allow'] ?? '' ) ) ] );
 
 		wp_send_json_success( [ 'granted' => \BBlocksSettings::templateConsent() ] );
+	}
+
+	/**
+	 * A few templates also use a bBlocks block this plugin does not have; the editor would show "Your site doesn't
+	 * include support for this block". That block is left out, and the blocks inside it stay. A block turned off in
+	 * the dashboard stays too: it works again once it is turned on.
+	 */
+	private static function without_unknown_blocks( $content ) {
+		$disabled = BlocksList::disabled();
+
+		return (string) preg_replace_callback(
+			'#<!-- /?wp:(b-blocks/[a-z0-9-]+)\s.*?-->#s',
+			static function ( $match ) use ( $disabled ) {
+				return \WP_Block_Type_Registry::get_instance()->is_registered( $match[1] ) || in_array( $match[1], $disabled, true ) ? $match[0] : '';
+			},
+			(string) $content
+		);
 	}
 
 	/**

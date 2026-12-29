@@ -27,7 +27,7 @@ const Edit = props => {
 
 			<div className={prefix}>
 				{!!top?.uploadSvg?.url || 'none' !== top?.type && <div className='bBlocksContainerShape bBlocksContainerShapeTop shaped topShaped'>
-					<SVGShape data={top} />
+					<SVGShape data={top} isBackend={true} />
 				</div>}
 
 				<div className={`${prefix}Content`}>
@@ -35,7 +35,7 @@ const Edit = props => {
 				</div>
 
 				{!!bottom?.uploadSvg?.url || 'none' !== bottom?.type ? <div className='bBlocksContainerShape bBlocksContainerShapeBottom shaped bottomShaped'>
-					<SVGShape data={bottom} />
+					<SVGShape data={bottom} isBackend={true} />
 				</div> : null}
 			</div>
 		</div>
@@ -43,11 +43,10 @@ const Edit = props => {
 }
 
 export default withSelect((select, { clientId }) => {
-	const { getDeviceType } = select('core/editor');
 	const { getBlocks } = select('core/block-editor');
 
 	return {
 		innerBlocks: getBlocks(clientId),
-		device: getDeviceType()?.toLowerCase()
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop'
 	}
 })(Edit);

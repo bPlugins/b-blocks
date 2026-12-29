@@ -7,11 +7,11 @@ const Explosion = ({ size = 100, color = '#ffb347', duration = 1.5, delay = 0.05
     ...(isSet(color) && { "--b-blocks-explosion-color": color })
   };
   return (
-    <div style={styles} className="spark-explosion-container">
+    <div style={styles} className="b-blocks-spark-explosion-container spark-explosion-container">
       {[...Array(15)].map((_, i) => (
         <div
           key={i}
-          className="explosion-particle"
+          className="b-blocks-explosion-particle explosion-particle"
           style={{
             transform: `rotate(${i * 24}deg)`,
             animationDelay: `${i * delay}s`,

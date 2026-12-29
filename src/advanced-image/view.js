@@ -8,7 +8,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const advancedImageEls = document.querySelectorAll('.wp-block-b-blocks-advanced-image');
+	const advancedImageEls = document.querySelectorAll('.wp-block-b-blocks-advanced-image[data-attributes]');
 	advancedImageEls.forEach(advancedImageEl => {
 		const attributes = JSON.parse(advancedImageEl.dataset.attributes);
 		const featuredImageURL = advancedImageEl.dataset.featured_image_url;

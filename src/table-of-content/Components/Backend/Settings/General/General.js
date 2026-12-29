@@ -7,7 +7,7 @@ const General = (props) => {
     const { theme } = attributes;
 
     return <>
-        <HelpPanel slug="b-blocks" docsLink="https://bplugins.com/docs/content-slider-block/guides/general" />
+        <HelpPanel slug="b-blocks" docsLink="https://bblockswp.com/docs/" />
 
         <TableContentSettings attributes={attributes} setAttributes={setAttributes} />
         {theme === "default" && <DefaultSettings attributes={attributes} setAttributes={setAttributes} />}

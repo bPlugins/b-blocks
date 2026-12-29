@@ -1,3 +1,4 @@
+import '../utils/i18nFallback';
 import { useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -6,7 +7,7 @@ import Style from './Components/Common/Style';
 import TDViewer from './Components/Common/TDViewer';
 
 document.addEventListener('DOMContentLoaded', () => {
-	const tdViewerEls = document.querySelectorAll('.wp-block-b-blocks-td-viewer');
+	const tdViewerEls = document.querySelectorAll('.wp-block-b-blocks-td-viewer[data-attributes]');
 	tdViewerEls.forEach(tDViewerEl => {
 		const attributes = JSON.parse(tDViewerEl.dataset.attributes);
 

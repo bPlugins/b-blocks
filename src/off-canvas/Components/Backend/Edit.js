@@ -45,11 +45,10 @@ const Edit = (props) => {
 };
 
 export default withSelect((select, { clientId }) => {
-	const { getDeviceType } = select('core/editor');
 	const { getBlocks } = select('core/block-editor');
 
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
 		innerBlocks: getBlocks(clientId)
 	};
 })(Edit);

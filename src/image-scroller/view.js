@@ -5,7 +5,7 @@ import Style from './Components/Common/Style';
 import './style.scss';
 
 document.addEventListener('DOMContentLoaded', () => {
-	const imageScrollerEls = document.querySelectorAll('.wp-block-b-blocks-image-scroller');
+	const imageScrollerEls = document.querySelectorAll('.wp-block-b-blocks-image-scroller[data-attributes]');
 	imageScrollerEls.forEach((imageScrollerEl) => {
 		const attributes = JSON.parse(imageScrollerEl.dataset.attributes);
 

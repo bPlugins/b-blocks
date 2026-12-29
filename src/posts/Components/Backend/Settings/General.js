@@ -69,7 +69,7 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 
 	return <>
 
-		<HelpPanel slug={pluginSlug} docsLink='https://bplugins.com/docs/advanced-post-block' />
+		<HelpPanel slug={pluginSlug} docsLink='https://bblockswp.com/docs/' />
 
 		<PanelBody className='bPlPanelBody' title={__('Layout', 'b-blocks')} initialOpen={true}>
 			<Label className='bPlMB5'>{__('Layout:', 'b-blocks')}</Label>
@@ -169,7 +169,7 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 					__next40pxDefaultSize
 					__nextHasNoMarginBottom
 					__experimentalExpandOnFocus
-					__experimentalShowHowTo={false}
+					help=''
 					label={__('Select Categories:', 'b-blocks')}
 					value={categories.filter(cat => selectedCategories.includes(cat.id)).map(cat => cat.label)}
 					suggestions={categories.map(cat => cat.label)}
@@ -209,19 +209,18 @@ const General = ({ attributes, setAttributes, postTypes, getTaxonomy, device }) 
 
 export default withSelect((select, { attributes }) => {
 	const { getPostTypes, getEntityRecords } = select('core');
-	const { getDeviceType, getCurrentPostType, getCurrentPostId } = select('core/editor');
 
 	const { postType } = attributes;
 	const taxonomies = getEntityRecords('root', 'taxonomy', { per_page: -1 });
 
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
 
 		postTypes: getPostTypes({ per_page: -1 })?.filter(p => p.viewable && !['apb', 'attachment', 'nav_menu_item'].includes(p.slug) && !p.slug.startsWith('wp_'))?.map(({ name, slug }) => ({ label: name, value: slug })),
 
-		currentPostType: getCurrentPostType(),
+		currentPostType: select('core/editor')?.getCurrentPostType?.(),
 
-		currentPostId: getCurrentPostId(),
+		currentPostId: select('core/editor')?.getCurrentPostId?.(),
 
 		allTaxonomies: 'post' === postType ? taxonomies?.filter(tax => tax.types.includes('post')).filter(tax => tax.slug !== 'category' && tax.slug !== 'post_tag') : taxonomies?.filter(tax => tax.types.includes(postType)),
 

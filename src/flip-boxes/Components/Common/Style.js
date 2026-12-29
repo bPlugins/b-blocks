@@ -3,7 +3,7 @@ import { getBackgroundCSS, getBorderCSS, getColorsCSS, getIconCSS, getShadowCSS,
 import { prefix } from '../../utils/data';
 import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
 
-const Style = ({ attributes, id }) => {
+const Style = ({ attributes, id, itemId = 'flipBox' }) => {
 	const { boxes, columnGap, rowGap, boxHeight, textAlign, boxPadding, iconMargin, titleTypo, titleMargin, descTypo, btnTypo, btnPadding } = attributes;
 
 	const mainSl = `#${id}`;
@@ -39,7 +39,7 @@ const Style = ({ attributes, id }) => {
 		${boxes.map((item, index) => {
 			const { frontBG, backBG, border, shadow, frontIcon = {}, frontIconWidth = '70px', backIcon = {}, backIconWidth = '70px', frontTitleColor, backTitleColor, descColor, btnBorder, btnColors, btnHovColors } = item;
 
-			const flipBoxSl = `${mainSl} #flipBox-${index}`;
+			const flipBoxSl = `${mainSl} #${itemId}-${index}`;
 
 			return `
 				${flipBoxSl} .bBlocksFlipBoxesBox{

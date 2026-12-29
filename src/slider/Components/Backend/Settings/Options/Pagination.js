@@ -13,7 +13,7 @@ const Pagination = ({ attributes, setAttributes }) => {
 			<ToggleControl className='bPlMT10' label={__('Enable Pagination Dynamic Bullets', 'b-blocks')} checked={isPageDynamic} onChange={val => setAttributes({ isPageDynamic: val })} />
 		</>}
 		<Notice className='bPlMT20' status='info' isDismissible={false}>
-			{__('Show On Tablet and Show On Mobile are Pro options.', 'b-blocks')}
+			{__('Hiding the pagination on tablet or mobile is a Pro option.', 'b-blocks')}
 		</Notice>
 	</PanelBody>;
 };

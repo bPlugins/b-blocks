@@ -9,7 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The page scripts build a block from the settings its render.php prints in data-attributes (and data-bblocks-advanced).
  * WordPress keeps data-* on any element for every author, so a Contributor could type such an element by hand and have it
  * built like a real block, with settings no render.php has cleaned. When a page is shown, those attributes are taken out
- * of the HTML saved in the post. The saved post is not changed, and no bBlocks block saves them in its own HTML.
+ * of the HTML saved in the post, and of what WordPress adds to it from other places: footnotes, image captions, fields.
+ * The saved post is not changed, and no bBlocks block saves them in its own HTML.
  */
 class TypedMarkup
 {
@@ -25,6 +26,8 @@ class TypedMarkup
 		add_filter( 'render_block_data', [ $this, 'blockData' ], 10, 3 );
 		add_filter( 'render_block', [ $this, 'remember' ], 10, 2 );
 		add_filter( 'get_the_excerpt', [ $this, 'clean' ] );
+		add_filter( 'wp_get_attachment_caption', [ $this, 'clean' ] );
+		add_filter( 'do_shortcode_tag', [ $this, 'gallery' ], 10, 2 );
 	}
 
 	/** Runs for each top-level block (with its inner blocks), before anything of it renders. */
@@ -61,6 +64,10 @@ class TypedMarkup
 	 */
 	function remember( $html, $block )
 	{
+		if ( $this->printsStoredText( $block ) ) {
+			return $this->clean( $html );
+		}
+
 		if ( 0 !== strpos( (string) ( $block['blockName'] ?? '' ), 'b-blocks/' ) || ! is_string( $html ) || ! preg_match( self::FIRST_TAG, $html, $first ) ) {
 			return $html;
 		}
@@ -80,6 +87,27 @@ class TypedMarkup
 		}
 
 		return $html;
+	}
+
+	/** WordPress blocks that print HTML an author saved outside the post's own blocks: blockData() never sees that. */
+	private function printsStoredText( $block )
+	{
+		$name = $block['blockName'] ?? '';
+
+		// Footnotes are post meta, and a bound block prints a custom field.
+		if ( 'core/footnotes' === $name || ! empty( $block['attrs']['metadata']['bindings'] ) ) {
+			return true;
+		}
+
+		// Latest Posts printed the raw text of other posts until WordPress 7.1, which renders their blocks with this
+		// function: blockData() runs for them then, and the long HTML needs no second look.
+		return 'core/latest-posts' === $name && ! function_exists( '_wp_apply_block_content_filters' );
+	}
+
+	/** [gallery] prints the captions saved with the images. */
+	function gallery( $html, $tag )
+	{
+		return 'gallery' === $tag ? $this->clean( $html ) : $html;
 	}
 
 	function clean( $html )

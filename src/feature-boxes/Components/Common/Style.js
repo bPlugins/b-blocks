@@ -3,7 +3,7 @@ import { getBackgroundCSS, getIconCSS, getSeparatorCSS, getSpaceCSS, getTypoCSS 
 import { prefix } from '../../utils/data';
 import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
 
-const Style = ({ attributes, id }) => {
+const Style = ({ attributes, id, itemId = 'feature' }) => {
 	const { features = [], columnGap, rowGap, textAlign, padding, iconMargin, titleTypo, titleMargin, sepMargin, descTypo } = attributes;
 
 	const mainSl = `#${id}`;
@@ -36,7 +36,7 @@ const Style = ({ attributes, id }) => {
 
 		${features.map((item, index) => {
 			const { background, icon, iconWidth, titleColor, separator, descColor } = item;
-			const featureSl = `${mainSl} #feature-${index}`;
+			const featureSl = `${mainSl} #${itemId}-${index}`;
 
 			return `
 				${featureSl}{

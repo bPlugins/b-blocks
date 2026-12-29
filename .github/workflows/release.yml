@@ -1,51 +1,91 @@
 name: Release zip
 
-# Builds the b-blocks release zip and attaches it to a GitHub Release.
-# Runs when a version tag is pushed (2.2.1, 2.3.0, ...), or by hand from the Actions tab
-# ("Run workflow", enter an existing tag such as 2.2.0).
+# Builds the release zip of the version named in plugin.php and attaches it to the GitHub Release of that version.
+# Runs on every push to main:
+# - The version has no tag yet: the tag and the release are made, with the zip.
+# - The version already has a tag: its zip is built again and replaced, and the tag moves to the pushed commit.
+# So a new version number is all a new release needs: no version is written in this file, it always comes from plugin.php.
+# It also runs when a version tag (X.Y.Z) is pushed, or by hand from the Actions tab ("Run workflow"; a tag builds that
+# one again, empty builds the branch).
+# Nothing is uploaded to WordPress.org.
 on:
   push:
+    branches:
+      - main
     tags:
       - '[0-9]+.[0-9]+.[0-9]+'
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing tag to build, for example 2.2.0'
-        required: true
+        description: 'Existing tag to build again (X.Y.Z). Empty: the version in the branch'
+        required: false
 
 permissions:
-  contents: write
+  contents: read
+
+# One run at a time, so the newest push writes the zip last.
+concurrency:
+  group: release-zip
+  cancel-in-progress: false
 
 jobs:
   zip:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
-      TAG: ${{ inputs.tag || github.ref_name }}
+      # The tag this run was started for. Empty on a push to main: the version then comes from plugin.php.
+      TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || '' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      commit: ${{ steps.version.outputs.commit }}
     steps:
-      - name: Check out b-blocks at the tag
+      - name: Check out b-blocks
         uses: actions/checkout@v6
         with:
           ref: ${{ env.TAG }}
           path: b-blocks
+          persist-credentials: false
 
-      - name: Check that the versions match the tag
+      - name: Check that all version numbers are the same
+        id: version
         working-directory: b-blocks
         run: |
           header=$(grep -m1 -E '^[[:space:]]*\*[[:space:]]*Version:' plugin.php | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
           stable=$(grep -m1 -E '^Stable tag:' readme.txt | sed -E 's/Stable tag:[[:space:]]*//' | tr -d '[:space:]')
           constant=$(grep -m1 -oE "B_BLOCKS_VERSION'[[:space:]]*,[[:space:]]*'[^']+'" includes/Constants.php | sed -E "s/.*'([^']+)'$/\1/")
-          echo "tag=$TAG plugin.php=$header readme=$stable constant=$constant"
-          if [ "$header" != "$TAG" ] || [ "$stable" != "$TAG" ] || [ "$constant" != "$TAG" ]; then
-            echo "::error::Version mismatch: tag, plugin.php Version, readme Stable tag and B_BLOCKS_VERSION must all be $TAG"
+          echo "tag=${TAG:-none} plugin.php=$header readme=$stable constant=$constant"
+          if ! [[ "$header" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::plugin.php needs a version in the form X.Y.Z, it says '$header'"
+            exit 1
+          fi
+          if [ -n "$TAG" ] && [ "$TAG" != "$header" ]; then
+            echo "::error::Version mismatch: the tag is $TAG, but plugin.php says $header"
+            exit 1
+          fi
+          if [ "$stable" != "$header" ] || [ "$constant" != "$header" ]; then
+            echo "::error::Version mismatch: plugin.php says $header, the readme Stable tag says '$stable' and B_BLOCKS_VERSION in includes/Constants.php says '$constant'. All three must be the same"
+            exit 1
+          fi
+          # A push makes the release on its own, so the readme must be ready: the changelog, and the link to this source.
+          # With the dash: "= X.Y.Z - date =" is the changelog, "= X.Y.Z =" the upgrade notice.
+          if ! grep -qF "= $header - " readme.txt; then
+            echo "::error::The changelog in readme.txt has no entry for $header"
+            exit 1
+          fi
+          if ! grep -qF "bPlugins/b-blocks/tree/$header)" readme.txt; then
+            echo "::error::The Source Code section of readme.txt does not link to tag $header"
             exit 1
           fi
           # The blocks get B_BLOCKS_VERSION as their version (includes/RegisterBlocks.php): it is the ?ver= of their CSS. A
           # block.json that names a version itself must name this one, or browsers keep old CSS.
-          stale=$(find src -name block.json -exec grep -H '"version"[[:space:]]*:' {} + | grep -vF "\"$TAG\"" || true)
+          stale=$(find src -name block.json -exec grep -H '"version"[[:space:]]*:' {} + | grep -vF "\"$header\"" || true)
           if [ -n "$stale" ]; then
-            echo "::error::These block.json files name another version than $TAG: $stale"
+            # An error message is one line: only the first would show on the run page.
+            echo "::error::These block.json files name another version than $header: $(echo "$stale" | cut -d: -f1 | tr '\n' ' ')"
             exit 1
           fi
+          echo "version=$header" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Find the bpl-tools version named in readme.txt
         id: bpl
@@ -62,6 +102,7 @@ jobs:
           repository: bPlugins/bpl-tools
           ref: ${{ steps.bpl.outputs.ref }}
           path: bpl-tools
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
@@ -80,6 +121,8 @@ jobs:
           git checkout -- languages
 
       - name: Make the zip
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           mkdir -p dist/b-blocks
           cd b-blocks
@@ -89,14 +132,11 @@ jobs:
             ../dist/b-blocks/
           cd ../dist
           rm -f b-blocks/vendor/enshrined/svg-sanitize/src/svg-scanner.php
-          # RTL copies no handle loads (the per-block *-rtl.css files of block.json styles are used and stay), the
-          # build's own POT (languages/b-blocks.pot holds every string) and the empty script.js. Same list as make-zip.mjs.
-          rm -f b-blocks/build/index-rtl.css b-blocks/build/admin-dashboard-rtl.css b-blocks/build/script-rtl.css b-blocks/build/template-library-rtl.css
-          rm -f b-blocks/build/cursor/cursor-rtl.css b-blocks/build/cursor/settings-rtl.css b-blocks/build/b-blocks-ai/content-generate-ai-rtl.css b-blocks/build/image-gallery/swiper-lazy-rtl.css
+          # The build's own POT (languages/b-blocks.pot holds every string) and the empty script.js. Same list as make-zip.mjs.
           rm -f b-blocks/languages/b-blocks-js.pot b-blocks/build/script.js b-blocks/build/script.asset.php
           find b-blocks \( -name '*.map' -o -name '.DS_Store' \) -delete
-          zip -r -q "b-blocks-$TAG.zip" b-blocks
-          echo "Files in zip: $(unzip -l "b-blocks-$TAG.zip" | tail -1)"
+          zip -r -q "b-blocks-$VERSION.zip" b-blocks
+          echo "Files in zip: $(unzip -l "b-blocks-$VERSION.zip" | tail -1)"
 
       # Plugin Check needs more than WordPress's 256M cap for this build (see plugin-check.yml). wp-env merges this
       # file into the .wp-env.json the action writes.
@@ -104,10 +144,14 @@ jobs:
         run: |
           echo '{ "config": { "WP_MEMORY_LIMIT": "1024M", "WP_MAX_MEMORY_LIMIT": "1024M" } }' > .wp-env.override.json
 
-      # Reports only: its findings show on this run, and never stop the release.
+      # Only for a tag: on a push to main, plugin-check.yml checks the same files at the same time. Reports only: its
+      # findings show on this run, and never stop the release. The time limit is for a check that hangs (it needs about 3
+      # minutes): without it, the limit of the whole job would end the run before the zip is kept.
       - name: Plugin Check
+        if: env.TAG != ''
         uses: wordpress/plugin-check-action@v1
         continue-on-error: true
+        timeout-minutes: 15
         with:
           build-dir: ./dist/b-blocks
           slug: b-blocks
@@ -115,17 +159,54 @@ jobs:
       - name: Keep the zip on this run
         uses: actions/upload-artifact@v6
         with:
-          name: b-blocks-${{ env.TAG }}
-          path: dist/b-blocks-${{ env.TAG }}.zip
+          name: b-blocks-${{ steps.version.outputs.version }}
+          path: dist/b-blocks-${{ steps.version.outputs.version }}.zip
+          if-no-files-found: error
 
-      - name: Attach the zip to the GitHub Release
+  # A job of its own, because only this one may write to the repository: no npm package runs here.
+  release:
+    needs: zip
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Get the zip
+        uses: actions/download-artifact@v6
+        with:
+          name: b-blocks-${{ needs.zip.outputs.version }}
+          path: dist
+
+      - name: Create the release, or replace the zip of the one that is there
         working-directory: dist
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.zip.outputs.version }}
+          COMMIT: ${{ needs.zip.outputs.commit }}
         run: |
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "b-blocks-$TAG.zip" --clobber
+          zip="b-blocks-$VERSION.zip"
+          # The tag always names the commit that the zip was built from: readme.txt sends people there for the source.
+          tagged=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$VERSION" --jq ".[] | select(.ref == \"refs/tags/$VERSION\") | .object.sha")
+          if [ -n "$tagged" ] && [ "$tagged" != "$COMMIT" ]; then
+            # On a line of its own: when this call fails, the run stops here and changes nothing.
+            status=$(gh api "repos/$GH_REPO/compare/$VERSION...$COMMIT?per_page=1" --jq .status)
+            # An old run that is started again must not put old code back.
+            if [ "$status" = "behind" ]; then
+              echo "::error::Tag $VERSION is already on a newer commit than $COMMIT: nothing was changed"
+              exit 1
+            fi
+            # "identical" is an annotated tag of this same commit: it stays as it is.
+            # GitHub can refuse the move when a file in .github/workflows changed since the old tag: this token may not do that.
+            if [ "$status" != "identical" ] && ! gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$VERSION" -f sha="$COMMIT" -F force=true >/dev/null; then
+              echo "::error::GitHub did not let this run move tag $VERSION, so nothing was changed. Move it yourself, and that push builds the zip: git tag -f $VERSION $COMMIT && git push -f origin $VERSION"
+              exit 1
+            fi
+          fi
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" "$zip" --clobber
+            echo "::notice::Version $VERSION already had a release: its zip was built again and replaced"
           else
-            gh release create "$TAG" "b-blocks-$TAG.zip" --title "bBlocks $TAG" --notes "Release zip for bBlocks $TAG, built from tag $TAG."
+            gh release create "$VERSION" "$zip" --target "$COMMIT" --title "bBlocks $VERSION" --notes "Release zip for bBlocks $VERSION, built from tag $VERSION."
+            echo "::notice::Version $VERSION is new: its release was created"
           fi

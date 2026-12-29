@@ -5,7 +5,7 @@ import IconBox from './Components/Common/IconBox';
 import './style.scss';
 
 document.addEventListener('DOMContentLoaded', () => {
-	const els = document.querySelectorAll('.wp-block-b-blocks-icon-box');
+	const els = document.querySelectorAll('.wp-block-b-blocks-icon-box[data-attributes]');
 	els.forEach(el => {
 		const attributes = JSON.parse(el.dataset.attributes);
 

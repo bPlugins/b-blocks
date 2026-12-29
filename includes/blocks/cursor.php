@@ -57,7 +57,8 @@ class BBlocksCustomCursor{
 		$id = get_the_ID();
 		$postMeta = get_post_meta( $id, 'bBlocksCursorData', true );
 
-		if( !$postMeta ){
+		// Only on the post's own page: a list of posts would print one per post.
+		if( !$postMeta || !is_singular() || get_queried_object_id() !== $id ){
 			return $content;
 		}
 

@@ -55,7 +55,7 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 		<InspectorControls>
 			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={tabs}>{tab => <>
 				{'general' === tab.name && <>
-					<HelpPanel slug={pluginSlug} docsLink='https://bplugins.com/docs/content-slider-block/guides/general' />
+					<HelpPanel slug={pluginSlug} docsLink='https://bblockswp.com/docs/' />
 
 					<Slides {...panelProps} clientId={clientId} activeIndex={activeIndex} setActiveIndex={setActiveIndex} newSlide={newSlide} />
 
@@ -109,9 +109,7 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 	</>;
 };
 export default withSelect((select) => {
-	const { getDeviceType } = select('core/editor');
-
 	return {
-		device: getDeviceType()?.toLowerCase()
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop'
 	}
 })(Settings);

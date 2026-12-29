@@ -17,11 +17,6 @@ const files = [
 	'package.json', 'package-lock.json', 'webpack.config.js', 'babel.config.js', 'composer.json', 'composer.lock',
 ];
 
-const unusedRtl = [
-	'index', 'admin-dashboard', 'script', 'template-library',
-	'cursor/cursor', 'cursor/settings', 'b-blocks-ai/content-generate-ai', 'image-gallery/swiper-lazy',
-].map( ( name ) => `build/${ name }-rtl.css` );
-
 // Not loaded by anything: the build's own POT (languages/b-blocks.pot holds every string, JS too) and the empty
 // script.js of the style-only `script` entry (its script.css is loaded).
 const unused = [ 'languages/b-blocks-js.pot', 'build/script.js', 'build/script.asset.php' ];
@@ -37,8 +32,7 @@ execFileSync(
 		'-a', '-c', '-f', zip,
 		'-s', `,^,${ slug }/,`,
 		'--exclude=*.map', '--exclude=.DS_Store', '--exclude=vendor/enshrined/svg-sanitize/src/svg-scanner.php',
-		// RTL copies no handle loads (the per-block *-rtl.css files of block.json styles are used and stay).
-		...[ ...unusedRtl, ...unused ].map( ( file ) => `--exclude=${ file }` ),
+		...unused.map( ( file ) => `--exclude=${ file }` ),
 		...files,
 	],
 	// COPYFILE_DISABLE: no macOS ._ metadata files in the zip.

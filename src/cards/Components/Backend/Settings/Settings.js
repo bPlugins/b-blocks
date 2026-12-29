@@ -185,9 +185,7 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 	</>;
 };
 export default withSelect((select) => {
-	const { getDeviceType } = select('core/editor');
-
 	return {
-		device: getDeviceType()?.toLowerCase()
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop'
 	}
 })(Settings);

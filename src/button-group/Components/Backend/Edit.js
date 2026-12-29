@@ -25,16 +25,16 @@ const Edit = props => {
 			<Style attributes={attributes} id={`block-${clientId}`} />
 
 			<div className={prefix}>
-				<div className='bBlocksBtn firstBtn'>
-					<RichText className={`btnOne btn-${btnType}`} tagName='a' href={sanitizeURL(btnOneLink)} value={btnOne} onChange={val => setAttributes({ btnOne: val })} placeholder={__('First Button', 'b-blocks')} inlineToolbar />
+				<div className='bBlocksBtn bBlocksFirstBtn firstBtn'>
+					<RichText className={`bBlocksBtnOne btnOne btn-${btnType}`} tagName='a' href={sanitizeURL(btnOneLink)} value={btnOne} onChange={val => setAttributes({ btnOne: val })} placeholder={__('First Button', 'b-blocks')} inlineToolbar />
 
-					{isSep && <div className='btnSeparator'>
+					{isSep && <div className='bBlocksBtnSeparator btnSeparator'>
 						{'text' === sepType ? <span>{sepText}</span> : 'icon' === sepType && sepIcon?.class ? <i className={sepIcon?.class}></i> : ''}
 					</div>}
 				</div>
 
-				<div className='bBlocksBtn secondBtn'>
-					<RichText className={`btnTwo btn-${btnType}`} tagName='a' href={sanitizeURL(btnTwoLink)} value={btnTwo} onChange={val => setAttributes({ btnTwo: val })} placeholder={__('Second Button', 'b-blocks')} inlineToolbar />
+				<div className='bBlocksBtn bBlocksSecondBtn secondBtn'>
+					<RichText className={`bBlocksBtnTwo btnTwo btn-${btnType}`} tagName='a' href={sanitizeURL(btnTwoLink)} value={btnTwo} onChange={val => setAttributes({ btnTwo: val })} placeholder={__('Second Button', 'b-blocks')} inlineToolbar />
 				</div>
 			</div>
 		</div> */}
@@ -42,25 +42,23 @@ const Edit = props => {
 			<Style attributes={attributes} id={`block-${clientId}`} />
 
 			<div className={`${prefix} layout-${layout}`}>
-				<div className='bBlocksBtn firstBtn'>
-					<RichText className={`btnOne btn-${btnType}`} tagName='a' href={sanitizeURL(btnOneLink)} value={btnOne} onChange={val => setAttributes({ btnOne: val })} placeholder={__('First Button', 'b-blocks')} inlineToolbar />
+				<div className='bBlocksBtn bBlocksFirstBtn firstBtn'>
+					<RichText className={`bBlocksBtnOne btnOne btn-${btnType}`} tagName='a' href={sanitizeURL(btnOneLink)} value={btnOne} onChange={val => setAttributes({ btnOne: val })} placeholder={__('First Button', 'b-blocks')} inlineToolbar />
 				</div>
 
-				{isSep && <div className='btnSeparator'>
+				{isSep && <div className='bBlocksBtnSeparator btnSeparator'>
 					{'text' === sepType ? <span>{sepText}</span> : 'icon' === sepType && sepIcon?.class ? <i className={sepIcon?.class}></i> : ''}
 				</div>}
 
-				<div className='bBlocksBtn secondBtn'>
-					<RichText className={`btnTwo btn-${btnType}`} tagName='a' href={sanitizeURL(btnTwoLink)} value={btnTwo} onChange={val => setAttributes({ btnTwo: val })} placeholder={__('Second Button', 'b-blocks')} inlineToolbar />
+				<div className='bBlocksBtn bBlocksSecondBtn secondBtn'>
+					<RichText className={`bBlocksBtnTwo btnTwo btn-${btnType}`} tagName='a' href={sanitizeURL(btnTwoLink)} value={btnTwo} onChange={val => setAttributes({ btnTwo: val })} placeholder={__('Second Button', 'b-blocks')} inlineToolbar />
 				</div>
 			</div>
 		</div>
 	</>;
 };
 export default withSelect((select) => {
-	const { getDeviceType } = select('core/editor');
-
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
 	};
 })(Edit);

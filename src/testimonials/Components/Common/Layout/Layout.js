@@ -39,7 +39,7 @@ const Layout = ({ itemsEls, ToolbarButton, MediaUpload, MediaUploadCheck, attrib
     }
 
     return (
-        <div className={`layoutSection ${layout}-layout ${theme} columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
+        <div className={`bBlocksTestimonialsLayout bBlocksTestimonialsLayout-${layout} bBlocksTestimonialsTheme-${theme} layoutSection ${layout}-layout ${theme} columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
             {(() => {
                 switch (layout) {
                     case 'masonry':

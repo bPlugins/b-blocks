@@ -10,7 +10,7 @@ const General = (props) => {
     const { facebook } = attributes;
 
     return <>
-        <HelpPanel slug="b-blocks" docsLink="https://bplugins.com/docs/content-slider-block/guides/general" />
+        <HelpPanel slug="b-blocks" docsLink="https://bblockswp.com/docs/" />
 
         <PanelBody className="bPlPanelBody" title={__("Items", "b-blocks")}>
 

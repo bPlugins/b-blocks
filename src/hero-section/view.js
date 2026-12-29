@@ -9,7 +9,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const heroEls = document.querySelectorAll('.wp-block-b-blocks-hero-section');
+	const heroEls = document.querySelectorAll('.wp-block-b-blocks-hero-section[data-attributes]');
 
 	heroEls.forEach((heroEl) => {
 		const attributes = JSON.parse(heroEl.dataset.attributes);

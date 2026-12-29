@@ -1,14 +1,12 @@
 import { Fragment, useRef } from 'react';
-import SVG from 'react-inlinesvg';
 
 import DynamicTag from '../../../../../../bpl-tools/Components/DynamicTag/DynamicTag';
-import { isExist } from '../../../../../../bpl-tools/utils/common';
 import svgIcon from '../../../../../assets/icons/star-icon.svg';
 import headingIconSvg from '../../../../../assets/icons/heading-icon.svg';
-import { isSVGFile } from '../../../utils/functions';
+import SafeSVG from '../../../../utils/SafeSVG';
 import { sanitizeHtml } from '../../../../utils/sanitizeHtml';
 
-const DualColorHeading = ({ attributes }) => {
+const DualColorHeading = ({ attributes, isBackend = false }) => {
 	const { sortElements, heading, icon, separator, subHeading } = attributes;
 	const headingRef = useRef(null);
 
@@ -29,7 +27,7 @@ const DualColorHeading = ({ attributes }) => {
 
 						{separator.type === 'icon' && <Fragment key={index} >
 							{separator.iconType === 'upload' && <span className='bBlocksDualColorHeadingSeparatorIcon dch-separator-icon'>
-								{isSVGFile(separator.icon.upload) ? <SVG src={separator.icon?.upload ? separator.icon.upload : svgIcon} /> : isExist(separator.icon.upload) ? <img src={separator.icon?.upload} alt="" /> : <SVG src={separator.icon?.upload ? separator.icon.upload : svgIcon} />}
+								<SafeSVG src={separator.icon?.upload} isOwn={isBackend ? undefined : separator.icon?.isOwn} fallback={svgIcon} />
 
 							</span>}
 
@@ -49,12 +47,7 @@ const DualColorHeading = ({ attributes }) => {
 				case 'icon':
 					return icon.show && <Fragment key={index}>
 						{icon.iconType === 'upload' && <span className='bBlocksDualColorHeadingIcon dch-dual-color-icon-svg'>
-
-							{isSVGFile(icon.icon?.upload.url) ? <SVG
-								src={icon.icon?.upload.url || headingIconSvg}
-							/> : isExist(icon.icon?.upload.url) ? <img src={icon.icon?.upload.url} alt="" /> : <SVG
-								src={icon.icon?.upload.url || headingIconSvg}
-							/>}
+							<SafeSVG src={icon.icon?.upload?.url} isOwn={isBackend ? undefined : icon.icon?.upload?.isOwn} fallback={headingIconSvg} />
 
 						</span>}
 

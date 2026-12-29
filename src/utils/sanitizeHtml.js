@@ -49,4 +49,37 @@ export const sanitizeHtml = ( html, { isHtmlBlock = false } = {} ) => {
 	} );
 };
 
+// SVG files have their own instance: they keep a <style> and <use>, which other markup does not.
+const svgPurifier = 'undefined' !== typeof window ? DOMPurify( window ) : null;
+
+if ( svgPurifier?.isSupported ) {
+	svgPurifier.addHook( 'uponSanitizeAttribute', ( node, data ) => {
+		if ( 'use' === node.nodeName.toLowerCase() && /^(xlink:)?href$/i.test( data.attrName ) && ! /^\s*#/.test( data.attrValue ) ) {
+			data.keepAttr = false;
+		}
+	} );
+	svgPurifier.addHook( 'uponSanitizeElement', ( node ) => {
+		// Its CSS may only point inside the same file: no @import, no address.
+		if ( 'style' === node.nodeName.toLowerCase() && /@import|expression\s*\(|javascript:|url\(\s*["']?\s*(?!["'#\s])/i.test( node.textContent ) ) {
+			node.textContent = '';
+		}
+	} );
+}
+
+/**
+ * The code of an SVG file, made safe before it is written into the page (src/utils/SafeSVG.js). Shapes, gradients,
+ * filters, <style> and <use> inside the same file stay. Scripts, on… attributes, <foreignObject> and links to other
+ * documents go. Without a DOM to clean with there is no SVG.
+ */
+export const sanitizeSvgFile = ( code ) => {
+	// Without the XML header and the doctype in front of the <svg>.
+	const svg = /<svg[\s>][\s\S]*<\/svg\s*>/i.exec( String( code ) )?.[ 0 ];
+
+	return svg && svgPurifier?.isSupported ? svgPurifier.sanitize( svg, {
+		USE_PROFILES: { svg: true, svgFilters: true },
+		ADD_TAGS: [ 'use' ],
+		FORBID_ATTR: [ 'data-attributes', 'data-bblocks-advanced' ],
+	} ) : '';
+};
+
 export default sanitizeHtml;

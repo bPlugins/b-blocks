@@ -3,7 +3,7 @@ import { getBackgroundCSS, getBorderCSS, getColorsCSS, getMultiShadowCSS, getSep
 import { prefix } from '../../utils/data';
 import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
 
-const Style = ({ attributes, id }) => {
+const Style = ({ attributes, id, itemId = 'teamMember' }) => {
 	const { members = [], columnGap, rowGap, layout, textAlign, padding, photoWidth, photoMargin, nameTypo, nameMargin, titleTypo, titleMargin, sepMargin, bioTypo, bioMargin, socialSize, socialIconMargin } = attributes;
 
 	const mainSl = `#${id}`;
@@ -57,7 +57,7 @@ const Style = ({ attributes, id }) => {
 		${members.map((item, index) => {
 			const { background, border, shadow, photoBorder, nameColor, titleColor, separator, bioColor, socialIconColors, iconStyle = {} } = item;
 
-			const memberSl = `${mainSl} #teamMember-${index}`;
+			const memberSl = `${mainSl} #${itemId}-${index}`;
 			const memberDetailsSl = `${memberSl} .memberDetails`;
 			const memberSocialSl = `${memberDetailsSl} .memberSocial`;
 

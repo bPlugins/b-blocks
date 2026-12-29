@@ -18,10 +18,6 @@ export const getPassLength = (password) => {
   return strength;
 }
 
-export const isPass = (type,value) => { 
-  return type === 'password' && value
-}
-
 export const safeJsonParse = (raw, defaultValue = {}) => {
   if (raw && typeof raw === 'object') {
     return raw;

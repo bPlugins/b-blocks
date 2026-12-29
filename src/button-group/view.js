@@ -11,7 +11,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const allButtonGroupEls = document.querySelectorAll('.wp-block-b-blocks-button-group');
+	const allButtonGroupEls = document.querySelectorAll('.wp-block-b-blocks-button-group[data-attributes]');
 	allButtonGroupEls.forEach(buttonGroupEl => {
 		const attributes = JSON.parse(buttonGroupEl.dataset.attributes);
 		const { btnType, btnOne, btnOneLink, btnTwo, btnTwoLink, isSep, sepType, sepText, sepIcon, layout = 'row' } = attributes;
@@ -20,20 +20,17 @@ document.addEventListener('DOMContentLoaded', () => {
 			<Style attributes={attributes} id={buttonGroupEl.id} />
 
 			<div className={`${prefix} layout-${layout}`}>
-				<div className='bBlocksBtn firstBtn'>
-					<a className={`btnOne btn-${btnType}`} href={sanitizeURL(btnOneLink)} dangerouslySetInnerHTML={{ __html: sanitizeHTML(btnOne) }} />
+				<div className='bBlocksBtn bBlocksFirstBtn firstBtn'>
+					<a className={`bBlocksBtnOne btnOne btn-${btnType}`} href={sanitizeURL(btnOneLink)} dangerouslySetInnerHTML={{ __html: sanitizeHTML(btnOne) }} />
 
-					{/* {isSep && <div className='btnSeparator'>
-						{'text' === sepType ? <span>{sepText}</span> : 'icon' === sepType && sepIcon?.class ? <i className={sepIcon?.class}></i> : ''}
-					</div>} */}
 				</div>
 
-				{isSep && <div className='btnSeparator'>
+				{isSep && <div className='bBlocksBtnSeparator btnSeparator'>
 					{'text' === sepType ? <span>{sepText}</span> : 'icon' === sepType && sepIcon?.class ? <i className={sepIcon?.class}></i> : ''}
 				</div>}
 
-				<div className='bBlocksBtn secondBtn'>
-					<a className={`btnTwo btn-${btnType}`} href={sanitizeURL(btnTwoLink)} dangerouslySetInnerHTML={{ __html: sanitizeHTML(btnTwo) }} />
+				<div className='bBlocksBtn bBlocksSecondBtn secondBtn'>
+					<a className={`bBlocksBtnTwo btnTwo btn-${btnType}`} href={sanitizeURL(btnTwoLink)} dangerouslySetInnerHTML={{ __html: sanitizeHTML(btnTwo) }} />
 				</div>
 			</div>
 		</>);

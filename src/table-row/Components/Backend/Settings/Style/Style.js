@@ -11,7 +11,7 @@ const Style = (props) => {
 	const { styles } = attributes;
 
 	return <>
-		<HelpPanel slug='b-blocks' docsLink='https://bplugins.com/docs/content-slider-block/guides/general' />
+		<HelpPanel slug='b-blocks' docsLink='https://bblockswp.com/docs/' />
 
 
 		<PanelBody className='bPlPanelBody' title={__('Style', 'b-blocks')}>

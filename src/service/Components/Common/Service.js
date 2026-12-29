@@ -7,9 +7,9 @@ const Service = ({ attributes, children }) => {
 	const { title, isIcon, isUpIcon, icon, upIcon, isLink, link, linkIn } = attributes;
 
 	return <div className={childPrefix}>
-		{'service' === linkIn && <a className='serviceLink' href={sanitizeURL(link)}></a>}
+		{'service' === linkIn && <a className='bBlocksServiceLink serviceLink' href={sanitizeURL(link)}></a>}
 
-		<div className='bgLayer'></div>
+		<div className='bBlocksServiceBgLayer bgLayer'></div>
 
 		{isIcon && <div className='bBlocksServiceIcon icon'>
 			{isUpIcon ? <img src={upIcon?.url} alt={upIcon?.alt} /> : icon?.class && <i className={icon?.class}></i>}
@@ -17,7 +17,7 @@ const Service = ({ attributes, children }) => {
 
 		{children}
 
-		{isLink && 'button' === linkIn && <div className='link'>
+		{isLink && 'button' === linkIn && <div className='bBlocksServiceButton link'>
 			{link ? <a href={sanitizeURL(link)}>{longArrowToRightIcon(title)}</a> : <a>{longArrowToRightIcon(title)}</a>}
 		</div>}
 	</div>

@@ -31,25 +31,25 @@ const Edit = props => {
 			<div>
 				<Style attributes={attributes} id={`block-${clientId}`} />
 
-				<div className={`${prefix} ${layout || 'vertical'} columns-${columns?.desktop} columns-tablet-${columns?.tablet} columns-mobile-${columns?.mobile}`}>
+				<div className={`${prefix} ${prefix}-${layout || 'vertical'} ${layout || 'vertical'} columns-${columns?.desktop} columns-tablet-${columns?.tablet} columns-mobile-${columns?.mobile}`}>
 					{products?.map((item, index) => {
 						const { img, name, desc, price } = item;
 
 						return <div key={index} onClick={() => setActiveIndex(index)} className={`bBlocksPriceListsItem priceItem ${index === activeIndex ? 'bPlNowEditing' : ''}`} id={`priceItem-${index}`}>
 							{img?.url ? <>
-								<img className={`productImage ${img?.id ? `wp-image-${img?.id}` : null}`} src={img?.url} alt={img?.alt} />
+								<img className={`bBlocksPriceListsImage productImage ${img?.id ? `wp-image-${img?.id}` : null}`} src={img?.url} alt={img?.alt} />
 								{isBlobURL(img?.url) && <Spinner />}
 							</> : <ImagePlaceholder label={__(' Product Image:', 'b-blocks')} value={img} onChange={val => updateProduct('img', val)} />}
 
-							<div className='productDetails'>
-								<RichText className='productName' tagName='h4' value={name} onChange={val => updateProduct('name', val)} placeholder={__('Product name', 'b-blocks')} inlineToolbar />
+							<div className='bBlocksPriceListsDetails productDetails'>
+								<RichText className='bBlocksPriceListsName productName' tagName='h4' value={name} onChange={val => updateProduct('name', val)} placeholder={__('Product name', 'b-blocks')} inlineToolbar />
 
-								{isDesc && <RichText className='productDescription' tagName='p' value={desc} onChange={val => updateProduct('desc', val)} placeholder={__('Description of the product', 'b-blocks')} inlineToolbar />}
+								{isDesc && <RichText className='bBlocksPriceListsDescription productDescription' tagName='p' value={desc} onChange={val => updateProduct('desc', val)} placeholder={__('Description of the product', 'b-blocks')} inlineToolbar />}
 
-								<RichText className='productPrice' tagName='span' value={price} onChange={val => updateProduct('price', val)} placeholder={__('$99.99', 'b-blocks')} inlineToolbar />
+								<RichText className='bBlocksPriceListsPrice productPrice' tagName='span' value={price} onChange={val => updateProduct('price', val)} placeholder={__('$99.99', 'b-blocks')} inlineToolbar />
 							</div>
 
-							{isSep && <span className='productSeparator'></span>}
+							{isSep && <span className='bBlocksPriceListsSeparator productSeparator'></span>}
 						</div>;
 					})}
 				</div>

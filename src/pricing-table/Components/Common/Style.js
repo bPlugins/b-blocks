@@ -3,7 +3,7 @@ import { getShadowCSS, getSpaceCSS } from '../../../../../bpl-tools/utils/getCSS
 import { prefix } from '../../utils/data';
 import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
 
-const Style = ({ attributes, id, isStandard }) => {
+const Style = ({ attributes, id, itemId = 'priceItem', isStandard }) => {
 	const { pricingTables, columnGap, rowGap, textAlign, padding, shadow } = attributes;
 
 	const mainSl = `#${id}`;
@@ -24,8 +24,8 @@ const Style = ({ attributes, id, isStandard }) => {
 		${pricingTables?.map((priceTable, index) => {
 			const { color } = priceTable;
 
-			const defPriceTableSelect = `${tableSl} #priceItem-${index} .bBlocksPricingTableItem`;
-			const priceTableSelect = hasClass => `${mainSl}.is-style-${hasClass} .${prefix} #priceItem-${index} .bBlocksPricingTableItem`;
+			const defPriceTableSelect = `${tableSl} #${itemId}-${index} .bBlocksPricingTableItem`;
+			const priceTableSelect = hasClass => `${mainSl}.is-style-${hasClass} .${prefix} #${itemId}-${index} .bBlocksPricingTableItem`;
 
 			return `
 				${defPriceTableSelect} .priceName,

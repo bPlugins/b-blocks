@@ -3,7 +3,7 @@ import { getBackgroundCSS, getBorderCSS, getSeparatorCSS, getSpaceCSS, getTypoCS
 import { prefix } from '../../utils/data';
 import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
 
-const Style = ({ attributes, id }) => {
+const Style = ({ attributes, id, itemId = 'priceItem' }) => {
 	const { products = [], columnGap, rowGap, textAlign, padding, imgMargin, nameTypo, nameMargin, descTypo, descMargin, priceTypo } = attributes;
 
 	const mainSl = `#${id}`;
@@ -38,7 +38,7 @@ const Style = ({ attributes, id }) => {
 
 		${products.map((item, index) => {
 			const { background, imgBorder, nameColor, descColor, priceColor, separator } = item;
-			const priceSl = `${mainSl} #priceItem-${index}`;
+			const priceSl = `${mainSl} #${itemId}-${index}`;
 
 			return `
 				${priceSl}{

@@ -73,6 +73,7 @@ wp_reset_postdata();
 	id='<?php echo esc_attr( $id ); ?>'
 	data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes ) ); ?>'
 	data-nonce='<?php echo esc_attr( wp_json_encode( wp_create_nonce( 'bblocks_woo_grid' ) ) ); ?>'
+	data-sold-key='<?php echo esc_attr( $a['showSoldCount'] ? WooProductGrid::soldKey() : '' ); ?>'
 	data-first-products='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $firstData ) ); ?>'
 	data-bblocks-advanced='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes['advanced'] ?? [] ) ); ?>'
 ></div>

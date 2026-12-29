@@ -1,3 +1,4 @@
+import '../utils/i18nFallback';
 import { createRoot } from 'react-dom/client';
 
 import { sanitizeURL } from '../../../bpl-tools/utils/common';
@@ -12,7 +13,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const playerEls = document.querySelectorAll('.wp-block-b-blocks-lottie-player');
+	const playerEls = document.querySelectorAll('.wp-block-b-blocks-lottie-player[data-attributes]');
 	playerEls.forEach(playerEl => {
 		const attributes = JSON.parse(playerEl.dataset.attributes);
 

@@ -1,27 +1,18 @@
 $primaryColor: #146ef5;
 
 .components-button{
-  .cursor-icon-plugin-menu{
+  .bBlocksCursorIcon{
     color:$primaryColor;
     fill:$primaryColor;
   }
   &.is-pressed{
-    .cursor-icon-plugin-menu{
+    .bBlocksCursorIcon{
       color:#fff;
       fill:#fff;
     }
   }
 }
-.bPlPanelBody{
-  .gradientBtn-delete{
-    color: #f44336;
-  }
-  .whiteSpaceNoWrap{
-    white-space: nowrap;
-  }
-}
-
-.bPlPanelBody .settings-custom-cursor-button{
+.bPlPanelBody .bBlocksCursorSaveButton{
   margin-top: 20px;
   padding:5px 30px;
 }

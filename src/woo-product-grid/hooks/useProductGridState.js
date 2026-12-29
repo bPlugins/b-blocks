@@ -4,7 +4,7 @@ import useAjaxProducts from './useAjaxProducts';
 import { queryAttributes } from '../utils/data';
 import { formatLabel, mergeProducts } from '../utils/functions';
 
-const useProductGridState = ( { ajaxUrl, nonce, attributes, seed = null } ) => {
+const useProductGridState = ( { ajaxUrl, nonce, soldKey = '', attributes, seed = null } ) => {
 	const [ items, setItems ] = useState( seed?.products || [] );
 	const [ maxPages, setMaxPages ] = useState( seed?.maxPages || 0 );
 	const [ status, setStatus ] = useState( '' );
@@ -34,7 +34,7 @@ const useProductGridState = ( { ajaxUrl, nonce, attributes, seed = null } ) => {
 	const {
 		products, terms, labels: ajaxLabels, maxPages: ajaxMaxPages, respPage, respTerm,
 		hasWoo, installUrl, isLoading, isReady, hasError
-	} = useAjaxProducts( ajaxUrl, nonce, attributes, request.page, request.term, ! isDirty, request.attempt );
+	} = useAjaxProducts( ajaxUrl, nonce, attributes, request.page, request.term, ! isDirty, request.attempt, soldKey );
 
 	const labels = seed?.labels || ajaxLabels || {};
 

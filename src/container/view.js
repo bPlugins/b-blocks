@@ -16,14 +16,18 @@ containerEls?.forEach(containerEl => {
 	styleEl.innerHTML = shapeCSS(shape, containerEl.id) + ` ` + generateCSS(containerEl.id, advanced, false, false);
 	containerEl.prepend(styleEl);
 
-	const topShapedEl = containerEl.querySelector('.bBlocksContainerShapeTop');
-	const bottomShapedEl = containerEl.querySelector('.bBlocksContainerShapeBottom');
+	// Only this container's own shapes, not those of a container inside it. A page that a cache saved before 2.2.0 has
+	// only the topShaped and bottomShaped classes: the CSS needs the other two.
+	const topShapedEl = containerEl.querySelector(':scope > div > .topShaped');
+	const bottomShapedEl = containerEl.querySelector(':scope > div > .bottomShaped');
 
 	if (topShapedEl) {
+		topShapedEl.classList.add('bBlocksContainerShape', 'bBlocksContainerShapeTop');
 		createRoot(topShapedEl).render(<SVGShape data={top} />);
 	}
 
 	if (bottomShapedEl) {
+		bottomShapedEl.classList.add('bBlocksContainerShape', 'bBlocksContainerShapeBottom');
 		createRoot(bottomShapedEl).render(<SVGShape data={bottom} />);
 	}
 

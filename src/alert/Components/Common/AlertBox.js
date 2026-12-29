@@ -6,12 +6,12 @@ const AlertBox = ({ attributes, alertEl = null }) => {
 	const { message, icon, isDismiss } = attributes;
 
 	return <div className={prefix}>
-		<div className='alert'>
-			{icon?.class && <i className={`alertIcon ${icon?.class}`}></i>}
+		<div className='bBlocksAlertBox alert'>
+			{icon?.class && <i className={`bBlocksAlertIcon alertIcon ${icon?.class}`}></i>}
 
-			{message && <span className='alertMessage' dangerouslySetInnerHTML={{ __html: sanitizeHTML(message) }} />}
+			{message && <span className='bBlocksAlertMessage alertMessage' dangerouslySetInnerHTML={{ __html: sanitizeHTML(message) }} />}
 
-			{isDismiss && <i className='alertClose fa fa-times-circle' onClick={() => {
+			{isDismiss && <i className='bBlocksAlertClose alertClose fa fa-times-circle' onClick={() => {
 				if (alertEl) {
 					alertEl.classList.add('transformHidden');
 

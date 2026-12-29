@@ -99,6 +99,5 @@ if ( function_exists( 'b_blocks_fs' ) || $bblocks_pro_is_active() ) {
 	require_once B_BLOCKS_DIR_PATH . 'includes/BlocksList.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/RegisterBlocks.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/TypedMarkup.php';
-	require_once B_BLOCKS_DIR_PATH . 'includes/RegisterSettings.php';
 	require_once B_BLOCKS_DIR_PATH . 'includes/UploadFileTypes.php';
 }

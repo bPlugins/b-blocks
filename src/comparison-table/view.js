@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		el.className = `${el.className} ${wrapperClasses(attributes)}`.trim();
 
 		createRoot(el).render(<>
-			<Style attributes={attributes} id={el.id} />
+			<Style attributes={attributes} id={CSS.escape(el.id)} />
 
 			<ComparisonTable attributes={attributes} />
 		</>);

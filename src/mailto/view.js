@@ -11,6 +11,9 @@ setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 document.addEventListener('DOMContentLoaded', () => {
 	const mailtoEls = document.querySelectorAll('.wp-block-b-blocks-mailto');
 	mailtoEls.forEach(mailtoEl => {
+		// A page cached before 2.2.0 has the whole block in its HTML and no settings here: it stays as it is.
+		if (!mailtoEl.dataset.attributes) return;
+
 		const attributes = JSON.parse(mailtoEl.dataset.attributes);
 		createRoot(mailtoEl).render(<>
 			<Style attributes={attributes} id={mailtoEl.id} />

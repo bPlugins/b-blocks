@@ -19,6 +19,17 @@ class RegisterBlocks
 		add_filter( 'the_content', [$this, 'contentStart'], 8 );
 		add_filter( 'the_content', [$this, 'contentEnd'], 10 );
 		add_filter( 'render_block_data', [$this, 'customCSSRender'] );
+		add_filter( 'render_block_data', [$this, 'safeAddresses'] );
+	}
+
+	/** A block setting that holds an address (image, audio, video, 3D model, link) never prints a script address. */
+	function safeAddresses( $block )
+	{
+		if ( 0 === strpos( (string) ( $block['blockName'] ?? '' ), 'b-blocks/' ) && ! empty( $block['attrs'] ) && is_array( $block['attrs'] ) ) {
+			$block['attrs'] = Sanitize::addresses( $block['attrs'] );
+		}
+
+		return $block;
 	}
 
 	/** Authors of the post contents rendering now (a stack: post content can render another post's content). */

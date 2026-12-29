@@ -8,7 +8,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const videoEls = document.querySelectorAll('.wp-block-b-blocks-whatsapp-chat');
+	const videoEls = document.querySelectorAll('.wp-block-b-blocks-whatsapp-chat[data-attributes]');
 	videoEls.forEach(videoEl => {
 		const attributes = JSON.parse(videoEl.dataset.attributes);
 

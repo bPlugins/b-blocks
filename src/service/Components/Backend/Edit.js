@@ -18,7 +18,7 @@ const Edit = props => {
 			<Service attributes={attributes} isBackend={true} custom={{ setAttributes }}>
 				{isTitle && <RichText className='bBlocksServiceTitle title' tagName='h3' value={title} onChange={val => setAttributes({ title: val })} placeholder={__('Service Title', 'b-blocks')} inlineToolbar />}
 
-				{isDesc && <RichText className='description' tagName='p' value={desc} onChange={val => setAttributes({ desc: val })} placeholder={__('Service Description', 'b-blocks')} inlineToolbar />}
+				{isDesc && <RichText className='bBlocksServiceDescription description' tagName='p' value={desc} onChange={val => setAttributes({ desc: val })} placeholder={__('Service Description', 'b-blocks')} inlineToolbar />}
 			</Service>
 		</div>
 	</>;

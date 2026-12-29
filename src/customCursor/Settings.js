@@ -59,7 +59,7 @@ const Settings = props => {
         <PanelBody className='bPlPanelBody' title={__('Cursor', 'b-blocks')} initialOpen={true}>
           <OptionSettings {...{ csbAvScrData, setCsbAvScrData }} />
 
-          <Flex className='mt-5' justify='end' width='100%'><Button className='settings-custom-cursor-button' type='button' variant='primary' onClick={handlePublish} disabled={isSaving}>{isSaving ? 'Saving...' : 'Save'}</Button></Flex>
+          <Flex className='mt-5' justify='end' width='100%'><Button className='bBlocksCursorSaveButton' type='button' variant='primary' onClick={handlePublish} disabled={isSaving}>{isSaving ? 'Saving...' : 'Save'}</Button></Flex>
         </PanelBody>
       </PluginSidebar>
     </div>

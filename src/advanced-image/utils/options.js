@@ -11,10 +11,6 @@ export const imgStyleOptions = [
 	{ label: 'Rhombus', value: 'Rhombus' },
 	{ label: 'Triangle', value: 'Triangle' }
 ]
-export const captionStylesOptions = [
-	{ label: 'Style 1', value: 'style1' },
-	{ label: 'Style 2', value: 'style2' }
-]
 export const imgSizes = [
 	{ label: 'Default', value: 'default' },
 	{ label: 'Thumbnail', value: 'thumbnail' },

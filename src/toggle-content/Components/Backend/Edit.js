@@ -84,10 +84,8 @@ const Edit = ({ attributes, setAttributes, className, device, clientId }) => {
 };
 
 export default withSelect((select) => {
-		const { getDeviceType } = select('core/editor');
-
 		return {
-			device: getDeviceType()?.toLowerCase(),
+			device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
 		};
 	}
 )(Edit);

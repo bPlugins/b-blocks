@@ -1,7 +1,7 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { withSelect } from '@wordpress/data';
 import { InspectorControls, AlignmentToolbar, BlockControls } from '@wordpress/block-editor';
-import { PanelBody, PanelRow, RangeControl, ToggleControl, __experimentalUnitControl as UnitControl, Dashicon, ToolbarGroup, ToolbarButton, Button, ButtonGroup, Tooltip } from '@wordpress/components';
+import { PanelBody, PanelRow, RangeControl, ToggleControl, __experimentalUnitControl as UnitControl, Dashicon, ToolbarGroup, ToolbarButton, Button, Tooltip } from '@wordpress/components';
 
 import { Label, Background, ColorControl, Device, InlineDetailMediaUpload, SeparatorControl, Typography, HelpPanel } from '../../../../../../bpl-tools/Components';
 import { BorderControl, ChangeImageData, SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
@@ -92,7 +92,7 @@ const Settings = ({ attributes, setAttributes, updateProduct, activeIndex, setAc
 			<PanelBody className='bPlPanelBody' title={__('Layout Settings', 'b-blocks')} initialOpen={false}>
 				<PanelRow>
 					<Label className='bPlMB5'>{__('Layout:', 'b-blocks')}</Label>
-					<ButtonGroup className='bPlBtnGroup'>
+					<div className='components-button-group bPlBtnGroup' role='group'>
 						<Tooltip text={__('Vertical', 'b-blocks')} placement='top' position='top'>
 							<Button icon={verticalLineIcon} isPrimary={'vertical' === layout} aria-pressed={'vertical' === layout} onClick={() => {
 								setAttributes({
@@ -116,7 +116,7 @@ const Settings = ({ attributes, setAttributes, updateProduct, activeIndex, setAc
 								});
 							}}></Button>
 						</Tooltip>
-					</ButtonGroup>
+					</div>
 				</PanelRow>
 
 				<PanelRow className='bPlMT20'>
@@ -178,9 +178,7 @@ const Settings = ({ attributes, setAttributes, updateProduct, activeIndex, setAc
 	</>;
 };
 export default withSelect((select) => {
-	const { getDeviceType } = select('core/editor');
-
 	return {
-		device: getDeviceType()?.toLowerCase()
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop'
 	}
 })(Settings);

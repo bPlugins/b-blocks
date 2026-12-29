@@ -46,7 +46,7 @@ const Edit = props => {
 				{counters?.map((counter, index) => {
 					const { text } = counter.label;
 
-					const labelEl = isLabel && <RichText className='counterLabel' tagName='p' value={text} onChange={val => updateCounter('label', val, 'text')} placeholder={__('Label', 'b-blocks')} inlineToolbar />
+					const labelEl = isLabel && <RichText className='bBlocksCountersLabel counterLabel' tagName='p' value={text} onChange={val => updateCounter('label', val, 'text')} placeholder={__('Label', 'b-blocks')} inlineToolbar />
 
 					return <Counter key={index} attributes={attributes} counter={counter} index={index} labelEl={labelEl} isBackend={true} custom={{ activeIndex, setActiveIndex }} />;
 				})}

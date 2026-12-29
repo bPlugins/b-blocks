@@ -17,7 +17,7 @@ class BBlocksDashboard{
 	public function bBlocksDisabledBlocks(){
 		$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
 
-		// The nonce of the bBlocksUtils setting (RegisterSettings.php), which the Blocks page reads.
+		// The dashboard's blocksNonce (dashboardPage()).
 		if( !wp_verify_nonce( $nonce, 'bblocks_utils' )){
 			wp_send_json_error( 'Invalid Request' );
 		}
@@ -83,7 +83,7 @@ class BBlocksDashboard{
 	}
 
 	// Google Fonts load only after an administrator turns them on (Settings → Privacy & Data, WordPress.org
-	// guideline 7). A site that already has bBlocks blocks is told why chosen fonts stopped loading: on the
+	// guideline 7). A site with a font chosen in a block is told why that font may not show: on the
 	// bBlocks page only, while the setting is off, until this administrator dismisses it.
 	public function googleFontsNotice() {
 		$screen = get_current_screen();
@@ -92,16 +92,17 @@ class BBlocksDashboard{
 		}
 
 		global $wpdb;
-		$hasBlocks = $wpdb->get_var( $wpdb->prepare(
-			"SELECT ID FROM {$wpdb->posts} WHERE post_status IN ( 'publish', 'future', 'draft', 'pending', 'private' ) AND post_content LIKE %s LIMIT 1",
-			'%' . $wpdb->esc_like( '<!-- wp:b-blocks/' ) . '%'
+		$hasFont = $wpdb->get_var( $wpdb->prepare(
+			"SELECT ID FROM {$wpdb->posts} WHERE post_status IN ( 'publish', 'future', 'draft', 'pending', 'private' ) AND post_content LIKE %s AND post_content LIKE %s LIMIT 1",
+			'%' . $wpdb->esc_like( '<!-- wp:b-blocks/' ) . '%',
+			'%' . $wpdb->esc_like( '"fontFamily":"' ) . '%'
 		) );
-		if ( ! $hasBlocks ) {
+		if ( ! $hasFont ) {
 			return;
 		}
 		?>
 		<div class="notice notice-info">
-				<p><strong><?php esc_html_e( 'bBlocks now loads Google Fonts only after you allow it.', 'b-blocks' ); ?></strong> <?php esc_html_e( 'Until an administrator turns on Load Google Fonts, a font chosen in a block\'s Typography settings shows only if your theme or the visitor\'s device has it.', 'b-blocks' ); ?></p>
+				<p><strong><?php esc_html_e( 'bBlocks loads Google Fonts only after you allow it.', 'b-blocks' ); ?></strong> <?php esc_html_e( 'Until an administrator turns on Load Google Fonts, a font chosen in a block\'s Typography settings shows only if your theme or the visitor\'s device has it.', 'b-blocks' ); ?></p>
 				<p>
 					<a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=b-blocks#/settings/privacy' ) ); ?>"><?php esc_html_e( 'Open the Google Fonts setting', 'b-blocks' ); ?></a>
 					<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=bblocks_dismiss_fonts_notice' ), 'bblocks_dismiss_fonts_notice' ) ); ?>"><?php esc_html_e( 'Dismiss', 'b-blocks' ); ?></a>
@@ -126,6 +127,8 @@ class BBlocksDashboard{
 			'version' => B_BLOCKS_VERSION,
 			// The dashboard's own requests: API keys, Site Scanner, Performance, Custom Cursor.
 			'nonce' => wp_create_nonce( 'bblocks_dashboard' ),
+			// The Blocks page: which blocks are turned off.
+			'blocksNonce' => wp_create_nonce( 'bblocks_utils' ),
 			'dirUrl' => B_BLOCKS_DIR_URL,
 			'adminUrl' => admin_url(),
 			'uninstallNonce' => wp_create_nonce( 'bblocks_uninstall_option' )

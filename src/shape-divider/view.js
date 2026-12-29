@@ -8,8 +8,14 @@ import Shape from './Components/Common/Shape';
 document.addEventListener('DOMContentLoaded', () => {
 	const shapeDividerEls = document.querySelectorAll('.wp-block-b-blocks-shape-divider');
 	shapeDividerEls.forEach(shapeDividerEl => {
+		// A page cached before 2.2.0 has the whole block in its HTML and no settings here: it stays as it is.
+		if (!shapeDividerEl.dataset.attributes) return;
+
+		const shapeEl = shapeDividerEl.querySelector(':scope > .bBlocksShapeDividerSvg, :scope > .shapeSvg');
+		if (!shapeEl) return;
+
 		const attributes = JSON.parse(shapeDividerEl.dataset.attributes);
-		createRoot(shapeDividerEl.querySelector(':scope > .bBlocksShapeDividerSvg, :scope > .shapeSvg')).render(<>
+		createRoot(shapeEl).render(<>
 			<Style attributes={attributes} id={shapeDividerEl.id} />
 			<Shape attributes={attributes} />
 		</>);

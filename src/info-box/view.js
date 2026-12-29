@@ -12,6 +12,9 @@ document.addEventListener('DOMContentLoaded', () => {
 	const infoBoxEls = document.querySelectorAll('.wp-block-b-blocks-info-box');
 
 	infoBoxEls.forEach(infoBoxEl => {
+		// A page cached before 2.2.0 has the whole block in its HTML and no settings here: it stays as it is.
+		if (!infoBoxEl.dataset.attributes) return;
+
 		const attributes = JSON.parse(infoBoxEl.dataset.attributes);
 
 		createRoot(infoBoxEl).render(<>

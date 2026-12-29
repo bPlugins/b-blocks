@@ -5,7 +5,7 @@ import NoHeading from "../Common/NoHeading/NoHeading";
 import Style from "../Common/Styles/Style";
 import useHeading from "../hooks/useHeading";
 import RenderNestedList from '../Common/RenderNestedList';
-import { headingTree } from '../../utils/functions';
+import { headingTree, withIds } from '../../utils/functions';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
 
 const TableFront = ({ attributes, id }) => {
@@ -15,14 +15,15 @@ const TableFront = ({ attributes, id }) => {
     const [toggle, setToggle] = useState(false);
     const [contentsAttr, setContentsAttr] = useState();
     const [accordionHeight, setAccordionHeight] = useState();
-    const { header, title, tagName, minimize, markup, sticky, headings, isNested=false } = attributes;
+    const { header, title, tagName, minimize, markup, sticky, isNested=false } = attributes;
+    const [headings] = useState(() => withIds(attributes.headings));
 
     useHeading(tagName, headings)
     useEffect(() => {
         setAccordionHeight(accordionPanel?.current?.scrollHeight + "px");
     }, []);
 
-    const nestedHeadings = isNested ? headingTree(attributes.headings) : attributes.headings;
+    const nestedHeadings = isNested ? headingTree(headings) : headings;
 
     return <>
         <Style toggle={toggle} attributes={attributes} id={id} />

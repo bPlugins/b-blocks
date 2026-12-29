@@ -24,6 +24,6 @@ export const btnProps = (attributes, isBackend = false) => {
 		...linkProps,
 		...tooltipProps,
 		...animationProps,
-		id: addID
+		id: addID || undefined
 	}
 }

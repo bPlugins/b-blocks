@@ -34,7 +34,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		}
 
 		createRoot( timeline ).render( <>
-			<Style attributes={ attributes } id={ timeline.id } />
+			<Style attributes={ attributes } id={ CSS.escape( timeline.id ) } />
 
 			<Timeline attributes={ attributes } templateContent={ templateContent } />
 		</> );

@@ -8,11 +8,11 @@ const Radial = ({ duration = 1.2, size = 80, color = '#74ebd5' }) => {
     ...(isSet(color) && { "--b-blocks-radial-color": color })
   };
   return (
-    <div style={styles} className="spark-radial-container">
+    <div style={styles} className="b-blocks-spark-radial-container spark-radial-container">
       {[...Array(12)].map((_, i) => (
         <div
           key={i}
-          className="radial-spark"
+          className="b-blocks-radial-spark radial-spark"
           style={{ transform: `rotate(${i * 30}deg)` }}
         />
       ))}

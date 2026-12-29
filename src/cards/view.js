@@ -11,16 +11,19 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const cardsEls = document.querySelectorAll('.wp-block-b-blocks-cards');
+	const cardsEls = document.querySelectorAll('.wp-block-b-blocks-cards[data-attributes]');
 	cardsEls.forEach(cardEl => {
 		const attributes = JSON.parse(cardEl.dataset.attributes);
 		const { cards = [], columns, layout, imgPos, isCat, isTitle, titlePos, isDesc } = attributes;
 
 
-		createRoot(cardEl).render(<>
-			<Style attributes={attributes} id={cardEl.id} />
+		// The items' ids (#bBlocksCards-card-0…): a page can hold several of these blocks, so only the first one keeps the short ids.
+		const itemId = cardEl === cardsEls[0] ? `${prefix}-card` : `${cardEl.id}-card`;
 
-			<div className={`${prefix} ${layout || 'vertical'} columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
+		createRoot(cardEl).render(<>
+			<Style attributes={attributes} id={cardEl.id} itemId={itemId} />
+
+			<div className={`${prefix} ${prefix}-${layout || 'vertical'} ${layout || 'vertical'} columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
 				{cards.map((item, index) => {
 					const { img, cat, title, desc, link = '' } = item;
 
@@ -34,12 +37,12 @@ document.addEventListener('DOMContentLoaded', () => {
 						{'image' === titlePos && <CardTitle />}
 					</figure>;
 
-					return <div key={index} id={`${prefix}-card-${index}`}>
+					return <div key={index} id={`${itemId}-${index}`}>
 						<LinkProvider url={link}>
 							<div className={`${prefix}-card ${'bottom' === imgPos ? 'bottomImg' : 'topImg'}`}>
 								{'top' === imgPos && <CardImage />}
 
-								<div className='cardDetails'>
+								<div className='bBlocksCards-cardDetails cardDetails'>
 									{isCat && <h6 className={`${prefix}-cardCategory`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(cat) }} />}
 
 									{'content' === titlePos && <CardTitle />}
@@ -61,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const LinkProvider = ({ url, children }) => {
 	if (url) {
-		return <a className='cardLink' href={sanitizeURL(url)} target='_self'>{children}</a>
+		return <a className='bBlocksCards-cardLink cardLink' href={sanitizeURL(url)} target='_self'>{children}</a>
 	} else {
 		return children;
 	}

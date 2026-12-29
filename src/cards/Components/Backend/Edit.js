@@ -32,7 +32,7 @@ const Edit = props => {
 		<div {...useBlockProps()}>
 			<Style attributes={attributes} id={id} />
 
-			<div className={`${prefix} ${layout || 'vertical'} columns-${columns?.desktop} columns-tablet-${columns?.tablet} columns-mobile-${columns?.mobile}`}>
+			<div className={`${prefix} ${prefix}-${layout || 'vertical'} ${layout || 'vertical'} columns-${columns?.desktop} columns-tablet-${columns?.tablet} columns-mobile-${columns?.mobile}`}>
 				{cards?.map((item, index) => {
 					const { img, cat, title, desc } = item;
 
@@ -52,7 +52,7 @@ const Edit = props => {
 						<div className={`${prefix}-card ${'bottom' === imgPos ? 'bottomImg' : 'topImg'}`}>
 							{'top' === imgPos && CardImage}
 
-							<div className='cardDetails'>
+							<div className='bBlocksCards-cardDetails cardDetails'>
 								{isCat && <RichText className={`${prefix}-cardCategory`} tagName='h6' value={cat} onChange={val => updateCard('cat', val)} placeholder={__('Card category', 'b-blocks')} inlineToolbar />}
 
 								{'content' === titlePos && CardTitle}

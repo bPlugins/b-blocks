@@ -165,9 +165,8 @@ const Edit = (props) => {
     </>
 };
 export default withSelect((select) => {
-    const { getDeviceType, getCurrentPostId } = select('core/editor');
     return {
-        device: getDeviceType()?.toLowerCase(),
-        postId: getCurrentPostId()
+        device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
+        postId: select('core/editor')?.getCurrentPostId?.()
     };
 })(Edit);

@@ -27,7 +27,7 @@ const VideoBackend = ({ attributes }) => {
     }, []);
 
     return <div className={prefix}>
-        <div className='videoWrapper'>
+        <div className='bBlocksVideoWrapper videoWrapper'>
             {/* eslint-disable-next-line react/no-unknown-property */}
             <video controls playsinline data-poster={poster} preload='metadata' ref={videoEl}>
                 Your browser does not support the video tag.

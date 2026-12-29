@@ -3,7 +3,7 @@ import { getBackgroundCSS, getBorderCSS, getIconCSS, getShadowCSS, getSpaceCSS, 
 import { prefix } from '../../utils/data';
 import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
 
-const Style = ({ attributes, id }) => {
+const Style = ({ attributes, id, itemId = 'counter' }) => {
 	const { counters = [], columnGap, rowGap, background, padding, textAlign, counterWidth, counterHeight, iconSize, numberTypo, labelTypo, counterPadding, counterBorder, counterShadow } = attributes;
 
 	const mainSl = `#${id}`;
@@ -37,7 +37,7 @@ const Style = ({ attributes, id }) => {
 
 		${counters?.map((item, index) => {
 			const { background, icon, number, label } = item;
-			const counterSl = `${mainSl} #counter-${index}`;
+			const counterSl = `${mainSl} #${itemId}-${index}`;
 
 			return `
 				${counterSl} .counter{

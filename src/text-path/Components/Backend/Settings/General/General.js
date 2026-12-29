@@ -2,7 +2,7 @@ import { PanelBody, SelectControl, TextControl, __experimentalToggleGroupControl
 import { __ } from '@wordpress/i18n';
 
 import { BButtonGroup, Device, IconLibrary, Label, MediaArea } from '../../../../../../../bpl-tools/Components';
-import { useWPAjax, useWPOptionQuery } from "../../../../../../../bpl-tools/hooks"
+import { useWPAjax } from "../../../../../../../bpl-tools/hooks"
 
 import { pathTypeOptions } from '../../../../utils/options';
 import { Flex } from '@wordpress/components';
@@ -15,9 +15,7 @@ const General = (props) => {
 	const { icon, styles } = attributes;
 	const { container } = styles;
 
-	const { data: bBlocksUtils } = useWPOptionQuery('bBlocksUtils');
-
-	const { refetch } = useWPAjax('b-blocks-enable-svg-mime-type', { _wpnonce: bBlocksUtils?.nonce }, false)
+	const { refetch } = useWPAjax('b-blocks-enable-svg-mime-type', { _wpnonce: window.bBlocksGlobal?.svgNonce }, false)
 
 	const enableSVGUpload = async () => {
 		allowSvgInUploader();

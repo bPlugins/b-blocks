@@ -8,7 +8,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const dualColorHeadingEls = document.querySelectorAll('.wp-block-b-blocks-dual-color-heading');
+	const dualColorHeadingEls = document.querySelectorAll('.wp-block-b-blocks-dual-color-heading[data-attributes]');
 	dualColorHeadingEls.forEach(dualColorHeadingEl => {
 		const attributes = JSON.parse(dualColorHeadingEl.dataset.attributes);
 

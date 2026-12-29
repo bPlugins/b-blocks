@@ -6,7 +6,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const navigationEls = document.querySelectorAll('.wp-block-b-blocks-navigation');
+	const navigationEls = document.querySelectorAll('.wp-block-b-blocks-navigation[data-attributes]');
 	navigationEls.forEach((navigationEl) => {
 		const attributes = JSON.parse(navigationEl.dataset.attributes);
 

@@ -178,8 +178,6 @@ export const CONNECTOR_STYLE_OPTIONS = [
 	{ label: __('Dotted', 'b-blocks'), value: 'dotted' },
 ];
 
-export const MAX_STEPS = 12;
-
 /** Parse a px-ish string/number to a plain number, falling back when empty. */
 export const parsePx = (value, fallback) => {
 	const v = (value == null ? '' : value).toString().trim();

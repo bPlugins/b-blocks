@@ -9,7 +9,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const breadcrumbEls = document.querySelectorAll('.wp-block-b-blocks-breadcrumb');
+	const breadcrumbEls = document.querySelectorAll('.wp-block-b-blocks-breadcrumb[data-attributes]');
 	breadcrumbEls.forEach(breadcrumbEl => {
 		const attributes = JSON.parse(breadcrumbEl.dataset.attributes);
 		const crumbs = JSON.parse(breadcrumbEl.dataset.crumbs);

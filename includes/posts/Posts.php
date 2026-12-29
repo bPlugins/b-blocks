@@ -128,7 +128,7 @@ class Posts{
 				<?php switch ( $layout ) {
 					case 'grid1': ?>
 						<div class='<?php echo esc_attr( $prefix ); ?>LayoutGrid1'>
-							<?php foreach ( range( 1, count( $posts ) ) as $item ) {
+							<?php foreach ( $posts as $item ) {
 								echo wp_kses( self::skeletonArticle( $prefix ), $skeletonTags );
 							} ?>
 						</div>
@@ -160,7 +160,7 @@ class Posts{
 					<?php break;
 					default: ?>
 						<div class='<?php echo esc_attr( $gridClass ); ?>'>
-							<?php foreach ( range( 1, count( $posts ) ) as $item ) {
+							<?php foreach ( $posts as $item ) {
 								echo wp_kses( self::skeletonArticle( $prefix ), $skeletonTags );
 							} ?>
 						</div>

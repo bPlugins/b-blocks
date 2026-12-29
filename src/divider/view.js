@@ -9,13 +9,13 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener( 'DOMContentLoaded', () => {
-	const dividerEls = document.querySelectorAll( '.wp-block-b-blocks-divider' );
+	const dividerEls = document.querySelectorAll( '.wp-block-b-blocks-divider[data-attributes]' );
 
 	dividerEls.forEach( ( dividerEl ) => {
 		const attributes = JSON.parse( dividerEl.dataset.attributes );
 
 		createRoot( dividerEl ).render( <>
-			<Style attributes={ attributes } id={ dividerEl.id } />
+			<Style attributes={ attributes } id={ CSS.escape( dividerEl.id ) } />
 
 			<Divider attributes={ attributes } />
 		</> );

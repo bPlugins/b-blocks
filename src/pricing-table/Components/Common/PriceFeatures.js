@@ -3,14 +3,14 @@ import { sanitizeHTML } from '../../../../../bpl-tools/utils/common';
 import { enabledIcon, disabledIcon } from '../../utils/icons';
 
 const PriceFeatures = ({ features }) => {
-	return <div className='priceFeatures'>
+	return <div className='bBlocksPricingTableFeatures priceFeatures'>
 		{features?.map((feature, index) => {
 			const { isEnable, label } = feature;
 
-			return <div key={index} className='priceFeature'>
+			return <div key={index} className='bBlocksPricingTableFeature priceFeature'>
 				{isEnable ? enabledIcon : disabledIcon}
 
-				<span className='priceFeatureLabel' dangerouslySetInnerHTML={{ __html: sanitizeHTML(label) }} />
+				<span className='bBlocksPricingTableFeatureLabel priceFeatureLabel' dangerouslySetInnerHTML={{ __html: sanitizeHTML(label) }} />
 			</div>;
 		})}
 	</div>

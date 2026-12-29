@@ -9,12 +9,12 @@ const AdvancedImage = ({ attributes, featuredImageURL }) => {
 	const { enabled, text } = caption;
 
 	return <div className={prefix}>
-		<div className='image'>
+		<div className='bBlocksAdvancedImageFigure image'>
 			{'custom' === sourceType ? <>
 				{source.url && <>
 					<Image image={source} link={link} />
 
-					{enabled && <div className='caption'>
+					{enabled && <div className='bBlocksAdvancedImageCaption caption'>
 						<p dangerouslySetInnerHTML={{ __html: sanitizeHTML(text) }} />
 					</div>}
 				</>}

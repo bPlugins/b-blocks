@@ -16,7 +16,7 @@ import {
 import Settings from './Pages/Settings/Settings';
 import CursorEffect from './Pages/CursorEffect/CursorEffect';
 import { useEffect, useState } from 'react';
-import { useWPAjax, useWPOptionQuery } from '../../../../bpl-tools/hooks';
+import { useWPAjax } from '../../../../bpl-tools/hooks';
 import blocks from './utils/blocks';
 import ScrollToTop from './Parts/ScrollToTop';
 import ProBlocksNotice from './Parts/ProBlocksNotice';
@@ -28,12 +28,11 @@ const Dashboard = (props) => {
 	const { freemius, info } = props
 	const [disableBlockName, setDisableBlockName] = useState([]);
 	const [status, setStatus] = useState('');
-	const { data: bBlocksUtils } = useWPOptionQuery('bBlocksUtils');
-	const { data = null, refetch, saveData, isLoading, error } = useWPAjax('bBlocksDisabledBlocks', { _wpnonce: bBlocksUtils?.nonce }, false);
+	const { data = null, refetch, saveData, isLoading, error } = useWPAjax('bBlocksDisabledBlocks', { _wpnonce: info?.blocksNonce }, false);
 
 	useEffect(() => {
 		refetch()
-	}, [bBlocksUtils]);
+	}, []);
 
 	useEffect(() => {
 		if (!isLoading && data) {

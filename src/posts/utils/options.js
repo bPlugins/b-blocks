@@ -37,11 +37,6 @@ export const effects = [
 	{ label: __('Creative', 'b-blocks'), value: 'creative' }
 ];
 
-export const tickerDirections = [
-	{ label: __('Up', 'b-blocks'), value: 'up' },
-	{ label: __('Down', 'b-blocks'), value: 'down' }
-];
-
 export const postsOrdersBy = [
 	{ label: __('Author', 'b-blocks'), value: 'author' },
 	{ label: __('Title', 'b-blocks'), value: 'title' },
@@ -64,20 +59,6 @@ export const aligns = [
 	{ label: __('Center', 'b-blocks'), value: 'center', icon: 'editor-aligncenter' },
 	{ label: __('Right', 'b-blocks'), value: 'right', icon: 'editor-alignright' },
 	{ label: __('Justify', 'b-blocks'), value: 'justify', icon: 'editor-justify' }
-];
-
-export const dateFormats = [
-	{ label: __('01/15/2022', 'b-blocks'), value: 'm/d/Y' },
-	{ label: __('15/01/2022', 'b-blocks'), value: 'd/m/Y' },
-	{ label: __('January 15, 2022', 'b-blocks'), value: 'F d, Y' },
-	{ label: __('Jan 15, 2022', 'b-blocks'), value: 'M d, Y' },
-	{ label: __('15th Jan, 2022', 'b-blocks'), value: 'dS M, Y' },
-	{ label: __('15th January, 2022', 'b-blocks'), value: 'dS F, Y' },
-	{ label: __('Custom', 'b-blocks'), value: 'custom' }
-];
-export const readMorePositions = [
-	{ label: __('Auto', 'b-blocks'), value: 'auto' },
-	{ label: __('Bottom', 'b-blocks'), value: 'bottom' }
 ];
 
 export const generalStyleTabs = [

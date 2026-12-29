@@ -13,11 +13,12 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const postsEls = document.querySelectorAll('.wp-block-b-blocks-posts');
+	const postsEls = document.querySelectorAll('.wp-block-b-blocks-posts[data-attributes]');
 	postsEls.forEach(postsEl => {
 		const attributes = JSON.parse(postsEl.dataset.attributes);
 
-		const firstPostsText = postsEl.querySelector('pre.bBlocksPostsFirst').innerText;
+		// #firstPosts: pages cached before 2.2.0.
+		const firstPostsText = postsEl.querySelector('pre.bBlocksPostsFirst, pre#firstPosts')?.innerText;
 		const firstPosts = firstPostsText ? JSON.parse(firstPostsText?.replace(/\n/g, ' ')?.replace(/\s+/g, ' ')?.trim()) : [];
 
 		createRoot(postsEl).render(<Posts firstPosts={firstPosts} attributes={attributes} id={postsEl.id} />);

@@ -1,5 +1,7 @@
 export const chartConfig = (attributes) => {
-	const { data, type, textColor, isXScale, isXGridLine, isYScale, isYGridLine, gridLineColor, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor } = attributes;
+	const { data, textColor, isXScale, isXGridLine, isYScale, isYGridLine, gridLineColor, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor } = attributes;
+	// Chart.js throws on a type it does not know.
+	const type = ['line', 'bar', 'pie', 'radar', 'doughnut', 'polarArea', 'bubble', 'scatter'].includes(attributes.type) ? attributes.type : 'line';
 
 	return {
 		type,

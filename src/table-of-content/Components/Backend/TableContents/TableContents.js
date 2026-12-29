@@ -1,11 +1,12 @@
 /* eslint-disable no-unused-vars */
+import { useSelect } from "@wordpress/data";
 import { useEffect, useRef, useState } from "react";
 import DynamicTag from '../../../../../../bpl-tools/Components/DynamicTag/DynamicTag';
 import { bullets, collapseIcons, expandIcons } from "../../../utils/commonOptions";
 import NoHeading from "../../Common/NoHeading/NoHeading";
 import Style from "../../Common/Styles/Style";
 import useHeadingElements from "../../hooks/useHeadingElements";
-import { headingTree } from '../../../utils/functions';
+import { headingTree, withIds } from '../../../utils/functions';
 import RenderNestedList from '../../Common/RenderNestedList';
 import { sanitizeHtml } from '../../../../utils/sanitizeHtml';
 const TableContents = ({ attributes, setAttributes, id }) => {
@@ -18,12 +19,15 @@ const TableContents = ({ attributes, setAttributes, id }) => {
     const titleRef = useRef();
     const accordionPanel = useRef();
 
-    const { content, savedElements } = useHeadingElements(tagName, title.tag, title.text, '.bblocks-tbcn-accordion-title', 'bblocks-tbcn-content-table-title', accordion);
+    const isPostChanged = useSelect((select) => select('core/editor')?.isEditedPostDirty?.() ?? true, []);
+    const { content, savedElements } = useHeadingElements(tagName, title.tag, title.text, '.bblocks-tbcn-accordion-title', 'bblocks-tbcn-content-table-title', accordion, isPostChanged);
 
 
     useEffect(() => {
-        // Only when the list changed: writing the same headings again marks the post as changed.
-        if (savedElements && JSON.stringify(savedElements) !== JSON.stringify(attributes.headings)) {
+        // Only when a heading changed: writing the same list again, or only other ids, would mark the post as changed.
+        // Opening a post does not write either: a list an older version saved is put right with the first change in the post.
+        const list = (headings) => JSON.stringify(headings?.map(({ tag, contents }) => [tag, contents]));
+        if (savedElements && isPostChanged && list(savedElements) !== list(attributes.headings)) {
             setAttributes({ headings: savedElements });
         }
     }, [savedElements]);
@@ -47,8 +51,8 @@ const TableContents = ({ attributes, setAttributes, id }) => {
         return () => titleRef.current?.removeEventListener("click", handleClick);
     }, [JSON.stringify(boxList), boxList.maxHeight, title.tag, tagName, markup.view, minimize.toggle]);
 
-    // console.log("headings : ", headingTree(attributes.headings))
-    const nestedHeadings = isNested ? headingTree(attributes.headings) : attributes.headings;
+    const headings = savedElements || withIds(attributes.headings);
+    const nestedHeadings = isNested ? headingTree(headings) : headings;
     return <>
         <Style attributes={attributes} id={id} />
         <div ref={accordion} className={`bblocks-tbcn-accordion ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}  `}>

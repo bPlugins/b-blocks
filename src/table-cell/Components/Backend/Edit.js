@@ -17,7 +17,7 @@ const Edit = props => {
 		{
 			templateLock: false,
 			renderAppender: innerBlocks?.length > 0 ? undefined : InnerBlocks.ButtonBlockAppender,
-			__experimentalDirectInsert: false,
+			directInsert:false
 		}
 	);
 
@@ -31,12 +31,11 @@ const Edit = props => {
 	</>;
 }
 export default 	withSelect((select,{clientId}) => {
-	const { getDeviceType } = select('core/editor');
 	const { getBlocks, getBlockRootClientId } = select('core/block-editor');
 	const parentClientId = getBlockRootClientId(clientId);
 
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
 		innerBlocks: getBlocks(clientId),
 		parentClientId
 	};

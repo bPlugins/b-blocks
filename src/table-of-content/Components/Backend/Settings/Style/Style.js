@@ -35,9 +35,7 @@ const Style = ({ attributes, setAttributes, device }) => {
     </>
 };
 export default withSelect((select) => {
-    const { getDeviceType } = select('core/editor');
-
     return {
-        device: getDeviceType()?.toLowerCase(),
+        device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
     };
 })(Style);

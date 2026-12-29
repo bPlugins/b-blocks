@@ -167,7 +167,11 @@ class BBlocksFormIntegrations {
 
 		$secret = self::keys( self::CAPTCHA_KEYS[ $type ] )['secret'];
 		$ip     = filter_var( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ), FILTER_VALIDATE_IP );
-		$url    = 'turnstile' === $type ? 'https://challenges.cloudflare.com/turnstile/v0/siteverify' : 'https://www.google.com/recaptcha/api/siteverify';
+		$url    = 'https://www.google.com/recaptcha/api/siteverify';
+		if ( 'turnstile' === $type ) {
+			// phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- Not a file: the server sends the answer of the captcha here to be checked (readme, External Services).
+			$url = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+		}
 		$res    = wp_remote_post( $url, [
 			'timeout' => 8,
 			'body'    => array_filter( [ 'secret' => $secret, 'response' => $response, 'remoteip' => $ip ? $ip : '' ] ),

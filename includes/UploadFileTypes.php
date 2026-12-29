@@ -94,7 +94,8 @@ class UploadFileTypes
 			return $file;
 		}
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		// Another plugin may allow SVG for more roles: then the file is only cleaned here.
+		if ( ! current_user_can( 'manage_options' ) && ! in_array( 'image/svg+xml', get_allowed_mime_types(), true ) ) {
 			$file['error'] = __( 'You are not allowed to upload SVG files.', 'b-blocks' );
 			return $file;
 		}
@@ -166,7 +167,7 @@ class UploadFileTypes
 	}
 
 	public function enableSvgMimeType() {
-		// The bBlocksUtils nonce (RegisterSettings.php), which the SVG blocks read in the editor.
+		// bBlocksGlobal.svgNonce (EnqueueScripts.php).
 		if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'] ?? null)), 'bblocks_utils')) {
 			wp_send_json_error();
 		}

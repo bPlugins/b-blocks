@@ -9,7 +9,7 @@ const ItemSettings = (props) => {
 	const { attributes, setAttributes, index } = props;
 	const { cards } = attributes;
 	const card = cards[index];
-	const { background, img, imgBorder, catColor, titleColor, descColor, cardLink } = card;
+	const { background, img, imgBorder, catColor, titleColor, descColor, link } = card;
 
 	const updateCard = (key, value) => {
 		setAttributes({ cards: updateData(cards, value, index, key) });
@@ -29,7 +29,7 @@ const ItemSettings = (props) => {
 
 			<ColorControl label={__('Description Color:', 'b-blocks')} value={descColor} onChange={val => updateCard('descColor', val)} defaultColor='#333' />
 
-			<TextControl className='bPlMT10' label={__('Link:', 'b-blocks')} value={cardLink} onChange={val => updateCard('link', val)} />
+			<TextControl className='bPlMT10' label={__('Link:', 'b-blocks')} value={link} onChange={val => updateCard('link', val)} />
 			<span>{__('Insert the link if you want; otherwise, leave it blank.', 'b-blocks')}</span>
 		</>
 	);

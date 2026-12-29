@@ -13,7 +13,7 @@ const Edit = props => {
 		<div {...useBlockProps()}>
 			<Style attributes={attributes} id={`block-${clientId}`} isBackend={true} />
 			<div>
-				<DualColorHeading attributes={attributes} />
+				<DualColorHeading attributes={attributes} isBackend={true} />
 			</div>
 
 		</div>

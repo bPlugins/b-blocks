@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
+import { headingTags } from '../../utils/functions';
 
-const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingSl, blockWrapper) => {
+const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingSl, blockWrapper, isPostChanged) => {
   const [content, setContent] = useState([]);
   const [savedElements, setSavedElements] = useState(null); // null: the headings are not read yet
 
@@ -75,7 +76,7 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
       const root = doc.querySelector(".wp-block-post-content");
       if (!root) return;
 
-      const selectorString = tagName.join(", ");
+      const selectorString = headingTags(tagName).join(", ");
       const headingElements = selectorString ? root.querySelectorAll(selectorString) : [];
       if (!headingElements.length) {
         setSavedElements([]);
@@ -102,7 +103,7 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
     };
 
     fetchAndProcessHeadings();
-  }, [tagName, titleTag, titleText, titleSl, processHeadingElement, addAnchorsToHeadings, processTitleHeading, blockWrapper]);
+  }, [tagName, titleTag, titleText, titleSl, processHeadingElement, addAnchorsToHeadings, processTitleHeading, blockWrapper, isPostChanged]); // Read again with the first change: blocks that load their content (Posts) are ready then.
 
   return { savedElements, content };
 };

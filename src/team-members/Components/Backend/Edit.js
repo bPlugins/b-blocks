@@ -42,30 +42,30 @@ const Edit = props => {
 		<div {...useBlockProps()}>
 			<Style attributes={attributes} id={`block-${clientId}`} />
 
-			<div className={`${prefix} ${layout || 'vertical'} columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
+			<div className={`${prefix} ${prefix}-${layout || 'vertical'} ${layout || 'vertical'} columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
 				{members.map((item, index) => {
 					const { photo, name, title, bio, social = [] } = item;
 
-					return <div key={index} onClick={() => setActiveIndex(index)} className={`teamMember ${index === activeIndex ? 'bPlNowEditing' : ''}`} id={`teamMember-${index}`}>
+					return <div key={index} onClick={() => setActiveIndex(index)} className={`bBlocksTeamMembersItem teamMember ${index === activeIndex ? 'bPlNowEditing' : ''}`} id={`teamMember-${index}`}>
 						{photo?.url ? <>
-							<img className={`memberPhoto ${photo?.id ? `wp-image-${photo?.id}` : null}`} src={photo?.url} alt={photo?.alt} />
+							<img className={`bBlocksTeamMembersPhoto memberPhoto ${photo?.id ? `wp-image-${photo?.id}` : null}`} src={photo?.url} alt={photo?.alt} />
 							{isBlobURL(photo?.url) && <Spinner />}
 						</> : <ImagePlaceholder label={__(' Member Photo:', 'b-blocks')} value={photo} onChange={val => updateMember(index, 'photo', val)} />}
 
-						<div className='memberDetails'>
-							<RichText className='memberName' tagName='h4' value={name} onChange={val => updateMember(index, 'name', val)} placeholder={__('Member name', 'b-blocks')} inlineToolbar />
+						<div className='bBlocksTeamMembersDetails memberDetails'>
+							<RichText className='bBlocksTeamMembersName memberName' tagName='h4' value={name} onChange={val => updateMember(index, 'name', val)} placeholder={__('Member name', 'b-blocks')} inlineToolbar />
 
-							{isTitle && <RichText className='memberTitle' tagName='p' value={title} onChange={val => updateMember(index, 'title', val)} placeholder={__('Member designation/title', 'b-blocks')} inlineToolbar />}
+							{isTitle && <RichText className='bBlocksTeamMembersTitle memberTitle' tagName='p' value={title} onChange={val => updateMember(index, 'title', val)} placeholder={__('Member designation/title', 'b-blocks')} inlineToolbar />}
 
-							{isSep && <span className='memberSeparator' />}
+							{isSep && <span className='bBlocksTeamMembersSeparator memberSeparator' />}
 
-							{isBio && <RichText className='memberBio' tagName='p' value={bio} onChange={val => updateMember(index, 'bio', val)} placeholder={__('Biography of the member', 'b-blocks')} inlineToolbar />}
+							{isBio && <RichText className='bBlocksTeamMembersBio memberBio' tagName='p' value={bio} onChange={val => updateMember(index, 'bio', val)} placeholder={__('Biography of the member', 'b-blocks')} inlineToolbar />}
 
-							{isSocial && <ul className='memberSocial'>
+							{isSocial && <ul className='bBlocksTeamMembersSocial memberSocial'>
 								{social?.map((socialItem, socialIndex) => {
 									const { icon } = socialItem;
 
-									return <li key={socialIndex} onClick={() => setSelectedSocial(socialIndex)} className={`icon icon-${index}-${socialIndex} ${isSelected && index === activeIndex && socialIndex === selectedSocial ? 'isSelected' : null}`}>
+									return <li key={socialIndex} onClick={() => setSelectedSocial(socialIndex)} className={`bBlocksTeamMembersIcon icon icon-${index}-${socialIndex} ${isSelected && index === activeIndex && socialIndex === selectedSocial ? 'isSelected' : null}`}>
 										<a href='#'><i className={icon?.class} /></a>
 									</li>;
 								})}

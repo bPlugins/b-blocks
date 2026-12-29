@@ -75,6 +75,11 @@ class WooProductGrid {
 		add_action( 'wp_ajax_bblocks_wpg_query', [ $this, 'ajaxQuery' ] );
 		add_action( 'wp_ajax_nopriv_bblocks_wpg_query', [ $this, 'ajaxQuery' ] );
 
+		// A fresh nonce, for a page served from a cache that has outlived the one
+		// printed in it (hooks/useAjaxProducts.js asks once, then retries).
+		add_action( 'wp_ajax_bblocks_wpg_nonce', [ $this, 'ajaxNonce' ] );
+		add_action( 'wp_ajax_nopriv_bblocks_wpg_nonce', [ $this, 'ajaxNonce' ] );
+
 		add_action( 'wp_ajax_bblocks_wpg_search', [ $this, 'ajaxSearch' ] );
 
 		add_action( 'wp_enqueue_scripts', [ $this, 'scriptData' ] );
@@ -1764,18 +1769,6 @@ class WooProductGrid {
 			$image['url'] = wc_placeholder_img_src( $size );
 		}
 
-		/* Sold count: sold / (sold + remaining stock), or the author's stand-in
-		   percentage when the product does not manage stock at all. */
-		$sold  = max( 0, (int) $product->get_total_sales() );
-		$stock = $product->get_stock_quantity();
-
-		if ( $product->managing_stock() && null !== $stock ) {
-			$denominator = $sold + max( 0, (int) $stock );
-			$percent     = $denominator > 0 ? (int) round( ( $sold / $denominator ) * 100 ) : 0;
-		} else {
-			$percent = $a['withoutStockValue'];
-		}
-
 		$categories = function_exists( 'wc_get_product_category_list' )
 			? wc_get_product_category_list( $id, ', ' )
 			: get_the_term_list( $id, 'product_cat', '', ', ' );
@@ -1792,7 +1785,7 @@ class WooProductGrid {
 
 		$saving = self::savingLabels( self::savings( $product ) );
 
-		return [
+		$data = [
 			'id'             => $id,
 			'title'          => $title,
 			'link'           => esc_url_raw( get_permalink( $id ) ),
@@ -1818,14 +1811,6 @@ class WooProductGrid {
 				)
 				: __( 'Not yet rated', 'b-blocks' ),
 			'categoriesHtml' => wp_kses( $categories, self::allowedTags() ),
-			'sold'           => $sold,
-			'soldLabel'      => trim( $a['soldPrefix'] . ' ' . number_format_i18n( $sold ) . $a['soldSuffix'] ),
-			'soldPercent'    => (int) min( 100, max( 0, $percent ) ),
-			'soldBarLabel'   => sprintf(
-				/* translators: %d: percentage of stock sold. */
-				__( '%d%% sold', 'b-blocks' ),
-				(int) min( 100, max( 0, $percent ) )
-			),
 			'cartText'       => self::cartLabel( $product, $a ),
 			/* translators: 1: a label (such as a type, a button text or a field name), 2: the text it goes with (such as a title, a product name or a value). */
 			'cartAria'       => sprintf( __( '%1$s: %2$s', 'b-blocks' ), self::cartLabel( $product, $a ), $title ),
@@ -1841,6 +1826,32 @@ class WooProductGrid {
 			'sku'            => (string) $product->get_sku(),
 			'external'       => $product->is_type( 'external' ),
 		];
+
+		// Sales figures leave the server only for a grid that shows them.
+		if ( $a['showSoldCount'] ) {
+			/* Sold count: sold / (sold + remaining stock), or the author's stand-in
+			   percentage when the product does not manage stock at all. */
+			$sold  = max( 0, (int) $product->get_total_sales() );
+			$stock = $product->get_stock_quantity();
+
+			if ( $product->managing_stock() && null !== $stock ) {
+				$denominator = $sold + max( 0, (int) $stock );
+				$percent     = $denominator > 0 ? (int) round( ( $sold / $denominator ) * 100 ) : 0;
+			} else {
+				$percent = $a['withoutStockValue'];
+			}
+			$percent = (int) min( 100, max( 0, $percent ) );
+
+			$data['soldLabel']    = trim( $a['soldPrefix'] . ' ' . number_format_i18n( $sold ) . $a['soldSuffix'] );
+			$data['soldPercent']  = $percent;
+			$data['soldBarLabel'] = sprintf(
+				/* translators: %d: percentage of stock sold. */
+				__( '%d%% sold', 'b-blocks' ),
+				$percent
+			);
+		}
+
+		return $data;
 	}
 
 	/**
@@ -2093,18 +2104,34 @@ class WooProductGrid {
 		return self::resolveAttributes( is_array( $raw ) ? $raw : [] );
 	}
 
+	/** Sent back by a grid that shows sold counts: only such a grid has it. */
+	public static function soldKey() {
+		return wp_hash( 'bblocks_woo_grid_sold' );
+	}
+
+	/** A fresh `bblocks_woo_grid` nonce. */
+	public function ajaxNonce() {
+		nocache_headers();
+		wp_send_json_success( [ 'nonce' => wp_create_nonce( 'bblocks_woo_grid' ) ] );
+	}
+
 	/**
 	 * Serve one page of product data for the filter bar, Load More, pagination
 	 * and the editor preview.
 	 */
 	public function ajaxQuery() {
 		// The grid on a page (render.php) or its preview in the editor (bBlocksGlobal, EnqueueScripts.php).
-		$nonce = sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ?? '' ) );
-		if ( ! wp_verify_nonce( $nonce, 'bblocks_woo_grid' ) && ! wp_verify_nonce( $nonce, 'bblocks_editor' ) ) {
+		$nonce    = sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ?? '' ) );
+		$isEditor = wp_verify_nonce( $nonce, 'bblocks_editor' );
+		if ( ! $isEditor && ! wp_verify_nonce( $nonce, 'bblocks_woo_grid' ) ) {
 			wp_die( -1, 403 );
 		}
 
 		$a = self::postedAttributes();
+
+		// Sales figures go to the editor and to a grid that shows them (render.php gave it the key), whatever settings
+		// a visitor sends.
+		$a['showSoldCount'] = $isEditor || hash_equals( self::soldKey(), sanitize_text_field( wp_unslash( $_POST['soldKey'] ?? '' ) ) );
 
 		if ( ! function_exists( 'wc_get_product' ) ) {
 			wp_send_json_success(

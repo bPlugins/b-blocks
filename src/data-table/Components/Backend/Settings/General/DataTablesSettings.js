@@ -248,11 +248,6 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 						<ToggleControl className='bPlMT10' label={ __( 'PDF',               'b-blocks' ) } checked={ dt.buttons.pdf    } onChange={ ( v ) => upButtons( { pdf:    v } ) } />
 						<ToggleControl className='bPlMT10' label={ __( 'Print',             'b-blocks' ) } checked={ dt.buttons.print  } onChange={ ( v ) => upButtons( { print:  v } ) } />
 						<ToggleControl className='bPlMT10' label={ __( 'Column Visibility', 'b-blocks' ) } checked={ dt.buttons.colvis } onChange={ ( v ) => upButtons( { colvis: v } ) } />
-						{/* { ( dt.buttons.excel || dt.buttons.pdf ) && (
-							<Notice status='warning' isDismissible={ false } style={ { marginTop: 4 } }>
-								{ __( 'Excel and PDF export require jszip and pdfmake. Run: npm install jszip pdfmake', 'b-blocks' ) }
-							</Notice>
-						) } */}
 					</>}
 				</PanelBody>
 
@@ -296,11 +291,11 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 							label={ __( 'API Endpoint URL', 'b-blocks' ) }
 							value={ dt.serverSide.endpoint }
 							onChange={ ( val ) => upServerSide( { endpoint: val } ) }
-							placeholder='https://your-site.com/wp-json/b-blocks/v1/table-data'
+							placeholder='https://example.com/table-data'
 							help={ __( 'Must return the DataTables server-side JSON contract: draw, recordsTotal, recordsFiltered, data.', 'b-blocks' ) }
 						/>
 						<Notice status='warning' isDismissible={ false }>
-							{ __( 'When server-side mode is active, the table\'s HTML content is ignored — data comes entirely from the endpoint.', 'b-blocks' ) }
+							{ __( 'When server-side mode is active, the table\'s HTML content is ignored — data comes entirely from the endpoint. An endpoint on another site receives your visitors\' IP addresses.', 'b-blocks' ) }
 						</Notice>
 					</> }
 				</PanelBody>

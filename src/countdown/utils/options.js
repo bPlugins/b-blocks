@@ -11,7 +11,3 @@ export const sepTypes = [
 	{ label: __('Dashed', 'b-blocks'), value: '-' },
 	{ label: __('Solid', 'b-blocks'), value: '|' },
 ];
-export const flexDirections = [
-	{ label: __('Row', 'b-blocks'), value: 'row' },
-	{ label: __('Column', 'b-blocks'), value: 'column' }
-];

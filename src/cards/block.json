@@ -188,11 +188,7 @@
 		},
 		"descTypo": {
 			"type": "object",
-			"default": {
-				"fontSize": {
-					"desktop": "15px"
-				}
-			}
+			"default": {}
 		}
 	},
 	"supports": {

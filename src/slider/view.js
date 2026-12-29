@@ -12,7 +12,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const sliderEls = document.querySelectorAll('.wp-block-b-blocks-slider');
+	const sliderEls = document.querySelectorAll('.wp-block-b-blocks-slider[data-attributes]');
 	sliderEls.forEach(sliderEl => {
 		const attributes = JSON.parse(sliderEl.dataset.attributes);
 

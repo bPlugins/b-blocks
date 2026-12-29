@@ -11,11 +11,6 @@ export const htmlTags = [
 	{ label: "P", value: "p" },
 	{ label: "div", value: "div" },
 ];
-export const dualColorOptions = [
-	{ label: "Default", value: "default" },
-	{ label: "Solid", value: "solid" },
-	{ label: "Gradient", value: "gradient" },
-];
 export const marginResetValues = {
 	top: "14px",
 	right: "14px",

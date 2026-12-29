@@ -5,7 +5,7 @@ import Style from './Components/Common/Style';
 import RenderChart from './Components/Common/RenderChart';
 
 document.addEventListener('DOMContentLoaded', () => {
-	const chartEls = document.querySelectorAll('.wp-block-b-blocks-chart');
+	const chartEls = document.querySelectorAll('.wp-block-b-blocks-chart[data-attributes]');
 	chartEls.forEach(chartEl => {
 		const attributes = JSON.parse(chartEl.dataset.attributes);
 

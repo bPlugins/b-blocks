@@ -36,7 +36,7 @@ export const dashboardInfo = (info) => {
                 icon: gsIcons.shortcode,
                 steps: [
                     { num: 1, title: 'Open the Template Library', body: 'In the editor toolbar, click the <strong>Template Library</strong> button to browse ready-made pages and sections. An administrator connects the library the first time.' },
-                    { num: 2, title: 'Preview &amp; Import', body: 'Preview any page or section template, then click <strong>Import</strong> to add it to your page.' },
+                    { num: 2, title: 'Preview & Import', body: 'Preview any page or section template, then click <strong>Import</strong> to add it to your page.' },
                     { num: 3, title: 'Make It Yours', body: 'Swap the placeholder text and images for your own content — every block stays fully editable.' },
                 ],
             },

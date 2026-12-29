@@ -10,11 +10,11 @@ const SparkSimple = ({ duration, easing = 'ease-out', size = 40, color = '#ff6b6
     ...(isSet(color) && { "--b-blocks-simple-color": color })
   };
   return (
-    <div style={styles} className="spark-simple-container">
+    <div style={styles} className="b-blocks-spark-simple-container spark-simple-container">
       {[...Array(6)].map((_, i) => (
         <div
           key={i}
-          className="spark-line"
+          className="b-blocks-spark-line spark-line"
           style={{ transform: `rotate(${i * 60}deg)` }}
         />
       ))}

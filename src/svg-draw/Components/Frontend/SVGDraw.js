@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
-import SVG from 'react-inlinesvg';
 
 import defaultSvg from '../../../../assets/icons/cloud-solid.svg';
 import { drawLines } from '../../utils/drawLines';
+import SafeSVG from '../../../utils/SafeSVG';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
 
 const SVGDraw = ({ attributes }) => {
@@ -32,7 +32,8 @@ const SVGDraw = ({ attributes }) => {
 			)}
 		{type.svgType === 'icon' && type.iconType === 'upload' && (
 			<div ref={svgRef} className='bBlocksSvgDrawIcon react-svg-drawing svdr-svg-wrapper' style={SVGStyle} >
-				<SVG src={icon.upload || defaultSvg} height='auto' />
+				{/* undefined takes the file's own height away: the block's size settings and CSS set it. */}
+				<SafeSVG src={icon.upload} isOwn={icon.isOwn} fallback={defaultSvg} height={undefined} />
 			</div>
 		)}
 		{type.svgType === 'custom' && (

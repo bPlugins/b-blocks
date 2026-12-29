@@ -78,7 +78,7 @@ const EASING_CURVES = {
 	elastic: 'cubic-bezier(0.5, -0.6, 0.35, 1.7)'
 };
 
-export const easingCSS = (easing = 'ease') => EASING_CURVES[easing] || easing || 'ease';
+export const easingCSS = (easing = 'ease') => EASING_CURVES[easing] || sanitizeCSSValue(easing) || 'ease';
 
 export const dividerStyles = [
 	{ label: __('Solid', 'b-blocks'), value: 'solid' },
@@ -270,7 +270,7 @@ export const resolveDevice = (group = {}, device, key, fallback) => {
 	return read('mobile') ?? tablet;
 };
 
-/** Sizes carry their unit ('118px'). A bare number is read as px. */
+/** Sizes and times carry their unit ('118px', '20s'). A bare number, or one followed by anything else, is read as px. */
 export const withUnit = (value, fallback = '0px') => {
 	if (null === value || undefined === value || '' === value) return fallback;
 
@@ -278,7 +278,9 @@ export const withUnit = (value, fallback = '0px') => {
 
 	if (isNaN(number)) return fallback;
 
-	return /[a-z%]$/i.test(String(value).trim()) ? String(value).trim() : `${number}px`;
+	const text = String(value).trim();
+
+	return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:%|[a-z]{1,5})$/i.test(text) ? text : `${number}px`;
 };
 
 // Mirrors block.json, so the render can fall back when a saved disc lacks a key.

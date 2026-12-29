@@ -82,6 +82,19 @@ if ( ! function_exists( 'b_blocks_fs' ) ) {
 	);
 	// No "why are you deactivating?" dialog on the Plugins screen.
 	b_blocks_fs()->add_filter( 'show_deactivation_feedback_form', '__return_false' );
+	// The opt-in screen says what it asks for: usage data goes to Freemius. The SDK's own text is about update emails and
+	// offers. Keep it in step with the Freemius entry in readme.txt (External Services).
+	$bblocks_fs_optin_title = static function () {
+		return '<h2>' . esc_html__( 'Share usage data to help improve bBlocks?', 'b-blocks' ) . '</h2>';
+	};
+	$bblocks_fs_optin_text  = static function () {
+		return esc_html__( 'If you allow it, bBlocks sends your name and email address, the site address and title, the WordPress, PHP and plugin versions, the site language, and when the plugin is activated or deactivated to Freemius, our usage analytics service. You may also get emails about updates and offers. You choose below whether the list of installed plugins and themes is sent too.', 'b-blocks' )
+			. '<br><br>' . esc_html__( 'This is optional. If you skip it, nothing is sent and every feature works the same.', 'b-blocks' );
+	};
+	b_blocks_fs()->add_filter( 'connect-header', $bblocks_fs_optin_title );
+	b_blocks_fs()->add_filter( 'connect-header_on-update', $bblocks_fs_optin_title );
+	b_blocks_fs()->add_filter( 'connect_message', $bblocks_fs_optin_text );
+	b_blocks_fs()->add_filter( 'connect_message_on_update', $bblocks_fs_optin_text );
 	// bBlocks' Freemius notices show only on bBlocks' own screens and on the Plugins screen. The filter belongs to this
 	// plugin's notice manager, so other plugins' Freemius notices are not affected.
 	b_blocks_fs()->add_filter(
@@ -97,14 +110,15 @@ if ( ! function_exists( 'b_blocks_fs' ) ) {
 			return $own ? $show : false;
 		}
 	);
-	// Without an opt-in the SDK still answers the addresses of its hidden Pricing and Contact pages (no menu links to
-	// them). The first asks Freemius for prices, the second leads to freemius.com with the site's address: both open
-	// bBlocks' own pages instead. Runs before the SDK's own admin_init redirect.
+	// The SDK still answers the addresses of its hidden Pricing and Contact pages (no menu links to them, but after an
+	// opt-in the Account page's Upgrade links do). Its Pricing page loads Google Analytics and a remote checkout script,
+	// which WordPress.org does not allow in wp-admin, with or without an opt-in; Contact leads to freemius.com with the
+	// site's address. Both always open bBlocks' own pages instead. Runs before the SDK's own admin_init redirect.
 	add_action(
 		'admin_init',
 		static function () {
 			$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only reads which page is asked for
-			if ( in_array( $page, [ 'b-blocks-pricing', 'b-blocks-contact' ], true ) && ! b_blocks_fs()->is_registered() ) {
+			if ( in_array( $page, [ 'b-blocks-pricing', 'b-blocks-contact' ], true ) ) {
 				wp_safe_redirect( admin_url( 'admin.php?page=b-blocks' . ( 'b-blocks-pricing' === $page ? '#/pricing' : '' ) ) );
 				exit;
 			}

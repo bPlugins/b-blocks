@@ -5,7 +5,7 @@ import SVGDraw from './Components/Frontend/SVGDraw';
 import './style.scss';
 
 document.addEventListener('DOMContentLoaded', () => {
-	const svgDrawEls = document.querySelectorAll('.wp-block-b-blocks-svg-draw');
+	const svgDrawEls = document.querySelectorAll('.wp-block-b-blocks-svg-draw[data-attributes]');
 	svgDrawEls.forEach(svgDrawEl => {
 		const attributes = JSON.parse(svgDrawEl.dataset.attributes);
 

@@ -114,26 +114,26 @@ const FrontEnd = ({ attributes }) => {
     }, [accordionRef]);
 
     return <div ref={accordionRef} {...{
-        className: `accordion-block accordion-theme-${theme}`,
+        className: `b-blocks-accordion accordion-block accordion-theme-${theme}`,
         style: getInlineStyles()
     }}>
-        <div className="accordion-items">
+        <div className="b-blocks-accordion-items accordion-items">
             {items.map((item, index) => (
-                <div key={index} className="accordion-item" data-accordion-item>
+                <div key={index} className="b-blocks-accordion-item accordion-item" data-accordion-item>
                     <button
-                        className="accordion-header"
+                        className="b-blocks-accordion-header accordion-header"
                         data-accordion-toggle
                         type="button"
                         aria-expanded="false"
                     >
                         <span
                             dangerouslySetInnerHTML={{ __html: sanitizeHtml( item.title ) }}
-                            className="accordion-title"
+                            className="b-blocks-accordion-title accordion-title"
                         />
-                        <span className="accordion-icon" aria-hidden="true">+</span>
+                        <span className="b-blocks-accordion-icon accordion-icon" aria-hidden="true">+</span>
                     </button>
-                    <div className="accordion-content" data-accordion-content>
-                        <div className="accordion-text">
+                    <div className="b-blocks-accordion-content accordion-content" data-accordion-content>
+                        <div className="b-blocks-accordion-text accordion-text">
                             <div
                                 dangerouslySetInnerHTML={{ __html: sanitizeHtml( item.content ) }}
                             />

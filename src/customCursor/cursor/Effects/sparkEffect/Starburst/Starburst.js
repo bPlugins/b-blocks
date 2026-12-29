@@ -8,11 +8,11 @@ const Starburst = ({ duration = 1, size = 60, color = '#ff9a8b' }) => {
     ...(isSet(duration) && { "--b-blocks-starburst-transition-duration": duration + 's' }),
     ...(isSet(color) && { "--b-blocks-starburst-color": color })
   };
-  return <div style={styles} className="spark-starburst-container">
+  return <div style={styles} className="b-blocks-spark-starburst-container spark-starburst-container">
     {[...Array(8)].map((_, i) => (
       <div
         key={i}
-        className="starburst-line"
+        className="b-blocks-starburst-line starburst-line"
         style={{ transform: `rotate(${i * 45}deg)` }}
       />
     ))}

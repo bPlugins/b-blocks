@@ -4,7 +4,7 @@ import { prefix } from '../../utils/data';
 import { imgAlign as imageAlignment } from '../../utils/functions';
 import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
 
-const Style = ({ attributes, id }) => {
+const Style = ({ attributes, id, itemId = `${prefix}-card` }) => {
 	const { cards = [], columnGap, rowGap, textAlign, padding, imgHeight, catTypo, catMargin, titleTypo, titleMargin, descTypo,imgWidth, imgAlign,layout } = attributes;
 
 	const mainSl = `#${id}`;
@@ -20,7 +20,7 @@ const Style = ({ attributes, id }) => {
 		${getTypoCSS('', descTypo)?.googleFontLink}
 		${getTypoCSS(`${cardDetailsSl} .${prefix}-cardCategory`, catTypo)?.styles}
 		${getTypoCSS(`${gCardSl} .${prefix}-cardTitle`, titleTypo)?.styles}
-		${getTypoCSS(`${gCardSl} .cardDescription`, descTypo)?.styles}
+		${getTypoCSS(`${gCardSl} .${prefix}-cardDescription`, descTypo)?.styles}
 
 		${mainSl} .${prefix}{
 			grid-gap: ${sanitizeCSSValue(rowGap)} ${sanitizeCSSValue(columnGap)};
@@ -44,7 +44,7 @@ const Style = ({ attributes, id }) => {
 		${cards.map((item, index) => {
 			const { background, imgBorder, catColor, titleColor, descColor } = item;
 
-			const cardSl = `#${id} #${prefix}-card-${index}`;
+			const cardSl = `#${id} #${itemId}-${index}`;
 
 			return `
 				${cardSl} .${prefix}-card{

@@ -12,12 +12,18 @@ document.addEventListener('DOMContentLoaded', () => {
 	const featureBoxesEls = document.querySelectorAll('.wp-block-b-blocks-feature-boxes');
 
 	featureBoxesEls.forEach(featureBoxesEl => {
+		// A page cached before 2.2.0 has the whole block in its HTML and no settings here: it stays as it is.
+		if (!featureBoxesEl.dataset.attributes) return;
+
 		const attributes = JSON.parse(featureBoxesEl.dataset.attributes);
 
-		createRoot(featureBoxesEl).render(<>
-			<Style attributes={attributes} id={featureBoxesEl.id} />
+		// The items' ids (#feature-0…): a page can hold several of these blocks, so only the first one keeps the short ids.
+		const itemId = featureBoxesEl === featureBoxesEls[0] ? 'feature' : `${featureBoxesEl.id}-feature`;
 
-			<FeatureBoxes attributes={attributes} />
+		createRoot(featureBoxesEl).render(<>
+			<Style attributes={attributes} id={featureBoxesEl.id} itemId={itemId} />
+
+			<FeatureBoxes attributes={attributes} itemId={itemId} />
 		</>);
 
 		featureBoxesEl?.removeAttribute('data-attributes');

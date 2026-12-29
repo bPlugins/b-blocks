@@ -1,13 +1,23 @@
 export const changeLog = [
     {
-        version: '2.2.1 - 27 December 2026',
+        version: '2.2.1 - 28 December 2026',
         list: [
-            'Security: The HTML block no longer runs scripts, on… attributes or javascript: links for anyone; CSS, forms and iframes still work for users allowed to post unfiltered HTML. Template Library content is cleaned on import, page scripts accept settings only from real blocks, List links are checked, and the Woo Product Grid no longer shows password-protected products or private taxonomies.',
+            "Security: SVG files in the Container (shapes), SVG Draw and Dual Color Heading blocks are cleaned before they are drawn on the page, and Infographic colors and sizes are checked before they go into the page CSS. An SVG address on another site shows as a normal picture.",
+            "Fixed: bBlocks blocks no longer stop with an error on the Appearance → Widgets screen, and an empty Video block can be selected and deleted like any other block.",
+            "Fixed: Form Submissions also lists entries saved while a site was back on version 2.1.x, and pages that a cache saved before 2.2.0 show their contact forms, Lottie animations, container shapes and Social Share colors again, without script errors.",
+            "Changed: The code editors (HTML block, Custom CSS) use Ace directly. react-ace and prop-types are no longer included.",
+            "Changed: Entrance animation styles apply only to bBlocks blocks, so they no longer touch a theme's own data-aos elements.",
+            "Changed: The Template Library code has no purchase button: every template it lists can be imported.",
+            "Changed: The Upgrade links on the Account page open bBlocks' own Pricing page. Freemius' pricing page, which loads Google Analytics, can no longer be opened.",
+            'Security: The HTML block no longer runs scripts, on… attributes or javascript: links for anyone; CSS, forms and iframes still work for users allowed to post unfiltered HTML. Template Library content is cleaned on import, page scripts accept settings only from real blocks, javascript: addresses in block settings are removed, and the Woo Product Grid no longer shows password-protected products or private taxonomies.',
             'Fixed: Opening a saved post with a Navigation or Table of Contents block no longer marks it as changed, Table of Contents links always reach their heading, and the Navigation block\'s Open on Click setting works in WordPress 7.',
-            'Changed: The QR Code block draws its code in the browser (goQR.me is no longer used), and the Lottie Player runs on lottie-web 5.13 and also opens version 2 .lottie files. Pictures, fonts, videos and animations a template keeps on other sites are no longer imported.',
-            'Changed: The bBlocks category comes last in the block inserter. More class names have a bBlocks prefix, for example in Container, Testimonials, Countdown, Flip Boxes, Pricing Table, Price Lists, Mail To and Dual Color Heading; the old names stay for this release.',
+            'Changed: The QR Code block draws its code in the browser (goQR.me is no longer used), and the Lottie Player runs on lottie-web 5.13 and also opens version 2 .lottie files. An imported template no longer loads anything from another site, templates.bplugins.com included.',
+            'Changed: The bBlocks category comes last in the block inserter. More class names have a bBlocks prefix, for example in Container, Testimonials, Slider, Cards, Flip Boxes, Team Members and Pricing Table; the old names stay for this release.',
             'Changed: Updated Chart.js 4.6.4, Font Awesome 7.3.1, anime.js 5.1.0 and Easy Ticker 3.5.0. Some icons, such as arrows and the close sign, look slightly different.',
             'Fixed: Masonry layouts of the Posts and Testimonials blocks keep their columns and gap.',
+            'Fixed: Several Team Members, Flip Boxes, Feature Boxes, Counters, Cards, Price Lists or Pricing Table blocks on one page no longer share ids, so each item keeps its own colors.',
+            "Security: The Table block cleans its labels, and the rows it gets from a server address, before they go on the page. Image backgrounds and Infographic ids are checked before they go into the page CSS, a cleaned SVG icon can no longer add attributes to the text around it, and the Woo Product Grid sends sold counts only to grids that show them.",
+            "Fixed: The Cards block's Description typography and Link settings work, Off-Canvas Drawer is in the dashboard's block list, product grids keep filtering and paging on pages from an old cache, and a post's own cursor shows only on that post's page.",
         ]
     },
     {
@@ -26,6 +36,8 @@ export const changeLog = [
             'Changed: While bBlocks Pro is active, the free plugin stays idle and its notice on the Plugins screen can be hidden. Activation stays on the Plugins screen, and bBlocks\' Freemius notices show only on bBlocks screens and the Plugins screen.',
             'Changed: Performance features start off on new installs, page caching needs WordPress 6.9 or later, cached headers and footers are used only for logged-out visitors, and the cache now lives in the uploads folder (uploads/b-blocks/cache).',
             'Changed: New Facebook Page and Embed blocks start empty, the WeChat share button shows a QR code drawn in the browser, and the custom cursor loads only on pages that use it.',
+            'Security: Block settings typed by hand into a footnote or a gallery caption are removed when the page is shown, as they already were in the post content, and an HTML anchor can no longer carry a block\'s styles to the rest of the page.',
+            'Fixed: In WordPress 7, the Divider, Comparison Table, Media & Text Section and Timeline blocks no longer disappear from the page when their HTML anchor starts with a number or has a dot in it.'
         ],
         type: 'update'
     },
@@ -44,8 +56,8 @@ export const changeLog = [
         list: [
             'Added: Advanced Search Block (Pro).',
             'Added: New screenshots.',
-            'Fixed: Button Block link options (rel, referrer policy, download file name and tooltip position) now work on the front end.',
-            'Fixed: Password-protected Button Block no longer opens its link before the password is entered.',
+            'Fixed: Button Block link options (rel, referrer policy, download file name and tooltip position) now work on the front end (Pro).',
+            'Fixed: Password-protected Button Block no longer opens its link before the password is entered (Pro).',
             'Fixed: Woo Add to Cart Block now shows the variation, quantity and add to cart form for variable products.'
         ],
         type: 'new'
@@ -145,7 +157,7 @@ export const changeLog = [
         list: [
             'Added: Instagram Feed block.',
             'Added : One Page Navigation Block (Pro).',
-            'Added : Advanced Option Motion Effects, Floating Effects and position.',
+            'Added : Advanced Option Motion Effects, Floating Effects and position (Pro).',
         ],
         type: 'new'
     },
@@ -346,7 +358,7 @@ export const changeLog = [
     {
         version: '2.0.28 - 24 Jan 2026',
         list: [
-            'Fixed Button Block player autoplay issue.',
+            'Fixed Button Block player autoplay issue (Pro).',
         ],
         type: 'fix'
     },
@@ -379,14 +391,6 @@ export const changeLog = [
         version: '2.0.24 - 19 Dec 2025',
         list: [
             'Added Form Block.'
-        ],
-        type: 'new'
-    },
-    {
-        version: '2.0.23 - 10 Dec 2025',
-        list: [
-            'Added Facebook Page Block.',
-            'Added Facebook Embed Block.',
         ],
         type: 'new'
     },
@@ -440,19 +444,19 @@ export const changeLog = [
     {
         version: '2.0.17 - 16 Oct 2025',
         list: [
-            'Added option pause on hover for logo slider.',
+            'Added option pause on hover for logo slider (Pro).',
             'Added Image Hotspot block (Pro).',
             'Fixed slider width issue.',
-            'Fixed logo slider radius.'
+            'Fixed logo slider radius (Pro).'
         ],
         type: 'new'
     },
     {
         version: '2.0.16 - 7 Oct 2025',
         list: [
-            'Added Content ticker block.',
-            'Fixed logo slider issues.',
-            'Add easing option for the logo slider block.'
+            'Added Content ticker block (Pro).',
+            'Fixed logo slider issues (Pro).',
+            'Add easing option for the logo slider block (Pro).'
         ],
         type: 'new'
     },
@@ -523,7 +527,7 @@ export const changeLog = [
             'Fixed Flipbox title margin and added ItemsPanel.',
             'Fixed typography controls in Section Heading.',
             'Added image remove/replace option in Image Gallery.',
-            'Added autoplay option to Button block.'
+            'Added autoplay option to Button block (Pro).'
         ],
         type: 'new'
     },
@@ -546,7 +550,7 @@ export const changeLog = [
     {
         version: '2.0.4 - 21 Jul 2025',
         list: [
-            `Fix Button Block popup issue.`
+            `Fix Button Block popup issue (Pro).`
         ],
         type: 'new'
     },

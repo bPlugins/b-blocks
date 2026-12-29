@@ -6,7 +6,7 @@ import Style from './Components/Common/Style';
 import PricingTable from './Components/Frontend/PricingTable';
 
 document.addEventListener('DOMContentLoaded', () => {
-	const pricingTableEls = document.querySelectorAll('.wp-block-b-blocks-pricing-table');
+	const pricingTableEls = document.querySelectorAll('.wp-block-b-blocks-pricing-table[data-attributes]');
 	pricingTableEls.forEach(tableEl => {
 		const attributes = JSON.parse(tableEl.dataset.attributes);
 
@@ -14,10 +14,13 @@ document.addEventListener('DOMContentLoaded', () => {
 		const isStandard = tableEl.className.includes('standard');
 		const isUltimate = tableEl.className.includes('ultimate');
 
-		createRoot(tableEl).render(<>
-			<Style attributes={attributes} id={tableEl.id} isStandard={isStandard} />
+		// The items' ids (#priceItem-0…): a page can hold several of these blocks, so only the first one keeps the short ids.
+		const itemId = tableEl === document.querySelector('.wp-block-b-blocks-price-lists, .wp-block-b-blocks-pricing-table') ? 'priceItem' : `${tableEl.id}-priceItem`;
 
-			<PricingTable attributes={attributes} id={tableEl.id} isBasic={isBasic} isStandard={isStandard} isUltimate={isUltimate} />
+		createRoot(tableEl).render(<>
+			<Style attributes={attributes} id={tableEl.id} itemId={itemId} isStandard={isStandard} />
+
+			<PricingTable attributes={attributes} id={tableEl.id} itemId={itemId} isBasic={isBasic} isStandard={isStandard} isUltimate={isUltimate} />
 		</>);
 
 		tableEl?.removeAttribute('data-attributes');

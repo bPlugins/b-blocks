@@ -14,7 +14,7 @@ const General = (props) => {
     const { form } = attributes;
     const { formType } = form;
     return <>
-        {/* <HelpPanel slug="b-blocks" docsLink="https://bplugins.com/docs/content-slider-block/guides/general" /> */}
+        {/* <HelpPanel slug="b-blocks" docsLink="https://bblockswp.com/docs/" /> */}
         <FormOptions {...props} />
 
         {/* The other panels once a form type is chosen. */}

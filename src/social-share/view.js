@@ -1,3 +1,4 @@
+import '../utils/i18nFallback';
 import { createRoot } from 'react-dom/client';
 import { __ } from '@wordpress/i18n';
 import qrcode from 'qrcode-generator';
@@ -7,11 +8,15 @@ import Style from './Components/Common/Style';
 import { prefix } from './utils/data';
 
 document.addEventListener('DOMContentLoaded', () => {
-	const socialShareEls = document.querySelectorAll('.wp-block-b-blocks-social-share');
+	const socialShareEls = document.querySelectorAll('.wp-block-b-blocks-social-share[data-attributes]');
 	socialShareEls.forEach(socialShareEl => {
 		const attributes = JSON.parse(socialShareEl.dataset.attributes);
 
-		const styleEl = document.querySelector(`#${socialShareEl.id} .${prefix}Style`);
+		// A page that a cache saved before 2.2.0 has only the old icon classes: the styles need these two.
+		socialShareEl.querySelectorAll(`ul.${prefix} > li.icon`).forEach((el, index) => el.classList.add(`${prefix}Icon`, `${prefix}Icon-${index}`));
+
+		const styleEl = socialShareEl.querySelector(`:scope > .${prefix}Style`);
+		if (!styleEl) return;
 
 		createRoot(styleEl).render(<Style attributes={attributes} id={socialShareEl.id} />);
 

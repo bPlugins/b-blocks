@@ -108,7 +108,7 @@ You need Node.js 18 or later (the release builds use Node.js 22).
 ```bash
 # 1. Put both folders side by side
 git clone https://github.com/bPlugins/b-blocks.git
-git clone --branch v3.2.0 https://github.com/bPlugins/bpl-tools.git
+git clone --branch v3.2.1 https://github.com/bPlugins/bpl-tools.git
 
 # 2. Install the shared components
 cd bpl-tools
@@ -146,11 +146,15 @@ Changes to this repository follow these rules:
 
 ## Releases
 
-Release zips are built by GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml)). When a version tag such as `2.2.0` is pushed, the workflow:
+Release zips are built by GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml)). On every push to `main`, the workflow:
 
-1. checks that the tag matches the `Version` in `plugin.php`, the `Stable tag` in `readme.txt` and `B_BLOCKS_VERSION`;
+1. reads the `Version` in `plugin.php` and checks that the `Stable tag` in `readme.txt`, `B_BLOCKS_VERSION` and every `block.json` name the same one, and that `readme.txt` has its changelog entry and links to its tag;
 2. builds the plugin with the `bpl-tools` version named in `readme.txt`;
-3. attaches `b-blocks-<version>.zip` to the [GitHub Release](https://github.com/bPlugins/b-blocks/releases).
+3. looks for the tag of that version:
+   - no tag yet: it creates the tag and the [GitHub Release](https://github.com/bPlugins/b-blocks/releases), with `b-blocks-<version>.zip`;
+   - the tag exists: it replaces the zip of that release and moves the tag to the pushed commit.
+
+To start a new release, raise the version number and push. Pushing a version tag, or running the workflow by hand from the Actions tab, also works.
 
 The changelog is in [`readme.txt`](readme.txt).
 

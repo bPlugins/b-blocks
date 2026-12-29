@@ -10,6 +10,17 @@ use BBlocks\Inc\Utils as Utils;
 
 $innerBlocks = $content;
 
+// Uploaded shapes: the page script loads only an SVG file of this site into the page (Sanitize::svgFile()).
+foreach ( [ 'top', 'bottom' ] as $bBlocksContainerSide ) {
+	if ( isset( $attributes['shape'][ $bBlocksContainerSide ]['uploadSvg'] ) ) {
+		$bBlocksContainerSvg = (array) $attributes['shape'][ $bBlocksContainerSide ]['uploadSvg'];
+
+		list( $bBlocksContainerSvg['url'], $bBlocksContainerSvg['isOwn'] ) = BBlocks\Inc\Sanitize::svgFile( $bBlocksContainerSvg['url'] ?? '', $bBlocksContainerSvg['id'] ?? 0 );
+
+		$attributes['shape'][ $bBlocksContainerSide ]['uploadSvg'] = $bBlocksContainerSvg;
+	}
+}
+
 $shape   = $attributes['shape'] ?? [];
 $wrapper = $attributes['wrapper'] ?? [];
 $content = $attributes['content'] ?? [];

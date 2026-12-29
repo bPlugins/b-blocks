@@ -15,7 +15,7 @@ setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 //b testimonials Directory
 document.addEventListener('DOMContentLoaded', () => {
 
-	const btestimonialsEls = document.querySelectorAll('.wp-block-b-blocks-testimonials');
+	const btestimonialsEls = document.querySelectorAll('.wp-block-b-blocks-testimonials[data-attributes]');
 	btestimonialsEls.forEach(testimonialsEl => {
 		const attributes = JSON.parse(testimonialsEl.dataset.attributes);
 
@@ -30,11 +30,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const TestimonialsDir = ({ attributes }) => {
-	const { items, elements, textLength } = attributes;
+	const { items = [], elements = {}, textLength } = attributes;
 	const { expandBtn } = elements;
 
 	const itemsEls = items.map((item) => {
-		const { name, deg, reviewText } = item;
+		const { name, deg, reviewText = '' } = item;
 
 		const ReviewText = () => {
 			const [expanded, setExpanded] = useState(false);
@@ -44,7 +44,7 @@ const TestimonialsDir = ({ attributes }) => {
 			const text = expandBtn ? showText : reviewText;
 
 			return (elements?.reviewText && reviewText) && <>
-				<p className='reviewText' dangerouslySetInnerHTML={{ __html: sanitizeHtml( text ) }} />
+				<p className='bBlocksTestimonialsReviewText reviewText' dangerouslySetInnerHTML={{ __html: sanitizeHtml( text ) }} />
 
 				{contentLength > textLength && <ExpandButton attributes={attributes} reviewText={reviewText} expanded={expanded} onChange={() => setExpanded(!expanded)} />}
 			</>
@@ -52,8 +52,8 @@ const TestimonialsDir = ({ attributes }) => {
 
 		return {
 			img: <></>,
-			name: (elements?.name && name) && <h3 className='name' dangerouslySetInnerHTML={{ __html: sanitizeHtml( name ) }} />,
-			deg: (elements?.deg && deg) && <h5 className='deg' dangerouslySetInnerHTML={{ __html: sanitizeHtml( deg ) }} />,
+			name: (elements?.name && name) && <h3 className='bBlocksTestimonialsName name' dangerouslySetInnerHTML={{ __html: sanitizeHtml( name ) }} />,
+			deg: (elements?.deg && deg) && <h5 className='bBlocksTestimonialsDeg deg' dangerouslySetInnerHTML={{ __html: sanitizeHtml( deg ) }} />,
 			reviewText: <ReviewText />
 		}
 	})

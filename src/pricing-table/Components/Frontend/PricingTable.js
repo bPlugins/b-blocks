@@ -5,7 +5,7 @@ import { sanitizeHTML, sanitizeURL } from '../../../../../bpl-tools/utils/common
 import PriceFeatures from '../Common/PriceFeatures';
 import { prefix } from '../../utils/data';
 
-const PricingTable = ({ attributes, id, isBasic, isStandard, isUltimate }) => {
+const PricingTable = ({ attributes, id, itemId, isBasic, isStandard, isUltimate }) => {
 	const { pricingTables, columns } = attributes;
 
 	useEffect(() => {
@@ -38,21 +38,21 @@ const PricingTable = ({ attributes, id, isBasic, isStandard, isUltimate }) => {
 			}
 		}, []);
 
-		const priceAmountEl = <span className='priceAmount'>{priceCurrency}{price}</span>;
-		const pricePeriodEl = <span className='pricePeriod' dangerouslySetInnerHTML={{ __html: sanitizeHTML(period) }} />;
+		const priceAmountEl = <span className='bBlocksPricingTableAmount priceAmount'>{priceCurrency}{price}</span>;
+		const pricePeriodEl = <span className='bBlocksPricingTablePeriod pricePeriod' dangerouslySetInnerHTML={{ __html: sanitizeHTML(period) }} />;
 
-		return <div key={index} id={`priceItem-${index}`}>
+		return <div key={index} id={`${itemId}-${index}`}>
 			<div className='bBlocksPricingTableItem priceItem' ref={priceTableEl}>
-				<h3 className='priceName' dangerouslySetInnerHTML={{ __html: sanitizeHTML(name) }} />
+				<h3 className='bBlocksPricingTableName priceName' dangerouslySetInnerHTML={{ __html: sanitizeHTML(name) }} />
 
-				{isStandard || isUltimate ? <div className='priceAmountWrap' ref={priceAmountWrapEl}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}
+				{isStandard || isUltimate ? <div className='bBlocksPricingTableAmountWrap priceAmountWrap' ref={priceAmountWrapEl}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}
 
 				<PriceFeatures features={features} />
 
-				{!isStandard && !isUltimate ? <div className='priceAmountWrap'>{priceAmountEl}</div> : ''}
+				{!isStandard && !isUltimate ? <div className='bBlocksPricingTableAmountWrap priceAmountWrap'>{priceAmountEl}</div> : ''}
 				{!isBasic && <br />}
 
-				{linkLabel && <a className='priceLink' href={sanitizeURL(link)} dangerouslySetInnerHTML={{ __html: sanitizeHTML(linkLabel) }} />}
+				{linkLabel && <a className='bBlocksPricingTableLink priceLink' href={sanitizeURL(link)} dangerouslySetInnerHTML={{ __html: sanitizeHTML(linkLabel) }} />}
 			</div>
 		</div>;
 	}

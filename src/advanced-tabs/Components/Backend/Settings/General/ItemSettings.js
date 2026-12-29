@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 
 import { IconLibrary, Label, MediaArea } from '../../../../../../../bpl-tools/Components';
 import { SVGSanitizer } from "../../../../../../../bpl-tools/utils/common";
-import { useWPOptionQuery, useWPAjax } from '../../../../../../../bpl-tools/hooks';
+import { useWPAjax } from '../../../../../../../bpl-tools/hooks';
 import { allowSvgInUploader } from '../../../../../utils/helpers';
 
 const ItemSettings = ({ attributes, setAttributes, index, updateObj }) => {
@@ -23,9 +23,7 @@ const ItemSettings = ({ attributes, setAttributes, index, updateObj }) => {
     }
   }
 
-  const { data: bBlocksUtils } = useWPOptionQuery('bBlocksUtils');
-
-  const { refetch } = useWPAjax('b-blocks-enable-svg-mime-type', { _wpnonce: bBlocksUtils?.nonce }, false)
+  const { refetch } = useWPAjax('b-blocks-enable-svg-mime-type', { _wpnonce: window.bBlocksGlobal?.svgNonce }, false)
 
   const enableSVGUpload = () => {
 

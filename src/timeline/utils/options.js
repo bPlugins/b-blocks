@@ -58,8 +58,6 @@ export const markerShapeOptions = [
 	{ label: __('Hexagon', 'b-blocks'), value: 'hexagon' }
 ];
 
-export const markerShapeValues = markerShapeOptions.map((o) => o.value);
-
 // The border radius each preset stands for. It is only a starting point: the
 // Border Radius control is emitted after it, so the shape decides the corners
 // until that control is given a value and takes them over.
@@ -85,8 +83,6 @@ export const ringStyleOptions = [
 	{ label: __('Dotted', 'b-blocks'), value: 'dotted' },
 	{ label: __('Double', 'b-blocks'), value: 'double' }
 ];
-
-export const ringStyleValues = ringStyleOptions.map((o) => o.value);
 
 // A ring drawn as an outline rather than a spread box-shadow: an outline
 // follows the border radius, takes no part in layout, and leaves box-shadow

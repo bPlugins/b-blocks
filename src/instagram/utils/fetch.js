@@ -31,4 +31,3 @@ export const clearFeedCache = () => post('bBlocksInstagramClearCache');
 /** Reports whether a token is stored; the token itself is never sent back. */
 export const getAccount = () => post('bBlocksInstagramGetAccount');
 
-export const saveAccount = ({ username = '', token = '' }) => post('bBlocksInstagramSaveAccount', { username, token });

@@ -1,10 +1,10 @@
-import SVG from 'react-inlinesvg';
+import SafeSVG from '../../../utils/SafeSVG';
 import { Abstract, AsymmetricCurve, AsymmetricTriangle, OceanWave } from '../../utils/icons';
 
-const SVGShape = ({ data }) => {
+const SVGShape = ({ data, isBackend = false }) => {
 	const { isUpload, uploadSvg, type } = data || {};
 
-	return isUpload ? <SVG src={uploadSvg?.url} /> : <>{(() => {
+	return isUpload ? <SafeSVG src={uploadSvg?.url} isOwn={isBackend ? undefined : uploadSvg?.isOwn} /> : <>{(() => {
 		switch (type) {
 			case 'ocean-wave':
 				return <OceanWave />;

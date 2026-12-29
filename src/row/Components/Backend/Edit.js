@@ -85,11 +85,9 @@ export default compose(
 	withSelect((select, props) => {
 		const { clientId } = props;
 		const { getBlocks } = select('core/block-editor');
-		const { getDeviceType } = select('core/editor');
-
 		return {
 			innerBlocks: getBlocks(clientId),
-			device: getDeviceType()?.toLowerCase(),
+			device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
 		};
 	}),
 

@@ -9,11 +9,12 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const servicesEls = document.querySelectorAll('.wp-block-b-blocks-services');
+	const servicesEls = document.querySelectorAll('.wp-block-b-blocks-services[data-attributes]');
 	servicesEls.forEach(servicesEl => {
 		const attributes = JSON.parse(servicesEl.dataset.attributes);
 
-		const styleSl = document.querySelector(`#${servicesEl.id} .${prefix}Style`);
+		const styleSl = servicesEl.querySelector(`:scope > .${prefix}Style`);
+		if (!styleSl) return;
 
 		createRoot(styleSl).render(<Style attributes={attributes} id={servicesEl.id} />);
 

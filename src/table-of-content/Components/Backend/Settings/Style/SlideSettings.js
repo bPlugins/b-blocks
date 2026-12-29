@@ -196,6 +196,6 @@ const SlideSettings = ({ attributes, setAttributes, device }) => {
 
 export default withSelect((select) => {
 	return {
-		device: select('core/edit-post').__experimentalGetPreviewDeviceType()?.toLowerCase(),
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
 	};
 })(SlideSettings);

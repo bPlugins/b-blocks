@@ -1,6 +1,6 @@
 /*
  * bBlocks scroll reveal (GPL-2.0-or-later), with assets/css/bblocks-reveal.css.
- * Adds .aos-animate to every [data-aos] element when it scrolls into view (or the page jumps past it) and removes
+ * Adds .aos-animate to every [data-aos] element of a bBlocks block when it scrolls into view (or the page jumps past it) and removes
  * it when the element goes back below the screen, so the effect plays again on the next scroll down. data-aos-duration and
  * data-aos-delay are milliseconds. Elements that blocks render later (React) are picked up as they appear.
  * No settings, no network requests.
@@ -8,10 +8,13 @@
 ( function () {
 	'use strict';
 
+	// Only elements of bBlocks blocks: a theme or plugin can use data-aos for its own effects.
+	var TARGETS = '[class*="wp-block-b-blocks-"][data-aos], [class*="wp-block-b-blocks-"] [data-aos]';
+
 	if ( 'undefined' === typeof window.IntersectionObserver ) {
 		// Very old browser: show everything without the effect.
 		document.addEventListener( 'DOMContentLoaded', function () {
-			document.querySelectorAll( '[data-aos]' ).forEach( function ( el ) {
+			document.querySelectorAll( TARGETS ).forEach( function ( el ) {
 				el.classList.add( 'aos-animate' );
 			} );
 		} );
@@ -70,11 +73,11 @@
 	};
 
 	var scan = function ( root ) {
-		if ( root.matches && root.matches( '[data-aos]' ) ) {
+		if ( root.matches && root.matches( TARGETS ) ) {
 			watch( root );
 		}
 		if ( root.querySelectorAll ) {
-			root.querySelectorAll( '[data-aos]' ).forEach( watch );
+			root.querySelectorAll( TARGETS ).forEach( watch );
 		}
 	};
 
@@ -84,7 +87,9 @@
 		new MutationObserver( function ( mutations ) {
 			mutations.forEach( function ( mutation ) {
 				if ( 'attributes' === mutation.type ) {
-					watch( mutation.target );
+					if ( mutation.target.matches( TARGETS ) ) {
+						watch( mutation.target );
+					}
 					return;
 				}
 				mutation.addedNodes.forEach( function ( node ) {

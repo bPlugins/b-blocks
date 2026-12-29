@@ -16,7 +16,7 @@ export const shapeCSS = (shape, id) => {
 			${tIsFront ? `z-index: 4;` : ''}
 		}
 
-		${tShapedSl} svg{
+		${tShapedSl} svg, ${tShapedSl} img{
 			${tWidth?.desktop ? `width: ${sanitizeCSSValue(tWidth?.desktop)};` : ''}
 			${tHeight?.desktop ? `height: ${sanitizeCSSValue(tHeight?.desktop)};` : ''}
 			fill: ${sanitizeCSSValue(tColor)};
@@ -32,7 +32,7 @@ export const shapeCSS = (shape, id) => {
 			color: ${sanitizeCSSValue(bColor)};
 			${bIsFront ? `z-index: 4;` : ''}
 		}
-		${bShapedSl} svg{
+		${bShapedSl} svg, ${bShapedSl} img{
 			${bWidth?.desktop ? `width: ${sanitizeCSSValue(bWidth?.desktop)};` : ''}
 			${bHeight?.desktop ? `height: ${sanitizeCSSValue(bHeight?.desktop)};` : ''}
 			fill: ${sanitizeCSSValue(bColor)};
@@ -45,22 +45,22 @@ export const shapeCSS = (shape, id) => {
 		}
 		
 		${tabBreakpoint}{
-			${tShapedSl} svg{
+			${tShapedSl} svg, ${tShapedSl} img{
 				${tWidth?.tablet ? `width: ${sanitizeCSSValue(tWidth?.tablet)}` : ''}
 				${tHeight?.tablet ? `height: ${sanitizeCSSValue(tHeight?.tablet)}` : ''}
 			}
-			${bShapedSl} svg{
+			${bShapedSl} svg, ${bShapedSl} img{
 				${bWidth?.tablet ? `width: ${sanitizeCSSValue(bWidth?.tablet)}` : ''}
 				${bHeight?.tablet ? `height: ${sanitizeCSSValue(bHeight?.tablet)}` : ''}
 			}
 		}
 
 		${mobileBreakpoint}{
-			${tShapedSl} svg{
+			${tShapedSl} svg, ${tShapedSl} img{
 				${tWidth?.mobile ? `width: ${sanitizeCSSValue(tWidth?.mobile)}` : ''}
 				${tHeight?.mobile ? `height: ${sanitizeCSSValue(tHeight?.mobile)}` : ''}
 			}
-			${bShapedSl} svg{
+			${bShapedSl} svg, ${bShapedSl} img{
 				${bWidth?.mobile ? `width: ${sanitizeCSSValue(bWidth?.mobile)}` : ''}
 				${bHeight?.mobile ? `height: ${sanitizeCSSValue(bHeight?.mobile)}` : ''}
 			}

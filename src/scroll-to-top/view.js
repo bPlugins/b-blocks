@@ -9,7 +9,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const scrollToTops = document.querySelectorAll('.wp-block-b-blocks-scroll-to-top');
+	const scrollToTops = document.querySelectorAll('.wp-block-b-blocks-scroll-to-top[data-attributes]');
 	scrollToTops.forEach(scrollToTop => {
 		const attributes = JSON.parse(scrollToTop.dataset.attributes);
 

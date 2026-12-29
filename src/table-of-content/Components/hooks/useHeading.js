@@ -1,10 +1,11 @@
 import { useCallback, useEffect } from 'react';
+import { headingTags } from '../../utils/functions';
 
 const useHeading = (tagName, headings) => {
   const processHeadings = useCallback(() => {
     const root = document.body;
-    const selectorString = tagName.join(", ");
-    const headingsEl = root.querySelectorAll(selectorString);
+    const selectorString = headingTags(tagName).join(", ");
+    const headingsEl = selectorString ? root.querySelectorAll(selectorString) : [];
 
     Array.from(headingsEl).forEach((element) => {
       const currentHeading = headings.find((heading) => heading.tag === element.tagName && heading.contents === element.textContent);
@@ -22,7 +23,7 @@ const useHeading = (tagName, headings) => {
     if (!url) return;
 
     setTimeout(() => {
-      const activeSection = document.querySelector(`[href='${url}']`);
+      const activeSection = Array.from(document.querySelectorAll("a[href^='#']")).find((link) => link.getAttribute("href") === url);
       activeSection?.click();
     }, 1000);
   }, []);

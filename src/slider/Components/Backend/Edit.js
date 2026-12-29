@@ -74,7 +74,7 @@ const Edit = props => {
 };
 export default withSelect((select) => {
 	return {
-		isEditorSidebarOpened: !!select('core/edit-post')?.isEditorSidebarOpened(),
+		isEditorSidebarOpened: !!select('core/edit-post')?.isEditorSidebarOpened?.(),
 		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop'
 	};
 })(Edit);

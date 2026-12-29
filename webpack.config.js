@@ -3,17 +3,8 @@ const ESLintPlugin = require('eslint-webpack-plugin');
 const TerserPlugin = require("terser-webpack-plugin");
 const path = require('path');
 
-const plugins = defaultConfig.plugins.filter(p => {
-	if (Object.values(p).length === 2 && Object.values(p)?.[1]['filename'] && Object.values(p)?.[1]['filename'] === '[name]-rtl.css') {
-		return false;
-	}
-	return true;
-}).map(p => {
-	if (p.constructor?.name === 'MiniCssExtractPlugin') {
-		p.options.ignoreOrder = true;
-	}
-	return p;
-});
+// No *-rtl.css files in the build.
+const plugins = defaultConfig.plugins.filter(p => 'RtlCssPlugin' !== p.constructor.name);
 
 const defaultEntry = Object.fromEntries(
 	Object.entries(defaultConfig.entry()).filter(([key, __]) => !key.includes('index'))
@@ -43,7 +34,7 @@ const scopeLibraryCSS = {
 
 			// Styles of bPlugins' Pro plugins (Pro filter, Get Access button, premium notice): the free plugin shows none of them.
 			if ('rule' === node.type && /[\\/]bpl-tools[\\/]/.test(file)) {
-				const selectors = node.selectors.filter(sl => !/\.(toPricing|is-pro)\b|\.bPlNotice\.premium\b/.test(sl));
+				const selectors = node.selectors.filter(sl => !/\.(toPricing|is-pro|sidebarAccess)\b|\.bPlNotice\.premium\b/.test(sl));
 				if (!selectors.length) {
 					node.remove();
 					return;
@@ -121,11 +112,24 @@ const entry = {
 module.exports = {
 	...defaultConfig,
 	entry,
-	module: { ...defaultConfig.module, rules },
+	module: {
+		...defaultConfig.module,
+		rules: [
+			...rules,
+			// Before Babel, so the translation files see the fixed code too.
+			{ test: /[\\/]bpl-tools[\\/](?!node_modules).*\.js$/, enforce: 'pre', loader: path.resolve(__dirname, 'src/bplToolsFixes.js') },
+		],
+	},
 	resolve: {
 		...defaultConfig.resolve,
 		// bpl-tools files take their npm packages from this plugin's node_modules, so bpl-tools needs no npm install.
 		modules: [path.resolve(__dirname, 'node_modules'), 'node_modules'],
+		alias: {
+			...defaultConfig.resolve?.alias,
+			// bpl-tools' CustomCodeEditor: our own editor in place of react-ace, and no worker file (it runs without one).
+			'react-ace$': path.resolve(__dirname, 'src/utils/AceEditor.js'),
+			'ace-builds/src-noconflict/worker-css': false,
+		},
 	},
 	plugins: [
 		...plugins,

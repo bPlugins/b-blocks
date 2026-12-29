@@ -1,5 +1,5 @@
 === bBlocks – Page Builder Blocks & Patterns Collection ===
-Contributors: bplugins, abuhayat, muradwahid, adnankhan7792
+Contributors: bplugins, abuhayat, muradwahid, charlescormier
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, editor, gutenberg blocks, page builder, gutenberg page builder
 Requires at least: 6.7
@@ -128,10 +128,10 @@ Please report security bugs found in the source code of the bBlocks plugin throu
 
 == External Services ==
 
-bBlocks contacts no outside service when you install or activate it. Each service below is used only in the case described.
+bBlocks contacts no outside service when you install or activate it. Each service below is used only in the case described. Requests your server sends to OpenAI, Instagram, Mailchimp, Google reCAPTCHA and Cloudflare Turnstile also carry WordPress's standard User-Agent header, which holds your WordPress version and site address.
 
 **bPlugins Template Library** (`https://templates.bplugins.com`, `https://forum.bplugins.com`)
-Off until an administrator clicks **Connect** in the Template Library or turns it on in **bBlocks → Settings → Privacy & Data**. While connected, it sends the plugin version and what you browse or search (template type, category, search words, page). Importing a template copies its images into your Media Library. Pictures, fonts, videos and animations a template keeps on other sites are left out or replaced by files of the plugin. A template's demo video, an image that cannot be copied, or any image when your role may not upload files, stays on templates.bplugins.com and loads from there for your visitors until you replace it.
+Off until an administrator clicks **Connect** in the Template Library or turns it on in **bBlocks → Settings → Privacy & Data**. While connected, it sends the plugin version and what you browse or search (template type, category, search words, page). Importing a template copies its images into your Media Library. An imported template loads no picture, video, animation or style from these or other sites: demo videos are left out, links to demo pages become "#", and an image that cannot be copied, or any image when your role may not upload files, becomes a placeholder picture of the plugin. A template imported with an earlier version may still load its demo video or images from templates.bplugins.com until you replace them.
 Terms of Service: https://bplugins.com/terms-of-service/
 Privacy Policy: https://bplugins.com/privacy-policy/
 
@@ -204,6 +204,14 @@ The share buttons are plain links: a network receives the page address and title
 Google Terms of Service: https://policies.google.com/terms
 Google Privacy Policy: https://policies.google.com/privacy
 
+**WhatsApp and webmail links** (`https://wa.me`, Gmail, Outlook, Yahoo Mail)
+The WhatsApp Chat button and the mail chooser of the Mail To block are plain links. Only when a visitor clicks one does that service open, with the number or address and the message text you wrote.
+WhatsApp Terms of Service: https://www.whatsapp.com/legal/terms-of-service
+WhatsApp Privacy Policy: https://www.whatsapp.com/legal/privacy-policy
+
+**Table block: your own data address**
+Off by default. With **Server-Side Processing** on, visitors' browsers ask the address you enter for the table's rows, and send the page number, sorting and search words. If that address is on another site, it receives the visitor's IP address.
+
 **Links to bPlugins sites** (`https://bblockswp.com`, `https://bplugins.com`)
 Demo, documentation, pricing and support links open in a new tab only when clicked. Nothing is sent.
 Terms of Service: https://bplugins.com/terms-of-service/
@@ -222,7 +230,7 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 * PDF.js 6.5.438 legacy viewer (Apache-2.0), with OpenJPEG (BSD-2-Clause), PDFium JBIG2 (BSD-3-Clause) and qcms (MIT): https://github.com/mozilla/pdf.js
 * Animate.css 4.1.1 (MIT): https://github.com/animate-css/animate.css
 * jQuery Easy Ticker 3.5.0 (MIT, modified: adds the gap option the Posts ticker uses): https://github.com/vaakash/jquery-easy-ticker
-* goodshare.js 6.3.0 (MIT). Changed for bBlocks: the share-count requests are removed, so a share button contacts no network until it is clicked. https://github.com/koddr/goodshare.js
+* goodshare.js 6.3.0 (MIT). Changed for bBlocks: the share-count requests are removed, so a share button contacts no network until it is clicked, and so is its WeChat button, because bBlocks draws that QR code itself. https://github.com/koddr/goodshare.js
 * Font Awesome Free 7.3.1 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT). Its CSS is modified for icons saved with version 6: they keep their width, the version 6 font names still work, and the vector-square icon of 6.7.2 is kept: https://github.com/FortAwesome/Font-Awesome
 * PeekBox 1.1.1 (MIT): https://github.com/bPlugins/peekbox
 * svg-sanitize 1.1.1 (GPL-2.0-or-later): https://github.com/darylldoyle/svg-sanitizer
@@ -238,7 +246,6 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 * JSZip 3.10.2 (MIT or GPL-3.0-or-later), with pako 1.0.11 (MIT and Zlib), lie 3.3.0, readable-stream 2.3.8 and setimmediate 1.0.5 (MIT): https://github.com/Stuk/jszip
 * DOMPurify 3.5.2 (MPL-2.0 or Apache-2.0): https://github.com/cure53/DOMPurify
 * Ace 1.45.2 (BSD-3-Clause): https://github.com/ajaxorg/ace-builds
-* react-ace 15.0.0 (MIT): https://github.com/securingsincity/react-ace, with diff-match-patch 1.0.5 (Apache-2.0): https://github.com/JackuB/diff-match-patch
 * anime.js 5.1.0 (MIT): https://github.com/juliangarnier/anime
 * Immer 11.2.26 (MIT): https://github.com/immerjs/immer
 * React Router 7.18.8 (MIT), the last version for React 18, which WordPress 6.7 ships (version 8 needs React 19.2.7): https://github.com/remix-run/react-router
@@ -247,9 +254,7 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 * react-responsive-masonry 2.9.1 (MIT): https://github.com/cedricdelpoux/react-responsive-masonry
 * dnd kit core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 (MIT): https://github.com/clauderic/dnd-kit
 * qrcode-generator 2.0.4 (MIT), draws the QR Code block and the Social Share WeChat QR code: https://github.com/kazuhikoarase/qrcode-generator
-* fast-equals 6.4.4 (MIT): https://github.com/planttheidea/fast-equals
-* prop-types 15.8.1 (MIT): https://github.com/facebook/prop-types, with react-is 16.13.1 (MIT): https://github.com/facebook/react/tree/v16.13.1/packages/react-is and object-assign 4.1.1 (MIT): https://github.com/sindresorhus/object-assign
-* tslib 2.8.1 (0BSD): https://github.com/microsoft/tslib
+* tslib 2.9.1 (0BSD): https://github.com/microsoft/tslib
 * @wordpress/icons 21.2.1 (GPL-2.0-or-later): https://github.com/WordPress/gutenberg/tree/trunk/packages/icons
 * Lucide icons (ISC): https://github.com/lucide-icons/lucide and Bootstrap Icons (MIT): https://github.com/twbs/icons, as SVG data in the bpl-tools icon library (bpl-tools does not record which release they come from)
 
@@ -258,12 +263,12 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 The `build` folder is compiled. Its full source is public on GitHub: the `src` folder and the build files (`package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js`, `composer.json`, `composer.lock`). Each release from 2.2.0 on has its own tag there; older versions are only in the WordPress.org repository.
 
 * **Plugin source:** [github.com/bPlugins/b-blocks](https://github.com/bPlugins/b-blocks), tag [2.2.1](https://github.com/bPlugins/b-blocks/tree/2.2.1)
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), tag [v3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), tag [v3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
 
 To build it yourself, with Node.js 20 or later and npm 10 or later:
 
 1. Clone `b-blocks` and `bpl-tools` side by side in the same parent folder.
-2. In `bpl-tools`, run `git checkout v3.2.0`. It is used as it is: it needs no `npm install` of its own.
+2. In `bpl-tools`, run `git checkout v3.2.1`. It is used as it is: it needs no `npm install` of its own.
 3. In `b-blocks`, run `npm ci`, then `npm run build`.
 4. The compiled files are written to `build`.
 
@@ -335,13 +340,25 @@ To build it yourself, with Node.js 20 or later and npm 10 or later:
 
 == Changelog ==
 
-= 2.2.1 - 27 December 2026 =
-* Security: The HTML block no longer runs scripts, on… attributes or javascript: links for anyone; CSS, forms and iframes still work for users allowed to post unfiltered HTML. Template Library content is cleaned on import, page scripts accept settings only from real blocks, List links are checked, and the Woo Product Grid no longer shows password-protected products or private taxonomies.
+= 2.2.1 - 28 December 2026 =
+* Security: SVG files in the Container (shapes), SVG Draw and Dual Color Heading blocks are cleaned before they are drawn on the page, and Infographic colors and sizes are checked before they go into the page CSS. An SVG address on another site shows as a normal picture.
+* Fixed: bBlocks blocks no longer stop with an error on the Appearance → Widgets screen, and an empty Video block can be selected and deleted like any other block.
+* Fixed: Form Submissions also lists entries saved while a site was back on version 2.1.x, and pages that a cache saved before 2.2.0 show their contact forms, Lottie animations, container shapes and Social Share colors again, without script errors.
+* Changed: The code editors (HTML block, Custom CSS) use Ace directly. react-ace and prop-types are no longer included.
+* Changed: Entrance animation styles apply only to bBlocks blocks, so they no longer touch a theme's own data-aos elements.
+* Changed: The Template Library code has no purchase button: every template it lists can be imported.
+* Changed: The Upgrade links on the Account page open bBlocks' own Pricing page. Freemius' pricing page, which loads Google Analytics, can no longer be opened.
+* Security: The HTML block no longer runs scripts, on… attributes or javascript: links for anyone; CSS, forms and iframes still work for users allowed to post unfiltered HTML. Template Library content is cleaned on import, page scripts accept settings only from real blocks, javascript: addresses in block settings are removed, and the Woo Product Grid no longer shows password-protected products or private taxonomies.
 * Fixed: Opening a saved post with a Navigation or Table of Contents block no longer marks it as changed, Table of Contents links always reach their heading, and the Navigation block's Open on Click setting works in WordPress 7.
-* Changed: The QR Code block draws its code in the browser (goQR.me is no longer used), and the Lottie Player runs on lottie-web 5.13 and also opens version 2 .lottie files. Pictures, fonts, videos and animations a template keeps on other sites are no longer imported.
-* Changed: The bBlocks category comes last in the block inserter. More class names have a bBlocks prefix, for example in Container, Testimonials, Countdown, Flip Boxes, Pricing Table, Price Lists, Mail To and Dual Color Heading; the old names stay for this release.
+* Changed: The QR Code block draws its code in the browser (goQR.me is no longer used), and the Lottie Player runs on lottie-web 5.13 and also opens version 2 .lottie files. An imported template no longer loads anything from another site, templates.bplugins.com included.
+* Changed: The bBlocks category comes last in the block inserter. More class names have a bBlocks prefix, for example in Container, Testimonials, Slider, Cards, Flip Boxes, Team Members and Pricing Table; the old names stay for this release.
 * Changed: Updated Chart.js 4.6.4, Font Awesome 7.3.1, anime.js 5.1.0 and Easy Ticker 3.5.0. Some icons, such as arrows and the close sign, look slightly different.
 * Fixed: Masonry layouts of the Posts and Testimonials blocks keep their columns and gap.
+* Fixed: Several Team Members, Flip Boxes, Feature Boxes, Counters, Cards, Price Lists or Pricing Table blocks on one page no longer share ids, so each item keeps its own colors.
+* Security: The Table block cleans its labels, and the rows it gets from a server address, before they go on the page. Image backgrounds and Infographic ids are checked before they go into the page CSS, a cleaned SVG icon can no longer add attributes to the text around it, and the Woo Product Grid sends sold counts only to grids that show them.
+* Fixed: The Cards block's Description typography and Link settings work, Off-Canvas Drawer is in the dashboard's block list, product grids keep filtering and paging on pages from an old cache, and a post's own cursor shows only on that post's page.
+* Security: Block settings typed by hand into a footnote or a gallery caption are removed when the page is shown, as they already were in the post content, and an HTML anchor can no longer carry a block's styles to the rest of the page.
+* Fixed: In WordPress 7, the Divider, Comparison Table, Media & Text Section and Timeline blocks no longer disappear from the page when their HTML anchor starts with a number or has a dot in it.
 
 = 2.2.0 - 20 December 2026 =
 * Changed: Every feature in the free plugin works without a licence. Pro-only blocks and code are removed from the free plugin, and the Template Library lists only templates it can import.
@@ -366,3 +383,8 @@ To build it yourself, with Node.js 20 or later and npm 10 or later:
 
 = Earlier versions =
 The changes in 2.1.18 and earlier are in [changelog.txt](https://github.com/bPlugins/b-blocks/blob/2.2.1/changelog.txt).
+
+== Upgrade Notice ==
+
+= 2.2.1 =
+Security release. After updating, clear your page cache once (cache plugin, host or CDN) so visitors get the new styles and scripts.

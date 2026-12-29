@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		createRoot(mediaTextSection).render(
 			<>
-				<Styles attributes={attributes} id={mediaTextSection.id} />
+				<Styles attributes={attributes} id={CSS.escape(mediaTextSection.id)} />
 				<MediaText attributes={attributes} id={mediaTextSection.id} mediaTextHost={mediaTextHost} />
 			</>
 		);

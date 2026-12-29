@@ -20,21 +20,6 @@ export const alignmentOptions = [
 	{ label: __('Right', 'b-blocks'), value: 'right' }
 ];
 
-export const checkIconOptions = [
-	{ label: __('Check', 'b-blocks'), value: 'check' },
-	{ label: __('Check in circle', 'b-blocks'), value: 'check-circle' }
-];
-
-export const crossIconOptions = [
-	{ label: __('Cross', 'b-blocks'), value: 'times' },
-	{ label: __('Cross in circle', 'b-blocks'), value: 'times-circle' }
-];
-
-export const cellTypeOptions = [
-	{ label: __('Icon', 'b-blocks'), value: 'icon' },
-	{ label: __('Text', 'b-blocks'), value: 'text' }
-];
-
 export const cellTypeSelect = [
 	{ label: __('Icon (yes/no)', 'b-blocks'), value: 'icon' },
 	{ label: __('Text', 'b-blocks'), value: 'text' }

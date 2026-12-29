@@ -2,7 +2,7 @@ import { __experimentalNumberControl as NumberControl, SelectControl, TextareaCo
 import { __ } from '@wordpress/i18n';
 
 import { BButtonGroup, IconLibrary, MediaArea } from '../../../../../../../bpl-tools/Components';
-import { useWPAjax, useWPOptionQuery } from '../../../../../../../bpl-tools/hooks';
+import { useWPAjax } from '../../../../../../../bpl-tools/hooks';
 import { updateData } from '../../../../../../../bpl-tools/utils/functions';
 import { SVGSanitizer } from '../../../../../../../bpl-tools/utils/common';
 
@@ -13,9 +13,7 @@ const General = (props) => {
     const { attributes, setAttributes } = props;
     const { icon, options } = attributes;
 
-    const { data: bBlocksUtils } = useWPOptionQuery('bBlocksUtils');
-
-    const { refetch } = useWPAjax('b-blocks-enable-svg-mime-type', { _wpnonce: bBlocksUtils?.nonce }, false)
+    const { refetch } = useWPAjax('b-blocks-enable-svg-mime-type', { _wpnonce: window.bBlocksGlobal?.svgNonce }, false)
 
     const enableSVGUpload = async () => {
         allowSvgInUploader();

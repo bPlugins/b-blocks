@@ -55,7 +55,6 @@ const Edit = props => {
 	</>;
 }
 export default withSelect( ( select, { clientId } ) => {
-	const { getDeviceType } = select('core/editor');
 	const { getBlockParentsByBlockName, getClientIdsOfDescendants, getBlockAttributes } = select('core/block-editor');
 
 	// Names of the other fields in the same form (for duplicate warnings and unique names).
@@ -72,7 +71,7 @@ export default withSelect( ( select, { clientId } ) => {
 	const uidTaken = !!ownUid && 'new' !== ownUid && ids.slice(0, Math.max(index, 0)).some((id) => getBlockAttributes(id)?.fieldOptions?.uid === ownUid);
 
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
 		siblingNames,
 		earlierSameName,
 		uidTaken

@@ -176,8 +176,10 @@ class BBlocksInstagram {
 		$this->guard();
 
 		$account  = $this->accounts()[0] ?? [];
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- guard() above checked the nonce and the capability.
 		$username = sanitize_text_field( wp_unslash( $_POST['username'] ?? '' ) );
 		$token    = sanitize_text_field( wp_unslash( $_POST['token'] ?? '' ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		$saved = [
 			'id'       => $account['id'] ?? '',

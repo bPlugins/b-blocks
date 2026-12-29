@@ -11,7 +11,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const allAnimatedText = document.querySelectorAll('.wp-block-b-blocks-animated-text');
+	const allAnimatedText = document.querySelectorAll('.wp-block-b-blocks-animated-text[data-attributes]');
 	allAnimatedText.forEach(animatedText => {
 		const attributes = JSON.parse(animatedText.dataset.attributes);
 
@@ -47,6 +47,6 @@ const AnimatedText = ({ attributes }) => {
 	}, [loop, animateIn, inEffect, inSequence, outEffect, outSequence, content]);
 
 	return <div className={prefix}>
-		<p className='content' ref={contentRef}>{content}</p>
+		<p className='bBlocksAnimatedTextContent content' ref={contentRef}>{content}</p>
 	</div>
 }

@@ -122,8 +122,13 @@ const Navigation = ({ attributes, clientId }) => {
 	// const { replaceInnerBlocks, updateBlockAttributes } = dispatch('core/block-editor');
 	const { updateBlockAttributes } = dispatch('core/block-editor');
 
+	// A saved menu is not changed when the post is opened: its settings are written for a new menu, and when one of these changes.
+	const settings = JSON.stringify([parentBlocks?.innerBlocks?.map(block => block.clientId), layout.isOpenOnClick, layout.isMenuIcon, hamburger.displayMenu, hamburger.buttonType]);
+	const written = useRef(parentBlocks?.innerBlocks?.length ? settings : '');
+
 	useEffect(() => {
-		if (parentBlocks?.innerBlocks) {
+		if (parentBlocks?.innerBlocks && written.current !== settings) {
+			written.current = settings;
 			parentBlocks?.innerBlocks.forEach((block) => {
 				const newAttributes = {
 					// Newer WordPress versions keep this in submenuVisibility, and no longer save openSubmenusOnClick.
@@ -139,7 +144,7 @@ const Navigation = ({ attributes, clientId }) => {
 				}
 			});
 		}
-	}, [layout.isOpenOnClick, layout.isMenuIcon, hamburger.displayMenu, hamburger.buttonType, parentBlocks]);
+	}, [settings]);
 	const align = layout.orientation === 'is-vertical' ? 'vertical-align-' + layout.verticalAlignment : 'horizontal-align-' + layout.alignment;
 
 	const className = `${orientation} ${displayMenu} ${isWrapMultipleLine ? '' : 'no-wrap'} ${align}`;

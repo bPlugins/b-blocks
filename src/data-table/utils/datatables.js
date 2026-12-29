@@ -1,8 +1,41 @@
+import { sanitizeHtml } from '../../utils/sanitizeHtml';
+
 /**
  * Shared DataTables configuration builder.
- * Pure function — no imports of datatables.net so it can be safely required
- * in both the editor bundle (index.js) and the frontend bundle (view.js).
+ * No imports of datatables.net, so it can be safely required in both the
+ * editor bundle (index.js) and the frontend bundle (view.js).
+ *
+ * DataTables writes labels and server rows into the page as HTML, loads labels
+ * from `language.url` and takes HTML or functions in a layout slot. So only the
+ * settings the block offers are passed on, and their text is cleaned first.
  */
+
+const LANGUAGE_KEYS = [ 'search', 'lengthMenu', 'info', 'emptyTable', 'zeroRecords' ];
+const PAGINATE_KEYS = [ 'first', 'last', 'next', 'previous' ];
+const LAYOUT_CONTROLS = [ 'pageLength', 'search', 'info', 'paging' ];
+
+const cleanLabels = ( labels, keys ) => Object.fromEntries(
+	keys.filter( ( key ) => 'string' === typeof labels?.[ key ] ).map( ( key ) => [ key, sanitizeHtml( labels[ key ] ) ] )
+);
+
+// Text is cleaned; numbers, booleans and null cannot hold markup; a list or an object is not a cell.
+const cleanCell = ( cell ) => 'string' === typeof cell ? sanitizeHtml( cell ) : ( 'object' === typeof cell ? '' : cell );
+
+// DT_RowAttr would set any attribute (onclick, …) on the row.
+const cleanRow = ( row ) => Array.isArray( row )
+	? row.map( cleanCell )
+	: Object.fromEntries( Object.entries( row || {} ).filter( ( [ key ] ) => 'DT_RowAttr' !== key ).map( ( [ key, cell ] ) => [ key, cleanCell( cell ) ] ) );
+
+// The author's own server address: http or https, a full address or one of this site.
+const endpointUrl = ( endpoint ) => {
+	try {
+		const url = new URL( endpoint, window.location.href );
+
+		return [ 'http:', 'https:' ].includes( url.protocol ) ? url.href : '';
+	} catch ( e ) {
+		return '';
+	}
+};
 
 /**
  * Returns the array of enabled button names in the correct DataTables order.
@@ -28,9 +61,9 @@ export const buildDtConfig = ( dt, editorMode = false ) => {
 	if ( ! dt?.enabled ) return null;
 
 	const cfg = {
-		paging:      dt.paging.enabled,
-		searching:   dt.searching.enabled,
-		ordering:    dt.ordering.enabled,
+		paging:      !! dt.paging?.enabled,
+		searching:   !! dt.searching?.enabled,
+		ordering:    !! dt.ordering?.enabled,
 		info:        dt.info,
 		autoWidth:   dt.autoWidth,
 		stateSave:   editorMode ? false : dt.stateSave,
@@ -38,14 +71,14 @@ export const buildDtConfig = ( dt, editorMode = false ) => {
 	};
 
 	// Pagination
-	if ( dt.paging.enabled ) {
+	if ( cfg.paging ) {
 		cfg.pageLength = dt.paging.pageLength;
 		cfg.pagingType = dt.paging.pagingType;
 		cfg.lengthMenu = [ [ 5, 10, 25, 50, 100, -1 ], [ '5', '10', '25', '50', '100', 'All' ] ];
 	}
 
 	// Search options
-	if ( dt.searching.enabled ) {
+	if ( cfg.searching ) {
 		cfg.search = {
 			smart:           dt.searching.smart,
 			regex:           dt.searching.regex,
@@ -54,7 +87,7 @@ export const buildDtConfig = ( dt, editorMode = false ) => {
 	}
 
 	// Ordering
-	if ( dt.ordering.enabled ) {
+	if ( cfg.ordering ) {
 		cfg.orderMulti = dt.ordering.multiColumn;
 	}
 
@@ -65,14 +98,17 @@ export const buildDtConfig = ( dt, editorMode = false ) => {
 
 	// Language
 	if ( dt.language ) {
-		cfg.language = { ...dt.language };
+		cfg.language = {
+			...cleanLabels( dt.language, LANGUAGE_KEYS ),
+			paginate: cleanLabels( dt.language.paginate, PAGINATE_KEYS ),
+		};
 	}
 
 	// Layout — set slots explicitly: null hides the slot, omitting it lets DT use its default.
 	const layoutSlots = {};
 	[ 'topStart', 'topEnd', 'bottomStart', 'bottomEnd' ].forEach( ( slot ) => {
-		const val = dt.layout[ slot ];
-		layoutSlots[ slot ] = ( val && val !== 'none' ) ? val : null;
+		const val = dt.layout?.[ slot ];
+		layoutSlots[ slot ] = LAYOUT_CONTROLS.includes( val ) ? val : null;
 	} );
 
 	// Buttons land in an extra layout row so they don't displace other controls
@@ -84,9 +120,13 @@ export const buildDtConfig = ( dt, editorMode = false ) => {
 	cfg.layout = layoutSlots;
 
 	// Server-side processing
-	if ( dt.serverSide?.enabled && dt.serverSide?.endpoint ) {
+	const url = dt.serverSide?.enabled && dt.serverSide?.endpoint ? endpointUrl( dt.serverSide.endpoint ) : '';
+	if ( url ) {
 		cfg.serverSide = true;
-		cfg.ajax       = dt.serverSide.endpoint;
+		cfg.ajax       = {
+			url,
+			dataSrc: ( json ) => ( Array.isArray( json?.data ) ? json.data : [] ).map( cleanRow ),
+		};
 	}
 
 	return cfg;

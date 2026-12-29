@@ -1,8 +1,9 @@
 import { BlockControls, useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
-import { DropdownMenu, ToolbarGroup, ToolbarButton, __experimentalNumberControl as NumberControl, CheckboxControl } from '@wordpress/components';
+import { ToolbarDropdownMenu, ToolbarGroup, ToolbarButton, __experimentalNumberControl as NumberControl, CheckboxControl } from '@wordpress/components';
 import { useSelect, useDispatch, withSelect } from '@wordpress/data';
 import { createBlock } from '@wordpress/blocks';
 import { tableRowBefore, tableRowAfter, tableColumnBefore, tableColumnAfter, seen, unseen } from '@wordpress/icons';
+import { __ } from '@wordpress/i18n';
 import { useState, useRef, useEffect } from 'react';
 
 import Settings from './Settings/Settings';
@@ -266,10 +267,10 @@ const Edit = props => {
 	};
 
 	const menuControls = [
-		{ title: 'Add Top Row', icon: tableRowBefore, onClick: addTopRow },
-		{ title: 'Insert Bottom Row', icon: tableRowAfter, onClick: insertBottomRow },
-		{ title: 'Insert Left Column', icon: tableColumnBefore, onClick: insertLeftColumn },
-		{ title: 'Add Right Column', icon: tableColumnAfter, onClick: addRightColumn },
+		{ title: __('Add Top Row', 'b-blocks'), icon: tableRowBefore, onClick: addTopRow },
+		{ title: __('Insert Bottom Row', 'b-blocks'), icon: tableRowAfter, onClick: insertBottomRow },
+		{ title: __('Insert Left Column', 'b-blocks'), icon: tableColumnBefore, onClick: insertLeftColumn },
+		{ title: __('Add Right Column', 'b-blocks'), icon: tableColumnAfter, onClick: addRightColumn },
 	];
 
 	const updateObj = updateAttributes(attributes, setAttributes);
@@ -282,15 +283,15 @@ const Edit = props => {
 
 		<BlockControls>
 			<ToolbarGroup>
-				<DropdownMenu
+				<ToolbarDropdownMenu
 					icon={<TableActionIcon />}
-					label='Table Actions'
+					label={__('Table Actions', 'b-blocks')}
 					controls={menuControls}
 					className='b-blocks-table-action-menu'
 				/>
 				<ToolbarButton
 					icon={isPreview ? unseen : seen}
-					label={isPreview ? 'Exit Preview' : 'Preview DataTables'}
+					label={isPreview ? __('Exit Preview', 'b-blocks') : __('Preview DataTables', 'b-blocks')}
 					onClick={() => setIsPreview(v => !v)}
 					isActive={isPreview}
 					disabled={!attributes.datatables?.enabled || innerBlocks.length === 0}
@@ -302,26 +303,26 @@ const Edit = props => {
 			{innerBlocks.length === 0 && <div className='b-blocks-table-input-form-wrapper'>
 				<div className='b-blocks-table-input-form-title-wrapper'>
 					{tableIcon}
-					<h2>Table</h2>
+					<h2>{__('Table', 'b-blocks')}</h2>
 				</div>
-				<p className="b-blocks-table-input-form-description">Start creating a custom table for your content</p>
+				<p className="b-blocks-table-input-form-description">{__('Start creating a custom table for your content', 'b-blocks')}</p>
 
 				<div className="b-blocks-table-input-field-wrapper">
 					<div className='b-blocks-table-row-column-field'>
-						<span>Rows</span>
+						<span>{__('Rows', 'b-blocks')}</span>
 						<NumberControl value={row} onChange={(val) => setRow(val)} />
 					</div>
 					<div className='b-blocks-table-row-column-field'>
-						<span>Columns</span>
+						<span>{__('Columns', 'b-blocks')}</span>
 						<NumberControl value={column} onChange={(val) => setColumn(val)} />
 					</div>
 				</div>
 
 				<div className="b-blocks-table-input-field-checkbox-wrapper">
-					<CheckboxControl label='Include Header' checked={options.isEnableHeader} onChange={(val) => updateObj('options', val, 'isEnableHeader')} />
-					<CheckboxControl label='Include Footer' checked={options.isEnableFooter} onChange={(val) => updateObj('options', val, 'isEnableFooter')} />
+					<CheckboxControl label={__('Include Header', 'b-blocks')} checked={options.isEnableHeader} onChange={(val) => updateObj('options', val, 'isEnableHeader')} />
+					<CheckboxControl label={__('Include Footer', 'b-blocks')} checked={options.isEnableFooter} onChange={(val) => updateObj('options', val, 'isEnableFooter')} />
 				</div>
-				<Button onClick={generateTable}>Generate Table</Button>
+				<Button onClick={generateTable}>{__('Generate Table', 'b-blocks')}</Button>
 			</div>}
 			{innerBlocks.length > 0 && <>
 				<div ref={editorWrapperRef} style={{ display: isPreview ? 'none' : undefined }}>
@@ -334,10 +335,9 @@ const Edit = props => {
 };
 
 export default withSelect((select, { clientId }) => {
-	const { getDeviceType } = select('core/editor');
 	const { getBlocks } = select('core/block-editor');
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: select('core/editor')?.getDeviceType?.()?.toLowerCase() || 'desktop',
 		innerBlocks: getBlocks(clientId),
 	};
 })(Edit);

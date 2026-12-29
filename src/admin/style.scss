@@ -1,4 +1,5 @@
-:root {
+// On the page's <body>, so the dialogs WordPress adds outside the dashboard have the colors too.
+.toplevel_page_b-blocks {
     --bpl-dashboard-primary-color: #8c74fd;
     --bpl-dashboard-primary-color-rgb: 140, 116, 253;
     --bpl-dashboard-secondary-color: #4017f2;
@@ -14,7 +15,7 @@
 
 @import '../../../bpl-tools/Admin/style.scss';
 
-// V4 Welcome hero + Getting Started (ported from Pricing Table, retokenized to bBlocks)
+// Dashboard padding and sharp edges
 @import './Dashboard/welcome-v4.scss';
 
 // bBlocks block icons on the Blocks page (src/index.scss colours them in the editor).

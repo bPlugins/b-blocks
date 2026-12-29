@@ -36,14 +36,6 @@ export const cursorEffectsOptions = [
   { label: __("Starburst", 'b-blocks'), value: "starburst" }
 ]
 
-export const glitchBlendModeOptions = [
-  { label: __('Normal', 'b-blocks'), value: 'normal' },
-  { label: __('Multiply', 'b-blocks'), value: 'multiply' },
-  { label: __('Screen', 'b-blocks'), value: 'screen' },
-  { label: __('Overlay', 'b-blocks'), value: 'overlay' },
-  { label: __('Difference', 'b-blocks'), value: 'difference' }
-];
-
 export const effectSparkEasingOptions = [
   { label: __('Ease Out', 'b-blocks'), value: 'ease-out', default: true },
   { label: __('Ease In', 'b-blocks'), value: 'ease-in' },

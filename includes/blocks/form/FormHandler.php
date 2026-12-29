@@ -81,6 +81,7 @@ class BBlocksFormHandler{
 		}
 
 		// Terms and Conditions: required on the server too when the form shows the checkbox.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- b_form_submit() checked the nonce.
 		if ( ! empty( $block_data['attributes']['termsConditions']['show'] ) && empty( $_POST['bblocks_terms'] ) ) {
 			wp_send_json_error( [ 'message' => __( 'Please accept the terms and conditions.', 'b-blocks' ), 'errorCode' => 'bblocks_terms' ] );
 		}
@@ -93,6 +94,7 @@ class BBlocksFormHandler{
 		$checked = [ 'values' => [], 'errors' => [] ];
 		if ( BBlocksFormContactHandler::$instance && ! empty( $block_data['block'] ) ) {
 			$input = [];
+			// phpcs:disable WordPress.Security.NonceVerification.Missing -- b_form_submit() checked the nonce.
 			foreach ( BBlocksFormContactHandler::$instance->field_types( $block_data['block'] ) as $key => $type ) {
 				if ( ! isset( $_POST[ $key ] ) || 'password' === $type ) {
 					continue;
@@ -105,6 +107,7 @@ class BBlocksFormHandler{
 					$input[ $key ] = map_deep( wp_unslash( $_POST[ $key ] ), 'sanitize_text_field' );
 				}
 			}
+			// phpcs:enable WordPress.Security.NonceVerification.Missing
 			$checked = BBlocksFormContactHandler::$instance->check_fields( $block_data['block'], $input, [ 'postId' => $payload['current_post_id'], 'pageId' => $payload['page_id'] ] );
 		}
 		if ( $checked['errors'] ) {

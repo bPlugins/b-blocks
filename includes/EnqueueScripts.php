@@ -45,10 +45,11 @@ class BBlocksEnqueueScripts{
 			'assetsUrl'         => B_BLOCKS_ASSETS,
 			// Opens the Button block's Additional CSS box ('1' or '' in JS). RegisterBlocks::customCSS() checks it on save.
 			'canUnfilteredHtml' => current_user_can( 'unfiltered_html' ),
-			// The nonce for the blocks' editor requests (Woo product previews and search). Editors can't
-			// read bBlocksUtils from /wp/v2/settings, which only administrators may read; each handler
-			// still checks its own capability.
+			// The nonce for the blocks' editor requests (Woo product previews and search). Each handler still checks
+			// its own capability.
 			'nonce'             => wp_create_nonce( 'bblocks_editor' ),
+			// Upload SVG in the Text Path, SVG Draw and Advanced Tabs blocks: administrators only (UploadFileTypes.php).
+			'svgNonce'          => current_user_can( 'manage_options' ) ? wp_create_nonce( 'bblocks_utils' ) : '',
 			// Links from block settings to the bBlocks dashboard (any install folder, any admin path).
 			'adminUrl'          => admin_url(),
 			// QR Code: what the code holds until a link is set, as render.php does.
@@ -56,8 +57,6 @@ class BBlocksEnqueueScripts{
 			// GIF block: the administrator's GIPHY key (Settings → Integration). The editor's browser sends it to GIPHY.
 			'giphyKey'          => get_option( 'bBlocksApiKeys', [] )['giphy']['key'] ?? '',
 		] );
-
-		wp_enqueue_style( 'b-blocks-index-style', B_BLOCKS_BUILD . 'index.css', [ 'bblocks-font-awesome', 'b-blocks-style' ], B_BLOCKS_VERSION );
 
 		// Document Embed / Library: the texts their shared preview components read (labels.<key>), the same map
 		// the page gets, so the editor preview shows exactly what visitors see.
@@ -94,6 +93,12 @@ class BBlocksEnqueueScripts{
 		wp_register_style( 'bblocks-peekbox', B_BLOCKS_ASSETS . 'css/peekbox.css', [], '1.1.1' ); // Image Gallery (lightbox)
 
 		wp_enqueue_style( 'b-blocks-style', B_BLOCKS_BUILD . 'script.css', [], B_BLOCKS_VERSION ); // Style
+
+		// The blocks' editor styles. Enqueued here, not in enqueueBlockEditorAssets(), so WordPress also adds them to the
+		// editor's iframe, where the blocks are.
+		if ( is_admin() ) {
+			wp_enqueue_style( 'b-blocks-index-style', B_BLOCKS_BUILD . 'index.css', [ 'bblocks-font-awesome', 'b-blocks-style' ], B_BLOCKS_VERSION );
+		}
 	}
 
 	function enqueueScripts(){

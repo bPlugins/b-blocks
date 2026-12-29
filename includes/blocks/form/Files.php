@@ -90,6 +90,7 @@ class BBlocksFormFiles {
 		if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ?? '' ) ), 'bblocks_form_file_' . $entry_id ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to download this file.', 'b-blocks' ), '', [ 'response' => 403 ] );
 		}
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized on this line, after it is decoded.
 		$field  = sanitize_text_field( rawurldecode( wp_unslash( $_GET['field'] ?? '' ) ) );
 		$index  = absint( $_GET['i'] ?? 0 );
 		$fields = 'bblocks_form_entry' === get_post_type( $entry_id ) ? (array) get_post_meta( $entry_id, '_bblocks_fields', true ) : [];

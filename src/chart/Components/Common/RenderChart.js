@@ -33,8 +33,8 @@ const RenderChart = ({ attributes, id, isBackend = false }) => {
 	}, dependency);
 
 	return <>
-		{isDownload && <div className='downloadArea'>
-			<div className='downloadChart' ref={downloadChart}>Download Chart</div>
+		{isDownload && <div className='bBlocksChartDownloadArea downloadArea'>
+			<div className='bBlocksChartDownload downloadChart' ref={downloadChart}>Download Chart</div>
 		</div>}
 
 		<div className={prefix} ref={chartCtxWrap}>

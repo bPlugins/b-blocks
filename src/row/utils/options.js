@@ -1,5 +1,3 @@
-import { __ } from '@wordpress/i18n';
-
 const TWO50 = [50, 50];
 const THREE50 = [50, 50, 50];
 const TWO100 = [100, 100];
@@ -23,34 +21,6 @@ export const colOptions = [
             tablet: [33.33, 33.33, 33.34, 33.33, 33.33, 33.34], mobile: [50, 50, 50, 50, 50, 50]
         }
     }
-];
-
-export const overflows = [
-    { label: __('Auto', 'b-blocks'), value: 'auto' },
-    { label: __('Hidden', 'b-blocks'), value: 'hidden' },
-    { label: __('Visible', 'b-blocks'), value: 'visible' }
-];
-
-//align-items
-export const positionsY = [
-    { label: __('Default', 'b-blocks'), value: '' },
-    { label: __('Top', 'b-blocks'), value: 'flex-start' },
-    { label: __('Center', 'b-blocks'), value: 'center' },
-    { label: __('Bottom', 'b-blocks'), value: 'flex-end' },
-    { label: __('Baseline', 'b-blocks'), value: 'baseline' },
-    { label: __('Stretch', 'b-blocks'), value: 'stretch' },
-]
-
-//align-content
-export const positionsX = [
-    { label: __('Default', 'b-blocks'), value: '' },
-    { label: __('Left', 'b-blocks'), value: 'flex-start' },
-    { label: __('Center', 'b-blocks'), value: 'center' },
-    { label: __('Right', 'b-blocks'), value: 'flex-end' },
-    { label: __('Space Between', 'b-blocks'), value: 'space-between' },
-    { label: __('Space Around', 'b-blocks'), value: 'space-around' },
-    { label: __('Space Evenly', 'b-blocks'), value: 'space-evenly' },
-    { label: __('Stretch', 'b-blocks'), value: 'stretch' }
 ];
 
 export const enabledAdvOptions = {

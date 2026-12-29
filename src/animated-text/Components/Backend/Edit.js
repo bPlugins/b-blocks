@@ -27,7 +27,7 @@ const Edit = props => {
 			<Style attributes={attributes} id={id} />
 
 			<div className={prefix}>
-				<p className='content' ref={contentRef} />
+				<p className='bBlocksAnimatedTextContent content' ref={contentRef} />
 			</div>
 		</div>
 	</>;

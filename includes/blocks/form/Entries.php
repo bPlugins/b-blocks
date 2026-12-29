@@ -53,10 +53,14 @@ class BBlocksFormEntries {
 
 	/**
 	 * 2.2.0 renamed the entry post type (bb_form_entry → bblocks_form_entry) and its meta keys (_bb_* → _bblocks_*).
-	 * Moves entries saved under the old names once, so they stay in Form Submissions and the privacy tools.
+	 * Moves entries saved under the old names, so they stay in Form Submissions and the privacy tools: once per plugin
+	 * version, and each time an administrator reads the entries. A site that went back to 2.1.x for a while saved new
+	 * entries under the old names after the first move.
+	 *
+	 * @param bool $always Look for old entries also when this version already did.
 	 */
-	public static function rename_old_entries() {
-		if ( '1' === get_option( 'bblocks_form_entries_renamed' ) ) {
+	public static function rename_old_entries( $always = false ) {
+		if ( true !== $always && B_BLOCKS_VERSION === get_option( 'bblocks_form_entries_renamed' ) ) {
 			return;
 		}
 		global $wpdb;
@@ -70,7 +74,7 @@ class BBlocksFormEntries {
 			}
 			self::flush_unread();
 		}
-		update_option( 'bblocks_form_entries_renamed', '1', true );
+		update_option( 'bblocks_form_entries_renamed', B_BLOCKS_VERSION, true );
 	}
 
 	public function register() {
@@ -223,6 +227,7 @@ class BBlocksFormEntries {
 		if ( false !== $cached ) {
 			return (int) $cached;
 		}
+		self::rename_old_entries( true );
 		$query = new WP_Query( [
 			'post_type'      => self::POST_TYPE,
 			'post_status'    => 'publish',
@@ -437,6 +442,8 @@ class BBlocksFormEntries {
 	}
 
 	public function list_entries( WP_REST_Request $request ) {
+		self::rename_old_entries( true );
+
 		global $wpdb;
 		$args                   = self::query_args( $request );
 		$args['posts_per_page'] = self::PER_PAGE;

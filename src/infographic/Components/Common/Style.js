@@ -199,8 +199,9 @@ const Style = ({ attributes, id, isBackend = false }) => {
 
 		return [
 			background || border ? `${sl}{ ${background} ${border} }` : '',
-			label ? `${sl} .b-blocks-infographic-segment-label{ color: ${label}; }` : '',
-			iconColor ? `${sl} .b-blocks-infographic-segment-icon{ color: ${iconColor}; } ${sl} .b-blocks-infographic-segment-icon>svg{ fill: ${iconColor}; }` : ''
+			rule(`${sl} .b-blocks-infographic-segment-label`, isValidCSS('color', label)),
+			rule(`${sl} .b-blocks-infographic-segment-icon`, isValidCSS('color', iconColor)),
+			rule(`${sl} .b-blocks-infographic-segment-icon>svg`, isValidCSS('fill', iconColor))
 		].filter(Boolean).join('\n');
 	};
 
@@ -300,7 +301,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		`width: ${withUnit(divider.width)};`,
 		'height: 0;',
 		'background: none;',
-		`border-top: ${withUnit(divider.height)} ${divider.style || 'solid'} ${divider.color || 'currentColor'};`
+		`border-top: ${withUnit(divider.height)} ${sanitizeCSSValue(divider.style) || 'solid'} ${sanitizeColor(divider.color, 'currentColor')};`
 	)}
 		${rule(innerSl,
 		isValidCSS('gap', withUnit(segment.spacing, '')),

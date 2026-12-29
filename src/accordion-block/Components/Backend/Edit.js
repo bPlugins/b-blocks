@@ -360,10 +360,10 @@ const Edit = ({ attributes, setAttributes }) => {
         </InspectorControls>
 
         <div {...blockProps} style={getInlineStyles()}>
-            <div className="accordion-items">
+            <div className="b-blocks-accordion-items accordion-items">
                 {items.map((item, index) => (
-                    <div key={index} className={`accordion-item ${openItems[index] ? 'is-open' : ''}`}>
-                        <div className="accordion-header">
+                    <div key={index} className={`b-blocks-accordion-item accordion-item ${openItems[index] ? 'is-open' : ''}`}>
+                        <div className="b-blocks-accordion-header accordion-header">
                             <button
                                 className="accordion-toggle"
                                 onClick={() => toggleItem(index)}
@@ -374,9 +374,9 @@ const Edit = ({ attributes, setAttributes }) => {
                                     value={item.title}
                                     onChange={(value) => updateItem(index, 'title', value)}
                                     placeholder={__('Accordion title...', 'b-blocks')}
-                                    className="accordion-title"
+                                    className="b-blocks-accordion-title accordion-title"
                                 />
-                                <span className="accordion-icon">
+                                <span className="b-blocks-accordion-icon accordion-icon">
                                     {openItems[index] ? '−' : '+'}
                                 </span>
                             </button>
@@ -390,13 +390,13 @@ const Edit = ({ attributes, setAttributes }) => {
                             </Button>
                         </div>
                         {openItems[index] && (
-                            <div className="accordion-content" style={{ maxHeight: 'unset' }}>
+                            <div className="b-blocks-accordion-content accordion-content" style={{ maxHeight: 'unset' }}>
                                 <RichText
                                     tagName="div"
                                     value={item.content}
                                     onChange={(value) => updateItem(index, 'content', value)}
                                     placeholder={__('Accordion content...', 'b-blocks')}
-                                    className="accordion-text"
+                                    className="b-blocks-accordion-text accordion-text"
                                 />
                             </div>
                         )}

@@ -11,7 +11,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener('DOMContentLoaded', () => {
-	const buttonEls = document.querySelectorAll('.wp-block-b-blocks-button');
+	const buttonEls = document.querySelectorAll('.wp-block-b-blocks-button[data-attributes]');
 	buttonEls.forEach(buttonEl => {
 		const attributes = JSON.parse(buttonEl.dataset.attributes);
 
@@ -29,6 +29,6 @@ const RenderButton = ({ attributes }) => {
 	const { text } = attributes;
 
 	return <Button attributes={attributes}>
-		{text && <span className='btnText' dangerouslySetInnerHTML={{ __html: sanitizeHTML(text) }} />}
+		{text && <span className='bBlocksBtnText btnText' dangerouslySetInnerHTML={{ __html: sanitizeHTML(text) }} />}
 	</Button>
 }

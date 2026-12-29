@@ -5,14 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $id = wp_unique_id('bBlocksToggleContent-');
 
-$inner_blocks = $block->parsed_block['innerBlocks'] ?? [];
-
 $label_left  = $attributes['label']['left']  ?? '';
 $label_right = $attributes['label']['right'] ?? '';
 $switch_type = $attributes['toggle']['switchType'] ?? 'rounded';
-
-$panel_a_html = isset($inner_blocks[0]) ? render_block($inner_blocks[0]) : '';
-$panel_b_html = isset($inner_blocks[1]) ? render_block($inner_blocks[1]) : '';
 
 ?>
 <div
@@ -48,8 +43,7 @@ $panel_b_html = isset($inner_blocks[1]) ? render_block($inner_blocks[1]) : '';
 		</div>
 
 		<div class="b-blocks-toggle-content__content">
-				<?php echo $panel_a_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- render_block() output is escaped by core. ?>
-				<?php echo $panel_b_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- render_block() output is escaped by core. ?>
+				<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the two panels, already rendered and escaped by core. ?>
 		</div>
 	</div>
 </div>

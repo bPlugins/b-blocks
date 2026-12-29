@@ -5,7 +5,7 @@ import TableOfContent from './Components/Frontend/TableOfContent';
 import './style.scss';
 
 document.addEventListener('DOMContentLoaded', () => {
-	const tableOfContentEls = document.querySelectorAll('.wp-block-b-blocks-table-of-content');
+	const tableOfContentEls = document.querySelectorAll('.wp-block-b-blocks-table-of-content[data-attributes]');
 	tableOfContentEls.forEach(tableOfContentEl => {
 		const attributes = JSON.parse(tableOfContentEl.dataset.attributes);
 

@@ -21,7 +21,7 @@ const Settings = ({ attributes, setAttributes, animationIds = [] }) => {
 
 	return <>
 		<InspectorControls>
-			<HelpPanel slug={pluginSlug} docsLink='https://bplugins.com/docs/lottie-player' />
+			<HelpPanel slug={pluginSlug} docsLink='https://bblockswp.com/docs/' />
 			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <>
 				{'general' == tab.name && <>
 

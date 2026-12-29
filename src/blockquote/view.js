@@ -9,7 +9,7 @@ import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
 
 document.addEventListener( 'DOMContentLoaded', () => {
-	const blockquoteEls = document.querySelectorAll( '.wp-block-b-blocks-blockquote' );
+	const blockquoteEls = document.querySelectorAll( '.wp-block-b-blocks-blockquote[data-attributes]' );
 
 	blockquoteEls.forEach( ( blockquoteEl ) => {
 		const attributes = JSON.parse( blockquoteEl.dataset.attributes );

@@ -10,7 +10,7 @@ import {
     heroSectionIcon,
     htmlIcon, iconBoxIcon,
     imageCompareIcon, imageIcon, imageScrollerIcon, infoBoxIcon, infographicIcon, instagramIcon, listIcon, lottieIcon, mailIcon,
-    navigationIcon, newsTicker,
+    navigationIcon, newsTicker, offCanvasIcon,
     postsIcon, priceListIcon, pricingTableIcon, processStepsIcon,
     qrCodeIcon,
     rowIcon, scrollToTopIcon, sectionHeadingIcon, servicesIcon, shapeDividerIcon, skillBarIcon, sliderIcon, socialShareIcon, starRatingIcon, svgDrawIcon, tableOfContentIcon, tDViewerIcon, teamMembersIcon, telexAccordionIcon, testimonialsIcon, textPathIcon, timelineIcon, toggleContentIcon,
@@ -207,6 +207,14 @@ export default [
                 name: `${pluginSlug}/expand-content`,
                 title: 'Expand Content',
                 icon: expandContentIcon,
+                demo: ``,
+                docs: ``,
+                status: 'published'
+            },
+            {
+                name: `${pluginSlug}/off-canvas`,
+                title: 'Off-Canvas Drawer',
+                icon: offCanvasIcon,
                 demo: ``,
                 docs: ``,
                 status: 'published'
