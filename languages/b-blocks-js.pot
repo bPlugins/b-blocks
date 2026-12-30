@@ -15077,6 +15077,20 @@ msgid "Saving changes..."
 msgstr ""
 
 #: build/index.js:1
+msgid "Want the Pro features?"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Upgrade to Pro and get every feature, future updates, and priority support "
+"— backed by a 14 days money-back guarantee."
+msgstr ""
+
+#: build/index.js:1
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/index.js:1
 msgid "See what Pro adds to the free plugin."
 msgstr ""
 
@@ -15170,20 +15184,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Free vs Pro at a glance"
-msgstr ""
-
-#: build/index.js:1
-msgid "Want the Pro features?"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Upgrade to Pro and get every feature, future updates, and priority support "
-"— backed by a 14 days money-back guarantee."
-msgstr ""
-
-#: build/index.js:1
-msgid "Get Pro now →"
 msgstr ""
 
 #: build/index.js:1
@@ -15353,6 +15353,10 @@ msgid "Billed monthly, cancel anytime."
 msgstr ""
 
 #: build/index.js:1
+msgid "Buy Now"
+msgstr ""
+
+#: build/index.js:1
 msgid "No plans available right now."
 msgstr ""
 
@@ -15366,6 +15370,24 @@ msgstr ""
 
 #: build/index.js:1
 msgid "/yr"
+msgstr ""
+
+#: build/index.js:1
+msgid "Data deletion is enabled"
+msgstr ""
+
+#: build/index.js:1
+msgid "Your data is protected"
+msgstr ""
+
+#: build/index.js:1
+msgid "All plugin data will be permanently removed if the plugin is uninstalled."
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Even if you deactivate or uninstall the plugin, your settings and data stay "
+"intact."
 msgstr ""
 
 #: build/index.js:1
@@ -15480,25 +15502,11 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
-msgid "Data deletion is enabled"
-msgstr ""
-
-#: build/index.js:1
-msgid "Your data is protected"
-msgstr ""
-
-#: build/index.js:1
-msgid "All plugin data will be permanently removed if the plugin is uninstalled."
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Even if you deactivate or uninstall the plugin, your settings and data stay "
-"intact."
-msgstr ""
-
-#: build/index.js:1
 msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/index.js:1
+msgid "Watch Tutorial (opens in a new tab)"
 msgstr ""
 
 #: build/index.js:1
@@ -15530,10 +15538,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Read Documentation →"
-msgstr ""
-
-#: build/index.js:1
-msgid "Watch Tutorial (opens in a new tab)"
 msgstr ""
 
 #: build/index.js:1
@@ -15990,6 +15994,11 @@ msgid "Add New %s"
 msgstr ""
 
 #: build/index.js:1
+#. %s: Item name.
+msgid "Reorder %s"
+msgstr ""
+
+#: build/index.js:1
 msgid "Choose"
 msgstr ""
 
@@ -16088,11 +16097,15 @@ msgid "Add New Shadow"
 msgstr ""
 
 #: build/index.js:1
-msgid "Sort:"
+msgid "Drag and drop to sort"
 msgstr ""
 
 #: build/index.js:1
-msgid "Drag and drop to sort"
+msgid "Reorder item"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sort:"
 msgstr ""
 
 #: build/index.js:1
@@ -16239,6 +16252,10 @@ msgid "You can disconnect at any time from the bottom of the library's sidebar."
 msgstr ""
 
 #: build/index.js:1
+msgid "This plugin cannot connect to the Template Library yet."
+msgstr ""
+
+#: build/index.js:1
 msgid "Only an administrator can connect the Template Library."
 msgstr ""
 
@@ -16271,12 +16288,20 @@ msgid "Search templates…"
 msgstr ""
 
 #: build/index.js:1
+msgid "Search templates"
+msgstr ""
+
+#: build/index.js:1
 #. %s: The template server's host name.
 msgid "Templates load from %s."
 msgstr ""
 
 #: build/index.js:1
 msgid "Disconnect"
+msgstr ""
+
+#: build/index.js:1
+msgid "Importing…"
 msgstr ""
 
 #: build/index.js:1
@@ -16301,6 +16326,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Import"
+msgstr ""
+
+#: build/index.js:1
+msgid "None of the templates loaded so far match this filter."
 msgstr ""
 
 #: build/index.js:1

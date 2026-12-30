@@ -7,14 +7,6 @@
  * bpl-tools has changed and the build stops here, so a fix is never lost without notice.
  */
 const fixes = {
-	// The editor of an image background: a saved value could end the CSS rule and add its own.
-	'utils/getCSS.js': [
-		{ find: "`background-position: ${'custom' === position ? `${xPosition} ${yPosition}` : position};`", put: "isValidCSS('background-position', 'custom' === position ? `${xPosition} ${yPosition}` : position)", never: 'background-position: ${\'custom\'' },
-		{ find: '`background-attachment: ${attachment};`', put: "isValidCSS('background-attachment', attachment)", never: 'background-attachment: ${' },
-		{ find: '`background-repeat: ${repeat};`', put: "isValidCSS('background-repeat', repeat)", never: 'background-repeat: ${' },
-		{ find: "`background-size: ${'custom' === size ? `${customSize} auto` : size};`", put: "isValidCSS('background-size', 'custom' === size ? `${customSize} auto` : size)", never: 'background-size: ${' },
-	],
-
 	// A value with a bracket or quote that is not closed would take the CSS after it along: it is dropped.
 	'utils/common.js': [
 		{
@@ -47,8 +39,7 @@ const isClosed = css => {
 	// Template Library: this plugin lists only free templates, so it has no Free / Pro filter and no link to a pricing page.
 	'TemplateLibrary/Components/Templates.js': [
 		{ find: '!!canImport(item)', put: 'true', never: 'canImport(item)' },
-		{ find: ' : hasAccess ? <>', put: ' : <>', never: ': hasAccess ? <>' },
-		{ find: /<\/> : <>\s*\{crownIcon\}\s*\{__\('Get Access'\)\}\s*<\/>\}/, put: '</>}', never: 'Get Access' },
+		{ find: /\{\/\* Import is a real button[^*]*\*\/\}\s*\{hasAccess \?\s*(<button className=\{`templateImportBtn[\s\S]*?<\/button>) :\s*<a className='templateImportBtn toPricing'[\s\S]*?<\/a>\}/, put: '$1', never: 'Get Access' },
 	],
 	'TemplateLibrary/Components/Sidebar.js': [
 		{ find: /const accessFilters = \[[\s\S]*?\];/, put: '', never: 'const accessFilters' },
@@ -69,10 +60,6 @@ const isClosed = css => {
 	'TemplateLibrary/index.js': [
 		{ find: "<button className='bPlTemplatesButton' onClick", put: "<button className='bPlTemplatesButton' data-toolbar-item='true' onClick", never: "'bPlTemplatesButton' onClick" },
 	],
-	// Pricing page, "Secure checkout": a card in place of the padlock.
-	'Admin/Pricing/index.js': [
-		{ find: 'icon: lockIcon', put: "icon: <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round'><rect x='2' y='5' width='20' height='14' rx='2' /><path d='M2 10h20M6 15h4' /></svg>", never: 'icon: lockIcon' },
-	],
 };
 
 // Appearance → Widgets has no core/editor store: without these the block shows an error there.
@@ -85,7 +72,7 @@ module.exports = function (source) {
 	const file = this.resourcePath.replace(/\\/g, '/').split('/bpl-tools/').pop();
 
 	return [...(fixes[file] || []), ...everyFile].reduce((code, { find, put, never }) => {
-		const fixed = code.replace(find, () => put);
+		const fixed = code.replace(find, (match, part) => '$1' === put ? part : put);
 		if (fixed.includes(never)) {
 			throw new Error(`src/bplToolsFixes.js: bpl-tools/${file} has changed, check the fix for: ${never}`);
 		}
