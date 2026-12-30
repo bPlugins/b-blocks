@@ -8,6 +8,7 @@ import Style from '../Common/Style';
 import Counter from '../Common/Counter';
 import { performCounter } from '../../utils/functions';
 import { prefix } from '../../utils/data';
+import oldClass from '../../../utils/oldClass';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId } = props;
@@ -21,7 +22,7 @@ const Edit = props => {
 	useEffect(() => {
 		if (!editorRef.current) return;
 		const doc = editorRef.current.ownerDocument;
-		const counterEl = doc.querySelectorAll(`.${prefix} .counterNumber .number`);
+		const counterEl = doc.querySelectorAll(`.${prefix} .bBlocksCountersNumber .bBlocksCountersValue`);
 		performCounter(counterEl, duration, separator);
 	}, [counters, duration, separator, editorRef]);
 
@@ -42,11 +43,11 @@ const Edit = props => {
 		<div {...useBlockProps({ ref: editorRef })}>
 			<Style attributes={attributes} id={`block-${clientId}`} />
 
-			<div className={`${prefix} columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
+			<div className={`${prefix} bBlocksColumns-${columns.desktop} bBlocksColumnsTablet-${columns.tablet} bBlocksColumnsMobile-${columns.mobile}${oldClass(`columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`)}`}>
 				{counters?.map((counter, index) => {
 					const { text } = counter.label;
 
-					const labelEl = isLabel && <RichText className='bBlocksCountersLabel counterLabel' tagName='p' value={text} onChange={val => updateCounter('label', val, 'text')} placeholder={__('Label', 'b-blocks')} inlineToolbar />
+					const labelEl = isLabel && <RichText className={`bBlocksCountersLabel${oldClass('counterLabel')}`} tagName='p' value={text} onChange={val => updateCounter('label', val, 'text')} placeholder={__('Label', 'b-blocks')} inlineToolbar />
 
 					return <Counter key={index} attributes={attributes} counter={counter} index={index} labelEl={labelEl} isBackend={true} custom={{ activeIndex, setActiveIndex }} />;
 				})}

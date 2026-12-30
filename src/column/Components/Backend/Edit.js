@@ -16,7 +16,6 @@ import { calcPercentage, getInt, toFixed } from '../../../row/utils/functions';
 import { style } from '../Common/Style';
 import Settings from './Settings/Settings';
 
-// const initialWidth = { mobile: 100, tablet: 50, desktop: 33.33 }
 const MINWIDTH = 5;
 
 const Edit = props => {
@@ -32,8 +31,6 @@ const Edit = props => {
 
 
 	useEffect(() => tabController(), [isSelected]);
-	// const [colWidth, setColWidth] = useState(initialWidth);
-	// const [nextColWidth, setNextColWidth] = useState(nextWidth);
 	const [isResizing, setIsResizing] = useState(false);
 
 	const colWidthHold = useRef(width);
@@ -41,18 +38,11 @@ const Edit = props => {
 	const prevColWidthHold = useRef(prevWidth);
 
 	const id = `block-${clientId}`;
-	// const columnEl = document.querySelector(`#${id}`);
-	// const nextColumnEl = document.querySelector(`#block-${nextClientId}`);
 	const columnEl = doc?.querySelector(`#block-${clientId}`);
 	const nextColumnEl = doc?.querySelector(`#block-${nextClientId}`);
-	// const prevColumnEl = document.querySelector(`#block-${prevClientId}`);
 
 	// Initial things
 	useEffect(() => {
-		// if (columnEl) {
-		// 	columnEl.style.width = width.desktop + '%';
-		// }
-		// setColWidth({ ...width });
 		colWidthHold.current = { ...width }
 		nextColWidthHold.current = { ...nextWidth }
 		prevColWidthHold.current = { ...prevWidth }
@@ -65,12 +55,6 @@ const Edit = props => {
 	const onResizeStartEvent = () => {
 		toggleSelection(false);
 
-		// if (nextClientId !== null) {
-		// 	nextColWidth.desktop = parseFloat(nextWidth?.desktop);
-		// }
-
-		// setColWidth(width);
-		// setNextColWidth(nextColWidth);
 		setIsResizing(true);
 	}
 
@@ -83,31 +67,20 @@ const Edit = props => {
 		let nextBlockWidth = 0;
 		// If direction right then update next and current column
 		if (nextColumnEl && nextClientId !== null) {
-			// nextBlockWidth = parseFloat(nextColWidth.desktop) - difference;
 			nextBlockWidth = parseFloat(nextColWidthHold.current.desktop) - difference;
 
 
 			if (nextBlockWidth >= MINWIDTH && calWidth >= MINWIDTH) {
 				nextBlockWidth = Math.abs(nextBlockWidth);
-				// nextColumnEl.style.width = toFixed(nextBlockWidth) + '%';
 				updateAttributes(nextClientId, { width: { ...nextWidth, desktop: nextBlockWidth } });
 				// nextColWidthHold.current = { ...nextWidth, desktop: nextBlockWidth }
 			}
 		}
 
 		if (nextBlockWidth >= MINWIDTH && calWidth >= MINWIDTH) {
-			// if (columnEl) {
-			// 	columnEl.style.width = toFixed(calWidth) + '%';
-			// }
 			setAttributes({ width: { ...width, desktop: calWidth } });
-			// colWidthHold.current = { ...colWidth, desktop: calWidth };
-			// colWidthHold.current = { ...width, desktop: calWidth };
 		}
 	}
-
-	// console.log(colWidthHold.current)
-
-	// console.log({ currentIndex, width, nextWidth, colWidthHold: colWidthHold.current, nextColWidthHold: nextColWidthHold.current })
 
 	// Set current and next column width from placeholder in onResizeStop
 	const onResizeStop = () => {
@@ -115,16 +88,12 @@ const Edit = props => {
 		setIsResizing(false);
 		colWidthHold.current = { ...width }
 		nextColWidthHold.current = { ...nextWidth }
-		// setAttributes({ width: colWidthHold.current });
-		// updateAttributes(nextClientId, { width: nextColWidthHold.current });
-		// setNextColWidth(nextColWidthHold.current);
 	}
 
 	// Update columns width base on add or remove
 	const updateColumns = type => {
 		const newColumns = type === 'add' ? columns + 1 : columns - 1;
 		const columnFixedWidth = 100 / newColumns;
-		// const equalWidth = { ...colWidth, desktop: columnFixedWidth };
 		const equalWidth = { ...width, desktop: columnFixedWidth };
 
 		let newInnerBlocks = [...parentInnerBlocks];
@@ -155,9 +124,7 @@ const Edit = props => {
 			nextBlockWidth.desktop = parseFloat(nextBlockWidth.desktop) - difference;
 
 			if (nextBlockWidth.desktop >= MINWIDTH && val >= MINWIDTH) {
-				// nextColumnEl.style.width = toFixed(Math.abs(nextBlockWidth.desktop)) + '%';
 				updateAttributes(nextClientId, { width: { ...nextBlockWidth } });
-				// setNextColWidth({ ...nextBlockWidth });
 				nextColWidthHold.current = { ...nextBlockWidth };
 			}
 		}
@@ -165,12 +132,7 @@ const Edit = props => {
 		if (nextBlockWidth.desktop >= MINWIDTH && val >= MINWIDTH) {
 			const newWidth = Math.abs(val);
 
-			// if (columnEl) {
-			// 	columnEl.style.width = toFixed(newWidth) + '%';
-			// }
-
 			setAttributes({ width: { ...width, desktop: newWidth } });
-			// setColWidth({ ...colWidth, desktop: newWidth });
 			colWidthHold.current = { ...colWidthHold.current, desktop: newWidth };
 		}
 	}
@@ -179,7 +141,6 @@ const Edit = props => {
 		<Settings {...props} {...{ attributes, setAttributes, nextClientId, columns, updateColumns, updateColumnWidth, MINWIDTH }} />
 
 		<div {...useBlockProps({ ref: containerRef })}>
-			{/* <div className={'wp-block-b-blocks-column'} id={id}> */}
 			<style dangerouslySetInnerHTML={{ __html: style(attributes, id, columns, columnGap, true) }} />
 
 			<ResizableBox
@@ -198,7 +159,6 @@ const Edit = props => {
 				onResizeStop={(event, direction, elt, delta) => onResizeStop(event, direction, elt, delta)}
 				onResizeStart={(event, direction, elt) => onResizeStartEvent(event, direction, elt)}
 				size={{ width: 'auto', height: '100%' }}
-				// style={{ transition: 'all .2s ease' }}
 				minWidth={(rowWidth / MINWIDTH) - getInt(columnGap || '0px')}
 			>
 				<div className={colPrefix} style={innerBlocks?.length === 0 ? { padding: '10px', background: '#fff' } : {}}>
@@ -207,8 +167,6 @@ const Edit = props => {
 			</ResizableBox>
 
 			<span className='widthPlaceholder'>{isSelected && toFixed(width?.desktop)}</span>
-			{/* <span className='widthPlaceholder'>{isResizing ? toFixed(colWidthHold?.current?.desktop) : isSelected && toFixed(width?.desktop)}</span> */}
-			{/* </div> */}
 		</div>
 	</>;
 };
@@ -223,7 +181,6 @@ export default compose(
 		const parentBlockId = getBlockParents(clientId)[0];
 		const parentBlockEl = currentDoc?.querySelector(`#block-${parentBlockId}`);
 		const parentWidth = parentBlockEl ? "100%" : '0px';
-		// const parentWidth = parentBlockEl ? getComputedStyle(parentBlockEl.querySelector(`.${rowPrefix}`), null).getPropertyValue('width') : '0px';
 
 		const nextClientId = getNextBlockClientId(clientId);
 		const prevClientId = getPreviousBlockClientId(clientId);

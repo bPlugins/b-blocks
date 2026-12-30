@@ -20,7 +20,6 @@ const Settings = ({ info }) => {
     if (!isLoading && data && !bBlocksCursor) {
       setBBlocksCursor(data);
     }
-    // console.log({ data });
   }, [isLoading])
 
 
@@ -29,19 +28,16 @@ const Settings = ({ info }) => {
   }
 
   useEffect(() => {
-    // saveInformation();
-    // console.log(bBlocksCursor)
     window.dispatchEvent(new CustomEvent("bBlocksCursorPlayground", {
       detail: {
         data: bBlocksCursor
       }
     }));
-    // debounce(saveInformation, 600)();
   }, [JSON.stringify(bBlocksCursor)]);
 
   return (
     <div className='custom-cursor-settings-container'>
-      <h3 className='custom-cursor-title'>Settings</h3>
+      <h3 className='custom-cursor-title'>{__('Settings', 'b-blocks')}</h3>
       <div className='custom-cursor-settings'>
         <TabPanel className="bPlTabPanel" activeClass='activeTab' tabs={shapeAndEffectOptions}>
           {tab => <>
@@ -59,7 +55,7 @@ const Settings = ({ info }) => {
           </>}
         </TabPanel>
 
-        <Button onClick={() => saveInformation()} className={`custom-cursor-dashboard-button ${isLoading ? "btnSaving" : ""}`} variant="primary">{isLoading ? "Saving..." : "Save"}</Button>
+        <Button onClick={() => saveInformation()} className={`custom-cursor-dashboard-button ${isLoading ? "btnSaving" : ""}`} variant="primary">{isLoading ? __('Saving...', 'b-blocks') : __('Save', 'b-blocks')}</Button>
 
       </div>
     </div>

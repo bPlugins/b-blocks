@@ -14,8 +14,8 @@ const Layout = ({ attributes, setAttributes, updateObj, device = 'desktop' }) =>
 	return <PanelBody className='bPlPanelBody' title={__('Layout', 'b-blocks')} initialOpen={true}>
 
 		<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={type} onChange={(val) => updateObj('layout', val, 'type')}>
-			<ToggleGroupControlOption label='Horizontal' value='horizontal' />
-			<ToggleGroupControlOption label='Vertical' value='vertical' />
+			<ToggleGroupControlOption label={__('Horizontal', 'b-blocks')} value='horizontal' />
+			<ToggleGroupControlOption label={__('Vertical', 'b-blocks')} value='vertical' />
 		</ToggleGroupControl>
 
 

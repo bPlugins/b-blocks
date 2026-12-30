@@ -14,8 +14,6 @@ const ItemSettings = (props) => {
     
     <CheckboxControl label={__('Open in new window', 'b-blocks')} checked={item.newWindow} onChange={(val) => updateObj('items', val, index, 'newWindow')} />
     
-    {/* <ColorControl className='bPlMT10' label={__('Text Color', 'b-blocks')} value={item.textColor} onChange={(val) => updateObj('items', val, index, 'textColor')} />
-    <ColorControl className='bPlMT10' label={__('Marker Color', 'b-blocks')} value={item.markerColor} onChange={(val) => updateObj('items', val, index, 'markerColor')} /> */}
 	</>
 }
 

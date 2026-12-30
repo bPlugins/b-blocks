@@ -102,10 +102,6 @@ const Settings = (props) => {
                     </PanelBody>
 
                     {layout === 'slider' && <PanelBody className='bPlPanelBody' title={__('Slider', 'b-blocks')} initialOpen={false}>
-                        {/* <PanelRow>
-							<Label className="bPlMT0 bPlMB0">{__('Height', 'b-blocks')}</Label>
-							<NumberControl value={height} onChange={val => updateObject('slider', 'height', val)} />
-						</PanelRow> */}
 
                         <ToggleControl className='bPlMT10' label={__('AutoPlay', 'b-blocks')} labelPosition='left' checked={autoPlay} onChange={val => updateObject('slider', 'autoPlay', val)} />
 

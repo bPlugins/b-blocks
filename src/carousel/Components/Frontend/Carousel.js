@@ -9,7 +9,7 @@ import 'swiper/css/pagination';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
 
 const Carousel = ({ attributes, slidesHost }) => {
-	const { navigation, layout, options, autoplay, pagination, styles } = attributes;
+	const { navigation, layout, options, autoplay, pagination, styles, a11y = {} } = attributes;
 
 	const isVertical = 'vertical' === layout?.direction;
 
@@ -69,6 +69,7 @@ const Carousel = ({ attributes, slidesHost }) => {
 
 		swiperInstanceRef.current = new Swiper(swiperEl, {
 			modules: [A11y, Autoplay, Navigation, Pagination],
+			a11y: { ...a11y },
 
 			slidesPerView: isVertical ? 'auto' : layout?.slideView?.mobile ?? 1,
 			spaceBetween: layout?.space?.mobile ?? 15,

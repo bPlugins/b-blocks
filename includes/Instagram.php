@@ -31,6 +31,9 @@ class BBlocksInstagram {
 
 	const LOCK_SECONDS = 20;
 
+	/** A failed request is not sent again for this long: every visitor would send one more. */
+	const ERROR_SECONDS = 300;
+
 	/**
 	 * Upstream Instagram fetches allowed per IP, per window, for callers who
 	 * cannot edit posts. Cache *hits* are never counted - only a cache miss
@@ -47,7 +50,6 @@ class BBlocksInstagram {
 		add_action( 'wp_ajax_nopriv_bBlocksInstagramFeed', [ $this, 'feed' ] );
 		add_action( 'wp_ajax_bBlocksInstagramClearCache', [ $this, 'clear_cache' ] );
 		add_action( 'wp_ajax_bBlocksInstagramGetAccount', [ $this, 'get_account' ] );
-		add_action( 'wp_ajax_bBlocksInstagramSaveAccount', [ $this, 'save_account' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'localize' ], 20 );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'localize' ], 20 );
 	}
@@ -172,28 +174,6 @@ class BBlocksInstagram {
 		);
 	}
 
-	public function save_account() {
-		$this->guard();
-
-		$account  = $this->accounts()[0] ?? [];
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- guard() above checked the nonce and the capability.
-		$username = sanitize_text_field( wp_unslash( $_POST['username'] ?? '' ) );
-		$token    = sanitize_text_field( wp_unslash( $_POST['token'] ?? '' ) );
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-
-		$saved = [
-			'id'       => $account['id'] ?? '',
-			'username' => $username,
-			'token'    => '' === $token ? ( $account['token'] ?? '' ) : $token,
-		];
-
-		update_option( self::OPTION, [ 'accounts' => '' === $saved['username'] && '' === $saved['token'] ? [] : [ $saved ] ] );
-
-		self::flush();
-
-		wp_send_json_success( [ 'username' => $saved['username'], 'hasToken' => ! empty( $saved['token'] ) ] );
-	}
-
 	public static function test_token( $token ) {
 		$token = trim( (string) $token );
 
@@ -254,6 +234,10 @@ class BBlocksInstagram {
 			wp_send_json_success( $this->take( $cached, $limit ) );
 		}
 
+		if ( ! $privileged && get_transient( $cache_key . '_error' ) ) {
+			wp_send_json_error( __( 'The Instagram feed is not available right now.', 'b-blocks' ) );
+		}
+
 		$lock = $cache_key . '_lock';
 
 		if ( get_transient( $lock ) ) {
@@ -276,6 +260,7 @@ class BBlocksInstagram {
 		delete_transient( $lock );
 
 		if ( is_wp_error( $payload ) ) {
+			set_transient( $cache_key . '_error', 1, self::ERROR_SECONDS );
 			// Instagram's own error text (English, may name the token or account) only for people who can edit the page.
 			wp_send_json_error( current_user_can( 'edit_posts' )
 				/* translators: %s: the error message from Instagram. */
@@ -283,6 +268,7 @@ class BBlocksInstagram {
 				: __( 'The Instagram feed is not available right now.', 'b-blocks' ) );
 		}
 
+		delete_transient( $cache_key . '_error' );
 		if ( $minutes ) {
 			set_transient( $cache_key, $payload, $minutes * MINUTE_IN_SECONDS );
 		}

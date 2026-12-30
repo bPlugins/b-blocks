@@ -49,7 +49,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		content: '';
 		position: absolute;
 		top: calc(${sanitizeCSSValue(padTop)} + ${sanitizeCSSValue(badgeSize)} + 8px);
-		left: calc(${sanitizeCSSValue(padLeft)} + ${sanitizeCSSValue(badgeSize)} / 2);
+		inset-inline-start: calc(${sanitizeCSSValue(padLeft)} + ${sanitizeCSSValue(badgeSize)} / 2);
 		width: 0;
 		height: calc(100% + ${sanitizeCSSValue(g)} - ${sanitizeCSSValue(badgeSize)} - 8px);
 		border-left: ${sanitizeCSSValue(connWidth)} ${sanitizeCSSValue(connStyle)} ${sanitizeCSSValue(connColor)};
@@ -61,7 +61,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		content: '';
 		position: absolute;
 		top: calc(${sanitizeCSSValue(padTop)} + (${sanitizeCSSValue(badgeSize)} / 2));
-		right: calc(100% - ${sanitizeCSSValue(g)} / 2 - 1px);
+		inset-inline-end: calc(100% - ${sanitizeCSSValue(g)} / 2 - 1px);
 		width: ${sanitizeCSSValue(g)};
 		height: 0;
 		border-top: ${sanitizeCSSValue(connWidth)} ${sanitizeCSSValue(connStyle)} ${sanitizeCSSValue(connColor)};

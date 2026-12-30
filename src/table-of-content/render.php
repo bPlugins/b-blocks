@@ -5,8 +5,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Attribute HTML is shown as HTML in the browser: unsafe markup out for authors without unfiltered_html.
 $attributes = BBlocks\Inc\Sanitize::attributes( $attributes );
+// The block's default text, translated here so the page script needs no wp-i18n. The author's own text stays as typed.
+if ( 'Table of Contents' === ( $attributes['title']['text'] ?? '' ) ) {
+	$attributes['title']['text'] = __( 'Table of Contents', 'b-blocks' );
+}
 
-$id = wp_unique_id( 'tbcnbBlock-' );
+$id = wp_unique_id( 'bBlocksTableOfContent-' );
 
 ?>
 

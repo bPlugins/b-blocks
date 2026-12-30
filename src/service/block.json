@@ -126,11 +126,7 @@
 		"reusable": false,
 		"html": false
 	},
-	"example": {
-		"attributes": {
-			"preview": true
-		}
-	},
+	"example": {},
 	"editorScript": "file:../index.js",
 	"render": "file:./render.php",
 	"viewScript": "file:./view.js"

@@ -6,6 +6,7 @@ import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import Shape from '../Common/Shape';
 import useInnerTemplate from '../../../utils/useInnerTemplate';
+import oldClass from '../../../utils/oldClass';
 
 const innerBlocksTemplate = [
 	['core/heading', { content: 'Creative Shape Divider', textAlign: "center", style: { typography: { fontSize: "52px" } }, textColor: 'white' }],
@@ -32,7 +33,7 @@ const Edit = props => {
 
 			<Shape attributes={attributes} />
 
-			<div className='bBlocksShapeDividerContent shapeContent'>
+			<div className={`bBlocksShapeDividerContent${oldClass('shapeContent')}`}>
 				<InnerBlocks renderAppender={() => <Inserter rootClientId={clientId} isAppender renderToggle={({ onToggle, disabled }) => <Button onClick={onToggle} disabled={disabled} icon='plus-alt'> </Button>} />}/>
 			</div>
 		</div>

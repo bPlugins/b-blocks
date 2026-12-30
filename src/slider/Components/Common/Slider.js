@@ -10,6 +10,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 import 'swiper/css/effect-creative';
+import oldClass from '../../../utils/oldClass';
 
 const Slider = ({ attributes, initialSlide = 0, isBackend = false, device = 'desktop' }) => {
 	const { slides = [], columns, columnGap, isLoop, isTouchMove, speed, isAutoplay, autoplayOptions = {}, effect, isPage, isPageClickable, isPageDynamic, isPrevNext, isTitle, isDesc, isBtn, linkTarget } = attributes;
@@ -50,18 +51,17 @@ const Slider = ({ attributes, initialSlide = 0, isBackend = false, device = 'des
 		allowSlidePrev={true}
 		allowSlideNext={true}
 		autoHeight={false}
-		// notificationClass={null}
 	>
 		{slides?.map((slide, index) => {
 			const { position, title, description, btnText, btnLink } = slide;
 
-			return <SwiperSlide key={index} className={`bBlocksSliderSlide slide-${index}`}>
-				<div className={`bBlocksSliderContent slideContent ${position?.split(' ')?.join('-') || 'center-center'}`}>
-					{isTitle && title && <h2 className='bBlocksSliderTitle slideTitle' dangerouslySetInnerHTML={{ __html: sanitizeHTML(title) }} />}
+			return <SwiperSlide key={index} className={`bBlocksSliderSlide bBlocksSliderSlide-${index}${oldClass(`slide-${index}`)}`}>
+				<div className={`bBlocksSliderContent bBlocksSliderContent-${position?.split(' ')?.join('-') || 'center-center'}${oldClass(`slideContent ${position?.split(' ')?.join('-') || 'center-center'}`)}`}>
+					{isTitle && title && <h2 className={`bBlocksSliderTitle${oldClass('slideTitle')}`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(title) }} />}
 
-					{isDesc && description && <p className='bBlocksSliderDesc slideDesc' dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }} />}
+					{isDesc && description && <p className={`bBlocksSliderDesc${oldClass('slideDesc')}`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }} />}
 
-					{isBtn && btnText && <a href={isBackend ? '#' : sanitizeURL(btnLink)} target={!isBackend && '_blank' === linkTarget ? '_blank' : undefined} rel={!isBackend && '_blank' === linkTarget ? 'noopener noreferrer' : undefined} className='bBlocksSliderBtn slideBtn' dangerouslySetInnerHTML={{ __html: sanitizeHTML(btnText) }} />}
+					{isBtn && btnText && <a href={isBackend ? '#' : sanitizeURL(btnLink)} target={!isBackend && '_blank' === linkTarget ? '_blank' : undefined} rel={!isBackend && '_blank' === linkTarget ? 'noopener noreferrer' : undefined} className={`bBlocksSliderBtn${oldClass('slideBtn')}`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(btnText) }} />}
 				</div>
 			</SwiperSlide>
 		})}

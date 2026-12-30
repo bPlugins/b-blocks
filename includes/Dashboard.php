@@ -19,11 +19,11 @@ class BBlocksDashboard{
 
 		// The dashboard's blocksNonce (dashboardPage()).
 		if( !wp_verify_nonce( $nonce, 'bblocks_utils' )){
-			wp_send_json_error( 'Invalid Request' );
+			wp_send_json_error( __( 'Invalid Request', 'b-blocks' ) );
 		}
 
 		if (!current_user_can('manage_options')) {
-			wp_send_json_error( 'Unauthorized' );
+			wp_send_json_error( __( 'Unauthorized', 'b-blocks' ) );
 		}
 
 		$data    = isset( $_POST['data'] ) ? json_decode( sanitize_text_field( wp_unslash( $_POST['data'] ) ), true ) : null;
@@ -45,7 +45,7 @@ class BBlocksDashboard{
 	}
 
 	function adminEnqueueScripts( $hook ) {
-		if( false !== strpos( $hook, 'b-blocks' ) ){
+		if( 'toplevel_page_b-blocks' === $hook ){
 			wp_enqueue_media();
 
 			wp_enqueue_style( 'b-blocks-dashboard-style', B_BLOCKS_BUILD . 'admin-dashboard.css', ['wp-components','wp-edit-blocks','wp-block-editor'], B_BLOCKS_VERSION );

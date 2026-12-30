@@ -6,7 +6,7 @@ const Style = ({ attributes, id }) => {
 	const { width, alignment, textAlign, typography, colors, padding, border, shadow } = attributes;
 
 	const mainAlertSl = `#${id} .${prefix}`;
-	const alertSl = `${mainAlertSl} .alert`;
+	const alertSl = `${mainAlertSl} .bBlocksAlertBox`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
@@ -24,20 +24,20 @@ const Style = ({ attributes, id }) => {
 			${getBorderCSS(border)}
 			box-shadow: ${sanitizeCSSValue(getShadowCSS(shadow))};
 		}
-		${alertSl} .alertIcon{
+		${alertSl} .bBlocksAlertIcon{
 			font-size: ${sanitizeCSSValue(typography?.fontSize?.desktop)};
 			color: ${sanitizeCSSValue(colors?.color)};
 		}
-		${alertSl} .alertClose{
+		${alertSl} .bBlocksAlertClose{
 			color: ${sanitizeCSSValue(colors?.color)};
 		}
 		@media only screen and (max-width: 1024px) {
-			${alertSl} .alertIcon{
+			${alertSl} .bBlocksAlertIcon{
 				font-size: ${sanitizeCSSValue(typography?.fontSize?.tablet)};
 			}
 		}
 		@media only screen and (max-width: 640px) {
-			${alertSl} .alertIcon{
+			${alertSl} .bBlocksAlertIcon{
 				font-size: ${sanitizeCSSValue(typography?.fontSize?.mobile)};
 			}c
 		}

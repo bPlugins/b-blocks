@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { sanitizeURL } from '../../../../../bpl-tools/utils/common';
 import { LoadingIcon } from '../../utils/icons';
+import oldClass from '../../../utils/oldClass';
 
 // Texts shown in the browser, translated by PHP (RegisterBlocks.php formText(), printed as
 // window.bBlocksFormText on the page and in the editor): no @wordpress/i18n here. English is the fallback.
@@ -245,7 +246,7 @@ const BForm = ({ children, attributes, isFrontend = false }) => {
 				</div>
 			)}
 			<div className="b-blocks-form-button-wrapper">
-				<button className='b-blocks-form-submitBtn' type="submit" disabled={isLoading || undefined}>{DEFAULT_TEXTS[button.button.text] || button.button.text} {(isLoading && isFrontend) && <LoadingIcon className='b-form-button-loading-spinner' />} {(!isFrontend && styles.buttonStyle.spinner.isDemo) && <LoadingIcon className='b-form-button-loading-spinner' />} </button>
+				<button className='b-blocks-form-submitBtn' type="submit" disabled={isLoading || undefined}>{DEFAULT_TEXTS[button.button.text] || button.button.text} {(isLoading && isFrontend) && <LoadingIcon className={`b-blocks-b-form-button-loading-spinner${oldClass('b-form-button-loading-spinner')}`} />} {(!isFrontend && styles.buttonStyle.spinner.isDemo) && <LoadingIcon className={`b-blocks-b-form-button-loading-spinner${oldClass('b-form-button-loading-spinner')}`} />} </button>
 				{(navigation.isNavigation && (navigation.first?.text || navigation.second?.text)) && <div className="b-blocks-form-button-navigation-wrapper"><p className="b-blocks-form-button-navigation-text">{DEFAULT_TEXTS[navigation.first?.text] || navigation.first?.text}</p> <a className="b-blocks-form-button-navigation-link" href={sanitizeURL(navigation.second?.url) || attributes.navUrl || undefined}>{DEFAULT_TEXTS[navigation.second?.text] || navigation.second?.text}</a> </div>}
 			</div>
 		</form>

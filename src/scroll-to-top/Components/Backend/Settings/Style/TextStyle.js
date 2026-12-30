@@ -15,8 +15,8 @@ const TextStyle = (props) => {
     <Typography label={__('Typography', 'b-blocks')} value={text.typography} onChange={(val) => updateObj('styles', val, 'text', 'typography')} />
     
     <ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={val => setNormal(val)}>
-      <ToggleGroupControlOption label="Normal" value="normal" />
-      <ToggleGroupControlOption label="Hover" value="hover" />
+      <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value="normal" />
+      <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value="hover" />
     </ToggleGroupControl>
 
     <ColorControl label={__('Text Color', 'b-blocks')} value={text[normal].color} onChange={(val) => updateObj('styles', val, 'text', normal, 'color')} />

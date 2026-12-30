@@ -9,7 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The page scripts build a block from the settings its render.php prints in data-attributes (and data-bblocks-advanced).
  * WordPress keeps data-* on any element for every author, so a Contributor could type such an element by hand and have it
  * built like a real block, with settings no render.php has cleaned. When a page is shown, those attributes are taken out
- * of the HTML saved in the post, and of what WordPress adds to it from other places: footnotes, image captions, fields.
+ * of the HTML saved in the post, and of what WordPress adds to it from other places: synced patterns, menus, footnotes,
+ * image captions, fields.
  * The saved post is not changed, and no bBlocks block saves them in its own HTML.
  */
 class TypedMarkup
@@ -20,6 +21,7 @@ class TypedMarkup
 	const FIRST_TAG = '/^\s*(<[a-z](?:[^>"\']++|"[^"]*+"|\'[^\']*+\')*+>)/i';
 
 	private $rendered = [];
+	private $typed    = [];
 
 	function __construct()
 	{
@@ -30,10 +32,25 @@ class TypedMarkup
 		add_filter( 'do_shortcode_tag', [ $this, 'gallery' ], 10, 2 );
 	}
 
-	/** Runs for each top-level block (with its inner blocks), before anything of it renders. */
+	/**
+	 * Cleans each top-level block (with its inner blocks), before anything of it renders. WordPress 7 loads the blocks of a
+	 * synced pattern while the pattern renders, as its inner blocks: those are new here too.
+	 */
 	function blockData( $block, $source = null, $parent = null )
 	{
-		return $parent ? $block : $this->cleanBlock( $block );
+		if ( $parent && 'core/block' !== $parent->name ) {
+			return $block;
+		}
+
+		$clean = $this->cleanBlock( $block );
+		$name  = (string) ( $block['blockName'] ?? '' );
+		// In a pattern, a WordPress block that shares settings with the blocks inside it has read them already: its HTML is
+		// cleaned instead. Our own blocks clean their settings in render.php.
+		if ( $parent && 0 !== strpos( $name, 'b-blocks/' ) && $clean['attrs'] !== ( $block['attrs'] ?? [] ) ) {
+			$this->typed[ $name ] = true;
+		}
+
+		return $clean;
 	}
 
 	// The settings too: a text or HTML setting goes into the page as markup.
@@ -94,8 +111,8 @@ class TypedMarkup
 	{
 		$name = $block['blockName'] ?? '';
 
-		// Footnotes are post meta, and a bound block prints a custom field.
-		if ( 'core/footnotes' === $name || ! empty( $block['attrs']['metadata']['bindings'] ) ) {
+		// Footnotes are post meta, a menu is a post of its own, and a bound block prints a custom field.
+		if ( in_array( $name, [ 'core/footnotes', 'core/navigation' ], true ) || isset( $this->typed[ $name ] ) || ! empty( $block['attrs']['metadata']['bindings'] ) ) {
 			return true;
 		}
 

@@ -29,11 +29,11 @@ class Templates {
 		$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
 
 		if( !wp_verify_nonce( $nonce, 'bblocks_templates' )){
-			wp_send_json_error( 'Invalid Request' );
+			wp_send_json_error( __( 'Invalid Request', 'b-blocks' ) );
 		}
 
 		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_send_json_error( 'Unauthorized' );
+			wp_send_json_error( __( 'Unauthorized', 'b-blocks' ) );
 		}
 
 		self::require_consent();
@@ -149,11 +149,11 @@ class Templates {
 		$type = sanitize_text_field( wp_unslash( $_POST['type'] ?? 'patterns' ) );
 
 		if( !wp_verify_nonce( $nonce, 'bblocks_templates' )){
-			wp_send_json_error( 'Invalid Request' );
+			wp_send_json_error( __( 'Invalid Request', 'b-blocks' ) );
 		}
 
 		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_send_json_error( 'Unauthorized' );
+			wp_send_json_error( __( 'Unauthorized', 'b-blocks' ) );
 		}
 
 		self::require_consent();
@@ -203,11 +203,11 @@ class Templates {
 		$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? null ) );
 
 		if( !wp_verify_nonce( $nonce, 'bblocks_templates' )){
-			wp_send_json_error( 'Invalid Request' );
+			wp_send_json_error( __( 'Invalid Request', 'b-blocks' ) );
 		}
 
 		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_send_json_error( 'Unauthorized' );
+			wp_send_json_error( __( 'Unauthorized', 'b-blocks' ) );
 		}
 
 		self::require_consent();
@@ -324,11 +324,11 @@ class Templates {
 		$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
 
 		if( !wp_verify_nonce( $nonce, 'bblocks_templates' )){
-			wp_send_json_error( 'Invalid Request' );
+			wp_send_json_error( __( 'Invalid Request', 'b-blocks' ) );
 		}
 
 		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_send_json_error( 'Unauthorized' );
+			wp_send_json_error( __( 'Unauthorized', 'b-blocks' ) );
 		}
 
 		self::require_consent();
@@ -419,11 +419,11 @@ class Templates {
 		$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
 
 		if( !wp_verify_nonce( $nonce, 'bblocks_templates' )){
-			wp_send_json_error( 'Invalid Request' );
+			wp_send_json_error( __( 'Invalid Request', 'b-blocks' ) );
 		}
 
 		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_send_json_error( 'Unauthorized' );
+			wp_send_json_error( __( 'Unauthorized', 'b-blocks' ) );
 		}
 
 		// Fixed for b-blocks: the component also posts a prefix, which must not pick another key.

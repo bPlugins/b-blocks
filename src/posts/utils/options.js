@@ -54,13 +54,6 @@ export const imageFittings = [
 	{ label: __('Contain', 'b-blocks'), value: 'contain' }
 ];
 
-export const aligns = [
-	{ label: __('Left', 'b-blocks'), value: 'left', icon: 'editor-alignleft' },
-	{ label: __('Center', 'b-blocks'), value: 'center', icon: 'editor-aligncenter' },
-	{ label: __('Right', 'b-blocks'), value: 'right', icon: 'editor-alignright' },
-	{ label: __('Justify', 'b-blocks'), value: 'justify', icon: 'editor-justify' }
-];
-
 export const generalStyleTabs = [
 	{ name: 'general', title: __('General', 'b-blocks') },
 	{ name: 'elements', title: __('Elements', 'b-blocks') },

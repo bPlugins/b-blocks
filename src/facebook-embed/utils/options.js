@@ -6,8 +6,8 @@ export const generalStyleTabs = [
 ];
 
 export const typeOptions = [
-    { label: "Post", value: "post" },
-    { label: "Video", value: "video" },
+    { label: __('Post', 'b-blocks'), value: "post" },
+    { label: __('Video', 'b-blocks'), value: "video" },
 ];
 
-export const embedAlignOptions = [{ label: "Left", value: "left", icon: alignLeftIcon }, { label: "Center", value: "center", icon: alignCenterIcon }, { label: "Right", value: "right", icon: alignRightIcon }]
+export const embedAlignOptions = [{ label: __('Left', 'b-blocks'), value: "left", icon: alignLeftIcon }, { label: __('Center', 'b-blocks'), value: "center", icon: alignCenterIcon }, { label: __('Right', 'b-blocks'), value: "right", icon: alignRightIcon }]

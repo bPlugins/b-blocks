@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useDeviceWidth } from '../../../../../bpl-tools/hooks';
+import oldClass from '../../../utils/oldClass';
 
 const ImageScroller = ({ attributes, device: editorDevice }) => {
 	const { image, options } = attributes;
@@ -39,7 +40,7 @@ const ImageScroller = ({ attributes, device: editorDevice }) => {
 		}
 	}, [isScrollAuto, imgRef.current]);
 
-	const ImageEl = () => <div ref={containerRef} className={`b-blocks-image-scroller-wrapper ${direction} ${!isScrollAuto ? 'scrollable' : ''}`}>
+	const ImageEl = () => <div ref={containerRef} className={`b-blocks-image-scroller-wrapper b-blocks-image-scroller-${direction} ${!isScrollAuto ? 'b-blocks-image-scroller-scrollable' : ''}${oldClass(`${direction}${!isScrollAuto ? ' scrollable' : ''}`)}`}>
 		<img ref={imgRef} className={`b-blocks-image-scroller`} src={image.img.url} alt={image.img.alt} />
 	</div>
 	return <ImageEl />

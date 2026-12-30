@@ -16,8 +16,8 @@ const IconStyle = (props) => {
     <Background label={__('Background', 'b-blocks')} value={icon.bg} onChange={(val) => updateObj('styles', val, 'icon', 'bg')} />
 
     <ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={val => setNormal(val)}>
-      <ToggleGroupControlOption label="Normal" value="normal" />
-      <ToggleGroupControlOption label="Hover" value="hover" />
+      <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value="normal" />
+      <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value="hover" />
     </ToggleGroupControl>
 
     <RangeControl label={__('Rotate', 'b-blocks')} value={icon[normal].rotate} onChange={(val) => updateObj('styles', val, 'icon', normal, 'rotate')} max={360} />

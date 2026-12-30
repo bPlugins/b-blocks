@@ -15,7 +15,7 @@ const Style = ({ attributes, id }) => {
 		${serviceSl}{
 			${getBackgroundCSS(background)}
 		}
-		${serviceSl} .bgLayer{
+		${serviceSl} .bBlocksServiceBgLayer{
 			${getBackgroundCSS(hoverBG)}
 		}
 
@@ -31,16 +31,16 @@ const Style = ({ attributes, id }) => {
 		${iconSl} img{
 			width: ${sanitizeCSSValue(iconWidth)};
 		}
-		${serviceSl} .description{
+		${serviceSl} .bBlocksServiceDescription{
 			color: ${sanitizeCSSValue(descColor)};
 		}
-		${serviceSl} .link a{
+		${serviceSl} .bBlocksServiceButton a{
 			background-color: ${sanitizeCSSValue(linkBGColor)};
 		}
-		${mainSl}:hover .ssbService .link a{
+		${mainSl}:hover .${childPrefix} .bBlocksServiceButton a{
 			background-color: ${sanitizeCSSValue(linkBGHovColor)};
 		}
-		${serviceSl} .link a svg{
+		${serviceSl} .bBlocksServiceButton a svg{
 			fill: ${sanitizeCSSValue(linkIconColor)};
 		}
 		`.replace(/\s+/g, ' ')

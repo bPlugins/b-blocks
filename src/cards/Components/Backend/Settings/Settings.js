@@ -19,27 +19,6 @@ import ItemSettings from './ItemSettings';
 const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, device }) => {
 	const { cards = [], columns, columnGap, rowGap, layout, textAlign, padding, imgPos, imgHeight, isCat, catTypo, catMargin, isTitle, titlePos, titleTypo, titleMargin, isDesc, descTypo, imgWidth, imgAlign } = attributes;
 
-	// const addCard = () => {
-	// 	setAttributes({
-	// 		cards: [...cards, {
-	// 			background: { color: '#0000' },
-
-	// 			img: { id: null, url: '', alt: '', title: '' },
-	// 			imgBorder: { radius: '5px' },
-
-	// 			cat: `Category ${cards.length + 1}`,
-	// 			catColor: '#0dcaf0',
-
-	// 			title: `Card Title ${cards.length + 1}`,
-	// 			titleColor: '#ff7500',
-
-	// 			desc: `This content area describes card ${cards.length + 1} descriptions/details.`,
-	// 			descColor: '#333'
-	// 		}]
-	// 	});
-	// 	setActiveIndex(cards.length);
-	// }
-
 
 	const addCard = {
 		background: { color: '#0000' },
@@ -74,7 +53,7 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 							arrKey='cards'
 							title='title'
 							ItemSettings={ItemSettings}
-							itemLabel='Card'
+							itemLabel={__('Card', 'b-blocks')}
 							newItem={addCard}
 							design={'single'}
 						/>
@@ -93,8 +72,8 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 								imgHeight: 'vertical' === val ? '250px' : '200px',
 								imgWidth: 'vertical' === val ? '90%' : '50%'
 							})} options={[
-								{ label: 'Vertical', value: 'vertical', icon: verticalLineIcon },
-								{ label: 'Horizontal', value: 'horizontal', icon: horizontalLineIcon }
+								{ label: __('Vertical', 'b-blocks'), value: 'vertical', icon: verticalLineIcon },
+								{ label: __('Horizontal', 'b-blocks'), value: 'horizontal', icon: horizontalLineIcon }
 							]} isIcon={true} />
 						</PanelRow>
 						<small>{__('Some options will be change when you change the layout.', 'b-blocks')}</small>
@@ -115,8 +94,8 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 						<PanelRow>
 							<Label className='bPlMB5'>{__('Image Position:', 'b-blocks')}</Label>
 							<BtnGroup value={imgPos} onChange={val => setAttributes({ imgPos: val })} options={[
-								{ label: 'vertical' == layout ? 'Top' : 'Left', value: 'top', icon: 'vertical' == layout ? 'TOP' : 'LEFT' },
-								{ label: 'vertical' == layout ? 'Bottom' : 'Right', value: 'bottom', icon: 'vertical' == layout ? 'BOTTOM' : 'RIGHT' }
+								{ label: 'vertical' == layout ? __('Top', 'b-blocks') : __('Left', 'b-blocks'), value: 'top', icon: 'vertical' == layout ? 'TOP' : 'LEFT' },
+								{ label: 'vertical' == layout ? __('Bottom', 'b-blocks') : __('Right', 'b-blocks'), value: 'bottom', icon: 'vertical' == layout ? 'BOTTOM' : 'RIGHT' }
 							]} />
 						</PanelRow>
 
@@ -127,8 +106,8 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 						{isTitle && <PanelRow>
 							<Label className=''>{__('Title Position:', 'b-blocks')}</Label>
 							<BtnGroup value={titlePos} onChange={val => setAttributes({ titlePos: val })} options={[
-								{ label: 'Image', value: 'image', icon: 'IMAGE' },
-								{ label: 'Content', value: 'content', icon: 'CONTENT' }
+								{ label: __('Image', 'b-blocks'), value: 'image', icon: 'IMAGE' },
+								{ label: __('Content', 'b-blocks'), value: 'content', icon: 'CONTENT' }
 							]} />
 						</PanelRow>}
 

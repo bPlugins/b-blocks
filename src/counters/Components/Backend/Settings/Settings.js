@@ -55,7 +55,7 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex, devi
 							setActiveIndex={setActiveIndex}
 							arrKey='counters'
 							ItemSettings={ItemSettings}
-							itemLabel='Counter'
+							itemLabel={__('Counter', 'b-blocks')}
 							newItem={addCounter}
 							design={'single'}
 						/>

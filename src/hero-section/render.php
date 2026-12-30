@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Attribute HTML is shown as HTML in the browser: unsafe markup out for authors without unfiltered_html.
 $attributes = BBlocks\Inc\Sanitize::attributes( $attributes );
 
-$id = wp_unique_id( 'hero-section-' );
+$id = wp_unique_id( 'bBlocksHeroSection-' );
 ?>
 <div
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>

@@ -10,12 +10,9 @@ $primaryColor: #146EF5;
 	.b-blocks-advanced-tabs-main-wrapper {
 		.b-blocks-advanced-tabs-wrapper {
 			display: flex;
-			// gap: 10px;
-			// .b-blocks-advanced-tabs-button-wrapper {
 
 			.b-blocks-advanced-tabs-button-lists {
 				display: flex;
-				// justify-content: center;
 				gap: 10px;
 
 
@@ -97,9 +94,6 @@ $primaryColor: #146EF5;
 				.b-blocks-advanced-tabs-panel {
 					display: none;
 				}
-				// .bBlocksContainer{
-				// 	padding:10px 10px 10px 10px;
-				// }
 			}
 		}
 	}

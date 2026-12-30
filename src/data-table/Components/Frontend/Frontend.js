@@ -51,6 +51,11 @@ const Frontend = ( { templateContent, attributes } ) => {
 			if ( wrapperRef.current && ! dtInstance.current ) {
 				try {
 					dtInstance.current = new DataTable( wrapperRef.current, dtConfig );
+					// DataTables always calls this "pagination" and has no option for it.
+					if ( dtConfig.language.aria?.pagination ) {
+						dtInstance.current.table().container().querySelectorAll( '.dt-paging nav' )
+							.forEach( ( nav ) => nav.setAttribute( 'aria-label', dtConfig.language.aria.pagination ) );
+					}
 					// datatables.net-dt forces `border-collapse: separate !important`.
 					// Only an inline !important declaration beats another !important,
 					// so we use setProperty to restore the block's cellBorderType.

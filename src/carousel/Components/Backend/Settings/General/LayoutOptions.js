@@ -14,8 +14,8 @@ const LayoutOptions = ({ attributes, updateObj, device }) => {
       <Label className='flex1'>{__('Direction', 'b-blocks')}</Label>
       <ToggleGroupControl className='flex1' size='small' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={direction} onChange={(val) => updateObj('layout', val, 'direction')}>
 
-        <ToggleGroupControlOption label="Horizontal" value="horizontal" />
-        <ToggleGroupControlOption label="Vertical" value="vertical" />
+        <ToggleGroupControlOption label={__('Horizontal', 'b-blocks')} value="horizontal" />
+        <ToggleGroupControlOption label={__('Vertical', 'b-blocks')} value="vertical" />
 
       </ToggleGroupControl>
     </Flex>
@@ -39,9 +39,9 @@ const LayoutOptions = ({ attributes, updateObj, device }) => {
       <Label className='flex1'>{<Flex justify='flex-start'>{__('Align Items ', 'b-blocks')} <Device /></Flex>}</Label>
       <ToggleGroupControl className='flex1' size='small' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={container[device]?.alignItems} onChange={(val) => updateObj('styles', val, 'container', device, 'alignItems')}>
 
-        <ToggleGroupControlOptionIcon label="Start" value="flex-start" icon={<AlignStartIcon />} />
-        <ToggleGroupControlOptionIcon label="Center" value="center" icon={<AlignCenterIcon />} />
-        <ToggleGroupControlOptionIcon label="End" value="flex-end" icon={<AlignEndIcon />} />
+        <ToggleGroupControlOptionIcon label={__('Start', 'b-blocks')} value="flex-start" icon={<AlignStartIcon />} />
+        <ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value="center" icon={<AlignCenterIcon />} />
+        <ToggleGroupControlOptionIcon label={__('End', 'b-blocks')} value="flex-end" icon={<AlignEndIcon />} />
 
       </ToggleGroupControl>
     </Flex>

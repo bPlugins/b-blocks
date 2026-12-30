@@ -152,7 +152,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 									<SpaceControl className='bPlMT20' label={__('Padding:', 'b-blocks')} value={buttonHover?.padding || {}} onChange={val => setAttributes({ buttonHover: { ...buttonHover, padding: val } })} />
 
-									<BorderControl className='bPlMT20' value={buttonHover?.border} onChange={val => setAttributes({ buttonHover: { border: val } })} defaults={{ radius: '5px' }} />
+									<BorderControl className='bPlMT20' value={buttonHover?.border} onChange={val => setAttributes({ buttonHover: { ...buttonHover, border: val } })} defaults={{ radius: '5px' }} />
 
 									<ShadowControl label={__('Shadow:', 'b-blocks')} value={buttonHover?.shadow || []} onChange={val => setAttributes({ buttonHover: { ...buttonHover, shadow: val } })} />
 								</>}

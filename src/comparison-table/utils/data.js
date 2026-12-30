@@ -1,4 +1,4 @@
-export const prefix = 'bBlocksComparisonTable';
+import { __ } from '@wordpress/i18n';
 
 export const P = 'b-blocks-comparison-table';
 
@@ -165,4 +165,4 @@ export const wrapperClasses = (attributes = {}) => {
 	].filter(Boolean).join(' ');
 };
 
-export const defaultCaption = () => 'Feature comparison across plans'
+export const defaultCaption = () => __('Feature comparison across plans', 'b-blocks')

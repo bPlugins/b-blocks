@@ -27,7 +27,7 @@ const Edit = props => {
 	// It looks inside the block's own element: the editor canvas is an iframe, which the admin page's `document` can't see.
 	useEffect(() => {
 		slides.forEach((_, index) => {
-			const contentEl = blockRef.current?.querySelector(`.${prefix} .slide-${index}:not(.swiper-slide-duplicate) .slideContent`);
+			const contentEl = blockRef.current?.querySelector(`.${prefix} .bBlocksSliderSlide-${index}:not(.swiper-slide-duplicate) .bBlocksSliderContent`);
 
 			[...(contentEl?.children || [])].forEach((childEl, i) => {
 				$(childEl).draggable({

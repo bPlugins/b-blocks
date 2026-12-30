@@ -74,7 +74,6 @@ const Edit = ({ attributes, setAttributes, className, device, clientId }) => {
 
 					<div className="b-blocks-toggle-content__content">
 						<InnerBlocks
-							// templateLock={true}
 							renderAppender={false} />
 					</div>
 				</div>

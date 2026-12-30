@@ -1,5 +1,6 @@
 import { isSet } from "../../../../utils/common";
 import "./style.scss";
+import oldClass from '../../../../../utils/oldClass';
 
 const SparkSimple = ({ duration, easing = 'ease-out', size = 40, color = '#ff6b6b' }) => {
 
@@ -10,11 +11,11 @@ const SparkSimple = ({ duration, easing = 'ease-out', size = 40, color = '#ff6b6
     ...(isSet(color) && { "--b-blocks-simple-color": color })
   };
   return (
-    <div style={styles} className="b-blocks-spark-simple-container spark-simple-container">
+    <div style={styles} className={`b-blocks-spark-simple-container${oldClass('spark-simple-container')}`}>
       {[...Array(6)].map((_, i) => (
         <div
           key={i}
-          className="b-blocks-spark-line spark-line"
+          className={`b-blocks-spark-line${oldClass('spark-line')}`}
           style={{ transform: `rotate(${i * 60}deg)` }}
         />
       ))}

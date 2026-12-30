@@ -3,33 +3,28 @@ import { __ } from '@wordpress/i18n';
 import { alignBaselineIcon, alignCenterIcon, alignEndIcon, alignStartIcon, alignStretchIcon, justifyCenterIcon, justifyEndIcon, justifySpaceAroundIcon, justifySpaceBetweenIcon, justifySpaceEvenlyIcon, justifyStartIcon, noWrapIcon, wrapIcon, wrapReverseIcon } from './icons';
 
 export const heights = [
-	{ value: 'initial', label: 'Auto' },
-	{ value: 1, label: 'Full' }
+	{ value: 'initial', label: __('Auto', 'b-blocks') },
+	{ value: 1, label: __('Full', 'b-blocks') }
 ];
 
 export const shapedOptions = [
-	{ value: 'none', label: 'None' },
-	{ value: 'ocean-wave', label: 'Ocean Wave' },
-	{ value: 'asymmetric-triangle', label: 'Asymmetric Triangle [Left]' },
-	{ value: 'abstract-paintbrush', label: 'Abstract Paintbrush' },
-	{ value: 'asymmetric-curve', label: 'Asymmetric Curve (Inverted)' },
-	// { value: 'cloud', label: 'Cloud' },
-	// { value: 'mountain', label: 'Mountain' },
-	// { value: 'fire', label: 'Fire' },
-	// { value: 'sports', label: 'Sports' },
-	// { value: 'travel', label: 'Travel' },
+	{ value: 'none', label: __('None', 'b-blocks') },
+	{ value: 'ocean-wave', label: __('Ocean Wave', 'b-blocks') },
+	{ value: 'asymmetric-triangle', label: __('Asymmetric Triangle [Left]', 'b-blocks') },
+	{ value: 'abstract-paintbrush', label: __('Abstract Paintbrush', 'b-blocks') },
+	{ value: 'asymmetric-curve', label: __('Asymmetric Curve (Inverted)', 'b-blocks') },
 ];
 
 export const verticalAlignOptions = [
-	{ value: 'start', label: 'Top' },
-	{ value: 'center', label: 'Center' },
-	{ value: 'end', label: 'Bottom' }
+	{ value: 'start', label: __('Top', 'b-blocks') },
+	{ value: 'center', label: __('Center', 'b-blocks') },
+	{ value: 'end', label: __('Bottom', 'b-blocks') }
 ];
 
 export const horizontalAlignOptions = [
-	{ value: 'flex-start', label: 'Left' },
-	{ value: 'center', label: 'Center' },
-	{ value: 'flex-end', label: 'Right' }
+	{ value: 'flex-start', label: __('Left', 'b-blocks') },
+	{ value: 'center', label: __('Center', 'b-blocks') },
+	{ value: 'flex-end', label: __('Right', 'b-blocks') }
 ];
 
 // Items Layout: the blocks inside the container. An empty value keeps what the larger screen has (desktop: the

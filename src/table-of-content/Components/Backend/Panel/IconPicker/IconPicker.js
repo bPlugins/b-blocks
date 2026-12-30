@@ -29,7 +29,6 @@ const IconPicker = ({ icons, label, default: defaultIcon, renderFunction, value 
             </div>
         </div>
         {popoverVisible && (
-            // <Popover ref={iconComp} className="bblocks-tbcn-popover-icon-picker-admin">
             <div ref={iconCompRef} className="bblocks-tbcn-iconPicker-popover-icons" >
                 {icons &&
                     icons.map((icon, idx) => (
@@ -41,11 +40,9 @@ const IconPicker = ({ icons, label, default: defaultIcon, renderFunction, value 
                                 </div>
                             </div>
                             {icon.icon}
-                            {/* <i className={`${icon.value}`}></i> */}
                         </div>
                     ))}
             </div>
-            // </Popover>
         )}
     </div>
 };

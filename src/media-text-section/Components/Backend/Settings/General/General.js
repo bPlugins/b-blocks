@@ -10,7 +10,7 @@ const SPLIT_OPTIONS = [
     { label: '50 / 50', value: '50-50' },
     { label: '60 / 40', value: '60-40' },
     { label: '70 / 30', value: '70-30' },
-    { label: 'Custom', value: 'custom' }
+    { label: __('Custom', 'b-blocks'), value: 'custom' }
 ];
 
 const General = (props) => {
@@ -23,8 +23,8 @@ const General = (props) => {
                 <Label className='flex1'>{<Flex justify='flex-start' gap={0}>{__('Direction', 'b-blocks')} <Device /></Flex>}</Label>
                 <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={layout[device]?.direction} onChange={(val) => updateObj('layout', val, device, 'direction')}>
 
-                    <ToggleGroupControlOptionIcon label="Row" value="row" icon={<Dashicon icon='align-pull-left' />} />
-                    <ToggleGroupControlOptionIcon label="Row Reverse" value="row-reverse" icon={<Dashicon icon='align-pull-right' />} />
+                    <ToggleGroupControlOptionIcon label={__('Row', 'b-blocks')} value="row" icon={<Dashicon icon='align-pull-left' />} />
+                    <ToggleGroupControlOptionIcon label={__('Row Reverse', 'b-blocks')} value="row-reverse" icon={<Dashicon icon='align-pull-right' />} />
 
                 </ToggleGroupControl>
             </Flex>
@@ -33,9 +33,9 @@ const General = (props) => {
                 <Label className='flex1'>{<Flex justify='flex-start' gap={0}>{__('Alignment', 'b-blocks')} <Device /></Flex>}</Label>
                 <ToggleGroupControl className='flex1' size='small' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={layout[device]?.alignItems} onChange={(val) => updateObj('layout', val, device, 'alignItems')}>
 
-                    <ToggleGroupControlOptionIcon label="Top" value="flex-start" icon={<AlignStartIcon />} />
-                    <ToggleGroupControlOptionIcon label="Center" value="center" icon={<AlignCenterIcon />} />
-                    <ToggleGroupControlOptionIcon label="Bottom" value="flex-end" icon={<AlignEndIcon />} />
+                    <ToggleGroupControlOptionIcon label={__('Top', 'b-blocks')} value="flex-start" icon={<AlignStartIcon />} />
+                    <ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value="center" icon={<AlignCenterIcon />} />
+                    <ToggleGroupControlOptionIcon label={__('Bottom', 'b-blocks')} value="flex-end" icon={<AlignEndIcon />} />
 
                 </ToggleGroupControl>
             </Flex>
@@ -84,8 +84,8 @@ const General = (props) => {
                 <Label className='flex1'>{__('Media Type', 'b-blocks')}</Label>
                 <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={media.mediaType} onChange={(val) => updateObj('media', val, 'mediaType')}>
 
-                    <ToggleGroupControlOption label="Image" value="image" />
-                    <ToggleGroupControlOption label="Video" value="video" />
+                    <ToggleGroupControlOption label={__('Image', 'b-blocks')} value="image" />
+                    <ToggleGroupControlOption label={__('Video', 'b-blocks')} value="video" />
 
                 </ToggleGroupControl>
             </Flex>
@@ -96,9 +96,9 @@ const General = (props) => {
                     <Label className='flex1 bPlMT10'>{__('Object Fit', 'b-blocks')}</Label>
                     <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={styles.media.image.objFit} onChange={(val) => updateObj('styles', val, 'media', 'image', 'objFit')}>
 
-                        <ToggleGroupControlOption label="Cover" value="cover" />
-                        <ToggleGroupControlOption label="Contain" value="contain" />
-                        <ToggleGroupControlOption label="Fill" value="fill" />
+                        <ToggleGroupControlOption label={__('Cover', 'b-blocks')} value="cover" />
+                        <ToggleGroupControlOption label={__('Contain', 'b-blocks')} value="contain" />
+                        <ToggleGroupControlOption label={__('Fill', 'b-blocks')} value="fill" />
 
                     </ToggleGroupControl>
                 </>
@@ -173,9 +173,9 @@ const General = (props) => {
                     <Label className='flex1 bPlMT10'>{__('Object Fit', 'b-blocks')}</Label>
                     <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={styles.media.video?.objFit} onChange={(val) => updateObj('styles', val, 'media', 'video', 'objFit')}>
 
-                        <ToggleGroupControlOption label="Cover" value="cover" />
-                        <ToggleGroupControlOption label="Contain" value="contain" />
-                        <ToggleGroupControlOption label="Fill" value="fill" />
+                        <ToggleGroupControlOption label={__('Cover', 'b-blocks')} value="cover" />
+                        <ToggleGroupControlOption label={__('Contain', 'b-blocks')} value="contain" />
+                        <ToggleGroupControlOption label={__('Fill', 'b-blocks')} value="fill" />
 
                     </ToggleGroupControl>
                 </>

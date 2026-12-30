@@ -1,3 +1,5 @@
+import '../utils/i18nFallback';
+import { __ } from '@wordpress/i18n';
 import { useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -5,6 +7,7 @@ import './style.scss';
 import Style from './Components/Common/Style';
 import { controlsHandler } from './utils/functions';
 import { prefix } from './utils/data';
+import oldClass from '../utils/oldClass';
 
 document.addEventListener('DOMContentLoaded', () => {
 	const videoEls = document.querySelectorAll('.wp-block-b-blocks-video[data-attributes]');
@@ -40,9 +43,9 @@ const RenderVideo = ({ attributes }) => {
 	}, []);
 
 	return <div className={prefix}>
-		<div className='bBlocksVideoWrapper videoWrapper'>
+		<div className={`bBlocksVideoWrapper${oldClass('videoWrapper')}`}>
 			<video controls playsInline data-poster={poster} preload='metadata' ref={videoEl}>
-				Your browser does not support the video tag.
+				{__('Your browser does not support the video tag.', 'b-blocks')}
 				<source src={source} type='video/mp4' />
 			</video>
 		</div>

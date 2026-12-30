@@ -121,12 +121,6 @@ export const lineStyleValues = lineStyleOptions.map((o) => o.value);
 // fill reuse the same pattern.
 export const dashLineStyles = ['dashed', 'dotted'];
 
-export const itemSideOptions = [
-	{ label: __('Auto (follow layout)', 'b-blocks'), value: '' },
-	{ label: __('Left', 'b-blocks'), value: 'left' },
-	{ label: __('Right', 'b-blocks'), value: 'right' }
-];
-
 export const timelineBlockName = 'b-blocks/timeline';
 
 export const timelineItemBlockName = 'b-blocks/timeline-item';

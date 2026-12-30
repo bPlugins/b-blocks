@@ -8,7 +8,7 @@ const FormStyle = ({ attributes, updateObj,device }) => {
   const { form } = styles;
   return <PanelBody title={__('Form', 'b-blocks')} initialOpen={true} className='bPlPanelBody'>
 
-    <SelectControl label={__('Form Width', 'b-blocks')} labelPosition='edge' options={[{ label: 'Full Width (100%)', value: 'full' }, {label:'Custom', value:'custom'}]} value={form.width.type} onChange={val => updateObj('styles', val, 'form', 'width', 'type')} />
+    <SelectControl label={__('Form Width', 'b-blocks')} labelPosition='edge' options={[{ label: __('Full Width (100%)', 'b-blocks'), value: 'full' }, {label:__('Custom', 'b-blocks'), value:'custom'}]} value={form.width.type} onChange={val => updateObj('styles', val, 'form', 'width', 'type')} />
     {
       form.width.type === 'custom' && <>
         <UnitControl label={<Flex>{__('Width', 'b-blocks')}<Device /></Flex>} labelPosition='edge' value={form.width[device]} onChange={val => updateObj('styles', val, 'form', 'width',device)} isUnitSelectTabbable />
@@ -18,9 +18,9 @@ const FormStyle = ({ attributes, updateObj,device }) => {
             __nextHasNoMarginBottom
             isDeselectable value={form.align} onChange={(val) => updateObj('styles', val, 'form', 'align')} >
 
-            <ToggleGroupControlOptionIcon label="Left" value="left" icon={<LeftAlignIcon />} />
-            <ToggleGroupControlOptionIcon label="Center" value="center" icon={<CenterAlignIcon />} />
-            <ToggleGroupControlOptionIcon label="Right" value="right" icon={<RightAlignIcon />} />
+            <ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value="left" icon={<LeftAlignIcon />} />
+            <ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value="center" icon={<CenterAlignIcon />} />
+            <ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value="right" icon={<RightAlignIcon />} />
 
           </ToggleGroupControl>
         </Flex>

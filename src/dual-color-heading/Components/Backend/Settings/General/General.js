@@ -30,10 +30,10 @@ const General = (props) => {
 		<Flex className="bPlMT10">
 			<Label className='flex1 bPlMB0'>{__('Alignment', 'b-blocks')}</Label>
 			<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={heading?.align} onChange={(val) => updateObj('heading', val, 'align')} isDeselectable >
-					<ToggleGroupControlOptionIcon label="Left" value="left" icon={LeftIcon} />
-					<ToggleGroupControlOptionIcon label="Center" value="center" icon={CenterIcon} />
-					<ToggleGroupControlOptionIcon label="Right" value="right" icon={RightIcon} />
-					<ToggleGroupControlOptionIcon label="Justify" value="justify" icon={JustifyIcon} />
+					<ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value="left" icon={LeftIcon} />
+					<ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value="center" icon={CenterIcon} />
+					<ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value="right" icon={RightIcon} />
+					<ToggleGroupControlOptionIcon label={__('Justify', 'b-blocks')} value="justify" icon={JustifyIcon} />
 			</ToggleGroupControl>
 		</Flex>
 
@@ -44,17 +44,17 @@ const General = (props) => {
 
 			{separator.show && <>
 				<PanelRow>
-					<Label className="">Type</Label>
-					<SelectControl value={separator.type} options={[{ label: "Line", value: "line" }, { label: "Icon", value: "icon" },]} onChange={(value) => updateObj('separator', value, 'type')} />
+					<Label className="">{__('Type', 'b-blocks')}</Label>
+					<SelectControl value={separator.type} options={[{ label: __('Line', 'b-blocks'), value: "line" }, { label: __('Icon', 'b-blocks'), value: "icon" },]} onChange={(value) => updateObj('separator', value, 'type')} />
 				</PanelRow>
 
 				{separator.type === "icon" && <>
-					<BButtonGroup className='bPlMT10' options={[{ label: "Library", value: "library" }, { label: "Upload", value: "upload" },]} value={separator.iconType} label={__("Icon Type", "b-blocks")} onChange={(value) => updateObj('separator', value, 'iconType')} />
+					<BButtonGroup className='bPlMT10' options={[{ label: __('Library', 'b-blocks'), value: "library" }, { label: __('Upload', 'b-blocks'), value: "upload" },]} value={separator.iconType} label={__("Icon Type", "b-blocks")} onChange={(value) => updateObj('separator', value, 'iconType')} />
 
 					{separator.iconType === "library" && <IconLibrary label={__("Icon Library", "b-blocks")} value={separator.icon.library} onChange={(value) => updateObj('separator', value, 'icon', 'library')} />}
 
 					{separator.iconType === "upload" && <>
-						<Label>Icon</Label>
+						<Label>{__('Icon', 'b-blocks')}</Label>
 						<MediaArea
 						types={['image/*']}
 						value={{url:separator.icon.upload}} default={svgIcon} label={__("Choose Icon", "b-blocks")} className="dual-color-heading-icon" onChange={(value) => updateObj('separator', value?.url, 'icon', 'upload')} />
@@ -73,7 +73,7 @@ const General = (props) => {
 
 			{icon.show && (
 				<>
-					<BButtonGroup options={[{ label: "Library", value: "library" }, { label: "Upload", value: "upload" },]} value={icon.iconType} label={__("Icon Type", "b-blocks")} onChange={(value) => setAttributes({ icon: updateData(icon, value, "iconType"), })} />
+					<BButtonGroup options={[{ label: __('Library', 'b-blocks'), value: "library" }, { label: __('Upload', 'b-blocks'), value: "upload" },]} value={icon.iconType} label={__("Icon Type", "b-blocks")} onChange={(value) => setAttributes({ icon: updateData(icon, value, "iconType"), })} />
 					{icon.iconType === "library" && (
 						<IconLibrary label={__("Icon Library", "b-blocks")} value={icon.icon.library} onChange={(value) => setAttributes({ icon: updateData(icon, value, "icon", "library"), })} />
 					)}
@@ -81,7 +81,6 @@ const General = (props) => {
 						<>
 							<Label>{__("Icon", "b-blocks")}</Label>
 							<MediaArea
-							// types="image/svg+xml"
 							default={headingIconSvg} value={icon.icon.upload} label={__("Choose Icon", "b-blocks")} onChange={(value) => setAttributes({ icon: updateData(icon, value, "icon", "upload"), })} />
 						</>
 					)}

@@ -14,8 +14,8 @@ const HeadingStyles = (props) => {
     <BoxControl values={header[device].padding} label={<Flex>{__('Padding', 'b-blocks')}<Device /></Flex>} onChange={val => updateObj('styles', val, 'header', device, 'padding')} />
 
     <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => setNormal(val)} >
-      <ToggleGroupControlOption label='Normal' value='normal' />
-      <ToggleGroupControlOption label='Hover' value='hover' />
+      <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
+      <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
     </ToggleGroupControl>
 
     <Background value={header[normal].bg} onChange={val => updateObj('styles', val, 'header', normal, 'bg')} />

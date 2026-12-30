@@ -47,105 +47,29 @@ $secondaryColor: #FF7A00;
 }
 
 @for $i from 1 through 12 {
-	:where([class*="wp-block-b-blocks-"]) .columns-#{$i},
-	:where([class*="wp-block-b-blocks-"]).columns-#{$i} {
+	:where([class*="wp-block-b-blocks-"]) .bBlocksColumns-#{$i},
+	:where([class*="wp-block-b-blocks-"]).bBlocksColumns-#{$i} {
 		grid-template-columns: repeat(#{$i}, 1fr);
-	}
-
-	:where([class*="wp-block-b-blocks-"]) .cols-#{$i},
-	:where([class*="wp-block-b-blocks-"]).cols-#{$i} {
-		columns: #{$i};
 	}
 }
 
 @media only screen and (max-width: 1024px) {
 	@for $i from 1 through 12 {
-		:where([class*="wp-block-b-blocks-"]) .columns-tablet-#{$i},
-		:where([class*="wp-block-b-blocks-"]).columns-tablet-#{$i} {
+		:where([class*="wp-block-b-blocks-"]) .bBlocksColumnsTablet-#{$i},
+		:where([class*="wp-block-b-blocks-"]).bBlocksColumnsTablet-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
-		}
-
-		:where([class*="wp-block-b-blocks-"]) .cols-tablet-#{$i},
-		:where([class*="wp-block-b-blocks-"]).cols-tablet-#{$i} {
-			columns: #{$i};
 		}
 	}
 }
 
 @media only screen and (max-width: 640px) {
 	@for $i from 1 through 12 {
-		:where([class*="wp-block-b-blocks-"]) .columns-mobile-#{$i},
-		:where([class*="wp-block-b-blocks-"]).columns-mobile-#{$i} {
+		:where([class*="wp-block-b-blocks-"]) .bBlocksColumnsMobile-#{$i},
+		:where([class*="wp-block-b-blocks-"]).bBlocksColumnsMobile-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
-		}
-
-		:where([class*="wp-block-b-blocks-"]) .cols-mobile-#{$i},
-		:where([class*="wp-block-b-blocks-"]).cols-mobile-#{$i} {
-			columns: #{$i};
 		}
 	}
 }
-
-// Tabs
-// .b_blocks_tabs {
-// 	.nav.nav-pills {
-// 		.nav-link {
-// 			box-shadow: none;
-// 			border: 1px solid $primaryColor;
-// 			color: $primaryColor !important;
-
-// 			&.active {
-// 				color: #fff !important;
-// 				background-color: $primaryColor;
-// 				border-color: transparent;
-
-// 				.b_blocks_remove_tab_btn {
-// 					color: #fff !important;
-// 				}
-// 			}
-
-// 			.b_blocks_remove_tab_btn {
-// 				color: $primaryColor !important;
-// 			}
-// 		}
-// 	}
-
-// 	>.pills {
-// 		.nav-link {
-// 			margin-right: 5px;
-// 		}
-// 	}
-
-// 	>.vertical-pills {
-// 		.nav-link {
-// 			margin-bottom: 5px;
-// 			width: 100%;
-// 		}
-// 	}
-
-// 	.nav.nav-tabs {
-// 		border-bottom: 1px solid $primaryColor;
-
-// 		.nav-link {
-// 			box-shadow: none;
-
-// 			&.active,
-// 			&:hover {
-// 				background-color: transparent;
-// 				border-color: $primaryColor;
-// 				border-bottom-width: 3px;
-// 			}
-
-// 			.b_blocks_remove_tab_btn {
-// 				color: $primaryColor !important;
-// 			}
-// 		}
-// 	}
-// }
-
-// .mb-3 {
-// 	margin-bottom: 3px !important;
-// }
 
 // Inline Text Style
 .bBlocksTextHighlight {

@@ -20,13 +20,13 @@ const TabsStyle = ({ attributes, updateObj, device }) => {
       setActive(val)
       setNormal('normal')
     }}>
-          <ToggleGroupControlOption label='Default' value='normal' />
-          <ToggleGroupControlOption label='Active' value='active' />
+          <ToggleGroupControlOption label={__('Default', 'b-blocks')} value='normal' />
+          <ToggleGroupControlOption label={__('Active', 'b-blocks')} value='active' />
     </ToggleGroupControl>
 
     <ToggleGroupControl  className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => setNormal(val)}>
-          <ToggleGroupControlOption label='Normal' value='normal' />
-          <ToggleGroupControlOption label='Hover' value='hover' />
+          <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
+          <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
     </ToggleGroupControl>
     
     <BoxControl className='bPlMT10' label={<Flex>{__('Margin', 'b-blocks')} <Device /></Flex>} values={tabs[active][normal][device].margin} onChange={val => updateObj('styles', val, 'tabs', active, normal, device, 'margin')} />

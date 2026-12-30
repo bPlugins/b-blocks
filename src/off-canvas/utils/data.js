@@ -1,7 +1,5 @@
 import { __ } from '@wordpress/i18n';
 
-export const prefix = 'b-blocks-off-canvas';
-
 export const drawerSideOptions = [
 	{ label: __( 'Left', 'b-blocks' ), value: 'left' },
 	{ label: __( 'Right', 'b-blocks' ), value: 'right' }

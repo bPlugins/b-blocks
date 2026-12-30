@@ -11,8 +11,8 @@ const PaginationStyles = ({ attributes, updateObj }) => {
 
   return <PanelBody className='bPlPanelBody' title={__('Pagination', 'b-blocks')} initialOpen={false}>
     <ToggleGroupControl className='flex1' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={normal} onChange={setNormal}>
-      <ToggleGroupControlOption label="Normal" value="normal" />
-      <ToggleGroupControlOption label="Active" value="active" />
+      <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value="normal" />
+      <ToggleGroupControlOption label={__('Active', 'b-blocks')} value="active" />
     </ToggleGroupControl>
 
     <ColorControl label={__('Color', 'b-blocks')} value={pagination[normal].color} onChange={val => updateObj('styles', val, 'pagination', normal, 'color')} />

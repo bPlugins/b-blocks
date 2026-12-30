@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { LoadingIcon } from '../../utils/icons';
 import { loadScript, loadRecaptcha, TURNSTILE_SRC } from '../../utils/captchaLoader';
+import oldClass from '../../../utils/oldClass';
 
 // Texts shown in the browser, translated by PHP (RegisterBlocks.php formText(), printed as
 // window.bBlocksFormText on the page and in the editor): no @wordpress/i18n here. English is the fallback.
@@ -355,8 +356,8 @@ const LeadForm = ({ children, attributes, isFrontend = false, lead = {}, editorC
 			{'recaptcha' === captchaType && <RecaptchaNote />}
 			<div className='b-blocks-form-button-wrapper'>
 				<button className='b-blocks-form-submitBtn' type='submit' disabled={sending} aria-busy={sending}>
-					{'Submit' === button.button.text ? (text.authSubmit || 'Submit') : button.button.text} {(sending && isFrontend) && <LoadingIcon className='b-form-button-loading-spinner' />}
-					{(!isFrontend && attributes.styles?.buttonStyle?.spinner?.isDemo) && <LoadingIcon className='b-form-button-loading-spinner' />}
+					{'Submit' === button.button.text ? (text.authSubmit || 'Submit') : button.button.text} {(sending && isFrontend) && <LoadingIcon className={`b-blocks-b-form-button-loading-spinner${oldClass('b-form-button-loading-spinner')}`} />}
+					{(!isFrontend && attributes.styles?.buttonStyle?.spinner?.isDemo) && <LoadingIcon className={`b-blocks-b-form-button-loading-spinner${oldClass('b-form-button-loading-spinner')}`} />}
 				</button>
 			</div>
 		</form>

@@ -46,23 +46,23 @@ export const shapeCSS = (shape, id) => {
 		
 		${tabBreakpoint}{
 			${tShapedSl} svg, ${tShapedSl} img{
-				${tWidth?.tablet ? `width: ${sanitizeCSSValue(tWidth?.tablet)}` : ''}
-				${tHeight?.tablet ? `height: ${sanitizeCSSValue(tHeight?.tablet)}` : ''}
+				${tWidth?.tablet ? `width: ${sanitizeCSSValue(tWidth?.tablet)};` : ''}
+				${tHeight?.tablet ? `height: ${sanitizeCSSValue(tHeight?.tablet)};` : ''}
 			}
 			${bShapedSl} svg, ${bShapedSl} img{
-				${bWidth?.tablet ? `width: ${sanitizeCSSValue(bWidth?.tablet)}` : ''}
-				${bHeight?.tablet ? `height: ${sanitizeCSSValue(bHeight?.tablet)}` : ''}
+				${bWidth?.tablet ? `width: ${sanitizeCSSValue(bWidth?.tablet)};` : ''}
+				${bHeight?.tablet ? `height: ${sanitizeCSSValue(bHeight?.tablet)};` : ''}
 			}
 		}
 
 		${mobileBreakpoint}{
 			${tShapedSl} svg, ${tShapedSl} img{
-				${tWidth?.mobile ? `width: ${sanitizeCSSValue(tWidth?.mobile)}` : ''}
-				${tHeight?.mobile ? `height: ${sanitizeCSSValue(tHeight?.mobile)}` : ''}
+				${tWidth?.mobile ? `width: ${sanitizeCSSValue(tWidth?.mobile)};` : ''}
+				${tHeight?.mobile ? `height: ${sanitizeCSSValue(tHeight?.mobile)};` : ''}
 			}
 			${bShapedSl} svg, ${bShapedSl} img{
-				${bWidth?.mobile ? `width: ${sanitizeCSSValue(bWidth?.mobile)}` : ''}
-				${bHeight?.mobile ? `height: ${sanitizeCSSValue(bHeight?.mobile)}` : ''}
+				${bWidth?.mobile ? `width: ${sanitizeCSSValue(bWidth?.mobile)};` : ''}
+				${bHeight?.mobile ? `height: ${sanitizeCSSValue(bHeight?.mobile)};` : ''}
 			}
 		}
 	`.replace(/\s+/g, ' ');

@@ -32,8 +32,6 @@ const Prefix = ({ attributes, updateObj, device }) => {
     }
 
 
-    {/* <UnitControl label={__('Right Gap', 'b-blocks')} value={prefix[device].rightGap} onChange={(val) => updateObj('styles', val, 'prefix', device, 'rightGap')} /> */}
-
     <BoxControl className='bPlMT10' label={__('Padding', 'b-blocks')} values={prefix[device].padding} onChange={(val) => updateObj('styles', val, 'prefix', device, 'padding')} />
 
     {prefixOptions.type === 'text' && <ColorControl label={__('Color', 'b-blocks')} value={prefix.color} onChange={(val) => updateObj('styles', val, 'prefix', 'color')} />}

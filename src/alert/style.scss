@@ -8,17 +8,17 @@
 	}
 
 	.bBlocksAlert {
-		.alert {
+		.bBlocksAlertBox {
 			position: relative;
 			display: inline-block;
 			max-width: 100%;
 
-			.alertIcon {
+			.bBlocksAlertIcon {
 				margin-right: 10px;
 				font-style: inherit;
 			}
 
-			.alertClose {
+			.bBlocksAlertClose {
 				font-style: inherit;
 				font-size: 18px;
 				position: absolute;
@@ -27,14 +27,14 @@
 				cursor: pointer;
 			}
 
-			.alertMessage,
-			.alertMessage * {
+			.bBlocksAlertMessage,
+			.bBlocksAlertMessage * {
 				display: inline;
 			}
 		}
 	}
 
-	&.transformHidden {
+	&.bBlocksAlertHidden {
 		transform: translateY(-9999px);
 		opacity: 0;
 	}

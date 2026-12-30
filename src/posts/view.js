@@ -1,3 +1,4 @@
+import '../utils/i18nFallback';
 import { createRoot } from 'react-dom/client';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -10,7 +11,7 @@ import Posts from './Components/Frontend/Posts';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 
 // Fonts load from Google Fonts only after an administrator turned on Settings → Privacy → Load Google Fonts (includes/RegisterBlocks.php prints the flag).
-setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
+setGoogleFonts(true === window.bBlocksGoogleFonts);
 
 document.addEventListener('DOMContentLoaded', () => {
 	const postsEls = document.querySelectorAll('.wp-block-b-blocks-posts[data-attributes]');

@@ -325,8 +325,13 @@ class Sanitize
 	public static function authorCanUnfilteredHtml( $authorId = null )
 	{
 		if ( null === $authorId ) {
-			$postId   = get_the_ID();
-			$authorId = $postId ? (int) get_post_field( 'post_author', $postId ) : 0;
+			$authorId = RegisterBlocks::contentAuthor();
+
+			// A template, a template part or a widget: only people who manage the site's design edit those, and WordPress
+			// cleaned what they saved when they may not post unfiltered HTML. The author of the page shown has no say.
+			if ( null === $authorId ) {
+				return true;
+			}
 		}
 
 		$authorId = (int) $authorId;
@@ -342,16 +347,49 @@ class Sanitize
 	 * Block data as JSON for an escaped attribute or tag: esc_attr() and esc_html() leave an entity the text already
 	 * has (&quot;, &lt;) as it is, so the browser would turn it into a real quote or tag. Here such an entity keeps its
 	 * own text: it can't end a JSON string or become markup.
+	 *
+	 * @param bool $isBlock The data is what the author typed in the block. False when it holds text from somewhere else
+	 *                      (post titles, products, reviews by visitors): no shortcode runs from that.
 	 */
-	public static function json( $data )
+	public static function json( $data, $flags = 0, $isBlock = true )
 	{
-		$json = wp_json_encode( $data );
+		$json = wp_json_encode( $data, $flags );
 
 		if ( ! is_string( $json ) ) {
 			return '';
 		}
 
-		return (string) preg_replace( '/&(?=quot;|lt;|gt;|#0*(?:[12]?\d|3[01]|34|60|62|92);|#x0*(?:1?[0-9a-f]|22|3c|3e|5c);)/i', '\\\\u0026', $json );
+		$json = (string) preg_replace( '/&(?=quot;|lt;|gt;|#0*(?:[12]?\d|3[01]|34|60|62|92);|#x0*(?:1?[0-9a-f]|22|3c|3e|5c);)/i', '\\\\u0026', $json );
+
+		// Every text in the JSON, one at a time: a [ outside a text is a list.
+		return (string) preg_replace_callback( '/"[^"\\\\]*+(?:\\\\.[^"\\\\]*+)*+"/s', static function ( $text ) use ( $flags, $isBlock ) {
+			return false === strpos( $text[0], '[' ) ? $text[0] : self::shortcodes( $text[0], $flags, $isBlock );
+		}, $json );
+	}
+
+	/**
+	 * WordPress runs shortcodes on the finished page, inside the block settings too. One that prints HTML with quotes, such
+	 * as [gallery], ended the JSON there and the block disappeared. So they run here, on the text itself: a short output
+	 * ([year] gives 2026) replaces the shortcode as before, any other shortcode stays as it was typed. The [ goes to the
+	 * page as \u005b, which WordPress does not see as a shortcode and the browser reads as [ again.
+	 */
+	private static function shortcodes( $json, $flags, $isBlock )
+	{
+		// Where WordPress runs them itself.
+		if ( $isBlock && ( doing_filter( 'the_content' ) || doing_filter( 'widget_block_content' ) ) ) {
+			$text  = json_decode( $json );
+			$short = static function ( $output, $tag, $attr, $typed ) {
+				return is_scalar( $output ) && ! preg_match( '/["\\\\\x00-\x1f]/', (string) $output ) ? self::markup( (string) $output ) : $typed[0];
+			};
+			add_filter( 'do_shortcode_tag', $short, PHP_INT_MAX, 4 );
+			$done = is_string( $text ) ? do_shortcode( $text ) : $text;
+			remove_filter( 'do_shortcode_tag', $short, PHP_INT_MAX );
+			if ( $done !== $text ) {
+				$json = (string) wp_json_encode( $done, $flags );
+			}
+		}
+
+		return str_replace( '[', '\u005b', $json );
 	}
 
 	public static function attributes( $attributes, $text = [] )

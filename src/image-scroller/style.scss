@@ -19,19 +19,19 @@
 			will-change: transform;
 		}
 
-		&.vertical {
+		&.b-blocks-image-scroller-vertical {
 			.b-blocks-image-scroller {
 				width: 100%;
 				max-width: 100%;
 			}
 
-			&.scrollable {
+			&.b-blocks-image-scroller-scrollable {
 				overflow-y: auto;
 				overflow-x: hidden;
 			}
 		}
 
-		&.horizontal {
+		&.b-blocks-image-scroller-horizontal {
 			max-width: unset;
 			max-height: 100%;
 
@@ -41,7 +41,7 @@
 				max-height: 100%;
 			}
 
-			&.scrollable {
+			&.b-blocks-image-scroller-scrollable {
 				overflow-x: auto;
 				overflow-y: hidden;
 			}

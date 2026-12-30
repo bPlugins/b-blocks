@@ -8,10 +8,10 @@ import { primaryColor, secondaryColor } from '../../../../../../bpl-tools/utils/
 
 import { pluginSlug, mailToDocs } from '../../../../utils/data';
 const mailtoStyles = [
-	{ label: 'Default', value: 'default' },
-	{ label: 'Style 1', value: 'style1' },
-	{ label: 'Style 2', value: 'style2' },
-	{ label: 'Style 3', value: 'style3' }
+	{ label: __('Default', 'b-blocks'), value: 'default' },
+	{ label: __('Style 1', 'b-blocks'), value: 'style1' },
+	{ label: __('Style 2', 'b-blocks'), value: 'style2' },
+	{ label: __('Style 3', 'b-blocks'), value: 'style3' }
 ];
 
 const Settings = ({ settings }) => {
@@ -75,8 +75,8 @@ const Settings = ({ settings }) => {
 				<PanelRow className='bPlMT20'>
 					<Label className='bPlMB5'>{__('Position:', 'b-blocks')}</Label>
 					<BtnGroup value={iconPosition} onChange={val => setAttributes({ iconPosition: val })} options={[
-						{ label: 'Left', value: 'left', icon: 'LEFT' },
-						{ label: 'Right', value: 'right', icon: 'RIGHT' }
+						{ label: __('Left', 'b-blocks'), value: 'left', icon: 'LEFT' },
+						{ label: __('Right', 'b-blocks'), value: 'right', icon: 'RIGHT' }
 					]} />
 				</PanelRow>
 			</PanelBody>

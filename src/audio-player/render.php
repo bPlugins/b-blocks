@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @var array $attributes Block attributes.
  */
 
-$id = wp_unique_id( 'audio-player-' );
+$id = wp_unique_id( 'bBlocksAudioPlayer-' );
 ?>
 <div
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>

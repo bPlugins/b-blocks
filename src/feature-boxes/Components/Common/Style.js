@@ -8,14 +8,14 @@ const Style = ({ attributes, id, itemId = 'feature' }) => {
 
 	const mainSl = `#${id}`;
 	const featureBoxesSl = `${mainSl} .${prefix}`;
-	const gFeatureSl = `${featureBoxesSl} .feature`;
+	const gFeatureSl = `${featureBoxesSl} .bBlocksFeatureBoxesItem`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 		${getTypoCSS('', titleTypo)?.googleFontLink}
 		${getTypoCSS('', descTypo)?.googleFontLink}
-		${getTypoCSS(`${gFeatureSl} .featureTitle`, titleTypo)?.styles}
-		${getTypoCSS(`${gFeatureSl} .featureDescription`, descTypo)?.styles}
+		${getTypoCSS(`${gFeatureSl} .bBlocksFeatureBoxesTitle`, titleTypo)?.styles}
+		${getTypoCSS(`${gFeatureSl} .bBlocksFeatureBoxesDescription`, descTypo)?.styles}
 
 		${featureBoxesSl}{
 			grid-gap: ${sanitizeCSSValue(rowGap)} ${sanitizeCSSValue(columnGap)};
@@ -24,13 +24,13 @@ const Style = ({ attributes, id, itemId = 'feature' }) => {
 			text-align: ${sanitizeCSSValue(textAlign)};
 			padding: ${getSpaceCSS(padding)};
 		}
-		${gFeatureSl} .featureIcon{
+		${gFeatureSl} .bBlocksFeatureBoxesIcon{
 			margin: ${getSpaceCSS(iconMargin)};
 		}
-		${gFeatureSl} .featureTitle{
+		${gFeatureSl} .bBlocksFeatureBoxesTitle{
 			margin: ${getSpaceCSS(titleMargin)};
 		}
-		${gFeatureSl} .featureSeparator{
+		${gFeatureSl} .bBlocksFeatureBoxesSeparator{
 			margin: ${getSpaceCSS(sepMargin)};
 		}
 
@@ -42,19 +42,19 @@ const Style = ({ attributes, id, itemId = 'feature' }) => {
 				${featureSl}{
 					${getBackgroundCSS(background)}
 				}
-				${featureSl} .featureIcon i{
+				${featureSl} .bBlocksFeatureBoxesIcon i{
 					${getIconCSS({ ...icon, gradient: icon?.gradient && sanitizeCSSValue(icon.gradient) })}
 				}
-				${featureSl} .featureIcon img{
+				${featureSl} .bBlocksFeatureBoxesIcon img{
 					width: ${sanitizeCSSValue(iconWidth)};
 				}
-				${featureSl} .featureTitle{
+				${featureSl} .bBlocksFeatureBoxesTitle{
 					color: ${sanitizeCSSValue(titleColor)};
 				}
-				${featureSl} .featureSeparator{
+				${featureSl} .bBlocksFeatureBoxesSeparator{
 					${getSeparatorCSS({ ...separator, height: separator?.height && sanitizeCSSValue(separator.height), style: separator?.style && sanitizeCSSValue(separator.style), color: separator?.color && sanitizeCSSValue(separator.color) })}
 				}
-				${featureSl} .featureDescription{
+				${featureSl} .bBlocksFeatureBoxesDescription{
 					color: ${sanitizeCSSValue(descColor)};
 				}
 			`;

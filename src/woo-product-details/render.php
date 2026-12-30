@@ -19,8 +19,14 @@ if ( ! $view ) {
 	return;
 }
 
-$id = wp_unique_id( 'woo-product-details-' );
+$id = wp_unique_id( 'bBlocksWooProductDetails-' );
+// WooCommerce makes the tabs' HTML itself (escaped by its own templates): cleaning it like a text would take out the review
+// form and embedded videos. Only the block's settings are cleaned.
+$tabs = $view['product']['tabs'];
 $attributes = BBlocks\Inc\Sanitize::attributes( $view );
+foreach ( $tabs as $i => $tab ) {
+	$attributes['product']['tabs'][ $i ]['html'] = $tab['html'];
+}
 ?>
 <div
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
@@ -28,5 +34,5 @@ $attributes = BBlocks\Inc\Sanitize::attributes( $view );
 	<?php echo get_block_wrapper_attributes( [ 'class' => 'woocommerce' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?>
 	id='<?php echo esc_attr( $id ); ?>'
 	<?php // HEX flags: the tabs' HTML keeps its entities (&quot;…) as JSON escapes, so reading the attribute can't decode them into the JSON. ?>
-	data-attributes='<?php echo esc_attr( wp_json_encode( $attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
+	data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT, false ) ); ?>'
 ></div>

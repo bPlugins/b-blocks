@@ -75,7 +75,7 @@ const TabListSettings = (props) => {
   }
 
   return <PanelBody className='bPlPanelBody' title={__('Tab Lists', 'b-blocks')} initialOpen={false}>
-    <ItemsPanel {...{ attributes, setAttributes }} handleAdd={handleAddTab} handleDelete={handleRemoveTab} newItem={newItem} design='sortable' itemLabel='Tab' arrKey='tabLists' title='title' ItemSettings={ItemSettings} handleCopy={handleCopyTab} minItem={0} updateObj={updateObj} {...{ activeIndex, setActiveIndex }} />
+    <ItemsPanel {...{ attributes, setAttributes }} handleAdd={handleAddTab} handleDelete={handleRemoveTab} newItem={newItem} design='sortable' itemLabel={__('Tab', 'b-blocks')} arrKey='tabLists' title='title' ItemSettings={ItemSettings} handleCopy={handleCopyTab} minItem={0} updateObj={updateObj} {...{ activeIndex, setActiveIndex }} />
   </PanelBody>
 };
 

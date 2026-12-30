@@ -10,12 +10,19 @@ import { sanitizeHtml } from '../../utils/sanitizeHtml';
  * settings the block offers are passed on, and their text is cleaned first.
  */
 
-const LANGUAGE_KEYS = [ 'search', 'lengthMenu', 'info', 'emptyTable', 'zeroRecords' ];
-const PAGINATE_KEYS = [ 'first', 'last', 'next', 'previous' ];
+// The settings, then the texts render.php adds. Never `url` or `ajax`: they load labels from an address.
+const LANGUAGE_KEYS = [
+	'search', 'lengthMenu', 'info', 'emptyTable', 'zeroRecords', 'paginate',
+	'infoEmpty', 'infoFiltered', 'loadingRecords', 'lengthLabels', 'aria', 'select', 'buttons',
+];
 const LAYOUT_CONTROLS = [ 'pageLength', 'search', 'info', 'paging' ];
 
-const cleanLabels = ( labels, keys ) => Object.fromEntries(
-	keys.filter( ( key ) => 'string' === typeof labels?.[ key ] ).map( ( key ) => [ key, sanitizeHtml( labels[ key ] ) ] )
+// Texts are cleaned, groups of texts (paginate, buttons, …) one by one. Anything else goes, and so do names every object
+// already has (__proto__, constructor): DataTables copies the labels into its own objects.
+const cleanLabels = ( labels ) => 'string' === typeof labels ? sanitizeHtml( labels ) : Object.fromEntries(
+	Object.entries( labels || {} )
+		.filter( ( [ key, label ] ) => ! ( key in {} ) && ( 'string' === typeof label || ( label && 'object' === typeof label ) ) )
+		.map( ( [ key, label ] ) => [ key, cleanLabels( label ) ] )
 );
 
 // Text is cleaned; numbers, booleans and null cannot hold markup; a list or an object is not a cell.
@@ -74,7 +81,7 @@ export const buildDtConfig = ( dt, editorMode = false ) => {
 	if ( cfg.paging ) {
 		cfg.pageLength = dt.paging.pageLength;
 		cfg.pagingType = dt.paging.pagingType;
-		cfg.lengthMenu = [ [ 5, 10, 25, 50, 100, -1 ], [ '5', '10', '25', '50', '100', 'All' ] ];
+		cfg.lengthMenu = [ 5, 10, 25, 50, 100, -1 ];
 	}
 
 	// Search options
@@ -97,12 +104,9 @@ export const buildDtConfig = ( dt, editorMode = false ) => {
 	if ( dt.select?.enabled ) cfg.select       = { style: dt.select.style };
 
 	// Language
-	if ( dt.language ) {
-		cfg.language = {
-			...cleanLabels( dt.language, LANGUAGE_KEYS ),
-			paginate: cleanLabels( dt.language.paginate, PAGINATE_KEYS ),
-		};
-	}
+	cfg.language = Object.fromEntries(
+		Object.entries( cleanLabels( dt.language ) ).filter( ( [ key ] ) => LANGUAGE_KEYS.includes( key ) )
+	);
 
 	// Layout — set slots explicitly: null hides the slot, omitting it lets DT use its default.
 	const layoutSlots = {};

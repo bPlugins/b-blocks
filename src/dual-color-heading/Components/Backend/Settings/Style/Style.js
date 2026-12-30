@@ -61,7 +61,7 @@ const Style = ({ attributes, setAttributes, updateObj, device, gradients }) => {
 				<BtnGroup value={separator.alignment} onChange={(value) => updateObj('separator', value, 'alignment')} options={aligns} isIcon={true} />
 			</PanelRow>
 
-			<BoxControl className="bPlMT20" label="Margin" resetValues={marginResetValues} values={separator.margin} onChange={(value) => updateObj('separator', value, 'margin')} />
+			<BoxControl className="bPlMT20" label={__('Margin', 'b-blocks')} resetValues={marginResetValues} values={separator.margin} onChange={(value) => updateObj('separator', value, 'margin')} />
 
 			{separator.type === "line" && <>
 				<UnitControl className="bPlMT20" label={__("Distance Between Lines", "b-blocks")} labelPosition="left" min={0} max={1000} step={5} value={separator.distance} onChange={(value) => updateObj('separator', value, 'distance')} />
@@ -73,7 +73,7 @@ const Style = ({ attributes, setAttributes, updateObj, device, gradients }) => {
 
 						<UnitControl className="bPlMT20" label={__("Height", "b-blocks")} labelPosition="left" min={0} max={separator[tab.name].height.includes("%") ? 100 : 1000} step={1} value={separator[tab.name].height} onChange={(value) => updateObj('separator', value, tab.name, 'height')} />
 
-						<SolidBackground className="bPlMT20" label="Color" value={separator[tab.name].color} onChange={(value) => updateObj('separator', value, tab.name, 'color')} />
+						<SolidBackground className="bPlMT20" label={__('Color', 'b-blocks')} value={separator[tab.name].color} onChange={(value) => updateObj('separator', value, tab.name, 'color')} />
 
 						<BoxControl className="bPlMT20" label={__("Border Radius", "b-blocks")} values={separator[tab.name].bRadius} resetValues={borderRadiusResetValues} onChange={(value) => updateObj('separator', value, tab.name, 'bRadius')} />
 					</>}
@@ -84,14 +84,14 @@ const Style = ({ attributes, setAttributes, updateObj, device, gradients }) => {
 			{separator.type === "icon" && <>
 				<RangeControl className="bPlMT20" value={separator.iconSize} label={__("Icon Size", "b-blocks")} min={0} max={300} step={1} onChange={(value) => updateObj('separator', value, 'iconSize')} />
 
-				<ColorControl label="Icon Color" color={separator.iconColor} value={separator.iconColor} onChange={(value) => updateObj('separator', value, 'iconColor')} />
+				<ColorControl label={__('Icon Color', 'b-blocks')} color={separator.iconColor} value={separator.iconColor} onChange={(value) => updateObj('separator', value, 'iconColor')} />
 			</>}
 		</PanelBody>}
 
 		{icon.show && <PanelBody className="bPlPanelBody" initialOpen={false} title={__("Icon Style", "b-blocks")} >
 			<RangeControl label={__("Icon Size", "b-blocks")} value={icon.size} min={10} max={550} onChange={(value) => updateObj('icon', value, 'size')} />
 
-			<ColorControl label="Icon Color" color={icon.color} value={icon.color} onChange={(value) => updateObj('icon', value, 'color')} />
+			<ColorControl label={__('Icon Color', 'b-blocks')} color={icon.color} value={icon.color} onChange={(value) => updateObj('icon', value, 'color')} />
 		</PanelBody>}
 	</>
 };

@@ -310,10 +310,10 @@ export const MY_TEMPLATE = {
                 }
               },
               "colors": {
-                "veryWeak": __("#f5222d", 'b-blocks'),
-                "weak": __("#fa8c16", 'b-blocks'),
-                "medium": __("#fadb14", 'b-blocks'),
-                "strong": __("#7cb305", 'b-blocks')
+                "veryWeak": "#f5222d",
+                "weak": "#fa8c16",
+                "medium": "#fadb14",
+                "strong": "#7cb305"
               }
             }
           }
@@ -631,10 +631,10 @@ export const MY_TEMPLATE = {
                 }
               },
               "colors": {
-                "veryWeak": __("#f5222d", 'b-blocks'),
-                "weak": __("#fa8c16", 'b-blocks'),
-                "medium": __("#fadb14", 'b-blocks'),
-                "strong": __("#7cb305", 'b-blocks')
+                "veryWeak": "#f5222d",
+                "weak": "#fa8c16",
+                "medium": "#fadb14",
+                "strong": "#7cb305"
               }
             }
           }
@@ -952,10 +952,10 @@ export const MY_TEMPLATE = {
                 }
               },
               "colors": {
-                "veryWeak": __("#f5222d", 'b-blocks'),
-                "weak": __("#fa8c16", 'b-blocks'),
-                "medium": __("#fadb14", 'b-blocks'),
-                "strong": __("#7cb305", 'b-blocks')
+                "veryWeak": "#f5222d",
+                "weak": "#fa8c16",
+                "medium": "#fadb14",
+                "strong": "#7cb305"
               }
             }
           }
@@ -1273,10 +1273,10 @@ export const MY_TEMPLATE = {
                 }
               },
               "colors": {
-                "veryWeak": __("#f5222d", 'b-blocks'),
-                "weak": __("#fa8c16", 'b-blocks'),
-                "medium": __("#fadb14", 'b-blocks'),
-                "strong": __("#7cb305", 'b-blocks')
+                "veryWeak": "#f5222d",
+                "weak": "#fa8c16",
+                "medium": "#fadb14",
+                "strong": "#7cb305"
               }
             }
           }
@@ -1593,10 +1593,10 @@ export const MY_TEMPLATE = {
                 }
               },
               "colors": {
-                "veryWeak": __("#f5222d", 'b-blocks'),
-                "weak": __("#fa8c16", 'b-blocks'),
-                "medium": __("#fadb14", 'b-blocks'),
-                "strong": __("#7cb305", 'b-blocks')
+                "veryWeak": "#f5222d",
+                "weak": "#fa8c16",
+                "medium": "#fadb14",
+                "strong": "#7cb305"
               }
             }
           }

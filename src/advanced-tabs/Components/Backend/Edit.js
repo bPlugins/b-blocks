@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { useBlockProps, RichText, InnerBlocks } from "@wordpress/block-editor";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -125,14 +126,14 @@ const Edit = (props) => {
 											{tabs.isShowTitle && <RichText
 												tagName={'span'}
 												className="b-blocks-advanced-tabs-button-title"
-												placeholder="Tab Title"
+												placeholder={__('Tab Title', 'b-blocks')}
 												value={item.title}
 												onChange={(value) => updateObj('tabLists', value, index, 'title')}
 											/>}
 
 											{tabs.isShowSubTitle && <RichText
 												className="b-blocks-advanced-tabs-button-subTitle"
-												placeholder="Tab SubTitle"
+												placeholder={__('Tab SubTitle', 'b-blocks')}
 												value={item.subTitle}
 												onChange={(value) => updateObj('tabLists', value, index, 'subTitle')}
 											/>}
@@ -149,19 +150,10 @@ const Edit = (props) => {
 								<Dashicon icon="plus" />
 							</div>
 						</div>
-						{/* </div> */}
 
 						<div className="b-blocks-advanced-tabs-contents" ref={tabContentRef}>
 							<InnerBlocks
 								templateLock={false}
-								// template={(tabs || []).map((item, index) => [
-								// 	CHILD_TAB_BLOCK,
-								// 	{
-								// 		// tabId: String(index + 1),
-								// 		// tabParentId: blockId,
-								// 		lock: { remove: true, move: true }
-								// 	}
-								// ])}
 								renderAppender={false}
 							/>
 						</div>

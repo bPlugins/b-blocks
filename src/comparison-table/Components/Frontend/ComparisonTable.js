@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { __ } from '@wordpress/i18n';
 
 import { defaultCaption, migrate, P, splitColumns, wrapperClasses } from '../../utils/data';
 import { checkIcon, crossIcon } from '../../utils/icons';
@@ -75,11 +76,11 @@ const ComparisonTable = ({ attributes, isBackend = false }) => {
 
 	if (!hasData) {
 		return <p className={`${P}-empty`}>
-			{'No comparison data to display. Add columns and rows in the block sidebar.'}
+			{__('No comparison data to display. Add columns and rows in the block sidebar.', 'b-blocks')}
 		</p>;
 	}
 
-	const scrollLabel = 'Scroll horizontally to see all columns.';
+	const scrollLabel = __('Scroll horizontally to see all columns.', 'b-blocks');
 
 	const bubble = tip ? <div
 		className={`${P}-tooltip-bubble${tip.flipped ? ' is-flipped' : ''}`}
@@ -100,7 +101,7 @@ const ComparisonTable = ({ attributes, isBackend = false }) => {
 						<th scope='col' data-col='feature' className={`${P}-feature-col`}>
 							{feature?.label || feature?.icon
 								? headContent(feature, !!feature?.isFeatured)
-								: <span className='screen-reader-text'>Feature</span>}
+								: <span className='screen-reader-text'>{__('Feature', 'b-blocks')}</span>}
 						</th>
 
 						{plans.map((column, index) => {
@@ -125,11 +126,11 @@ const ComparisonTable = ({ attributes, isBackend = false }) => {
 									onFocus={(e) => showTip(e, row.tooltip)}
 									onBlur={hideTip}
 								>
-									{row?.label || <span className='screen-reader-text'>Feature</span>}
+									{row?.label || <span className='screen-reader-text'>{__('Feature', 'b-blocks')}</span>}
 	
 									<span className='screen-reader-text'>{row.tooltip}</span>
 								</span>
-								: row?.label || <span className='screen-reader-text'>Feature</span>}
+								: row?.label || <span className='screen-reader-text'>{__('Feature', 'b-blocks')}</span>}
 						</th>
 
 						{plans.map((_column, cellIndex) => {
@@ -140,7 +141,7 @@ const ComparisonTable = ({ attributes, isBackend = false }) => {
 								return <td key={cellIndex} data-col={cellIndex} data-label={plans[cellIndex]?.label || ''} className={cellClass}>
 									{cell.text || <>
 										<span aria-hidden='true'>&mdash;</span>
-										<span className='screen-reader-text'>Not specified</span>
+										<span className='screen-reader-text'>{__('Not specified', 'b-blocks')}</span>
 									</>}
 								</td>;
 							}
@@ -148,7 +149,7 @@ const ComparisonTable = ({ attributes, isBackend = false }) => {
 							return <td key={cellIndex} data-col={cellIndex} data-label={plans[cellIndex]?.label || ''} className={cellClass}>
 								<span className={`${P}-cell-icon ${cell.value ? 'is-yes' : 'is-no'}`}>
 									{mark(!!cell.value)}
-									<span className='screen-reader-text'>{cell.value ? 'Yes' : 'No'}</span>
+									<span className='screen-reader-text'>{cell.value ? __('Yes', 'b-blocks') : __('No', 'b-blocks')}</span>
 								</span>
 							</td>;
 						})}

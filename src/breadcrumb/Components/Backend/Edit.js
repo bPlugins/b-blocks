@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { useBlockProps } from '@wordpress/block-editor';
 
 import Settings from './Settings/Settings';
@@ -17,10 +18,10 @@ const Edit = props => {
 			label: home.label
 		}),
 		{
-			label: 'Template'
+			label: __('Template', 'b-blocks')
 		},
 		{
-			label: 'Current Page'
+			label: __('Current Page', 'b-blocks')
 		}
 	].filter(Boolean);
 

@@ -11,9 +11,8 @@ import RenderNestedList from '../../Common/RenderNestedList';
 import { sanitizeHtml } from '../../../../utils/sanitizeHtml';
 const TableContents = ({ attributes, setAttributes, id }) => {
     const [toggle, setToggle] = useState(true);
-    // const [content, setContent] = useState([]);
     const [contentsAttr, setContentsAttr] = useState();
-    const { boxList, header, title, tagName, minimize, markup, sticky, isNested = false } = attributes;
+    const { boxList, header, title, tagName, minimize, markup, isNested = false } = attributes;
 
     const accordion = useRef();
     const titleRef = useRef();
@@ -55,31 +54,14 @@ const TableContents = ({ attributes, setAttributes, id }) => {
     const nestedHeadings = isNested ? headingTree(headings) : headings;
     return <>
         <Style attributes={attributes} id={id} />
-        <div ref={accordion} className={`bblocks-tbcn-accordion ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}  `}>
+        <div ref={accordion} className="bblocks-tbcn-accordion">
             <div ref={titleRef} className="bblocks-tbcn-accordion-title">
                 <DynamicTag className="bblocks-tbcn-content-table-title" style={{ margin: "0", color: header.txtColor }} tagName={['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span'].includes(title?.tag) ? title.tag : 'h3'} dangerouslySetInnerHTML={{ __html: sanitizeHtml( title?.text ) }} />
-                {/* {minimize.toggle && <>{toggle ? <i style={{ color: header.iconColor }} className={minimize.collapseIcon}></i> : <i style={{ color: header.iconColor }} className={minimize.expandIcon}></i>}</>} */}
 
                 {minimize.toggle && <>{toggle ? collapseIcons.map(({ value: val, icon }, idx) => val === minimize.collapseIcon && <span key={`expand-${idx}`}>{icon}</span>) : expandIcons.map(({ value: val, icon }, idx) => val === minimize.expandIcon && <span key={`expand-${idx}`}>{icon}</span>)}</>}
             </div>
             <div ref={accordionPanel} className="bblocks-tbcn-panel" >
                 {content?.length > 1 ? (<>
-                    {/* <ol className="bblocks-tbcn-panel-table-container-order-list">
-                        {Array.from(content).map(
-                            (headingElement, idx) =>
-                                headingElement.className !== "bblocks-tbcn-content-table-title" &&
-                                headingElement.textContent.length > 1 &&  <li className="bblocks-tbcn-panel-table-list-items" onClick={() => setContentsAttr(idx)} key={JSON.stringify(headingElement.textContent)+1}>
-                                            {markup.view !== "decimal" && <span>
-                                                {bullets.map(({ value: val, icon }) => val === markup.icon && icon)}
-            
-                                            </span>}
-                                            <a className={`bblocks-tbcn-table-content-anchor-list ${idx === contentsAttr ? "item-active" : ""}`} href={`#bppb-heading-anchor-${idx}`}>
-                                                {headingElement.textContent}
-                                            </a>
-                                </li>
-                                
-                        )}
-                    </ol> */}
                     <RenderNestedList
                         items={nestedHeadings}
                         markup={markup}

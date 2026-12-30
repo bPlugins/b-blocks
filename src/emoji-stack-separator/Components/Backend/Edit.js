@@ -8,20 +8,10 @@ const Edit = (props) => {
 const { align } = attributes;
 
     const blockProps = useBlockProps( {
-        className: `align${ align }`,
+        className: align ? `align${ align }` : '',
     } );
 
     return <>
-            {/* <BlockControls>
-                <AlignmentToolbar
-                    value={ align }
-                    onChange={ ( newAlign ) => setAttributes( { align: newAlign } ) }
-                    alignmentControls={ [
-                        { icon: 'align-wide', title: __( 'Wide width', 'b-blocks' ), align: 'wide' },
-                        { icon: 'align-full-width', title: __( 'Full width', 'b-blocks' ), align: 'full' },
-                    ] }
-                />
-            </BlockControls> */}
             <Settings {...props} />
             <Style attributes={attributes} id={`block-${clientId}`} />
             <div {...blockProps}>

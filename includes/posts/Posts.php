@@ -10,6 +10,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once B_BLOCKS_DIR_PATH . '/includes/posts/Functions.php';
 
 class Posts{
+	/** The most posts one block lists: "all posts" on a site with thousands of them would never finish loading. */
+	const MAX_POSTS = 1000;
+
 	static function query( $attributes ){
 		// The attributes read here, each by its name.
 		$postType = $attributes['postType'] ?? null;
@@ -33,10 +36,10 @@ class Posts{
 
 		$query = array_merge( [
 			'post_type'			=> $postType,
-			'posts_per_page'	=> $isPostsPerPageAll ? -1 : $postsPerPage,
+			'posts_per_page'	=> $isPostsPerPageAll || (int) $postsPerPage < 0 ? self::MAX_POSTS : min( self::MAX_POSTS, (int) $postsPerPage ),
 			'orderby'			=> $postsOrderBy,
 			'order'				=> $postsOrder,
-			'offset'			=> $isPostsPerPageAll ? 0 : $postsOffset,
+			'offset'			=> $isPostsPerPageAll ? 0 : max( 0, (int) $postsOffset ),
 			'has_password'		=> false,
 			'post_status'		=> 'publish'
 		], $defaultPostQuery );
@@ -47,22 +50,24 @@ class Posts{
 	static function getPosts( $attributes, $pageNumber = 1 ){
 		// The attributes read here, each by its name.
 		$isPostsPerPageAll = $attributes['isPostsPerPageAll'] ?? null;
-		$postsPerPage = $attributes['postsPerPage'] ?? null;
-		$postsOffset = $attributes['postsOffset'] ?? null;
+		$postsPerPage = (int) ( $attributes['postsPerPage'] ?? 0 );
+		$postsOffset = (int) ( $attributes['postsOffset'] ?? 0 );
 		$postType = $attributes['postType'] ?? null;
 		$isExcerptFromContent = $attributes['isExcerptFromContent'] ?? null;
 		$excerptLength = $attributes['excerptLength'] ?? null;
 
 		$attributes['isPostsPerPageAll'] = 'true' === $isPostsPerPageAll;
 
-		$newArgs = wp_parse_args( [ 'offset' => ( $postsPerPage * ( $pageNumber - 1 ) ) + $postsOffset ], self::query( $attributes ) );
+		// "All posts" (-1) starts at the first one.
+		$newArgs = wp_parse_args( [ 'offset' => $postsPerPage < 0 ? 0 : max( 0, ( $postsPerPage * ( $pageNumber - 1 ) ) + $postsOffset ) ], self::query( $attributes ) );
 		$posts = Functions::arrangedPosts(
 			get_posts( $newArgs ),
 			$postType,
 			'full',
 			'M j, Y',
 			$isExcerptFromContent || 'true' === $isExcerptFromContent,
-			$excerptLength
+			$excerptLength,
+			(bool) ( $attributes['isExcerpt'] ?? true )
 		);
 
 		return $posts;
@@ -112,7 +117,7 @@ class Posts{
 		$colD = $columns['desktop'] ?? 3;
 		$colT = $columns['tablet'] ?? 2;
 		$colM = $columns['mobile'] ?? 1;
-		$gridClass = $prefix ."LayoutGrid columns-$colD columns-tablet-$colT columns-mobile-$colM";
+		$gridClass = $prefix ."LayoutGrid bBlocksColumns-$colD bBlocksColumnsTablet-$colT bBlocksColumnsMobile-$colM" . \BBlocks\Inc\RegisterBlocks::oldClass( "columns-$colD columns-tablet-$colT columns-mobile-$colM" );
 
 		$placeholderId = wp_unique_id( $prefix .'LoadingPlaceholder-' );
 

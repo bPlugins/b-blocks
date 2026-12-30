@@ -11,10 +11,10 @@ const LabelStyles = ({ attributes, updateObj, device }) => {
       <Label className='flex1'>{__('Label Position', 'b-blocks')}</Label>
     <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={label.position} onChange={(val) => updateObj('styles',val,'label','position')} >
 
-      <ToggleGroupControlOptionIcon label="Top" value="top" icon={<TopIcon />} />
-      <ToggleGroupControlOptionIcon label="Bottom" value="bottom" icon={<BottomIcon />} />
-      <ToggleGroupControlOptionIcon label="Left" value="left" icon={<LeftIcon />} />
-      <ToggleGroupControlOptionIcon label="Right" value="right" icon={<RightIcon />} />
+      <ToggleGroupControlOptionIcon label={__('Top', 'b-blocks')} value="top" icon={<TopIcon />} />
+      <ToggleGroupControlOptionIcon label={__('Bottom', 'b-blocks')} value="bottom" icon={<BottomIcon />} />
+      <ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value="left" icon={<LeftIcon />} />
+      <ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value="right" icon={<RightIcon />} />
 
     </ToggleGroupControl>
     </Flex>

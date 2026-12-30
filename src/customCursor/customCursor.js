@@ -34,7 +34,7 @@ const CustomCursor = ({ cursorInfo }) => {
 
   const cursorCssVar = {
     ...((isSet(filteredData?.shape?.customImg?.img) && filteredData?.source == "predefined") && { cursor: `url(${filteredData?.shape?.customImg?.img}), pointer` }),
-    ...(filteredData?.source == "shape" && { cursor: enableCursor ? "auto" : "none" }),
+    ...(filteredData?.source == "shape" && { cursor: enableCursor || !['follow', 'blob', 'dot', 'elastic'].includes(filteredData?.shape?.type) ? "auto" : "none" }),
     ...(filteredData?.source == "customUrl" && { cursor: `url(${filteredData?.shape?.customImg?.url}), pointer` }),
   }
 

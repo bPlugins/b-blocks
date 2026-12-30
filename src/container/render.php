@@ -130,7 +130,7 @@ wp_styles()->add_data( 'b-blocks-container-inline', 'after', array_merge( [ wp_s
 >
 	<div class='<?php echo esc_attr( $prefix ) ?>'>
 		<?php if( ( $shape['top']['uploadSvg']['url'] ?? null ) || 'none' !== ( $shape['top']['type'] ?? null ) ){ ?>
-			<div class='bBlocksContainerShape bBlocksContainerShapeTop shaped topShaped'></div>
+			<div class='bBlocksContainerShape bBlocksContainerShapeTop<?php echo esc_attr( \BBlocks\Inc\RegisterBlocks::oldClass( 'shaped topShaped' ) ); ?>'></div>
 		<?php } ?>
 
 		<div class='<?php echo esc_attr( $prefix ) ?>Content is-layout-constrained wp-block-b-blocks-container-is-layout-constrained'>
@@ -138,7 +138,7 @@ wp_styles()->add_data( 'b-blocks-container-inline', 'after', array_merge( [ wp_s
 		</div>
 
 		<?php if( ( $shape['bottom']['uploadSvg']['url'] ?? null ) || 'none' !== ( $shape['bottom']['type'] ?? null ) ){ ?>
-			<div class='bBlocksContainerShape bBlocksContainerShapeBottom shaped bottomShaped'></div>
+			<div class='bBlocksContainerShape bBlocksContainerShapeBottom<?php echo esc_attr( \BBlocks\Inc\RegisterBlocks::oldClass( 'shaped bottomShaped' ) ); ?>'></div>
 		<?php } ?>
 	</div>
 </div>

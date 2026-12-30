@@ -1,4 +1,5 @@
 import { getColorsCSS, getBorderCSS, getIconCSS, getSpaceCSS, getTypoCSS, isValidCSS } from '../../../../../bpl-tools/utils/getCSS';
+import { mobileBreakpoint, tabBreakpoint } from '../../../../../bpl-tools/utils/data';
 import { prefix } from '../../utils/data';
 import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
 
@@ -7,7 +8,7 @@ const Style = ({ attributes, id }) => {
 
 	const mainSl = `#${id}`;
 	const btnGroupSl = `${mainSl} .${prefix}`;
-	const btnSeparatorSl = `${btnGroupSl} .btnSeparator`;
+	const btnSeparatorSl = `${btnGroupSl} .bBlocksBtnSeparator`;
 
 	const sepTextFontSize = sepTextTypo?.fontSize?.desktop || sepTextTypo?.fontSize;
 
@@ -37,10 +38,10 @@ const Style = ({ attributes, id }) => {
 			width: ${sanitizeCSSValue('0px' !== width && '0%' !== width && '0em' !== width ? width : 'auto')};
 			${isValidCSS('gap', gap?.desktop)}
 		}
-		${btnGroupSl}.layout-row{
+		${btnGroupSl}.bBlocksButtonGroupLayout-row{
 			${isValidCSS('justify-content', alignment.desktop.horizontal)}
 		}
-		${btnGroupSl}.layout-column{
+		${btnGroupSl}.bBlocksButtonGroupLayout-column{
 			${isValidCSS('justify-content', alignment.desktop.vertical)}
 		}
 		${btnGroupSl} .bBlocksBtn{
@@ -50,21 +51,21 @@ const Style = ({ attributes, id }) => {
 			padding: ${getSpaceCSS(btnPadding)};
 		}
 
-		${btnGroupSl} .btnOne{
+		${btnGroupSl} .bBlocksBtnOne{
 			${getBorderCSS(btnOneBorder) || 'border-radius: 50px;'}
 			${getColorsCSS(btnOneColors)}
 			border-radius: ${sanitizeCSSValue(btnOneBorder?.radius || '50px')} 0 0 ${sanitizeCSSValue(btnOneBorder?.radius || '50px')};
 		}
-		${btnGroupSl} .btnOne:hover{
+		${btnGroupSl} .bBlocksBtnOne:hover{
 			${getColorsCSS(btnOneHovColors)}
 		}
 
-		${btnGroupSl} .btnTwo{
+		${btnGroupSl} .bBlocksBtnTwo{
 			${getBorderCSS(btnTwoBorder) || 'border-radius: 50px;'}
 			${getColorsCSS(btnTwoColors)}
 			border-radius: 0 ${sanitizeCSSValue(btnTwoBorder?.radius || '50px')} ${sanitizeCSSValue(btnTwoBorder?.radius || '50px')} 0;
 		}
-		${btnGroupSl} .btnTwo:hover{
+		${btnGroupSl} .bBlocksBtnTwo:hover{
 			${getColorsCSS(btnTwoHovColors)}
 		}
 
@@ -80,6 +81,21 @@ const Style = ({ attributes, id }) => {
 		${btnSeparatorSl} i{
 			${getIconCSS({ ...sepIcon, gradient: sepIcon?.gradient && sanitizeCSSValue(sepIcon.gradient) })}
 		}
+
+		${[['tablet', tabBreakpoint], ['mobile', mobileBreakpoint]].map(([device, media]) => `${media}{
+			${mainSl}{
+				${layout === 'column' ? isValidCSS('text-align', alignment[device]?.vertical) : ''}
+			}
+			${btnGroupSl}{
+				${isValidCSS('gap', gap?.[device])}
+			}
+			${btnGroupSl}.bBlocksButtonGroupLayout-row{
+				${isValidCSS('justify-content', alignment[device]?.horizontal)}
+			}
+			${btnGroupSl}.bBlocksButtonGroupLayout-column{
+				${isValidCSS('justify-content', alignment[device]?.vertical)}
+			}
+		}`).join('')}
 		`.replace(/\s+/g, ' ')
 	}} />;
 }

@@ -14,12 +14,6 @@ export const themeOptions = [
 	{ label: __('Stacked — elevated coloured cards', 'b-blocks'), value: 'stacked' }
 ];
 
-export const alignmentOptions = [
-	{ label: __('Left', 'b-blocks'), value: 'left' },
-	{ label: __('Center', 'b-blocks'), value: 'center' },
-	{ label: __('Right', 'b-blocks'), value: 'right' }
-];
-
 export const cellTypeSelect = [
 	{ label: __('Icon (yes/no)', 'b-blocks'), value: 'icon' },
 	{ label: __('Text', 'b-blocks'), value: 'text' }

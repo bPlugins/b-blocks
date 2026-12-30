@@ -8,6 +8,9 @@ const Style = ({ attributes, id }) => {
 		__html: `
 			${mainSl}{
 				${getBackgroundCSS(styles.normal.bg)}
+			}
+
+			${0.2 === styles.hover.transition ? mainSl : mainSl + mainSl}{
 				transition:background ${sanitizeCSSValue(styles.hover.transition)}s ease-in-out;
 			}
 

@@ -16,9 +16,6 @@ $hAligns: left, center, right, space-between;
 
 	.bBlocksNavigation {
 
-		// &:where(nav){
-		// 	background: blue;
-		// }
 		.wp-block-navigation {
 			.wp-block-navigation__container {
 				gap: 0 !important;
@@ -63,7 +60,7 @@ $hAligns: left, center, right, space-between;
 		}
 
 		@each $align in $vAligns {
-			&.vertical-align-#{$align} {
+			&.bBlocksNavigation-vertical-align-#{$align} {
 				.wp-block-navigation {
 					.wp-block-navigation__container {
 						.wp-block-navigation-item {
@@ -77,7 +74,7 @@ $hAligns: left, center, right, space-between;
 		@each $hAlign in $hAligns {
 			$justify: if($hAlign==space-between, justify, $hAlign);
 
-			&.horizontal-align-#{$justify} {
+			&.bBlocksNavigation-horizontal-align-#{$justify} {
 				.wp-block-navigation {
 					.wp-block-navigation__container {
 						justify-content: $hAlign;
@@ -89,7 +86,6 @@ $hAligns: left, center, right, space-between;
 		&.is-vertical {
 			.wp-block-navigation {
 				.wp-block-navigation__container {
-					// display: grid !important;
 					flex-direction: column;
 					gap: initial;
 					justify-content: flex-start;
@@ -112,7 +108,7 @@ $hAligns: left, center, right, space-between;
 			}
 		}
 
-		&.is-always {
+		&.bBlocksNavigation-is-always {
 			.wp-block-navigation {
 				.wp-block-navigation__responsive-container-open {
 					display: block;
@@ -124,7 +120,7 @@ $hAligns: left, center, right, space-between;
 			}
 		}
 
-		&.is-off {
+		&.bBlocksNavigation-is-off {
 			.wp-block-navigation {
 				.wp-block-navigation__responsive-container-open {
 					display: none;
@@ -141,7 +137,7 @@ $hAligns: left, center, right, space-between;
 			}
 		}
 
-		&.no-wrap {
+		&.bBlocksNavigation-no-wrap {
 			.wp-block-navigation {
 				.wp-block-navigation__responsive-container {
 					.wp-block-navigation__container {

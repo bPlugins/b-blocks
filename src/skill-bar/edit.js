@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 
 import { useBlockProps, InspectorControls, BlockControls } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, SelectControl, TextControl, ColorPicker, Button, ToolbarGroup, ToolbarButton } from '@wordpress/components';
@@ -324,7 +324,7 @@ export default function Edit({ attributes, setAttributes }) {
 							label={__('Select Skill', 'b-blocks')}
 							value={selectedSkillIndex}
 							options={skills.map((skill, index) => ({
-								label: skill.title || `Skill ${index + 1}`,
+								label: skill.title || /* translators: %d: number of the skill */ sprintf(__('Skill %d', 'b-blocks'), index + 1),
 								value: index,
 							}))}
 							onChange={(value) => setSelectedSkillIndex(parseInt(value, 10))}

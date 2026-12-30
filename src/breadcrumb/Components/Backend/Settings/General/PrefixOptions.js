@@ -12,14 +12,12 @@ const PrefixOptions = ({ attributes, updateObj }) => {
 {options.isShowPrefix && <Fragment>
     <ToggleControl label={__('Before Separator', 'b-blocks')} checked={options?.isBeforeSeparator} onChange={(val) => updateObj('options', val, 'isBeforeSeparator')} />
     
-    {/* <Flex className='bPlMT10'> */}
       <Label className='flex1 bPlMB0 bPlMT10'>{__('Prefix Type', 'b-blocks')}</Label>
       <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={prefix?.type} onChange={(val) => updateObj('prefix', val, 'type')} isDeselectable >
         <ToggleGroupControlOption label={__('Text', 'b-blocks')} value='text' />
         <ToggleGroupControlOption label={__('Icon', 'b-blocks')} value='library' />
         <ToggleGroupControlOption label={__('Image', 'b-blocks')} value='image' />
       </ToggleGroupControl>
-    {/* </Flex> */}
 
     {
       prefix.type === 'text' && <TextControl className='bPlMT10' label={__('Prefix Text', 'b-blocks')} value={prefix?.text} onChange={(val) => updateObj('prefix', val, 'text')} />

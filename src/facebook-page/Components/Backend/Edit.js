@@ -23,7 +23,7 @@ const Edit = props => {
     },[data,isLoading])
 
     return  <>
-        <Settings {...{ attributes, setAttributes, updateObj, facebookKey }} />
+        <Settings {...{ attributes, setAttributes, updateObj }} />
 
             <div {...useBlockProps()} >
                 <Style attributes={attributes} id={`block-${clientId}`} isBackend={true} />

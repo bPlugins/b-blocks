@@ -7,7 +7,8 @@ $id = wp_unique_id( 'bBlocksList-' );
 $attributes = BBlocks\Inc\Sanitize::attributes( $attributes );
 
 // javascript: and other unsafe links never reach the page.
-foreach ( $attributes['items'] ?? [] as $i => $item ) {
+$attributes['items'] = isset( $attributes['items'] ) && is_array( $attributes['items'] ) ? $attributes['items'] : [];
+foreach ( $attributes['items'] as $i => $item ) {
 	if ( is_array( $item ) && isset( $item['link'] ) ) {
 		$attributes['items'][ $i ]['link'] = is_string( $item['link'] ) ? esc_url_raw( $item['link'] ) : '';
 	}

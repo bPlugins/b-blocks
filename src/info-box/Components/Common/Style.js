@@ -14,9 +14,9 @@ const Style = ({ attributes, id }) => {
 		${getTypoCSS('', titleTypo)?.googleFontLink}
 		${getTypoCSS('', descTypo)?.googleFontLink}
 		${getTypoCSS('', btnTypo)?.googleFontLink}
-		${getTypoCSS(`${infoBoxSl} .infoBoxTitle`, titleTypo)?.styles}
-		${getTypoCSS(`${infoBoxSl} .infoBoxDescription`, descTypo)?.styles}
-		${getTypoCSS(`${infoBoxSl} .infoBoxButton`, btnTypo)?.styles}
+		${getTypoCSS(`${infoBoxSl} .bBlocksInfoBoxTitle`, titleTypo)?.styles}
+		${getTypoCSS(`${infoBoxSl} .bBlocksInfoBoxDescription`, descTypo)?.styles}
+		${getTypoCSS(`${infoBoxSl} .bBlocksInfoBoxButton`, btnTypo)?.styles}
 
 		${mainSl}{
 			text-align: ${sanitizeCSSValue(infoBoxAlign)};
@@ -29,26 +29,26 @@ const Style = ({ attributes, id }) => {
 			${getBorderCSS(border)}
 			box-shadow: ${sanitizeCSSValue(getShadowCSS(shadow))};
 		}
-		${infoBoxSl} .infoBoxIcon{
+		${infoBoxSl} .bBlocksInfoBoxIcon{
 			margin: ${getSpaceCSS(iconMargin)};
 		}
-		${infoBoxSl} .infoBoxIcon i{
+		${infoBoxSl} .bBlocksInfoBoxIcon i{
 			${getIconCSS({ ...icon, gradient: icon?.gradient && sanitizeCSSValue(icon.gradient) })}
 		}
-		${infoBoxSl} .infoBoxTitle{
+		${infoBoxSl} .bBlocksInfoBoxTitle{
 			color: ${sanitizeCSSValue(titleColor)};
 			margin: ${getSpaceCSS(titleMargin)};
 		}
-		${infoBoxSl} .infoBoxDescription{
+		${infoBoxSl} .bBlocksInfoBoxDescription{
 			color: ${sanitizeCSSValue(descColor)};
 			margin: ${getSpaceCSS(descMargin)};
 		}
-		${infoBoxSl} .infoBoxButton{
+		${infoBoxSl} .bBlocksInfoBoxButton{
 			${getColorsCSS(btnColors)}
 			padding: ${getSpaceCSS(btnPadding)};
 			${getBorderCSS(btnBorder)}
 		}
-		${infoBoxSl} .infoBoxButton:hover{
+		${infoBoxSl} .bBlocksInfoBoxButton:hover{
 			${getColorsCSS(btnHovColors)}
 		}
 	`}} />;

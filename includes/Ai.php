@@ -133,7 +133,6 @@ class BBlocksAi{
 		$generated_content = $this->call_ai_service( $prompt, $length, $tone, $custom_words );
 		
 		if ( is_wp_error( $generated_content ) ) {
-			// wp_send_json_success( ['conteddnt' => $generated_content] );
 			wp_send_json_error( [ 
 				'message' => $generated_content->get_error_message()
 			] );
@@ -156,13 +155,11 @@ class BBlocksAi{
 		// Check if API key is set
 		if ( empty( $api_key ) ) {
 			wp_send_json_error( [ 'message' => __( 'No OpenAI API key is set. Add one under bBlocks → Settings → Integration.', 'b-blocks' ) ] );
-			// return new WP_Error( 'missing_api_key', 'OpenAI API key is not configured. Please set it in Settings > AI Content Generator.' );
 		}
 
 		// Remove strict validation - just check if it's not empty
 		if ( empty( trim( $api_key ) )) {
 			wp_send_json_error( [ 'message' => __( 'The OpenAI API key is empty. Check it under bBlocks → Settings → Integration.', 'b-blocks' ) ] );
-			// return new WP_Error( 'invalid_api_key', 'API key appears to be empty. Please check your settings.' );
 		}
 
 		// Keys must match the Length / Tone options in ContentGenerateApi.js
@@ -224,7 +221,6 @@ class BBlocksAi{
 		
 		if ( is_wp_error( $response ) ) {
 			wp_send_json_error( [ 'message' => sprintf( /* translators: %s: the error WordPress reported */ __( 'Could not connect to OpenAI: %s', 'b-blocks' ), $response->get_error_message() ) ] );
-			// return new WP_Error( 'api_connection_error', 'Failed to connect to OpenAI API: ' . $response->get_error_message() );
 		}
 		
 		$response_code = wp_remote_retrieve_response_code( $response );
@@ -233,7 +229,6 @@ class BBlocksAi{
 		
 		if ( $response_code === 401 ) {
 			wp_send_json_error( [ 'message' => __( 'This OpenAI API key is not valid. Check it under bBlocks → Settings → Integration.', 'b-blocks' ) ] );
-			// return new WP_Error( 'invalid_api_key', 'Invalid OpenAI API key. Please check your API key in the plugin settings.' );
 		}
 		
 		if ( $response_code === 429 ) {
@@ -242,13 +237,11 @@ class BBlocksAi{
 				$error_message = $data['error']['message'];
 			}
 			wp_send_json_error( [ 'message' => $error_message ] );
-			// return new WP_Error( 'rate_limit', $error_message );
 		}
 		
 		if ( $response_code !== 200 ) {
 			$error_message = isset( $data['error']['message'] ) ? $data['error']['message'] : sprintf( /* translators: %d: HTTP status code */ __( 'OpenAI API error (HTTP %d).', 'b-blocks' ), $response_code );
 			wp_send_json_error( [ 'message' => $error_message ] );
-			// return new \WP_Error( 'api_error', $error_message );
 		}
 		
 		$content = trim( (string) ( $data['choices'][0]['message']['content'] ?? '' ) );
@@ -259,10 +252,8 @@ class BBlocksAi{
 
 		if ( '' !== $content ) {
 			wp_send_json_success( [ 'content' => $content ] );
-			// return trim( $data['choices'][0]['message']['content'] );
 		}
 		wp_send_json_error( [ 'message' => __( 'OpenAI sent an answer in an unexpected format. Try again.', 'b-blocks' ) ] );
-		// return new WP_Error( 'invalid_response', 'Invalid response format from AI service' );
 	}
 }
 new BBlocksAi();

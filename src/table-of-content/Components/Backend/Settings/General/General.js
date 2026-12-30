@@ -11,7 +11,6 @@ const General = (props) => {
 
         <TableContentSettings attributes={attributes} setAttributes={setAttributes} />
         {theme === "default" && <DefaultSettings attributes={attributes} setAttributes={setAttributes} />}
-        {/* <StickySettings attributes={attributes} setAttributes={setAttributes} /> */}
     </>
 };
 export default General;

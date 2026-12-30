@@ -12,7 +12,7 @@ const Range = ({ id, name, value, setValue, opts, helpId }) => {
 			onChange={(e) => setValue(e.target.value)}
 			{...(helpId ? { 'aria-describedby': helpId } : {})}
 		/>
-		{'bubble' === opts.showValue && <output className='b-blocks-input-field-range-bubble' htmlFor={id} style={{ left: `${percent}%` }}>{shown}</output>}
+		{'bubble' === opts.showValue && <output className='b-blocks-input-field-range-bubble' htmlFor={id} style={{ insetInlineStart: `${percent}%` }}>{shown}</output>}
 	</div>;
 };
 export default Range;

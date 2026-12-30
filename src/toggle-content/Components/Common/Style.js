@@ -65,6 +65,9 @@ const style = ( attributes, id ) => {
 			${isValidCSS('transform', toggle.width ? `translateX(calc(${toggle.width ? toggle.width:'60px'} - ${toggle.height?toggle.height:'30px'}))` : '')}
 			${getBackgroundCSS(toggle.active.color)}
 		}
+		[dir="rtl"] ${activeSwitchBallSl}{
+			${isValidCSS('transform', toggle.width ? `translateX(calc(${toggle.height ? toggle.height : '30px'} - ${toggle.width}))` : '')}
+		}
 		${inActiveSwitchBallSl}{
 			${getBackgroundCSS(toggle.inactive.color)}
 		}

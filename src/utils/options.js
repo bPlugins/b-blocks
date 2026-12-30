@@ -9,38 +9,11 @@ export const allTabs = [
 	{ name: 'style', title: __('Style', 'b-blocks') },
 	{ name: 'advanced', title: __('Advanced', 'b-blocks') }
 ];
-export const fontSizes = [
-	{ name: 'Small', slug: 'small', size: 13 },
-	{ name: 'Normal', slug: 'normal', size: 16 },
-	{ name: 'Medium', slug: 'medium', size: 20 },
-	{ name: 'Large', slug: 'large', size: 36 },
-	{ name: 'Huge', slug: 'huge', size: 48 }
-];
-
-export const colors = [
-	{ name: 'Black', color: '#000' },
-	{ name: 'White', color: '#fff' },
-	{ name: 'Primary', color: '#146EF5' },
-	{ name: 'Secondary', color: '#FF7A00' }
-];
-
 export const aligns = [
-	{ label: 'Left', value: 'left', icon: 'editor-alignleft' },
-	{ label: 'Center', value: 'center', icon: 'editor-aligncenter' },
-	{ label: 'Right', value: 'right', icon: 'editor-alignright' },
-	{ label: 'Justify', value: 'justify', icon: 'editor-justify' }
-];
-
-export const postsOrdersBy = [
-	{ label: 'Author', value: 'author' },
-	{ label: 'Title', value: 'title' },
-	{ label: 'Date', value: 'date' },
-	{ label: 'Last Modified', value: 'modified' }
-];
-
-export const postsOrders = [
-	{ label: 'Ascending', value: 'asc' },
-	{ label: 'Descending', value: 'desc' }
+	{ label: __('Left', 'b-blocks'), value: 'left', icon: 'editor-alignleft' },
+	{ label: __('Center', 'b-blocks'), value: 'center', icon: 'editor-aligncenter' },
+	{ label: __('Right', 'b-blocks'), value: 'right', icon: 'editor-alignright' },
+	{ label: __('Justify', 'b-blocks'), value: 'justify', icon: 'editor-justify' }
 ];
 
 export const normalHoverTabs = [
@@ -49,10 +22,10 @@ export const normalHoverTabs = [
 ];
 
 export const flexPos = [
-	{ label: 'Start', value: 'flex-start' },
-	{ label: 'End', value: 'flex-end' },
-	{ label: 'Center', value: 'center' },
-	{ label: 'Space Around', value: 'space-around' },
-	{ label: 'Space Between', value: 'space-between' },
-	{ label: 'Space Evenly', value: 'space-evenly' }
+	{ label: __('Start', 'b-blocks'), value: 'flex-start' },
+	{ label: __('End', 'b-blocks'), value: 'flex-end' },
+	{ label: __('Center', 'b-blocks'), value: 'center' },
+	{ label: __('Space Around', 'b-blocks'), value: 'space-around' },
+	{ label: __('Space Between', 'b-blocks'), value: 'space-between' },
+	{ label: __('Space Evenly', 'b-blocks'), value: 'space-evenly' }
 ];

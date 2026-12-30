@@ -1,4 +1,4 @@
-const useLightbox = ({ shown, captionSource, linkTo, lightbox, lightboxStyle, id }) => {
+const useLightbox = ({ shown, captionSource, linkTo, lightbox, lightboxStyle, bbTexts, id }) => {
 
 	const captionOf = { title: 'title', caption: 'caption', alt: 'alt' }[captionSource];
 	const lightboxCaptions = shown.map(({ image }) => (captionOf && 'caption' !== captionOf ? String(image?.[captionOf] || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : (image?.caption || '')));
@@ -31,6 +31,7 @@ const useLightbox = ({ shown, captionSource, linkTo, lightbox, lightboxStyle, id
 			trigger: opener,
 			className: `bBlockImageGalleryLightbox-${id}`,
 			sanitize: true,
+			labels: bbTexts.lightbox,
 			toolbar: { start: ['counter'], center: [], end: [false !== isZoom && 'zoom', false !== isSlideshow && 'slideshow', false !== isFullscreen && 'fullscreen', true === isDownload && 'download', false !== isThumbs && 'thumbnails', 'close'].filter(Boolean) },
 			...(false === isThumbs ? { thumbnails: false } : {}),
 			...(false === isZoom ? { imageClick: false, wheel: 'navigate' } : {})

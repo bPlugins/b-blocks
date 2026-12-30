@@ -7,17 +7,6 @@ import { leadFormTypes } from '../../../input-field/utils/constants';
 const Frontend = ({ attributes, templateContent, lead = {}, auth = null }) => {
   const wrapperRef = useRef(null);
 
-  // useEffect(() => {
-  //   const el = ref.current;
-  //   if (!el || !templateContent) return;
-
-  //   el.replaceChildren(templateContent.cloneNode(true));
-
-  //   el.dispatchEvent(new CustomEvent('bblocks:inputField:loaded', {
-  //     bubbles: true
-  //   }));
-  // }, [templateContent]);
-
 
   useEffect(() => {
       if (!wrapperRef.current || !templateContent) return;

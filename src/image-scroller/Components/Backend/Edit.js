@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { MediaPlaceholder, useBlockProps } from '@wordpress/block-editor';
 
 import { withSelect } from '@wordpress/data';
@@ -25,7 +26,7 @@ const Edit = (props) => {
 								allowedTypes={['image']}
 								multiple={false}
 								labels={{
-									title: 'Upload Image',
+									title: __('Upload Image', 'b-blocks'),
 								}}
 								accept='image/*'
 								addToGallery={true}

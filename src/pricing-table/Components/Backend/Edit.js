@@ -6,6 +6,7 @@ import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import { prefix } from '../../utils/data';
 import PriceTable from './PriceTable';
+import oldClass from '../../../utils/oldClass';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId } = props;
@@ -35,7 +36,7 @@ const Edit = props => {
 		<div {...blockProps} className={`${className} ${!isStandard && !isUltimate ? 'is-style-basic' : ''}`}>
 			<Style attributes={attributes} id={`block-${clientId}`} isStandard={isStandard} />
 
-			<div className={`${prefix} columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
+			<div className={`${prefix} bBlocksColumns-${columns.desktop} bBlocksColumnsTablet-${columns.tablet} bBlocksColumnsMobile-${columns.mobile}${oldClass(`columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`)}`}>
 				{pricingTables?.map((priceTable, index) => <PriceTable key={index} {...{ priceTable, index, className, activeIndex, setActiveIndex, updatePriceTable }} />)}
 			</div>
 		</div>

@@ -810,6 +810,17 @@ class WooAddToCart {
 			return is_scalar( $value ) ? wp_strip_all_tags( (string) $value ) : '';
 		};
 
+		// The block's default texts are shown translated, the author's own as typed.
+		foreach ( [
+			'buttonText'   => [ 'Add to Cart', __( 'Add to Cart', 'b-blocks' ) ],
+			'addedText'    => [ 'Added!', __( 'Added!', 'b-blocks' ) ],
+			'viewCartText' => [ 'View cart', __( 'View cart', 'b-blocks' ) ],
+		] as $key => $label ) {
+			if ( $label[0] === ( $content[ $key ] ?? '' ) ) {
+				$content[ $key ] = $label[1];
+			}
+		}
+
 		$limits    = self::quantityLimits( $product );
 		$buttonTxt = $text( $content['buttonText'] ?? '' );
 		$isSimple  = $product->is_type( 'simple' );

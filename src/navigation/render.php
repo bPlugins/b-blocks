@@ -10,14 +10,17 @@ $id = wp_unique_id( "$prefix-" );
 $layout = $attributes['layout'] ?? null;
 $hamburger = $attributes['hamburger'] ?? null;
 
-// A key missing from a block saved by an older version gets the block's default (block.json).
-$orientation = $layout['orientation'] ?? 'is-horizontal';
+// A key missing from a block saved by an older version, or saved as something else than text, gets the block's default
+// (block.json).
+$orientation = isset( $layout['orientation'] ) && is_string( $layout['orientation'] ) ? $layout['orientation'] : 'is-horizontal';
 $isWrapMultipleLine = $layout['isWrapMultipleLine'] ?? true;
-$displayMenu = $hamburger['displayMenu'] ?? 'mobile';
+$displayMenu = isset( $hamburger['displayMenu'] ) && is_string( $hamburger['displayMenu'] ) ? $hamburger['displayMenu'] : 'mobile';
 
-$align = ($orientation === 'is-vertical') ? 'vertical-align-' . ( $layout['verticalAlignment'] ?? 'left' ) : 'horizontal-align-' . ( $layout['alignment'] ?? 'left' );
+$alignKey = 'is-vertical' === $orientation ? 'verticalAlignment' : 'alignment';
+$align = ( 'is-vertical' === $orientation ? 'vertical-align-' : 'horizontal-align-' ) . ( isset( $layout[ $alignKey ] ) && is_string( $layout[ $alignKey ] ) ? $layout[ $alignKey ] : 'left' );
 
-$className = "$prefix $orientation $displayMenu ". ( $isWrapMultipleLine ? '' : 'no-wrap' ) ." $align";
+$className = "$prefix $orientation $prefix-$displayMenu ". ( $isWrapMultipleLine ? '' : "$prefix-no-wrap " ) ."$prefix-$align";
+$className .= BBlocks\Inc\RegisterBlocks::oldClass( "$displayMenu ". ( $isWrapMultipleLine ? '' : 'no-wrap ' ) . $align );
 ?>
 <div
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>

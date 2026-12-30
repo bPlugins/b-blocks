@@ -82,7 +82,7 @@ const Settings = ({ attributes, setAttributes, updateMember, activeIndex, setAct
 							updateMember={updateMember}
 							arrKey='members'
 							ItemSettings={ItemSettings}
-							itemLabel='Team Member'
+							itemLabel={__('Team Member', 'b-blocks')}
 							newItem={addMember()}
 							design={'single'}
 						/>

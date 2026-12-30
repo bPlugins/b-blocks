@@ -24,7 +24,6 @@ const Style = ({ attributes, id }) => {
 		${isValidCSS('box-shadow', getMultiShadowCSS(crumbs[type].shadow))}
 	`;
 
-	// console.log(crumbs.typo)
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 		${getTypoCSS('', crumbs.typo).googleFontLink}
@@ -84,6 +83,10 @@ const Style = ({ attributes, id }) => {
 		}
 
 		${tabBreakpoint}{
+			${itemsSl}{
+				${isValidCSS('justify-content', crumbs.tablet?.align)}
+				${isValidCSS('gap', crumbs.tablet?.gap)}
+			}
 
 			${itemSl}{
 				${isValidCSS('padding', getBoxCSS(crumbs.normal.tablet.padding))}
@@ -118,6 +121,11 @@ const Style = ({ attributes, id }) => {
 		}
 
 		${mobileBreakpoint}{
+			${itemsSl}{
+				${isValidCSS('justify-content', crumbs.mobile?.align)}
+				${isValidCSS('gap', crumbs.mobile?.gap)}
+			}
+
 			${itemSl}{
 				${isValidCSS('padding', getBoxCSS(crumbs.normal.mobile.padding))}
 				${isValidCSS('border-radius', getBoxCSS(crumbs.normal.mobile.radius))}

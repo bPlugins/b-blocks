@@ -31,9 +31,9 @@ const Style = ({ attributes, id }) => {
 	}
 	
 	const dividerCSS = (device) => { 
-		const horizontal = layout[device].type === 'horizontal' ? `${isValidCSS('border-right-style', divider.style)}
-			${isValidCSS('border-right-width', divider.weight)}
-			${isValidCSS('border-right-color', divider.color)}` : ''
+		const horizontal = layout[device].type === 'horizontal' ? `${isValidCSS('border-inline-end-style', divider.style)}
+			${isValidCSS('border-inline-end-width', divider.weight)}
+			${isValidCSS('border-inline-end-color', divider.color)}` : ''
 		const vertical = layout[device].type === 'vertical' ? `${isValidCSS('border-bottom-style', divider.style)}
 			${isValidCSS('border-bottom-width', divider.weight)}
 			${isValidCSS('border-bottom-color', divider.color)} 

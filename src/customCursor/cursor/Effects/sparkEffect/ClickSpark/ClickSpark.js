@@ -9,7 +9,6 @@ const ClickSpark = ({
   sparkCount = 8,
   duration = 400,
   easing = "ease-out",
-  // easing = "ease-out",
   extraScale = 1.0,
   domEl = document
 }) => {

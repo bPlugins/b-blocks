@@ -3,8 +3,10 @@ name: Release zip
 # Builds the release zip of the version named in plugin.php and attaches it to the GitHub Release of that version.
 # Runs on every push to main:
 # - The version has no tag yet: the tag and the release are made, with the zip.
-# - The version already has a tag: its zip is built again and replaced, and the tag moves to the pushed commit.
-# So a new version number is all a new release needs: no version is written in this file, it always comes from plugin.php.
+# - The version already has a tag on another commit: the run stops with an error and changes nothing. A published version
+#   stays as it is (readme.txt sends people to its tag for the source), so new code needs a new version number.
+# - The version already has a tag on this commit (a run that is started again): only what is missing is added.
+# No version is written in this file, it always comes from plugin.php.
 # It also runs when a version tag (X.Y.Z) is pushed, or by hand from the Actions tab ("Run workflow"; a tag builds that
 # one again, empty builds the branch).
 # Nothing is uploaded to WordPress.org.
@@ -177,7 +179,7 @@ jobs:
           name: b-blocks-${{ needs.zip.outputs.version }}
           path: dist
 
-      - name: Create the release, or replace the zip of the one that is there
+      - name: Create the release
         working-directory: dist
         env:
           GH_TOKEN: ${{ github.token }}
@@ -186,27 +188,22 @@ jobs:
           COMMIT: ${{ needs.zip.outputs.commit }}
         run: |
           zip="b-blocks-$VERSION.zip"
-          # The tag always names the commit that the zip was built from: readme.txt sends people there for the source.
+          # On a line of its own: when this call fails, the run stops here and changes nothing.
           tagged=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$VERSION" --jq ".[] | select(.ref == \"refs/tags/$VERSION\") | .object.sha")
           if [ -n "$tagged" ] && [ "$tagged" != "$COMMIT" ]; then
-            # On a line of its own: when this call fails, the run stops here and changes nothing.
+            # An annotated tag has an id of its own: compare the commits.
             status=$(gh api "repos/$GH_REPO/compare/$VERSION...$COMMIT?per_page=1" --jq .status)
-            # An old run that is started again must not put old code back.
-            if [ "$status" = "behind" ]; then
-              echo "::error::Tag $VERSION is already on a newer commit than $COMMIT: nothing was changed"
-              exit 1
-            fi
-            # "identical" is an annotated tag of this same commit: it stays as it is.
-            # GitHub can refuse the move when a file in .github/workflows changed since the old tag: this token may not do that.
-            if [ "$status" != "identical" ] && ! gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$VERSION" -f sha="$COMMIT" -F force=true >/dev/null; then
-              echo "::error::GitHub did not let this run move tag $VERSION, so nothing was changed. Move it yourself, and that push builds the zip: git tag -f $VERSION $COMMIT && git push -f origin $VERSION"
+            if [ "$status" != "identical" ]; then
+              echo "::error::Version $VERSION is already published from another commit, so nothing was changed. Raise the version (plugin.php, readme.txt, includes/Constants.php and every block.json) and push again"
               exit 1
             fi
           fi
-          if gh release view "$VERSION" >/dev/null 2>&1; then
-            gh release upload "$VERSION" "$zip" --clobber
-            echo "::notice::Version $VERSION already had a release: its zip was built again and replaced"
-          else
+          if ! gh release view "$VERSION" >/dev/null 2>&1; then
             gh release create "$VERSION" "$zip" --target "$COMMIT" --title "bBlocks $VERSION" --notes "Release zip for bBlocks $VERSION, built from tag $VERSION."
             echo "::notice::Version $VERSION is new: its release was created"
+          elif [ -z "$(gh release view "$VERSION" --json assets --jq ".assets[] | select(.name == \"$zip\") | .name")" ]; then
+            gh release upload "$VERSION" "$zip"
+            echo "::notice::The release of version $VERSION had no zip: it was added"
+          else
+            echo "::notice::Version $VERSION already has its release and zip: nothing was changed"
           fi

@@ -16,14 +16,6 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
     };
   }, []);
 
-  // const addAnchorsToHeadings = useCallback((headingElements) => {
-  //   Array.from(headingElements).forEach((headingElement, index) => {
-  //     const span = document.createElement("span");
-  //     span.setAttribute("id", `bppb-heading-anchor-${index}`);
-  //     headingElement.insertAdjacentElement("afterbegin", span);
-  //   });
-  // }, []);
-
   const addAnchorsToHeadings = useCallback((headingElements) => {
     Array.from(headingElements).forEach((headingElement, index) => {
       if (headingElement.className == titleHeadingSl) return;
@@ -52,26 +44,6 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
 
   useEffect(() => {
     const fetchAndProcessHeadings = () => {
-      // Get heading blocks and find their DOM elements
-      // const headingBlocks = blocks.filter(block => block.name === 'core/heading');
-      // const headingElements = headingBlocks
-      //   .map(block => {
-      //     const blockElement = document.querySelector(`[data-block="${block.clientId}"]`);
-      //     return blockElement?.matches(tagName.join(',')) ? blockElement : null;
-      //   })
-      //   .filter(Boolean);
-
-      // if (!headingElements?.length) return;
-
-      // // Process heading elements
-      // const elements = headingElements
-      //   .map(processHeadingElement)
-      //   .filter(Boolean);
-      // console.log(elements);
-      // setSavedElements(elements);
-      // addAnchorsToHeadings(headingElements);
-
-      // const root = document.querySelector(".wp-block-post-content");
       const doc = blockWrapper?.current?.ownerDocument || document;
       const root = doc.querySelector(".wp-block-post-content");
       if (!root) return;

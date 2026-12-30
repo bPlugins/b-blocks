@@ -6,7 +6,7 @@ import { registerCaptcha } from './utils/captchaLoader';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 
 // Fonts load from Google Fonts only after an administrator turned on Settings → Privacy → Load Google Fonts (includes/RegisterBlocks.php prints the flag).
-setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
+setGoogleFonts(true === window.bBlocksGoogleFonts);
 
 // Runs at once when the page is already loaded (scripts delayed or added late), else on DOMContentLoaded.
 // [data-attributes] is removed once a form is rendered, so a form is never rendered twice.
@@ -48,7 +48,6 @@ const renderForms = () => {
 		registerCaptcha(lead.captcha);
 		registerCaptcha(auth?.captcha);
 
-		// bFormEl.innerHTML = '';
 		createRoot(bFormEl).render(
 			<>
 				<Style attributes={attributes} id={bFormEl.id} />

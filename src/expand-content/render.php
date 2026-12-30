@@ -15,6 +15,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 
 $id = wp_unique_id( 'bBlocksExpandContent-' );
+
+// The button texts when the author typed none ("Show More" and "Show Less" are the block's defaults). Translated here, so
+// the page script needs no wp-i18n.
+if ( is_array( $attributes['buttons'] ?? null ) ) {
+	if ( in_array( $attributes['buttons']['showMore'] ?? '', [ '', 'Show More' ], true ) ) {
+		$attributes['buttons']['showMore'] = __( 'Show More', 'b-blocks' );
+	}
+	if ( in_array( $attributes['buttons']['showLess'] ?? '', [ '', 'Show Less' ], true ) ) {
+		$attributes['buttons']['showLess'] = __( 'Show Less', 'b-blocks' );
+	}
+}
 ?>
 
 <div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped. ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes ) ); ?>'>

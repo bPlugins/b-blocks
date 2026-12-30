@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 const Facebook = ({ attributes, facebookKey }) => {
     const { facebook } = attributes;
 
@@ -15,7 +16,7 @@ const Facebook = ({ attributes, facebookKey }) => {
         `&hide_cover=${!facebook.coverPhoto}` +
         `&show_facepile=${facebook.profilePhotos}` +
         `&hide_cta=${facebook.ctaButton}` +
-        `&appId=${facebookKey}`;
+        (facebookKey ? `&appId=${facebookKey}` : '');
 
     return (
         <div className={`bBlocks-fbPage-wrapper ${facebook.align}`}>
@@ -28,7 +29,7 @@ const Facebook = ({ attributes, facebookKey }) => {
                     frameBorder="0"
                     allowFullScreen={true}
                     allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                    title="Facebook Page"
+                    title={__('Facebook Page', 'b-blocks')}
                 ></iframe>
             </div>
         </div>

@@ -303,7 +303,7 @@
 		}
 
 		/* Anchors the eye on the segment driving the centre. */
-		&.b-blocks-infographic-has-active-pulse .b-blocks-infographic-segment.active .b-blocks-infographic-segment-inner {
+		&.b-blocks-infographic-has-active-pulse .b-blocks-infographic-segment-active .b-blocks-infographic-segment-inner {
 			animation: bBlocksInfographicMotionPulse 900ms ease-in-out infinite alternate;
 		}
 

@@ -6,7 +6,7 @@ import HeroSection from './Components/Frontend/HeroSection';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 
 // Fonts load from Google Fonts only after an administrator turned on Settings → Privacy → Load Google Fonts (includes/RegisterBlocks.php prints the flag).
-setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
+setGoogleFonts(true === window.bBlocksGoogleFonts);
 
 document.addEventListener('DOMContentLoaded', () => {
 	const heroEls = document.querySelectorAll('.wp-block-b-blocks-hero-section[data-attributes]');

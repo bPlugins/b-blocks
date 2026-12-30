@@ -6,5 +6,5 @@ export const generalStyleTabs = [
 	{ name: 'advanced', title: __( 'Advanced', 'b-blocks' ) }
 ];
 
-export { itemSideOptions, timelineBlockName, timelineItemBlockName } from '../../timeline/utils/options';
+export { timelineBlockName } from '../../timeline/utils/options';
 

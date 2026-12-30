@@ -1,6 +1,7 @@
 import SubLayout from './SubLayout/SubLayout';
 import Masonry from './Layout/Masonry';
 import { prefix } from '../../utils/data';
+import oldClass from '../../../utils/oldClass';
 
 const DisplayPosts = ({ posts, attributes, id, Slider, Ticker }) => {
 	const { layout, columns } = attributes;
@@ -10,7 +11,7 @@ const DisplayPosts = ({ posts, attributes, id, Slider, Ticker }) => {
 
 	switch (layout) {
 		case 'grid':
-			return <div className={`${prefix}LayoutGrid columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
+			return <div className={`${prefix}LayoutGrid bBlocksColumns-${desktop} bBlocksColumnsTablet-${tablet} bBlocksColumnsMobile-${mobile}${oldClass(`columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`)}`}>
 				<PostsLoop />
 			</div>;
 

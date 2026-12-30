@@ -19,10 +19,6 @@ const ItemSettings = (props) => {
 
 
     const updateFlipBox = (type, val) => {
-        // const newBoxes = produce(boxes, draft => {
-        //     draft[activeIndex][type] = val;
-        // });
-        // setAttributes({ boxes: newBoxes });
         const update = updateAttributes(attributes, setAttributes)
         update('boxes', val, index, type);
     }
@@ -33,10 +29,10 @@ const ItemSettings = (props) => {
             <Label className='flex1'>{__('Direction', 'b-blocks')}</Label>
             <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={boxes[index].direction} onChange={(val) => updateFlipBox('direction', val)}>
 
-                <ToggleGroupControlOptionIcon label="Right" value="right" icon={'arrow-right-alt'} />
-                <ToggleGroupControlOptionIcon label="Bottom" value="bottom" icon={'arrow-down-alt'} />
-                <ToggleGroupControlOptionIcon label="Left" value="left" icon={'arrow-left-alt'} />
-                <ToggleGroupControlOptionIcon label="Top" value="top" icon={'arrow-up-alt'} />
+                <ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value="right" icon={'arrow-right-alt'} />
+                <ToggleGroupControlOptionIcon label={__('Bottom', 'b-blocks')} value="bottom" icon={'arrow-down-alt'} />
+                <ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value="left" icon={'arrow-left-alt'} />
+                <ToggleGroupControlOptionIcon label={__('Top', 'b-blocks')} value="top" icon={'arrow-up-alt'} />
 
             </ToggleGroupControl>
         </Flex>

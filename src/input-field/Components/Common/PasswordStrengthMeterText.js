@@ -1,4 +1,5 @@
 import { getPassLength } from "../../utils/functions";
+import oldClass from '../../../utils/oldClass';
 
 // Default texts, translated by PHP (RegisterBlocks.php formText(), printed as window.bBlocksFormText).
 const text = {
@@ -20,7 +21,7 @@ const PasswordStrengthMeterText = ({ value, validationText, strengthText }) => {
   }
   
   return length>0 && <div className="b-blocks-input-field-passStrengthMeterText-container">
-    <div className={`b-blocks-input-field-passStrengthMeterText ${strengthKey[length-1]}Pass`}>{textObj(length-1)}</div>
+    <div className={`b-blocks-input-field-passStrengthMeterText b-blocks-input-field-${strengthKey[length-1]}Pass${oldClass(`${strengthKey[length-1]}Pass`)}`}>{textObj(length-1)}</div>
     </div>
 };
 

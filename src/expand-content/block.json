@@ -347,11 +347,7 @@
 		"className": true,
 		"customClassName": true
 	},
-	"example": {
-		"attributes": {
-			"preview": true
-		}
-	},
+	"example": {},
 	"editorScript": "file:../index.js",
 	"style": "file:./view.css",
 	"render": "file:./render.php",

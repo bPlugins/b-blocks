@@ -190,7 +190,7 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
                     paddingTop: '10px',
                 }}
             >
-                <strong>Marker</strong>
+                <strong>{__('Marker', 'b-blocks')}</strong>
             </div>
             <ColorControl
                 label={__('Color', 'b-blocks')}

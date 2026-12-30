@@ -4,7 +4,7 @@ import { setGoogleFonts } from '../../bpl-tools/utils/googleFonts';
 
 // Settings → Privacy → Load Google Fonts (includes/EnqueueScripts.php prints both values). While it is off,
 // the blocks' Typography controls link administrators to the setting.
-setGoogleFonts({ enabled: Boolean(window.bBlocksGoogleFonts), settingsUrl: window.bBlocksGoogleFontsUrl || '' });
+setGoogleFonts({ enabled: true === window.bBlocksGoogleFonts, settingsUrl: window.bBlocksGoogleFontsUrl || '' });
 
 // Before the blocks: no bBlocks edit component sees a colour that loads a URL (WordPress.org review SEC-4).
 import './backend/cleanColors';
@@ -97,18 +97,5 @@ import './video';
 import './text-path';
 
 import './inline';
-// import './blocks/section.js';
-// import './blocks/modal.js';
-// import './blocks/tabs.js';
-// import './blocks/accordion.js';
-// import './blocks/collapse.js';
-// import './blocks/note.js';
-// import './blocks/highlight-text.js';
-// import './blocks/progress-bar.js';
-// import './blocks/spacer';
-// import './blocks/selection.js';
-// import './blocks/divider.js';
-// import './blocks/to-top.js';
-
 // Update Block Category Icon
 wp.blocks.updateCategory('bBlocks', { icon: pluginIcon });

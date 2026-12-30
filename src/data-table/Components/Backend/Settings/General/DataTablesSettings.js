@@ -10,11 +10,11 @@ const LAYOUT_OPTIONS = [
 ];
 
 const PAGING_TYPE_OPTIONS = [
-	{ value: 'simple',            label: 'Simple' },
-	{ value: 'simple_numbers',    label: 'Simple Numbers' },
-	{ value: 'full',              label: 'Full' },
-	{ value: 'full_numbers',      label: 'Full Numbers' },
-	{ value: 'first_last_numbers',label: 'First Last Numbers' },
+	{ value: 'simple',            label: __('Simple', 'b-blocks') },
+	{ value: 'simple_numbers',    label: __('Simple Numbers', 'b-blocks') },
+	{ value: 'full',              label: __('Full', 'b-blocks') },
+	{ value: 'full_numbers',      label: __('Full Numbers', 'b-blocks') },
+	{ value: 'first_last_numbers',label: __('First Last Numbers', 'b-blocks') },
 ];
 
 const SELECT_STYLE_OPTIONS = [
@@ -73,7 +73,6 @@ const DataTablesSettings = ( { attributes, setAttributes } ) => {
 				checked={ dt.enabled }
 				onChange={ ( val ) => upDt( { enabled: val } ) }
 				help={__( 'Turn this on to enable DataTables library features for the table.', 'b-blocks' ) }
-				// help={ __( 'Adds interactive sorting, search, and pagination to your table on the frontend.', 'b-blocks' ) }
 			/>
 
 			{ dt.enabled && <>

@@ -84,6 +84,7 @@ const Styles = ({ attributes, id, isBackend = false }) => {
                 ${contentSl}{
                     ${isValidCSS('width', styles.layout.tablet.ratio.content)}
                     ${isValidCSS('padding', getBoxCSS(styles.content.tablet.padding))}
+                    ${isValidCSS('border-radius', getBoxCSS(styles.content.tablet.radius))}
                 }
             }
 

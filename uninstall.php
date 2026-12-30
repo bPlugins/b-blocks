@@ -57,7 +57,7 @@ $bblocks_options = [
 	'bBlocksForms', 'bBlocksSettings', 'bBlocksAuthGuard', 'bBlocksAuthGuardVersion', 'bBlocksApiKeys',
 	'bBlocksDisabledBlocks', 'bBlocksPerformance', 'bBlocksPerformancePreloadFails', 'bBlocksPerformanceHFVersion',
 	'bBlocksPerformanceWebpUsed', 'bBlocksSiteScan', 'bBlocksSiteScanIgnored', 'b_blocks_instagram', 'bBlocksUtils', 'bblocks_instagram_cache_version',
-	'bBlocks_custom_cursor_settings', 'bblocksFavoritesTemplates', 'b_blocks_de_download_counts', 'bblocks_form_entries_renamed',
+	'bBlocks_custom_cursor_settings', 'bblocksFavoritesTemplates', 'b_blocks_de_download_counts', 'bblocks_form_entries_renamed', 'bblocks_old_class_names',
 ];
 
 $bblocks_transients = [
@@ -77,6 +77,10 @@ $bblocks_cron = [ 'bblocks_forms_retention', 'bblocks_performance_preload', 'bbl
 
 // One pass per site on multisite (each site has its own switch), one pass otherwise (0: no blog switch).
 $bblocks_sites = is_multisite() ? get_sites( [ 'fields' => 'ids', 'number' => 0 ] ) : [ 0 ];
+// The users of a network are shared by its sites: their bBlocks settings go when a site deletes its data and no other
+// site keeps any.
+$bblocks_deletes = false;
+$bblocks_keeps   = false;
 
 foreach ( $bblocks_sites as $bblocks_site ) {
 	if ( $bblocks_site ) {
@@ -86,6 +90,7 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 	// The Danger Zone switch: anything but an array with a truthy delete_data keeps this site's data.
 	$bblocks_settings = get_option( 'bBlocksSettings', [] );
 	if ( is_array( $bblocks_settings ) && ! empty( $bblocks_settings['delete_data'] ) ) {
+		$bblocks_deletes = true;
 
 		// Entries, in batches. Their files go with the private uploads folder below (the plugin is not loaded,
 		// so Files.php does not remove them one by one).
@@ -142,13 +147,6 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 
 		delete_post_meta_by_key( 'bBlocksCursorData' );
 		delete_post_meta_by_key( '_bblocks_missing_alt' );
-		// Email confirmation / approval markers of Register forms (bBlocks Pro): without the plugin they mean nothing.
-		delete_metadata( 'user', 0, '_bblocks_verify', '', true );
-		delete_metadata( 'user', 0, '_bblocks_pending', '', true );
-		delete_metadata( 'user', 0, 'bblocks_promo_banner_dismissed_permanent', '', true );
-		delete_metadata( 'user', 0, 'bblocks_google_fonts_notice_dismissed', '', true );
-		delete_metadata( 'user', 0, 'bblocks_template_favorites', '', true );
-		delete_metadata( 'user', 0, 'bblocks_pro_paused_dismissed', '', true );
 
 		foreach ( $bblocks_cron as $bblocks_hook ) {
 			wp_unschedule_hook( $bblocks_hook );
@@ -161,9 +159,19 @@ foreach ( $bblocks_sites as $bblocks_site ) {
 		// With a persistent object cache (Redis, Memcached) transients live there and their names (hashed IPs,
 		// addresses, form ids) cannot be listed. They are left to expire: emptying the cache's whole transient group
 		// would also delete every other plugin's transients.
+	} else {
+		// Data that is still there, not a site that never used bBlocks.
+		$bblocks_keeps = $bblocks_keeps || false !== get_option( 'bBlocksSettings' ) || false !== get_option( 'bblocks_form_entries_renamed' );
 	}
 
 	if ( $bblocks_site ) {
 		restore_current_blog();
+	}
+}
+
+if ( $bblocks_deletes && ! $bblocks_keeps ) {
+	// The first two are email confirmation / approval markers of Register forms (bBlocks Pro): without the plugin they mean nothing.
+	foreach ( [ '_bblocks_verify', '_bblocks_pending', 'bblocks_promo_banner_dismissed_permanent', 'bblocks_google_fonts_notice_dismissed', 'bblocks_template_favorites', 'bblocks_pro_paused_dismissed' ] as $bblocks_meta ) {
+		delete_metadata( 'user', 0, $bblocks_meta, '', true );
 	}
 }

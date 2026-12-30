@@ -4,6 +4,7 @@ import { __ } from '@wordpress/i18n';
 import { sanitizeColor } from '../../../utils/functions';
 import { prefix } from '../../utils/data';
 import { createPlayer, loadFile } from '../../utils/lottie';
+import oldClass from '../../../utils/oldClass';
 
 /**
  * Plays a .json or .lottie file, on the page and in the editor.
@@ -54,20 +55,20 @@ const DotLottiePlayer = ({ attributes, onLoad }) => {
 	const isPlaying = ['playing', 'frozen'].includes(state);
 
 	return <div className={`${prefix}Box`}>
-		<div className={`${prefix}Animation ${isControls ? 'hasControls' : ''}`} style={{ background: sanitizeColor(background) }}>
+		<div className={`${prefix}Animation ${isControls ? `${prefix}HasControls${oldClass('hasControls')}` : ''}`} style={{ background: sanitizeColor(background) }}>
 			<div className={`${prefix}Canvas`} ref={animationRef} hidden={'error' === state} />
 			{'error' === state && <div className={`${prefix}Error`} role='img' aria-label={__('The animation could not be loaded.', 'b-blocks')}>⚠️</div>}
 		</div>
 
 		{/* The player can be inside a link: its controls must not open it. */}
 		{isControls && <div className={`${prefix}Toolbar`} role='group' aria-label={__('Animation controls', 'b-blocks')} onClick={e => e.preventDefault()}>
-			<button type='button' className={isPlaying || 'paused' === state ? 'active' : ''} onClick={() => isPlaying ? playerRef.current?.pause() : playerRef.current?.play()} aria-label={isPlaying ? __('Pause', 'b-blocks') : __('Play', 'b-blocks')}>
+			<button type='button' className={isPlaying || 'paused' === state ? `${prefix}Active${oldClass('active')}` : ''} onClick={() => isPlaying ? playerRef.current?.pause() : playerRef.current?.play()} aria-label={isPlaying ? __('Pause', 'b-blocks') : __('Play', 'b-blocks')}>
 				<svg width='24' height='24' aria-hidden='true' focusable='false'>
 					<path d={isPlaying ? 'M14.016 5.016H18v13.969h-3.984V5.016zM6 18.984V5.015h3.984v13.969H6z' : 'M8.016 5.016L18.985 12 8.016 18.984V5.015z'} />
 				</svg>
 			</button>
 
-			<button type='button' className={'stopped' === state ? 'active' : ''} onClick={() => playerRef.current?.stop()} aria-label={__('Stop', 'b-blocks')}>
+			<button type='button' className={'stopped' === state ? `${prefix}Active${oldClass('active')}` : ''} onClick={() => playerRef.current?.stop()} aria-label={__('Stop', 'b-blocks')}>
 				<svg width='24' height='24' aria-hidden='true' focusable='false'>
 					<path d='M6 6h12v12H6V6z' />
 				</svg>
@@ -91,7 +92,7 @@ const DotLottiePlayer = ({ attributes, onLoad }) => {
 				}}
 			/>
 
-			<button type='button' className={isLooping ? 'active' : ''} aria-pressed={isLooping} onClick={() => {
+			<button type='button' className={isLooping ? `${prefix}Active${oldClass('active')}` : ''} aria-pressed={isLooping} onClick={() => {
 				playerRef.current?.setLoop(!isLooping);
 				setIsLooping(!isLooping);
 			}} aria-label={__('Loop', 'b-blocks')}>

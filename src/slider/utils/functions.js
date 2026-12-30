@@ -5,7 +5,7 @@ export const elHeight = el => parseInt(el?.clientHeight);
 export const getPosByPos = (id, index, pos) => {
 	// The block is inside the editor canvas iframe (the admin page itself when the editor isn't iframed).
 	const canvasDoc = document.querySelector('iframe[name="editor-canvas"]')?.contentDocument || document;
-	const contentEl = canvasDoc.querySelector(`#${id} .swiper-wrapper .slide-${index} .slideContent`);
+	const contentEl = canvasDoc.querySelector(`#${id} .swiper-wrapper .bBlocksSliderSlide-${index} .bBlocksSliderContent`);
 	const childEls = contentEl?.children || [];
 
 	if (childEls?.length) {

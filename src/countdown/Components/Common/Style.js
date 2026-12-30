@@ -8,8 +8,8 @@ const Style = ({ attributes, id }) => {
 	const { boxPosition, width, background, padding, shadow, alignment, boxBG, boxWidth, boxHeight, boxSpace, boxBorder, boxShadow, digitTypo, digitColor, labelTypo, labelColor, isDaysSingleStyle = false, daysBG = { type: 'gradient',  gradient }, daysDigitColor = '#fff', daysLabelColor = '#fff', isHoursSingleStyle = false, hoursBG = { type: 'gradient',  gradient }, hoursDigitColor = '#fff', hoursLabelColor = '#fff', isMinutesSingleStyle = false, minutesBG = { type: 'gradient',  gradient }, minutesDigitColor = '#fff', minutesLabelColor = '#fff', isSecondsSingleStyle = false, secondsBG = { type: 'gradient',  gradient }, secondsDigitColor = '#fff', secondsLabelColor = '#fff', sepType, sepSize, sepColor } = attributes;
 
 	const mainSl = `#${id}`;
-	const itemsSl = `${mainSl} .countdownItems`;
-	const itemSl = `${itemsSl} .countdownItem`;
+	const itemsSl = `${mainSl} .bBlocksCountdownItems`;
+	const itemSl = `${itemsSl} .bBlocksCountdownItem`;
 	const timeSl = `${mainSl} .${prefix}`;
 
 	const singleStyle = (condition, className, bg, digit, label) => condition ? `${itemsSl} .${className}{
@@ -59,10 +59,10 @@ const Style = ({ attributes, id }) => {
 		${itemSl} .bBlocksCountdownLabel{
 			color: ${sanitizeCSSValue(labelColor)};
 		}
-		${singleStyle(isDaysSingleStyle, 'countdownDays', daysBG, daysDigitColor, daysLabelColor)}
-		${singleStyle(isHoursSingleStyle, 'countdownHours', hoursBG, hoursDigitColor, hoursLabelColor)}
-		${singleStyle(isMinutesSingleStyle, 'countdownMinutes', minutesBG, minutesDigitColor, minutesLabelColor)}
-		${singleStyle(isSecondsSingleStyle, 'countdownSeconds', secondsBG, secondsDigitColor, secondsLabelColor)}
+		${singleStyle(isDaysSingleStyle, 'bBlocksCountdownDays', daysBG, daysDigitColor, daysLabelColor)}
+		${singleStyle(isHoursSingleStyle, 'bBlocksCountdownHours', hoursBG, hoursDigitColor, hoursLabelColor)}
+		${singleStyle(isMinutesSingleStyle, 'bBlocksCountdownMinutes', minutesBG, minutesDigitColor, minutesLabelColor)}
+		${singleStyle(isSecondsSingleStyle, 'bBlocksCountdownSeconds', secondsBG, secondsDigitColor, secondsLabelColor)}
 
 		${itemsSl} .bBlocksCountdownSeparator::before{
 			content: '${sanitizeCSSValue(sepType)}';

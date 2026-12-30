@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { withSelect } from '@wordpress/data';
 import { useBlockProps } from '@wordpress/block-editor';
 
@@ -23,12 +24,12 @@ const Edit = props => {
 			<div className='bblocks-advanced-image'>
 				{!sourceType ?
 					<div className='sourceSelector'>
-						<h4>Choose Your Image Source</h4>
+						<h4>{__('Choose Your Image Source', 'b-blocks')}</h4>
 
 						<div className='sourceOptions'>
 							{[
-								{ label: 'Custom Image', value: 'custom', icon: imageRegularIcon },
-								{ label: 'Featured Image', value: 'featured', icon: imageSolidIcon }
+								{ label: __('Custom Image', 'b-blocks'), value: 'custom', icon: imageRegularIcon },
+								{ label: __('Featured Image', 'b-blocks'), value: 'featured', icon: imageSolidIcon }
 							].map(({ label, value, icon }) => <div key={value} onClick={() => setAttributes({ image: { ...image, sourceType: value } })}>
 								{icon}
 

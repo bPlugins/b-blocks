@@ -5,12 +5,12 @@
 		box-sizing: border-box;
 	}
 
-	.feature {
-		.featureDetails {
+	.bBlocksFeatureBoxesItem {
+		.bBlocksFeatureBoxesDetails {
 			padding: 0 20px;
 		}
 
-		.featureIcon {
+		.bBlocksFeatureBoxesIcon {
 			width: auto;
 			max-width: 100%;
 			height: auto;
@@ -24,15 +24,15 @@
 			}
 		}
 
-		.featureTitle {
+		.bBlocksFeatureBoxesTitle {
 			margin: 0;
 		}
 
-		.featureSeparator {
+		.bBlocksFeatureBoxesSeparator {
 			display: inline-block;
 		}
 
-		.featureDescription {
+		.bBlocksFeatureBoxesDescription {
 			margin: 0;
 		}
 	}

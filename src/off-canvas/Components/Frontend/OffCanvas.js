@@ -11,12 +11,12 @@ const FOCUSABLE = [
 ].join(',');
 
 const OffCanvas = ({ attributes, templateContent }) => {
-	const { trigger = {}, drawer = {}, overlay = {}, options = {}, transition = {} } = attributes;
+	const { trigger = {}, drawer = {}, overlay = {}, options = {}, transition = {}, openLabel = 'Open drawer' } = attributes;
 	const side = drawer.side === 'right' ? 'right' : 'left';
 	const showOverlay = overlay.show !== false;
 	const label = (trigger.label || '').trim();
 	const closeLabel = (options.closeLabel || '').trim() || 'Close';
-	const accessibleLabel = label || 'Open drawer';
+	const accessibleLabel = label || openLabel;
 	const transitionType = transition.type || 'default';
 	const triggerEvent = options.triggerEvent || 'click';
 	const parsedDuration = parseInt(transition.duration, 10);

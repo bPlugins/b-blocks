@@ -1,7 +1,9 @@
+import { __ } from '@wordpress/i18n';
 import { useEffect, useRef } from 'react';
 
 import { controlsHandler } from '../../utils/functions';
 import { prefix } from '../../utils/data';
+import oldClass from '../../../utils/oldClass';
 
 const VideoBackend = ({ attributes }) => {
     const { source, poster, controls, repeat, autoplay, muted, resetOnEnd, autoHideControl } = attributes;
@@ -27,10 +29,10 @@ const VideoBackend = ({ attributes }) => {
     }, []);
 
     return <div className={prefix}>
-        <div className='bBlocksVideoWrapper videoWrapper'>
+        <div className={`bBlocksVideoWrapper${oldClass('videoWrapper')}`}>
             {/* eslint-disable-next-line react/no-unknown-property */}
             <video controls playsinline data-poster={poster} preload='metadata' ref={videoEl}>
-                Your browser does not support the video tag.
+                {__('Your browser does not support the video tag.', 'b-blocks')}
                 <source src={source} type='video/mp4' />
             </video>
         </div>

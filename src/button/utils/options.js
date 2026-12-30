@@ -6,8 +6,8 @@ export const xPositions = [
 ];
 
 export const buttonTypes = [
-	{ label: __('Flat', 'b-blocks'), value: 'flat', icon: 'Flat' },
-	{ label: __('3D', 'b-blocks'), value: '3d', icon: '3D' }
+	{ label: __('Flat', 'b-blocks'), value: 'flat', icon: __('Flat', 'b-blocks') },
+	{ label: __('3D', 'b-blocks'), value: '3d', icon: __('3D', 'b-blocks') }
 ];
 
 export const buttonSizes = [

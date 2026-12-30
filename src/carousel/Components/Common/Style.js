@@ -1,4 +1,5 @@
 import { isExist } from '../../../../../bpl-tools/utils/common';
+import { mobileBreakpoint, tabBreakpoint } from '../../../../../bpl-tools/utils/data';
 import { getBackgroundCSS, getBorderBoxCSS, getBoxCSS, isValidCSS } from '../../../../../bpl-tools/utils/getCSS';
 
 import generateCSS from '../../../../../bpl-tools/Advanced/generateCSS';
@@ -112,6 +113,39 @@ const Style = ({ attributes, id, isBackend=false }) => {
 				${getBorderBoxCSS(pagination.active.border)}
 				${isValidCSS('border-radius', getBoxCSS(pagination.active.radius))}
 			}
+
+			${[['tablet', tabBreakpoint], ['mobile', mobileBreakpoint]].map(([device, media]) => `${media}{
+				${swiperSl}{
+					${isValidCSS('height', container[device]?.height)}
+					${isValidCSS('width', container[device]?.width)}
+				}
+				${swiperWrapperSl}{
+					${isValidCSS('align-items', container[device]?.alignItems)}
+				}
+				${prevNavigationSl}{
+					${isValidCSS('left', navigation[device]?.arrow?.positionX?.prev)}
+					${isValidCSS('top', navigation[device]?.arrow?.positionY?.prev)}
+				}
+				${nextNavigationSl}{
+					${isValidCSS('right', navigation[device]?.arrow?.positionX?.next)}
+					${isValidCSS('top', navigation[device]?.arrow?.positionY?.next)}
+				}
+				${prevNavigationSl}, ${nextNavigationSl}{
+					${isValidCSS('padding', getBoxCSS(navigation[device]?.padding))}
+					${isValidCSS('border-radius', getBoxCSS(navigation.normal[device]?.radius))}
+				}
+				${prevNavigationSl}:hover, ${nextNavigationSl}:hover{
+					${isValidCSS('border-radius', getBoxCSS(navigation.hover[device]?.radius))}
+				}
+				${prevNavigationSl}>svg, ${nextNavigationSl}>svg{
+					${isValidCSS('height', navigation[device]?.arrow?.size)}
+					${isValidCSS('width', navigation[device]?.arrow?.size)}
+				}
+				${paginationSl}{
+					${isValidCSS('bottom', pagination[device]?.positionY)}
+					${isValidCSS('left', pagination[device]?.positionX)}
+				}
+			}`).join('')}
 
 			${generateCSS(isBackend?advancedStyleSl:id,advanced,isBackend,false)}
 

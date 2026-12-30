@@ -16,9 +16,9 @@ const Style = ({ attributes, id }) => {
 		${getTypoCSS('', titleTypo)?.googleFontLink}
 		${getTypoCSS('', descTypo)?.googleFontLink}
 		${getTypoCSS('', btnTypo)?.googleFontLink}
-		${getTypoCSS(`${gSlideSl} .slideTitle`, titleTypo)?.styles}
-		${getTypoCSS(`${gSlideSl} .slideDesc`, descTypo)?.styles}
-		${getTypoCSS(`${gSlideSl} .slideBtn`, btnTypo)?.styles}
+		${getTypoCSS(`${gSlideSl} .bBlocksSliderTitle`, titleTypo)?.styles}
+		${getTypoCSS(`${gSlideSl} .bBlocksSliderDesc`, descTypo)?.styles}
+		${getTypoCSS(`${gSlideSl} .bBlocksSliderBtn`, btnTypo)?.styles}
 
 		${mainSl}{
 			text-align: ${sanitizeCSSValue(sliderAlign)};
@@ -31,7 +31,7 @@ const Style = ({ attributes, id }) => {
 			padding: ${getSpaceCSS(sliderPadding)};
 		}
 
-		${gSlideSl} .slideBtn{
+		${gSlideSl} .bBlocksSliderBtn{
 			padding: ${getSpaceCSS(btnPadding)};
 			${getBorderCSS(btnBorder)}
 		}
@@ -69,8 +69,8 @@ const Style = ({ attributes, id }) => {
 
 			const totalChild = (isTitle && title ? 1 : 0) + (isDesc && description ? 1 : 0) + (isBtn && btnText ? 1 : 0);
 
-			const slideSl = `${mainSl} .swiper-wrapper .slide-${index}`;
-			const contentSl = `${slideSl} .slideContent`;
+			const slideSl = `${mainSl} .swiper-wrapper .bBlocksSliderSlide-${index}`;
+			const contentSl = `${slideSl} .bBlocksSliderContent`;
 
 			let childElPositionCSS = '';
 			for (let i = 0; i < totalChild; i++) {
@@ -87,16 +87,16 @@ const Style = ({ attributes, id }) => {
 					${getBackgroundCSS(background)}
 					${getBorderCSS(border) || ''}
 				}
-				${slideSl} .slideTitle{
+				${slideSl} .bBlocksSliderTitle{
 					color: ${sanitizeCSSValue(titleColor || '#fff')};
 				}
-				${slideSl} .slideDesc{
+				${slideSl} .bBlocksSliderDesc{
 					color: ${sanitizeCSSValue(descColor || '#fff')};
 				}
-				${slideSl} .slideBtn{
+				${slideSl} .bBlocksSliderBtn{
 					${getColorsCSS(btnColors) || `color: #fff; background: ${sanitizeCSSValue(primaryColor)};`}
 				}
-				${slideSl} .slideBtn:hover{
+				${slideSl} .bBlocksSliderBtn:hover{
 					${getColorsCSS(btnHovColors) || `color: #fff; background: ${sanitizeCSSValue(secondaryColor)};`}
 				}
 				${childElPositionCSS}

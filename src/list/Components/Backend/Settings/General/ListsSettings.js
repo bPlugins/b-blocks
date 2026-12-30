@@ -13,31 +13,31 @@ const ListsSettings = ({ attributes, updateObj, setAttributes, device }) => {
     <PanelBody className='bPlPanelBody' title={__('Lists Layout', 'b-blocks')} initialOpen={true}>
       <Label className="bPlMB0">{<Flex>{__('Layout', 'b-blocks')} <Device/></Flex>}</Label>
       <ToggleGroupControl  __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={layout[device].type} onChange={(val) => { updateObj('layout', val, device,'type') }} className="bPlMT10" >
-        <ToggleGroupControlOption label="Vertical" value="vertical" />
-        <ToggleGroupControlOption label="Horizontal" value="horizontal" />
+        <ToggleGroupControlOption label={__('Vertical', 'b-blocks')} value="vertical" />
+        <ToggleGroupControlOption label={__('Horizontal', 'b-blocks')} value="horizontal" />
       </ToggleGroupControl>
       
       {layout[device].type === 'vertical'&& <Flex align='center' className='bPlMT10' gap={5}>
         <Label className='flex1'>{<Flex>{__('Alignment', 'b-blocks')} <Device /></Flex>}</Label>
         <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={layout[device].verticalAlign} onChange={(val) => updateObj('layout', val, device,'verticalAlign')}>
-          <ToggleGroupControlOptionIcon label="Left" value="flex-start" icon={LeftIcon} />
-          <ToggleGroupControlOptionIcon label="Center" value="center" icon={CenterIcon} />
-          <ToggleGroupControlOptionIcon label="Right" value=" flex-end" icon={RightIcon} />
+          <ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value="flex-start" icon={LeftIcon} />
+          <ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value="center" icon={CenterIcon} />
+          <ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value=" flex-end" icon={RightIcon} />
         </ToggleGroupControl>
       </Flex>}
       
       {layout[device].type === 'horizontal' && <div className='bPlMT10'>
         <Label className='flex1'>{<Flex>{__('Alignment', 'b-blocks')} <Device /></Flex>}</Label>
         <ToggleGroupControl className='flex1 bPlMT5' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={layout[device].horizontalAlign} onChange={(val) => updateObj('layout', val, device, 'horizontalAlign')} >
-          <ToggleGroupControlOptionIcon label="Left" value="flex-start" icon={LeftIcon} />
-          <ToggleGroupControlOptionIcon label="Center" value="center" icon={CenterIcon} />
-          <ToggleGroupControlOptionIcon label="Right" value="flex-end" icon={RightIcon} />
-          <ToggleGroupControlOptionIcon label="Justify" value="space-between" icon={JustifyIcon} />
+          <ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value="flex-start" icon={LeftIcon} />
+          <ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value="center" icon={CenterIcon} />
+          <ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value="flex-end" icon={RightIcon} />
+          <ToggleGroupControlOptionIcon label={__('Justify', 'b-blocks')} value="space-between" icon={JustifyIcon} />
         </ToggleGroupControl>
       </div>}
     </PanelBody>
     <PanelBody className='bPlPanelBody' title={__('Lists', 'b-blocks')} initialOpen={false}>
-      <ItemsPanel {...{ attributes, setAttributes }} newItem={newItem} design='sortable' itemLabel='List' arrKey='items' title='text' ItemSettings={ItemSettings} updateObj={updateObj} />
+      <ItemsPanel {...{ attributes, setAttributes }} newItem={newItem} design='sortable' itemLabel={__('List', 'b-blocks')} arrKey='items' title='text' ItemSettings={ItemSettings} updateObj={updateObj} />
     </PanelBody>
   </>;
 };

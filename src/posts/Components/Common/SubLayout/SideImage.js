@@ -4,6 +4,7 @@ import Excerpt from '../Single/Excerpt';
 import ReadMore from '../Single/ReadMore';
 import { classNames } from '../../../utils/functions';
 import { prefix } from '../../../utils/data';
+import oldClass from '../../../../utils/oldClass';
 
 const SideImage = ({ post, attributes, postClass }) => {
 	const { thumbnail } = post;
@@ -12,9 +13,9 @@ const SideImage = ({ post, attributes, postClass }) => {
 	const isLeftImg = 'left-image' === subLayout;
 	const isRightImg = 'right-image' === subLayout;
 	const className = classNames(postClass, `${prefix}SLSideImage`, {
-		'grid': isFImg && thumbnail.url,
-		'leftImage': isLeftImg,
-		'rightImage': isRightImg
+		[`${prefix}-grid${oldClass('grid')}`]: isFImg && thumbnail.url,
+		[`${prefix}-leftImage${oldClass('leftImage')}`]: isLeftImg,
+		[`${prefix}-rightImage${oldClass('rightImage')}`]: isRightImg
 	});
 
 	return <article className={className}>

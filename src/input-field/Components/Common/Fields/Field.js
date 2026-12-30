@@ -8,6 +8,7 @@ import Select from './Select';
 import Choices from './Choices';
 import Consent from './Consent';
 import Range from './Range';
+import oldClass from '../../../../utils/oldClass';
 
 // Texts shown in the browser, translated by PHP (RegisterBlocks.php formText(), printed as
 // window.bBlocksFormText on the page and in the editor): no @wordpress/i18n here. English is the fallback.
@@ -112,7 +113,7 @@ const Field = ({ attributes, isEditor = false }) => {
 	</>;
 
 	// Editor preview of the Error Styles: the field drawn as after a failed send.
-	const wrapperClass = `b-blocks-input-field-container label-position-${position} b-blocks-input-field-validation-${name} b-blocks-input-field-type-${type}${isEditor && attributes.isShowDemoError ? ' b-blocks-input-field-error-container' : ''}`;
+	const wrapperClass = `b-blocks-input-field-container b-blocks-label-position-${position}${oldClass(`label-position-${position}`)} b-blocks-input-field-validation-${name} b-blocks-input-field-type-${type}${isEditor && attributes.isShowDemoError ? ' b-blocks-input-field-error-container' : ''}`;
 
 	if (isGroup) {
 		return <fieldset ref={ref} data-iserror={hasError} className={`${wrapperClass} b-blocks-input-field-group`} aria-describedby={helpId}>

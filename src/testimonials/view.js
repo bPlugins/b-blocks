@@ -8,9 +8,10 @@ import Layout from './Components/Common/Layout/Layout';
 import ExpandButton from './Components/Common/ExpandButton';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
+import oldClass from '../utils/oldClass';
 
 // Fonts load from Google Fonts only after an administrator turned on Settings → Privacy → Load Google Fonts (includes/RegisterBlocks.php prints the flag).
-setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
+setGoogleFonts(true === window.bBlocksGoogleFonts);
 
 //b testimonials Directory
 document.addEventListener('DOMContentLoaded', () => {
@@ -44,7 +45,7 @@ const TestimonialsDir = ({ attributes }) => {
 			const text = expandBtn ? showText : reviewText;
 
 			return (elements?.reviewText && reviewText) && <>
-				<p className='bBlocksTestimonialsReviewText reviewText' dangerouslySetInnerHTML={{ __html: sanitizeHtml( text ) }} />
+				<p className={`bBlocksTestimonialsReviewText${oldClass('reviewText')}`} dangerouslySetInnerHTML={{ __html: sanitizeHtml( text ) }} />
 
 				{contentLength > textLength && <ExpandButton attributes={attributes} reviewText={reviewText} expanded={expanded} onChange={() => setExpanded(!expanded)} />}
 			</>
@@ -52,13 +53,13 @@ const TestimonialsDir = ({ attributes }) => {
 
 		return {
 			img: <></>,
-			name: (elements?.name && name) && <h3 className='bBlocksTestimonialsName name' dangerouslySetInnerHTML={{ __html: sanitizeHtml( name ) }} />,
-			deg: (elements?.deg && deg) && <h5 className='bBlocksTestimonialsDeg deg' dangerouslySetInnerHTML={{ __html: sanitizeHtml( deg ) }} />,
+			name: (elements?.name && name) && <h3 className={`bBlocksTestimonialsName${oldClass('name')}`} dangerouslySetInnerHTML={{ __html: sanitizeHtml( name ) }} />,
+			deg: (elements?.deg && deg) && <h5 className={`bBlocksTestimonialsDeg${oldClass('deg')}`} dangerouslySetInnerHTML={{ __html: sanitizeHtml( deg ) }} />,
 			reviewText: <ReviewText />
 		}
 	})
 
-	return <div className="bBlocksTestimonialsDir btbTestimonialsDir">
+	return <div className={`bBlocksTestimonialsDir${oldClass('btbTestimonialsDir')}`}>
 		<Layout attributes={attributes} itemsEls={itemsEls} />
 	</div>
 }

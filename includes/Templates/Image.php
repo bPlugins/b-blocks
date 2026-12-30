@@ -11,6 +11,7 @@ class Image {
     private static $instance = null;
 
     public function __construct() {
+		
     }
 
 	// The servers a template's own files are on.
@@ -110,7 +111,6 @@ class Image {
       preg_match_all( '#\bhttps?://[^,\s()<>]+(?:\([\w\d]+\)|([^,[:punct:]\s]|/))#', $content, $match );
 
       $all_links = array_unique( $match[0] );
-      // return $all_links;
 
       // Not have any link.
       if ( empty( $all_links ) ) {
@@ -129,23 +129,14 @@ class Image {
       foreach ( $all_links as $key => $link ) {
         if ( $this->bblocks_is_valid_image( $link ) && in_array( strtolower( (string) wp_parse_url( $link, PHP_URL_HOST ) ), $allowed_hosts, true ) ) {
 
-          // Get all image links.
-          // Avoid *-150x, *-300x and *-1024x images.
-          if (
-            false === strpos( $link, '-150x' ) &&
-            false === strpos( $link, '-300x' ) &&
-            false === strpos( $link, '-1024x' )
-          ) {
-            $image_links[] = $link;
-          }
+          // Smaller sizes (-300x200, -1024x683) too: an image that is not copied becomes the placeholder.
+          $image_links[] = $link;
         } else {
 
           // Collect other links.
           $other_links[] = $link;
         }
       }
-
-      // return $image_links;
 
       // Step 1: Download images.
       if ( ! empty( $image_links ) ) {
@@ -168,8 +159,8 @@ class Image {
         $content = str_replace( $old_url, $new_url, $content );
 
         // Replace the slashed URLs if any exist.
-        $old_url = str_replace( '/', '/\\', $old_url );
-        $new_url = str_replace( '/', '/\\', $new_url );
+        $old_url = str_replace( '/', '\\/', $old_url );
+        $new_url = str_replace( '/', '\\/', $new_url );
         $content = str_replace( $old_url, $new_url, $content );
       }
       return $content;
@@ -186,23 +177,15 @@ class Image {
 
 		global $wpdb;
 
-		// 1. Is already imported in Batch Import Process?
-		$post_id = $wpdb->get_var( $wpdb->prepare( 'SELECT `post_id` FROM `' . $wpdb->postmeta . '` WHERE `meta_key` IN ( \'_bblocks_template_image_hash\', \'_ast_block_templates_image_hash\' ) AND `meta_value` = %s;', $this->get_hash_image( $attachment['url'] ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		// Imported before? Known by its address only: a file of the same name can be another picture.
+		$post_id = $wpdb->get_var( $wpdb->prepare( 'SELECT `post_id` FROM `' . $wpdb->postmeta . '` WHERE `meta_key` IN ( \'_bblocks_template_image_hash\', \'_ast_block_templates_image_hash\' ) AND `meta_value` = %s ORDER BY `meta_id` DESC LIMIT 1;', $this->get_hash_image( $attachment['url'] ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
-		// 2. Is image already imported though XML?
-		if ( empty( $post_id ) ) {
+		$url     = $post_id ? wp_get_attachment_url( $post_id ) : '';
 
-			// Get file name without extension.
-			// To check it exist in attachment.
-			$filename = basename( $attachment['url'] );
-
-			$post_id = $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s", '%/' . $wpdb->esc_like( $filename ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		}
-
-		if ( $post_id ) {
+		if ( $url ) {
 			$new_attachment               = array(
 				'id'  => $post_id,
-				'url' => wp_get_attachment_url( $post_id ),
+				'url' => $url,
 			);
 			$this->already_imported_ids[] = $post_id;
 
@@ -250,8 +233,8 @@ class Image {
 			)
 		);
 
-		// Empty file content?
-		if ( empty( $file_content ) ) {
+		// Empty, or cut off at the size limit?
+		if ( empty( $file_content ) || strlen( $file_content ) >= 10 * MB_IN_BYTES ) {
 
 			return $attachment;
 		}
@@ -266,7 +249,6 @@ class Image {
 			wp_delete_file( $upload['file'] );
 			return $attachment;
 		}
-
 
 		$post = array(
 			'post_title' => $filename,
@@ -298,7 +280,6 @@ class Image {
 			'url' => $upload['url'],
 		);
 
-
 		$this->already_imported_ids[] = $post_id;
 
 		return $new_attachment;
@@ -307,7 +288,6 @@ class Image {
   public function get_hash_image( $attachment_url ) {
 		return sha1( $attachment_url );
 	}
-
 
   public static function instance() {
 		if ( null === self::$instance ) {

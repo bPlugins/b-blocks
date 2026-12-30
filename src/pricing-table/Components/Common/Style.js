@@ -28,19 +28,19 @@ const Style = ({ attributes, id, itemId = 'priceItem', isStandard }) => {
 			const priceTableSelect = hasClass => `${mainSl}.is-style-${hasClass} .${prefix} #${itemId}-${index} .bBlocksPricingTableItem`;
 
 			return `
-				${defPriceTableSelect} .priceName,
-				${priceTableSelect('basic')} .priceAmountWrap,
-				${priceTableSelect('standard')} .priceAmountWrap{
+				${defPriceTableSelect} .bBlocksPricingTableName,
+				${priceTableSelect('basic')} .bBlocksPricingTableAmountWrap,
+				${priceTableSelect('standard')} .bBlocksPricingTableAmountWrap{
 					color: ${sanitizeCSSValue(color)};
 				}
-				${defPriceTableSelect} .priceLink,
-				${priceTableSelect('basic')} .priceName,
+				${defPriceTableSelect} .bBlocksPricingTableLink,
+				${priceTableSelect('basic')} .bBlocksPricingTableName,
 				${priceTableSelect('standard')}::before,
-				${priceTableSelect('ultimate')} .priceAmountWrap{
+				${priceTableSelect('ultimate')} .bBlocksPricingTableAmountWrap{
 					color: #fff;
 					background-color: ${sanitizeCSSValue(color)};
 				}
-				${priceTableSelect('basic')} .priceName::before{
+				${priceTableSelect('basic')} .bBlocksPricingTableName::before{
 					border-top-color: ${sanitizeCSSValue(color)};
 				}
 			`;

@@ -1,38 +1,38 @@
 // image source
 export const imgSrcOptions = [
-	{ label: 'Custom', value: 'custom' },
-	{ label: 'Featured Image', value: 'featured' }
+	{ label: __('Custom', 'b-blocks'), value: 'custom' },
+	{ label: __('Featured Image', 'b-blocks'), value: 'featured' }
 ]
 export const imgStyleOptions = [
-	{ label: 'Rounded', value: 'rounded' },
-	{ label: 'Square', value: 'square' },
-	{ label: 'Circle', value: 'Circle' },
-	{ label: 'Octagon', value: 'Octagon' },
-	{ label: 'Rhombus', value: 'Rhombus' },
-	{ label: 'Triangle', value: 'Triangle' }
+	{ label: __('Rounded', 'b-blocks'), value: 'rounded' },
+	{ label: __('Square', 'b-blocks'), value: 'square' },
+	{ label: __('Circle', 'b-blocks'), value: 'Circle' },
+	{ label: __('Octagon', 'b-blocks'), value: 'Octagon' },
+	{ label: __('Rhombus', 'b-blocks'), value: 'Rhombus' },
+	{ label: __('Triangle', 'b-blocks'), value: 'Triangle' }
 ]
 export const imgSizes = [
-	{ label: 'Default', value: 'default' },
-	{ label: 'Thumbnail', value: 'thumbnail' },
-	{ label: 'Medium', value: 'medium' },
-	{ label: 'Large', value: 'large' },
-	{ label: 'Full', value: 'full' }
+	{ label: __('Default', 'b-blocks'), value: 'default' },
+	{ label: __('Thumbnail', 'b-blocks'), value: 'thumbnail' },
+	{ label: __('Medium', 'b-blocks'), value: 'medium' },
+	{ label: __('Large', 'b-blocks'), value: 'large' },
+	{ label: __('Full', 'b-blocks'), value: 'full' }
 ]
 export const imgFitOptions = [
-	{ label: 'Cover', value: 'cover' },
-	{ label: 'Contain', value: 'contain' },
-	{ label: 'Fill', value: 'fill' }
+	{ label: __('Cover', 'b-blocks'), value: 'cover' },
+	{ label: __('Contain', 'b-blocks'), value: 'contain' },
+	{ label: __('Fill', 'b-blocks'), value: 'fill' }
 ]
 export const hoverEffectOptions = [
-	{ label: 'No Effect', value: 'none' },
-	{ label: 'Zoom in', value: 'zoomIn' },
-	{ label: 'Zoom out', value: 'zoomOut' },
-	{ label: 'Blur', value: 'blur' },
+	{ label: __('No Effect', 'b-blocks'), value: 'none' },
+	{ label: __('Zoom in', 'b-blocks'), value: 'zoomIn' },
+	{ label: __('Zoom out', 'b-blocks'), value: 'zoomOut' },
+	{ label: __('Blur', 'b-blocks'), value: 'blur' },
 ]
 export const imgAlignOptions = [
-	{ label: 'Left', value: 'start', icon: 'align-left' },
-	{ label: 'Center', value: 'center', icon: 'align-center' },
-	{ label: 'Right', value: 'end', icon: 'align-right' },
+	{ label: __('Left', 'b-blocks'), value: 'start', icon: 'align-left' },
+	{ label: __('Center', 'b-blocks'), value: 'center', icon: 'align-center' },
+	{ label: __('Right', 'b-blocks'), value: 'end', icon: 'align-right' },
 ]
 // colors
 export const colors = [
@@ -48,22 +48,22 @@ export const colors = [
 ];
 
 export const textAlignOptions = [
-	{ label: 'Left', value: 'left', icon: 'editor-alignleft' },
-	{ label: 'Center', value: 'center', icon: 'editor-aligncenter' },
-	{ label: 'Right', value: 'right', icon: 'editor-alignright' },
-	{ label: 'Justify', value: 'justify', icon: 'editor-justify' },
+	{ label: __('Left', 'b-blocks'), value: 'left', icon: 'editor-alignleft' },
+	{ label: __('Center', 'b-blocks'), value: 'center', icon: 'editor-aligncenter' },
+	{ label: __('Right', 'b-blocks'), value: 'right', icon: 'editor-alignright' },
+	{ label: __('Justify', 'b-blocks'), value: 'justify', icon: 'editor-justify' },
 ]
 
 export const hAlignOptions = [
-	{ label: 'Left', value: 'left', icon: 'align-left' },
-	{ label: 'Center', value: 'center', icon: 'align-center' },
-	{ label: 'Right', value: 'right', icon: 'align-right' }
+	{ label: __('Left', 'b-blocks'), value: 'left', icon: 'align-left' },
+	{ label: __('Center', 'b-blocks'), value: 'center', icon: 'align-center' },
+	{ label: __('Right', 'b-blocks'), value: 'right', icon: 'align-right' }
 ]
 
 export const vAlignOptions = [
-	{ label: 'Top', value: 'top' },
-	{ label: 'Middle', value: 'middle' },
-	{ label: 'Bottom', value: 'bottom' }
+	{ label: __('Top', 'b-blocks'), value: 'top' },
+	{ label: __('Middle', 'b-blocks'), value: 'middle' },
+	{ label: __('Bottom', 'b-blocks'), value: 'bottom' }
 ]
 
 import { __ } from '@wordpress/i18n';

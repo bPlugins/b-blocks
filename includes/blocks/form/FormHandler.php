@@ -20,13 +20,14 @@ class BBlocksFormHandler{
 
 		$payload = [
 			'username' => sanitize_text_field( wp_unslash( $_POST['username'] ?? '' ) ),
-			'email' => sanitize_email( wp_unslash( $_POST['email'] ?? '' ) ),
+			// is_string(): a list in place of the text ("email[]=") counts as empty, these two functions stop on one.
+			'email' => is_string( $_POST['email'] ?? null ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '',
 			// A password is used exactly as typed, never sanitized, as wp-login.php does: changing it would make it
 			// differ from the one the user sets or types elsewhere. It is only hashed (wp_create_user, wp_signon).
 			'password' => is_string( $_POST['password'] ?? null ) ? wp_unslash( $_POST['password'] ) : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			'first_name' => sanitize_text_field( wp_unslash( $_POST['first_name'] ?? '' ) ),
 			'last_name' => sanitize_text_field( wp_unslash( $_POST['last_name'] ?? '' ) ),
-			'user_url' => esc_url_raw( wp_unslash( $_POST['user_url'] ?? '' ) ),
+			'user_url' => is_string( $_POST['user_url'] ?? null ) ? esc_url_raw( wp_unslash( $_POST['user_url'] ) ) : '',
 			'current_post_id' => absint( $_POST['current_post_id'] ?? 0 ),
 			'formId' => sanitize_text_field( wp_unslash( $_POST['formId'] ?? '' ) ),
 			// The page the form is shown on (render.php): with current_post_id, where the form is looked for.

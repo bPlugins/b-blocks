@@ -26,7 +26,7 @@
 		width: 100%;
 		height: 100%;
 
-		&.hasControls {
+		&.bBlocksLottiePlayerHasControls {
 			height: calc(100% - var(--lottie-player-toolbar-height));
 		}
 	}
@@ -79,7 +79,7 @@
 			transform: none;
 		}
 
-		button.active {
+		button.bBlocksLottiePlayerActive {
 			fill: var(--lottie-player-toolbar-icon-active-color);
 		}
 

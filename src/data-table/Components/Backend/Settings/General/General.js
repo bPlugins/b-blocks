@@ -32,13 +32,6 @@ const General = (props) => {
 				checked={options?.isEnableHeader}
 				onChange={handleToggleHeader}
 			/>
-{/* 
-			{options.isEnableHeader && <ToggleControl
-				className='bPlMT10'
-				label={__('Enable Sticky Header', 'b-blocks')}
-				checked={options?.isStickyHeader}
-				onChange={val => updateObj('options', val, 'isStickyHeader')}
-			/>} */}
 
 			<ToggleControl
 				className='bPlMT10'
@@ -46,12 +39,6 @@ const General = (props) => {
 				checked={options?.isEnableFooter}
 				onChange={handleToggleFooter}
 			/>
-			{/* <ToggleControl
-				className='bPlMT10'
-				label={__('Enable Caption', 'b-blocks')}
-				checked={options?.isEnableCaption}
-				onChange={val=>updateObj('options',val,'isEnableCaption')}
-			/> */}
 		</PanelBody>
 
 		<DataTablesSettings attributes={attributes} setAttributes={setAttributes} />

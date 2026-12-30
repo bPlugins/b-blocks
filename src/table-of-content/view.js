@@ -1,3 +1,4 @@
+import '../utils/i18nFallback';
 import { createRoot } from 'react-dom/client';
 
 import generateCSS from '../../../bpl-tools/Advanced/generateCSS';

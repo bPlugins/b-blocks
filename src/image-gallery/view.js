@@ -7,13 +7,15 @@ import ImageGalleryFrontend from './Components/Frontend/ImageGalleryFrontend';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 
 // Fonts load from Google Fonts only after an administrator turned on Settings → Privacy → Load Google Fonts (includes/RegisterBlocks.php prints the flag).
-setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
+setGoogleFonts(true === window.bBlocksGoogleFonts);
 
 document.addEventListener('DOMContentLoaded', () => {
 
-	window.Peekbox?.bind('[data-peekbox="bBlockImageGalleryPreviewBtn"]', { sanitize: true, toolbar: { start: ['counter'], center: [], end: ['zoom', 'slideshow', 'fullscreen', 'thumbnails', 'close'] } });
-
 	const galleryEls = document.querySelectorAll('.wp-block-b-blocks-image-gallery[data-attributes]');
+
+	// One lightbox for the page. Its texts are the same in every gallery, so they come from the first one.
+	const labels = JSON.parse(galleryEls[0]?.dataset?.attributes || '{}').bbTexts?.lightbox;
+	window.Peekbox?.bind('[data-peekbox="bBlockImageGalleryPreviewBtn"]', { sanitize: true, labels, toolbar: { start: ['counter'], center: [], end: ['zoom', 'slideshow', 'fullscreen', 'thumbnails', 'close'] } });
 
 	galleryEls.forEach(galleryEl => {
 		const attributes = JSON.parse(galleryEl?.dataset?.attributes);

@@ -18,17 +18,17 @@ const ToggleOptions = (props) => {
       <Flex className='bPlMT10'>
         <Label className='flex1 bPlMB0'>{__('Alignment', 'b-blocks')}<Device /></Label>
         <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={toggle?.[device]?.align} onChange={(val) => updateObj('styles', val, 'toggle', device, 'align')} isDeselectable >
-          <ToggleGroupControlOptionIcon label='Left' value='flex-start' icon={LeftIcon} />
-          <ToggleGroupControlOptionIcon label='Center' value='center' icon={CenterIcon} />
-          <ToggleGroupControlOptionIcon label='Right' value='flex-end' icon={RightIcon} />
+          <ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value='flex-start' icon={LeftIcon} />
+          <ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value='center' icon={CenterIcon} />
+          <ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value='flex-end' icon={RightIcon} />
         </ToggleGroupControl>
       </Flex>
 
       <Flex className='bPlMT10'>
         <Label className='flex1 bPlMB0'>{__('Direction', 'b-blocks')}</Label>
         <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={toggle?.direction} onChange={(val) => updateObj('styles', val, 'toggle', 'direction')} isDeselectable >
-          <ToggleGroupControlOption label='Horizontal' value='row' />
-          <ToggleGroupControlOption label='Vertical' value='column' />
+          <ToggleGroupControlOption label={__('Horizontal', 'b-blocks')} value='row' />
+          <ToggleGroupControlOption label={__('Vertical', 'b-blocks')} value='column' />
         </ToggleGroupControl>
       </Flex>
 

@@ -18,7 +18,7 @@
 				display: block;
 				position: relative;
 
-				.slideContent {
+				.bBlocksSliderContent {
 					position: absolute;
 					width: 100%;
 					max-width: 100%;
@@ -26,21 +26,21 @@
 					text-align: center;
 					box-sizing: border-box;
 
-					.slideTitle {
+					.bBlocksSliderTitle {
 						width: auto;
 						color: #fff;
 						margin: 0;
 						position: absolute !important;
 					}
 
-					.slideDesc {
+					.bBlocksSliderDesc {
 						width: auto;
 						color: #fff;
 						margin: 0;
 						position: absolute !important;
 					}
 
-					.slideBtn {
+					.bBlocksSliderBtn {
 						width: auto;
 						display: inline-block;
 						text-decoration: none;
@@ -53,69 +53,69 @@
 
 			@media only screen and (max-width: 1024px) {
 				.swiper-slide {
-					.slideContent {
+					.bBlocksSliderContent {
 						height: auto;
 						padding: 30px 50px;
 
-						&.top-left {
+						&.bBlocksSliderContent-top-left {
 							text-align: left;
 							top: 0;
 						}
 
-						&.top-center {
+						&.bBlocksSliderContent-top-center {
 							text-align: center;
 							top: 0;
 						}
 
-						&.top-right {
+						&.bBlocksSliderContent-top-right {
 							text-align: right;
 							top: 0;
 						}
 
-						&.center-left {
+						&.bBlocksSliderContent-center-left {
 							text-align: left;
 							top: 50%;
 							transform: translateY(-50%);
 						}
 
-						&.center-center {
+						&.bBlocksSliderContent-center-center {
 							text-align: center;
 							top: 50%;
 							transform: translateY(-50%);
 						}
 
-						&.center-right {
+						&.bBlocksSliderContent-center-right {
 							text-align: right;
 							top: 50%;
 							transform: translateY(-50%);
 						}
 
-						&.bottom-left {
+						&.bBlocksSliderContent-bottom-left {
 							text-align: left;
 							bottom: 0;
 						}
 
-						&.bottom-center {
+						&.bBlocksSliderContent-bottom-center {
 							text-align: center;
 							bottom: 0;
 						}
 
-						&.bottom-right {
+						&.bBlocksSliderContent-bottom-right {
 							text-align: right;
 							bottom: 0;
 						}
 
-						.slideTitle {
+						.bBlocksSliderTitle {
 							position: static !important;
 							margin-bottom: 15px;
 						}
 
-						.slideDesc {
+						.bBlocksSliderDesc {
 							position: static !important;
 							margin-bottom: 20px;
 						}
 
-						.slideBtn {
+						.bBlocksSliderBtn {
 							position: static !important;
 						}
 					}

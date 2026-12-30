@@ -13,6 +13,8 @@
  *     login lockout after failed attempts, and the per-visitor rate limit. The login action does
  *     not need a form, so a lockout tied to one form could be skipped by naming no form; the
  *     settings of all Login forms are kept in the bBlocksAuthGuard option (updated on save).
+ *     Only forms by administrators, or in templates, set these site-wide rules; any other form's
+ *     lockout counts for that form alone.
  *   A request that names no form (or a form on a page visitors cannot see):
  *     Login gets the honeypot, time check and captcha that every published Login form has (a bot gains
  *     nothing it could not get by naming the weakest real form); Register is refused.
@@ -30,7 +32,7 @@ class BBlocksFormAuthGuard {
 	const REGISTRY = 'bBlocksAuthGuard';
 
 	/** Registry format; older registries are rebuilt once from saved content. */
-	const REGISTRY_VERSION = 2;
+	const REGISTRY_VERSION = 3;
 
 	/** Throwaway-address services refused when "Block disposable addresses" is on (filterable). */
 	const DISPOSABLE = [ 'mailinator.com', 'guerrillamail.com', 'guerrillamail.net', 'sharklasers.com', '10minutemail.com', 'tempmail.com', 'temp-mail.org', 'tempail.com', 'yopmail.com', 'trashmail.com', 'getnada.com', 'dispostable.com', 'maildrop.cc', 'throwawaymail.com', 'fakeinbox.com', 'mailnesia.com', 'mintemail.com', 'emailondeck.com', 'mohmal.com', 'moakt.com', 'burnermail.io', 'mail.tm', 'spamgourmet.com', 'mytemp.email', 'tempr.email' ];
@@ -150,14 +152,13 @@ class BBlocksFormAuthGuard {
 			$this->check_register( $s );
 		}
 
-		// 6: Login lockout (the strictest of this form and every Login form on the site).
+		// 6: Login lockout: the strictest site-wide rule, and this form's own rule with a count of its own.
 		if ( 'login' === $type ) {
-			$lockout = $site['lockout'];
-			if ( $attrs && ! empty( $s['lockout']['enabled'] ) ) {
-				$lockout = self::stricter( $lockout, $s['lockout'] );
+			if ( $site['lockout'] ) {
+				$this->check_lockout( $site['lockout'] );
 			}
-			if ( $lockout ) {
-				$this->check_lockout( $lockout );
+			if ( $attrs && ! empty( $s['lockout']['enabled'] ) ) {
+				$this->check_lockout( $s['lockout'], $this->post( 'formId' ) );
 			}
 		}
 	}
@@ -186,7 +187,7 @@ class BBlocksFormAuthGuard {
 		}
 	}
 
-	private function check_lockout( $lockout ) {
+	private function check_lockout( $lockout, $form_id = '' ) {
 		$who = strtolower( $this->post( 'username' ) ?: $this->post( 'email' ) );
 		if ( '' === $who ) {
 			return;
@@ -194,7 +195,7 @@ class BBlocksFormAuthGuard {
 		// One count per address and real account; names that are no account share one count per address,
 		// so random names cannot add a stored entry each.
 		$user    = get_user_by( 'login', $who ) ?: get_user_by( 'email', $who );
-		$key     = 'bblocks_lock_' . md5( self::ip() . '|' . ( $user ? $user->ID : '' ) );
+		$key     = 'bblocks_lock_' . md5( self::ip() . '|' . ( $user ? $user->ID : '' ) . ( '' !== $form_id ? '|' . $form_id : '' ) );
 		$minutes = max( 1, (int) $lockout['minutes'] );
 		if ( (int) get_transient( $key ) >= max( 1, (int) $lockout['attempts'] ) ) {
 			/* translators: %d: minutes. */
@@ -267,8 +268,11 @@ class BBlocksFormAuthGuard {
 		update_option( self::REGISTRY . 'Version', self::REGISTRY_VERSION, false );
 	}
 
-	/** The strictest lockout and the rate limit of all Login forms on the site. */
+	/** The strictest lockout and the rate limit of the Login forms that count for the whole site. */
 	private static function site_rules() {
+		if ( self::REGISTRY_VERSION !== (int) get_option( self::REGISTRY . 'Version' ) ) {
+			self::rebuild();
+		}
 		$rules = [ 'rateLimit' => false, 'lockout' => null ];
 		foreach ( (array) get_option( self::REGISTRY, [] ) as $entry ) {
 			$rules['rateLimit'] = $rules['rateLimit'] || ! empty( $entry['rateLimit'] );
@@ -312,6 +316,10 @@ class BBlocksFormAuthGuard {
 			// Forms on private posts do not lower what a nameless Login request must pass.
 			if ( 'publish' !== $post->post_status ) {
 				unset( $found['floor'] );
+			}
+			// One author's form must not lock everyone out of every other Login form. Templates need edit_theme_options.
+			if ( ! in_array( $post->post_type, [ 'wp_template', 'wp_template_part' ], true ) && ! user_can( (int) $post->post_author, 'manage_options' ) ) {
+				unset( $found['rateLimit'], $found['lockout'] );
 			}
 			if ( $found ) {
 				$registry[ $post_id ] = $found;

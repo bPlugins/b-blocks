@@ -19,7 +19,7 @@ if (is_user_logged_in() && ! $b_form_is_lead){
     $signout['text']['second'] = __( 'Logout', 'b-blocks' );
   }
   ?>
-			<div><h3><?php echo esc_html($signout['text']['first'] ?? ''); ?> <a class="bBlocksFormLogout lgfr-logoutBtn" href="<?php echo esc_url(wp_logout_url(home_url())); ?>"><?php echo esc_html($signout['text']['second'] ?? ''); ?></a></h3></div>
+			<div><h3><?php echo esc_html($signout['text']['first'] ?? ''); ?> <a class="bBlocksFormLogout<?php echo esc_attr( \BBlocks\Inc\RegisterBlocks::oldClass( 'lgfr-logoutBtn' ) ); ?>" href="<?php echo esc_url(wp_logout_url(home_url())); ?>"><?php echo esc_html($signout['text']['second'] ?? ''); ?></a></h3></div>
 		<?php
 }else {
   $id = wp_unique_id( 'bBlocksBForm-' );
@@ -82,7 +82,7 @@ if (is_user_logged_in() && ! $b_form_is_lead){
  // form would not show at all).
  ?>
  <div 
- <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $b_form_attrs, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_HEX_APOS ) ); ?>'<?php if ( $b_form_lead ) { echo " data-lead='" . esc_attr( $b_form_lead ) . "'"; } ?><?php if ( $b_form_auth ) { echo " data-auth='" . esc_attr( $b_form_auth ) . "'"; } ?>>
+ <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $b_form_attrs, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_HEX_APOS ) ); ?>'<?php if ( $b_form_lead ) { echo " data-lead='" . esc_attr( $b_form_lead ) . "'"; } ?><?php if ( $b_form_auth ) { echo " data-auth='" . esc_attr( $b_form_auth ) . "'"; } ?>>
 
  <div class='bBlocksFormContent'>
    <?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InnerBlocks pre-rendered content, escaped by core block pipeline. ?>

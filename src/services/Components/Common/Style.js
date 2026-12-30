@@ -20,7 +20,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		${getTypoCSS('', titleTypo)?.googleFontLink}
 		${getTypoCSS('', descTypo)?.googleFontLink}
 		${getTypoCSS(`${serviceSl} .bBlocksServiceTitle`, titleTypo)?.styles}
-		${getTypoCSS(`${serviceSl} .description`, descTypo)?.styles}
+		${getTypoCSS(`${serviceSl} .bBlocksServiceDescription`, descTypo)?.styles}
 
 		${servicesSl}{
 			${getBackgroundCSS(background)}
@@ -34,7 +34,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 			${getBorderCSS(itemBorder) || 'border-radius: 15px;'}
 			box-shadow: ${sanitizeCSSValue(getShadowCSS(itemShadow))};
 		}
-		${serviceSl} .bgLayer{
+		${serviceSl} .bBlocksServiceBgLayer{
 			border-radius: ${sanitizeCSSValue(itemBorder?.radius || '15px')}
 		}
 		${serviceSl} .bBlocksServiceIcon{

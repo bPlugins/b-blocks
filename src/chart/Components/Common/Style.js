@@ -18,7 +18,7 @@ const Style = ({ attributes, id }) => {
 			height: ${sanitizeCSSValue(height)};
 		}
 		${chartSl},
-		${mainSl} .downloadArea{
+		${mainSl} .bBlocksChartDownloadArea{
 			width: ${sanitizeCSSValue(width)};
 		}
 		${chartSl} canvas{

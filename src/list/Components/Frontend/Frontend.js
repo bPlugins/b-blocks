@@ -27,7 +27,7 @@ const Frontend = ({ attributes }) => {
 					items.length > 0 && items.map((item, index) => <Fragment key={index}>
 						<a className='bBlocksListItem' rel='noopener noreferrer' {...(sanitizeURL(item.link) ? {href: sanitizeURL(item.link), target: item.newWindow ? '_blank' : '_self'} : {})}>
 							{getMarkerEl(item.icon)}
-							<span className='bBlocksListItemText' placeholder='Write your list text' dangerouslySetInnerHTML={{__html: sanitizeHtml( item.text )}} /> </a>
+							<span className='bBlocksListItemText' dangerouslySetInnerHTML={{__html: sanitizeHtml( item.text )}} /> </a>
 						{(index < items.length - 1 && divider.isEnabled) && <div className="bBlocksListItemDivider"></div>}
 					</Fragment>)
 				}

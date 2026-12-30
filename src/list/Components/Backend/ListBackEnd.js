@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { RichText } from '@wordpress/block-editor';
 import { Fragment } from 'react';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
@@ -27,7 +28,7 @@ const ListBackEnd = ({ attributes, updateObj }) => {
         items.length > 0 && items.map((item, index) => <Fragment key={index}>
           <a className='bBlocksListItem' rel='noopener noreferrer'>
             {getMarkerEl(item.icon)}
-            <RichText className='bBlocksListItemText' tagName='span' placeholder='Write your list text' value={item.text} onChange={(value) => updateObj('items', value, index, 'text')} /> </a>
+            <RichText className='bBlocksListItemText' tagName='span' placeholder={__('Write your list text', 'b-blocks')} value={item.text} onChange={(value) => updateObj('items', value, index, 'text')} /> </a>
           {(index < items.length - 1 && divider.isEnabled) && <div className="bBlocksListItemDivider"></div>}
         </Fragment>)
       }

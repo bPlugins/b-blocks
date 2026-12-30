@@ -6,9 +6,10 @@ import Style from './Components/Common/Style';
 import { animateText } from './utils/animateText';
 import { prefix } from './utils/data';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
+import oldClass from '../utils/oldClass';
 
 // Fonts load from Google Fonts only after an administrator turned on Settings → Privacy → Load Google Fonts (includes/RegisterBlocks.php prints the flag).
-setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
+setGoogleFonts(true === window.bBlocksGoogleFonts);
 
 document.addEventListener('DOMContentLoaded', () => {
 	const allAnimatedText = document.querySelectorAll('.wp-block-b-blocks-animated-text[data-attributes]');
@@ -47,6 +48,6 @@ const AnimatedText = ({ attributes }) => {
 	}, [loop, animateIn, inEffect, inSequence, outEffect, outSequence, content]);
 
 	return <div className={prefix}>
-		<p className='bBlocksAnimatedTextContent content' ref={contentRef}>{content}</p>
+		<p className={`bBlocksAnimatedTextContent${oldClass('content')}`} dir='auto' ref={contentRef}>{content}</p>
 	</div>
 }

@@ -196,10 +196,6 @@ const Settings = ({ attributes, setAttributes }) => {
 					</PanelRow>)}
 
 					<NumberControl className='bPlMT20' label={__('Border Width:', 'b-blocks')} labelPosition='left' value={dataset.borderWidth} onChange={val => {
-						// const newData = produce(data, draft => {
-						// 	draft['datasets'][datasetIndex]['borderWidth'] = parseFloat(val);
-						// 	draft['datasets'][datasetIndex]['hoverBorderWidth'] = parseFloat(val);
-						// });
 						const newData = { ...data }
 						newData['datasets'][datasetIndex]['borderWidth'] = parseFloat(val);
 						newData['datasets'][datasetIndex]['hoverBorderWidth'] = parseFloat(val);

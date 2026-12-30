@@ -12,8 +12,8 @@ const DropdownMenu = ({ attributes, updateObj, device }) => {
 
 	return <PanelBody className='bPlPanelBody' title={__('Dropdown / Sub Menus', 'b-blocks')} initialOpen={false}>
 		<TabPanel className='bPlTabPanel small' activeClass='activeTab' tabs={[
-			{ title: 'Container', name: 'container' },
-			{ title: 'Items', name: 'items' },
+			{ title: __('Container', 'b-blocks'), name: 'container' },
+			{ title: __('Items', 'b-blocks'), name: 'items' },
 		]}>{(tab) => <>
 			{tab.name === 'container' && <>
 				<RangeControl className='bPlMT10'
@@ -75,12 +75,12 @@ const DropdownMenu = ({ attributes, updateObj, device }) => {
 				<Typography className='bPlMT20' value={typo} onChange={(val) => updateObj('dropdownStyles', val, 'menuItems', 'typo')} />
 
 				<TabPanel className='bPlTabPanel small bPlMT20' activeClass='activeTab' tabs={[
-					{ title: 'Normal', name: 'normal' },
-					{ title: 'Active', name: 'active' },
+					{ title: __('Normal', 'b-blocks'), name: 'normal' },
+					{ title: __('Active', 'b-blocks'), name: 'active' },
 				]}>{({ name: active }) => <>
 					<TabPanel className='bPlTabPanel small bPlMT10' activeClass='activeTab' tabs={[
-						{ title: 'Normal', name: 'normal' },
-						{ title: 'Hover', name: 'hover' },
+						{ title: __('Normal', 'b-blocks'), name: 'normal' },
+						{ title: __('Hover', 'b-blocks'), name: 'hover' },
 					]}>{({ name: hover }) => <>
 						<ColorControl className='bPlMT10'
 							label={__('Text', 'b-blocks')}

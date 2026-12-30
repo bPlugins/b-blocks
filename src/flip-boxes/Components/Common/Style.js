@@ -7,7 +7,7 @@ const Style = ({ attributes, id, itemId = 'flipBox' }) => {
 	const { boxes, columnGap, rowGap, boxHeight, textAlign, boxPadding, iconMargin, titleTypo, titleMargin, descTypo, btnTypo, btnPadding } = attributes;
 
 	const mainSl = `#${id}`;
-	const gFlipBoxSl = `${mainSl} .flipBox`;
+	const gFlipBoxSl = `${mainSl} .bBlocksFlipBoxesItem`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
@@ -15,8 +15,8 @@ const Style = ({ attributes, id, itemId = 'flipBox' }) => {
 		${getTypoCSS('', descTypo)?.googleFontLink}
 		${getTypoCSS('', btnTypo)?.googleFontLink}
 		${getTypoCSS(`${gFlipBoxSl} .bBlocksFlipBoxesTitle`, titleTypo)?.styles}
-		${getTypoCSS(`${gFlipBoxSl} .flipDescription`, descTypo)?.styles}
-		${getTypoCSS(`${gFlipBoxSl} .flipBtn`, btnTypo)?.styles}
+		${getTypoCSS(`${gFlipBoxSl} .bBlocksFlipBoxesDescription`, descTypo)?.styles}
+		${getTypoCSS(`${gFlipBoxSl} .bBlocksFlipBoxesBtn`, btnTypo)?.styles}
 
 		${mainSl} .${prefix}{ grid-gap: ${sanitizeCSSValue(rowGap)} ${sanitizeCSSValue(columnGap)}; }
 		${gFlipBoxSl}{
@@ -32,7 +32,7 @@ const Style = ({ attributes, id, itemId = 'flipBox' }) => {
 		${gFlipBoxSl} .bBlocksFlipBoxesTitle{
 			margin: ${getSpaceCSS(titleMargin)};
 		}
-		${gFlipBoxSl} .flipBtn{
+		${gFlipBoxSl} .bBlocksFlipBoxesBtn{
 			padding: ${getSpaceCSS(btnPadding)};
 		}
 			
@@ -52,32 +52,32 @@ const Style = ({ attributes, id, itemId = 'flipBox' }) => {
 				${flipBoxSl} .bBlocksFlipBoxesBox.bBlocksFlipBoxesBack{
 					${getBackgroundCSS(backBG)}
 				}
-				${flipBoxSl} img.bBlocksFlipBoxesIcon.frontIcon{
+				${flipBoxSl} .bBlocksFlipBoxesFront img.bBlocksFlipBoxesIcon{
 					width: ${sanitizeCSSValue(frontIconWidth)};
 				}
-				${flipBoxSl} i.bBlocksFlipBoxesIcon.frontIcon{
+				${flipBoxSl} .bBlocksFlipBoxesFront i.bBlocksFlipBoxesIcon{
 					${getIconCSS({ ...frontIcon, gradient: frontIcon?.gradient && sanitizeCSSValue(frontIcon.gradient) })}
 				}
-				${flipBoxSl} img.bBlocksFlipBoxesIcon.backIcon{
+				${flipBoxSl} .bBlocksFlipBoxesBack img.bBlocksFlipBoxesIcon{
 					width: ${sanitizeCSSValue(backIconWidth)};
 				}
-				${flipBoxSl} i.bBlocksFlipBoxesIcon.backIcon{
+				${flipBoxSl} .bBlocksFlipBoxesBack i.bBlocksFlipBoxesIcon{
 					${getIconCSS({ ...backIcon, gradient: backIcon?.gradient && sanitizeCSSValue(backIcon.gradient) })}
 				}
-				${flipBoxSl} .bBlocksFlipBoxesTitle.flipFrontTitle{
+				${flipBoxSl} .bBlocksFlipBoxesFront .bBlocksFlipBoxesTitle{
 					color: ${sanitizeCSSValue(frontTitleColor)};
 				}
-				${flipBoxSl} .bBlocksFlipBoxesTitle.flipBackTitle{
+				${flipBoxSl} .bBlocksFlipBoxesBack .bBlocksFlipBoxesTitle{
 					color: ${sanitizeCSSValue(backTitleColor)};
 				}
-				${flipBoxSl} .flipDescription{
+				${flipBoxSl} .bBlocksFlipBoxesDescription{
 					color: ${sanitizeCSSValue(descColor)};
 				}
-				${flipBoxSl} .flipBtn{
+				${flipBoxSl} .bBlocksFlipBoxesBtn{
 					${getColorsCSS(btnColors)}
 					${getBorderCSS(btnBorder)}
 				}
-				${flipBoxSl} .flipBtn:hover{
+				${flipBoxSl} .bBlocksFlipBoxesBtn:hover{
 					${getColorsCSS(btnHovColors)}
 				}
 			`;

@@ -14,7 +14,7 @@ const Style = (props) => {
 
 
   return <>
-    <PanelBody title="Style" initialOpen={true} className='bPlPanelBody'>
+    <PanelBody title={__('Style', 'b-blocks')} initialOpen={true} className='bPlPanelBody'>
 
       <BoxControl label={<Flex>{__('Margin', 'b-blocks')}<Device /></Flex>} values={styles[device].margin} onChange={val => updateObj('styles', val, device, 'margin')} />
 
@@ -25,8 +25,8 @@ const Style = (props) => {
       <Typography value={styles.typo} onChange={val => updateObj('styles', val, 'typo')} />
 
       <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={hoverState} onChange={(val) => setHoverState(val)} isDeselectable >
-        <ToggleGroupControlOption label='Normal' value='normal' />
-        <ToggleGroupControlOption label='Hover' value='hover' />
+        <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
+        <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
       </ToggleGroupControl>
 
       <Background value={styles[hoverState].bg} onChange={val => updateObj('styles', val, hoverState, 'bg')} />
@@ -45,19 +45,19 @@ const Style = (props) => {
 
     </PanelBody>
 
-    {showIcon && <PanelBody title="Icon" initialOpen={false} className='bPlPanelBody'>
+    {showIcon && <PanelBody title={__('Icon', 'b-blocks')} initialOpen={false} className='bPlPanelBody'>
       <UnitControl label={__('Icon Size', 'b-blocks')} value={styles.icon.size} onChange={val => updateObj('styles', val, 'icon', 'size')} />
       <br />
       <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={iconHoverState} onChange={(val) => setIconHoverState(val)} isDeselectable >
-        <ToggleGroupControlOption label='Normal' value='normal' />
-        <ToggleGroupControlOption label='Hover' value='hover' />
+        <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
+        <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
       </ToggleGroupControl>
 
       <ColorControl label={__('Icon Color', 'b-blocks')} value={styles.icon[iconHoverState].color} onChange={val => updateObj('styles', val, 'icon', iconHoverState, 'color')} />
 
     </PanelBody>}
 
-    {showStatusDot && <PanelBody title="Status" initialOpen={false} className='bPlPanelBody'>
+    {showStatusDot && <PanelBody title={__('Status', 'b-blocks')} initialOpen={false} className='bPlPanelBody'>
       <UnitControl label={__('Status Size', 'b-blocks')} value={styles.status.size} onChange={val => updateObj('styles', val, 'status', 'size')} />
 
       <Background isImage={false} label={__('Status Color', 'b-blocks')} value={styles.status.color} onChange={val => updateObj('styles', val, 'status', 'color')} />

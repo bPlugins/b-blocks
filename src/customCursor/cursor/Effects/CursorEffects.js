@@ -17,7 +17,6 @@ const CursorEffects = ({ effect, domEl = document }) => {
     <>
       {effect?.type !== "spark" && <div
         ref={effectRef}
-        // className="b-blocks-effect-wrapper"
         style={{
           left: `${clickPosition.x}px`,
           top: `${clickPosition.y}px`,

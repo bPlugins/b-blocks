@@ -1,8 +1,7 @@
-import { isValidCSS } from "../../../../../../bpl-tools/utils/getCSS";
 import { sanitizeCSSValue } from '../../../../../../bpl-tools/utils/common';
 
 const Style = ({ attributes, id }) => {
-  const { header, boxList, markup, sticky } = attributes;
+  const { header, boxList, markup } = attributes;
   const blockWrapper = `#${id}`;
   const accordion = `${blockWrapper} .bblocks-tbcn-accordion`;
   const titleWrapper = `${accordion} .bblocks-tbcn-accordion-title`;
@@ -29,38 +28,13 @@ const Style = ({ attributes, id }) => {
           text-decoration:${sanitizeCSSValue(boxList.nTxtDecoration ? "underline" : "none")};
 
         }
-        ${accordion}.sticky {
-        ${isValidCSS("width", sticky.width.desktop)}
-          z-index: ${sanitizeCSSValue(sticky.zIndex.desktop)} !important;
-          position:fixed;
-        }
-        ${["left", "right"]
-            .map(
-              (val) => `${accordion}.sticky.${val}{
-            ${val}:${sanitizeCSSValue(sticky[val].desktop)};
-          }`
-            )
-            .join("")}
         ${panelLists} .bblocks-tbcn-list-item-content{
           display:flex;
           align-items:center;
           gap:5px;
         }
-      ${["top", "bottom"]
-            .map(
-              (val) => `${accordion}.sticky.${val}{
-        ${val}:${sanitizeCSSValue(sticky[val]?.desktop)}
-        }`
-            )
-            .join("")}
-        ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
       ${markup.view === "decimal"
             ? `
-          
-        ${panelLists}{
-          list-style-type:none;
-          margin:0px;
-        }
         ${panelItem}::marker{
           color:${sanitizeCSSValue(markup.color)};
           font-size:${sanitizeCSSValue(markup.markupSize.desktop)};
@@ -92,13 +66,7 @@ const Style = ({ attributes, id }) => {
       ${titleWrapper}>svg{
         fill:${sanitizeCSSValue(header.iconColor)}
       }
-      ${accordion}>.panel{
-        ${boxList.maxHeight.desktop > 0 ? "max-height:" + boxList.maxHeight.desktop + "px;" : ""}
-        ${boxList.maxHeight.desktop > 0 ? "overflow-y:auto;" : ""}
-        
-        
-      }
-      ${listSl}.item-active{
+      ${listSl}.bblocks-tbcn-item-active{
         color:${sanitizeCSSValue(boxList.hTxtColor)} !important;
       }
       ${panelItem}{
@@ -110,25 +78,6 @@ const Style = ({ attributes, id }) => {
         padding-left:${sanitizeCSSValue(boxList.padding.desktop?.left)};
       }
       @media screen and (min-width: 1024px) {
-        ${accordion}.sticky {
-          z-index: ${sanitizeCSSValue(sticky.zIndex.desktop)} !important;
-          position:${sanitizeCSSValue(sticky?.device.includes("Desktop") ? "fixed" : "initial")};
-        }
-        ${["left", "right"]
-            .map(
-              (val) => `${accordion}.sticky.${val}{
-            ${val}:${sanitizeCSSValue(sticky[val].desktop)};
-          }`
-            )
-            .join("")}
-        ${["top", "bottom"]
-            .map(
-              (val) => `${accordion}.sticky.${val}{
-        ${val}:${sanitizeCSSValue(sticky[val].desktop)}
-        }`
-            )
-            .join("")}
-        ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
         ${panelWrapper}{
           ${boxList.maxHeight.desktop > 0 ? "max-height:" + boxList.maxHeight.desktop + "px;" : ""}
           ${boxList.maxHeight.desktop > 0 ? "overflow-y:auto;" : ""}
@@ -161,26 +110,6 @@ const Style = ({ attributes, id }) => {
           }
       }
       @media only screen and (min-width:641px) and (max-width: 1024px){
-        ${accordion}.sticky {
-        ${isValidCSS("width", sticky.width.tablet)}
-          z-index: ${sanitizeCSSValue(sticky.zIndex.tablet)} !important;
-          position:${sanitizeCSSValue(sticky.device.includes("Tablet") ? "fixed" : "initial")};
-        }
-      ${["left", "right"]
-            .map(
-              (val) => `${accordion}.sticky.${val}{
-          ${val}:${sanitizeCSSValue(sticky[val].tablet)};
-        }`
-            )
-            .join("")}
-        ${["top", "bottom"]
-            .map(
-              (val) => `${accordion}.sticky.${val}{
-        ${val}:${sanitizeCSSValue(sticky[val].tablet)}
-        }`
-            )
-            .join("")}
-        ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
         ${panelWrapper}{
           ${boxList.maxHeight.tablet > 0 ? "max-height:" + boxList.maxHeight.tablet + "px;" : ""}
           ${boxList.maxHeight.tablet > 0 ? "overflow-y:auto;" : ""}
@@ -213,26 +142,6 @@ const Style = ({ attributes, id }) => {
 
       }
       @media only screen and (max-width: 640px) {
-        ${accordion}.sticky {
-        ${isValidCSS("width", sticky.width.mobile)}
-          z-index: ${sanitizeCSSValue(sticky.zIndex.mobile)} !important;
-          position:${sanitizeCSSValue(sticky.device.includes("Mobile") ? "fixed" : "initial")};
-        }
-        ${["left", "right"]
-            .map(
-              (val) => `${accordion}.sticky.${val}{
-          ${val}:${sanitizeCSSValue(sticky[val].mobile)};
-        }`
-            )
-            .join("")}
-        ${["top", "bottom"]
-            .map(
-              (val) => `${accordion}.sticky.${val}{
-          ${val}:${sanitizeCSSValue(sticky[val].mobile)}
-          }`
-            )
-            .join("")}
-          ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
         ${panelWrapper}{
           ${boxList.maxHeight.mobile > 0 ? "max-height:" + boxList.maxHeight.mobile + "px;" : ""}
           ${boxList.maxHeight.mobile > 0 ? "overflow-y:auto;" : ""}

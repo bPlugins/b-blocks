@@ -42,7 +42,7 @@ const Rows = ({ attributes, setAttributes }) => {
 			value={rows}
 			onChange={onChange}
 			arrKey='rows'
-			itemLabel='Row'
+			itemLabel={__('Row', 'b-blocks')}
 			title='label'
 			design='sortable'
 			minItem={0}

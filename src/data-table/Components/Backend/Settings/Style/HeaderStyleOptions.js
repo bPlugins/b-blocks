@@ -18,8 +18,8 @@ const HeaderStyleOptions = (props) => {
     <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => {
       setNormal(val)
     }}>
-      <ToggleGroupControlOption label='Normal' value='normal' />
-      <ToggleGroupControlOption label='Hover' value='hover' />
+      <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
+      <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
     </ToggleGroupControl>
 
     <ColorControl label={__('Color', 'b-blocks')} value={header[normal].color} onChange={val => updateObj('styles', val, 'header', normal, 'color')} />
@@ -29,7 +29,7 @@ const HeaderStyleOptions = (props) => {
     <BoxControl className='bPlMT10' label={<Flex justify='flex-start'>{__('Padding', 'b-blocks')} <Device /></Flex>} values={header[normal].padding[device]} onChange={val => updateObj('styles', val, 'header', normal, 'padding', device)} />
     
     {
-      normal === 'hover' && <RangeControl className='bPlMT10' label={__('Transition', 'b-blocks')} value={header.normal.transition} step={0.05} min={0} max={5} onChange={val=>updateObj('styles',val,'header','transition')} />
+      normal === 'hover' && <RangeControl className='bPlMT10' label={__('Transition', 'b-blocks')} value={header.normal.transition} step={0.05} min={0} max={5} onChange={val=>updateObj('styles',val,'header','normal','transition')} />
     }
 
 	</PanelBody>

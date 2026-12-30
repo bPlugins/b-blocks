@@ -67,6 +67,21 @@ class WooProductGrid {
 	/** Card elements the Sorting Content panel reorders. */
 	const ELEMENTS = [ 'price', 'rating', 'title', 'category', 'soldCount' ];
 
+	/** The texts block.json sets as defaults: resolveAttributes() shows them translated. */
+	const DEFAULT_TEXTS = [
+		'noProductsMessage' => 'No products found.',
+		'cartTextSimple'    => 'Buy Now',
+		'cartTextVariable'  => 'Select options',
+		'cartTextGrouped'   => 'View products',
+		'cartTextExternal'  => 'Buy now',
+		'cartTextDefault'   => 'Read more',
+		'viewButtonText'    => 'Visit Product',
+		'saleBadgeLabel'    => 'Sale',
+		'loadMoreText'      => 'Load More',
+		'filterAllText'     => 'All',
+		'soldPrefix'        => 'Sold',
+	];
+
 	/**
 	 * Register the AJAX endpoints. Query and add-to-cart are public because the
 	 * grid has to work for logged-out shoppers; search is editor-only.
@@ -842,7 +857,7 @@ class WooProductGrid {
 
 			$clean['image']        = [
 				'id'  => absint( $image['id'] ?? 0 ),
-				'url' => esc_url_raw( $image['url'] ?? '' ),
+				'url' => esc_url_raw( is_string( $image['url'] ?? null ) ? $image['url'] : '' ),
 			];
 			$clean['position']     = self::cssToken( $bg['position'] ?? '' );
 			$clean['attachment']   = self::cssToken( $bg['attachment'] ?? '' );
@@ -929,6 +944,12 @@ class WooProductGrid {
 	 */
 	public static function resolveAttributes( array $attributes ) {
 		$attributes = self::flatten( $attributes );
+
+		// A text that is still the block's default (saved in English) is taken out: below, a missing text gets the
+		// translated default. The author's own texts stay as typed.
+		$attributes = array_filter( $attributes, static function ( $value, $key ) {
+			return ( self::DEFAULT_TEXTS[ $key ] ?? null ) !== $value;
+		}, ARRAY_FILTER_USE_BOTH );
 
 		$columns = is_array( $attributes['columns'] ?? null ) ? $attributes['columns'] : [];
 
@@ -1420,7 +1441,9 @@ class WooProductGrid {
 				$args['orderby'] = 'menu_order title';
 				break;
 			case 'rand':
-				$args['orderby'] = 'rand';
+				// With more pages the order must be the same for each of them, or products come twice and others never: it
+				// changes once a day. Without them it changes on every view.
+				$args['orderby'] = $a['enableLoadMore'] ? 'RAND(' . gmdate( 'Ymd' ) . ')' : 'rand';
 				break;
 			case 'id':
 				$args['orderby'] = 'ID';
@@ -1534,7 +1557,19 @@ class WooProductGrid {
 		$limit   = (int) min( 100, max( $a['productsPerPage'] * 5, $a['productsPerPage'] ) );
 		$exclude = array_merge( [ $productId ], $a['excludeProducts'] );
 
+		// WooCommerce shuffles its list on every request. With more pages the order stays the same for a day, as in buildQueryArgs().
+		if ( $a['enableLoadMore'] ) {
+			$limit = 100;
+			add_filter( 'woocommerce_product_related_posts_shuffle', '__return_false', 99 );
+		}
 		$ids = array_map( 'absint', (array) wc_get_related_products( $productId, $limit, $exclude ) );
+		if ( $a['enableLoadMore'] ) {
+			remove_filter( 'woocommerce_product_related_posts_shuffle', '__return_false', 99 );
+			$day = gmdate( 'Ymd' );
+			usort( $ids, function ( $one, $two ) use ( $day ) {
+				return crc32( "$day-$one" ) <=> crc32( "$day-$two" );
+			} );
+		}
 
 		// WooCommerce also lists password-protected products. Out here, they are not counted as pages either.
 		return $ids ? get_posts(
@@ -2099,7 +2134,7 @@ class WooProductGrid {
 		// Every value is cleaned as it is read (the icons are SVG, so not with sanitize_text_field()); resolveAttributes()
 		// then keeps only the block's own settings, each checked by its kind.
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- callers verify the nonce; Sanitize::attributes() cleans every decoded value.
-		$raw = \BBlocks\Inc\Sanitize::attributes( json_decode( wp_unslash( $_POST['queryAttr'] ?? '' ), true ) );
+		$raw = isset( $_POST['queryAttr'] ) && is_string( $_POST['queryAttr'] ) ? \BBlocks\Inc\Sanitize::attributes( json_decode( wp_unslash( $_POST['queryAttr'] ), true ) ) : [];
 
 		return self::resolveAttributes( is_array( $raw ) ? $raw : [] );
 	}

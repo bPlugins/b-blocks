@@ -1,7 +1,5 @@
 import { __ } from '@wordpress/i18n';
 
-import { verticalLineIcon, horizontalLineIcon } from './icons';
-
 export const layoutOpt = [
 	{ label: __('Default', 'b-blocks'), value: 'default' },
 	{ label: __('Slider', 'b-blocks'), value: 'slider' },
@@ -16,11 +14,6 @@ export const themeOpt = [
 	{ label: __('Theme-4', 'b-blocks'), value: 'theme_4' },
 	{ label: __('Theme-5', 'b-blocks'), value: 'theme_5' },
 	{ label: __('Theme-6', 'b-blocks'), value: 'theme_6' }
-];
-
-export const layouts = [
-	{ label: __('Vertical', 'b-blocks'), value: 'vertical', icon: verticalLineIcon },
-	{ label: __('Horizontal', 'b-blocks'), value: 'horizontal', icon: horizontalLineIcon }
 ];
 
 export const generalStyleTabs = [

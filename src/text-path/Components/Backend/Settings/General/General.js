@@ -41,11 +41,9 @@ const General = (props) => {
 
 					{icon.iconType === 'library' && <IconLibrary value={icon.library} onChange={(val) => updateObj('icon', val, 'library')} />}
 
-					{/* {icon.iconType === 'upload' && <MediaArea value={icon.upload} onChange={val => updateObj('icon', val, 'upload')} />} */}
-
 					{
 						icon.iconType === 'upload' && <MediaArea types={['image/svg+xml']} onClick={enableSVGUpload} label={__('Upload SVG', 'b-blocks')} value={{ url: icon.upload }} onChange={async (value) => {
-							const svgStr = value?.url ? await svgSanitizer.sanitizeFile(value?.url) : '';
+							const svgStr = value?.url ? svgSanitizer.sanitize(await (await fetch(value.url)).text()) : '';
 							updateObj('icon', svgStr, 'upload')
 						}} isSvgEnabled={true} />
 					}
@@ -55,9 +53,9 @@ const General = (props) => {
 			<Flex className="bPlMT10">
 				<Label className='flex1 bPlMB0'>{__('Alignment', 'b-blocks')}<Device /></Label>
 				<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={container[device]?.alignment} onChange={(val) => updateObj('styles', val, 'container', device, 'alignment')} isDeselectable >
-					<ToggleGroupControlOptionIcon label="Left" value="flex-start" icon={LeftIcon} />
-					<ToggleGroupControlOptionIcon label="Center" value="center" icon={CenterIcon} />
-					<ToggleGroupControlOptionIcon label="Right" value="flex-end" icon={RightIcon} />
+					<ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value="flex-start" icon={LeftIcon} />
+					<ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value="center" icon={CenterIcon} />
+					<ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value="flex-end" icon={RightIcon} />
 				</ToggleGroupControl>
 			</Flex>
 

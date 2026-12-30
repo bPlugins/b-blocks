@@ -8,7 +8,7 @@ const Style = ({ attributes, id }) => {
 	const { rating, gap, alignment, margin, textTypo, textColor, textShadow, iconColor = '#f0ad4e', iconSize = '20px', unmarkedColor = '#ccd6df' } = attributes;
 
 	const ratingSl = `#${id} .${prefix}`;
-	const starSl = `${ratingSl} .stars .star`;
+	const starSl = `${ratingSl} .bBlocksRatingStars .bBlocksRatingStar`;
 	const intAndDec = (rating + '').split('.');
 	const ratingInt = parseInt(intAndDec[0]);
 	const ratingDec = parseInt(intAndDec[1] || 0);
@@ -16,7 +16,7 @@ const Style = ({ attributes, id }) => {
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 		${getTypoCSS(``, textTypo)?.googleFontLink}
-		${getTypoCSS(`${ratingSl} .ratingPrefix`, textTypo)?.styles}
+		${getTypoCSS(`${ratingSl} .bBlocksRatingPrefix`, textTypo)?.styles}
 
 		${ratingSl} {
 			justify-content: ${sanitizeCSSValue(alignment)};
@@ -25,15 +25,15 @@ const Style = ({ attributes, id }) => {
 			${isValidCSS('margin', getBoxCSS(margin))}
 		}
 
-		${ratingSl} .ratingPrefix{
+		${ratingSl} .bBlocksRatingPrefix{
 			text-shadow: ${sanitizeCSSValue(getMultiShadowCSS(textShadow, 'text'))}
 		}
 
-		${ratingSl} .stars{
+		${ratingSl} .bBlocksRatingStars{
 			${isValidCSS('gap', gap)}
 		}
 
-		${starSl}>.starFill>svg{
+		${starSl}>.bBlocksRatingStarFill>svg{
 			${isValidCSS('fill', iconColor)}
 			${isValidCSS('width', iconSize)}
 			${isValidCSS('height', iconSize)}
@@ -50,11 +50,11 @@ const Style = ({ attributes, id }) => {
 			${isValidCSS('height', iconSize)}
 		}
 
-		${getArrFromNum(ratingInt).map((index) => `${starSl}:nth-child(${index}) .starFill`).join(', ')}{
+		${getArrFromNum(ratingInt).map((index) => `${starSl}:nth-child(${index}) .bBlocksRatingStarFill`).join(', ')}{
 			width: 100%;
 		}
 
-		${starSl}:nth-child(${ratingInt + 1}) .starFill{
+		${starSl}:nth-child(${ratingInt + 1}) .bBlocksRatingStarFill{
 			width: ${sanitizeCSSValue((() => {
 				switch (ratingDec) {
 					case 1:

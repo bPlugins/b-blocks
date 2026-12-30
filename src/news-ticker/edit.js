@@ -17,9 +17,7 @@ import { PanelBody, SelectControl, CheckboxControl, RangeControl, Spinner, Place
 
 import { useSelect } from '@wordpress/data';
 
-// import { store as coreDataStore } from '@wordpress/core-data';
-
-import { useState, useEffect } from '@wordpress/element';
+import { useDebouncedInput } from '@wordpress/compose';
 
 /**
  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
@@ -28,6 +26,7 @@ import { useState, useEffect } from '@wordpress/element';
  * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
  */
 import './editor.scss';
+import oldClass from '../utils/oldClass';
 
 /**
  * The edit function describes the structure of your block in the context of the
@@ -39,8 +38,7 @@ import './editor.scss';
  */
 export default function Edit( { attributes, setAttributes } ) {
 	const { postType, selectedCategories, selectedPosts, selectAllCategories, speed, enableClick, textColor, backgroundColor, fontSize, fontWeight, fontFamily, headingText } = attributes;
-	const [ availablePosts, setAvailablePosts ] = useState( [] );
-	const [ isLoadingPosts, setIsLoadingPosts ] = useState( false );
+	const [ search, setSearch, debouncedSearch ] = useDebouncedInput( '' );
 
 	const postTypes = useSelect( ( select ) => {
 		const { getPostTypes } = select(wp.coreData.store );
@@ -83,20 +81,25 @@ export default function Edit( { attributes, setAttributes } ) {
 		[ postType, taxonomies ]
 	);
 
-	const { posts, isResolving } = useSelect(
+	// The newest 100 posts, or the 100 newest that match the search. With whole categories the page shows 100 at most too.
+	const { posts, isLoadingPosts } = useSelect(
 		( select ) => {
 			if ( ! postType ) {
-				return { posts: [], isResolving: false };
+				return { posts: null, isLoadingPosts: false };
 			}
 
 			const { getEntityRecords, isResolving: checkResolving } = select(wp.coreData.store );
 			
 			const queryArgs = {
-				per_page: -1,
+				per_page: 100,
 				status: 'publish',
 				orderby: 'date',
 				order: 'desc',
 			};
+
+			if ( debouncedSearch && ! selectAllCategories ) {
+				queryArgs.search = debouncedSearch;
+			}
 
 			if ( selectedCategories.length > 0 && taxonomies.length > 0 ) {
 				const primaryTaxonomy = taxonomies[0];
@@ -104,25 +107,28 @@ export default function Edit( { attributes, setAttributes } ) {
 			}
 			
 			return {
-				posts: getEntityRecords( 'postType', postType, queryArgs ) || [],
-				isResolving: checkResolving( 'getEntityRecords', [ 'postType', postType, queryArgs ] ),
+				posts: getEntityRecords( 'postType', postType, queryArgs ),
+				isLoadingPosts: checkResolving( 'getEntityRecords', [ 'postType', postType, queryArgs ] ),
 			};
 		},
-		[ postType, selectedCategories, taxonomies ]
+		[ postType, selectedCategories, selectAllCategories, taxonomies, debouncedSearch ]
+	);
+	const availablePosts = posts || [];
+
+	// The chosen posts, in the order the page shows them, also when they are not in the list above.
+	const chosenPosts = useSelect(
+		( select ) => postType && selectedPosts.length > 0 ? select( wp.coreData.store ).getEntityRecords( 'postType', postType, {
+			include: selectedPosts,
+			per_page: -1,
+			status: 'publish',
+			orderby: 'include',
+		} ) : null,
+		[ postType, selectedPosts ]
 	);
 
-	useEffect( () => {
-		if ( ! isResolving ) {
-			setAvailablePosts( posts );
-			setIsLoadingPosts( false );
-		} else {
-			setIsLoadingPosts( true );
-		}
-	}, [ posts, isResolving ] );
-
-	const selectedPostObjects = selectAllCategories && selectedCategories.length > 0 
-		? availablePosts 
-		: availablePosts.filter( ( post ) => selectedPosts.includes( post.id ) );
+	const selectedPostObjects = selectAllCategories && selectedCategories.length > 0
+		? availablePosts
+		: chosenPosts || availablePosts.filter( ( post ) => selectedPosts.includes( post.id ) );
 
 	const togglePost = ( postId ) => {
 		const newSelection = selectedPosts.includes( postId )
@@ -191,7 +197,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						onChange={ ( value ) => setAttributes( { speed: value } ) }
 						min={ 10 }
 						max={ 100 }
-						help={ __( 'Lower values are slower, higher values are faster', 'b-blocks' ) }
+						help={ __( 'Seconds for one round: a higher value is slower', 'b-blocks' ) }
 					/>
 					<ToggleControl
 						label={ __( 'Enable Click to Post', 'b-blocks' ) }
@@ -283,6 +289,12 @@ export default function Edit( { attributes, setAttributes } ) {
 						title={ isPagePostType ? __( 'Select Pages', 'b-blocks' ) : __( 'Select Posts', 'b-blocks' ) } 
 						initialOpen={ true }
 					>
+						<TextControl
+							label={ __( 'Search', 'b-blocks' ) }
+							value={ search }
+							onChange={ setSearch }
+							help={ __( 'The list shows the newest 100. Search to find older ones.', 'b-blocks' ) }
+						/>
 						{ isLoadingPosts ? (
 							<Spinner />
 						) : availablePosts.length === 0 ? (
@@ -339,14 +351,14 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 				) : (
-					<div className="bBlocksNewsTickerWrapper news-ticker-wrapper">
-						<div className="bBlocksNewsTickerLabel news-ticker-label" style={ { backgroundColor: 'rgba(0, 0, 0, 0.2)', color: textColor } }>
+					<div className={`bBlocksNewsTickerWrapper${oldClass('news-ticker-wrapper')}`}>
+						<div className={`bBlocksNewsTickerLabel${oldClass('news-ticker-label')}`} style={ { backgroundColor: 'rgba(0, 0, 0, 0.2)', color: textColor } }>
 							{ headingText || __( 'News:', 'b-blocks' ) }
 						</div>
-						<div className="bBlocksNewsTickerContent news-ticker-content">
-							<div className="bBlocksNewsTickerItems news-ticker-items">
+						<div className={`bBlocksNewsTickerContent${oldClass('news-ticker-content')}`}>
+							<div className={`bBlocksNewsTickerItems${oldClass('news-ticker-items')}`}>
 								{ selectedPostObjects.map( ( post ) => (
-									<span key={ post.id } className="bBlocksNewsTickerItem news-ticker-item" style={ { color: textColor, fontSize: fontSize + 'px', fontWeight, fontFamily: fontFamily || undefined } }>
+									<span key={ post.id } className={`bBlocksNewsTickerItem${oldClass('news-ticker-item')}`} style={ { color: textColor, fontSize: fontSize + 'px', fontWeight, fontFamily: fontFamily || undefined } }>
 										{ post.title.rendered || __( '(no title)', 'b-blocks' ) }
 									</span>
 								) ) }

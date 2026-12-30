@@ -1,6 +1,5 @@
 import { createRoot } from 'react-dom/client';
 
-// import './dashboard.scss';
 import Dashboard from './Dashboard/Dashboard';
 import { dashboardInfo } from './Dashboard/utils/data';
 

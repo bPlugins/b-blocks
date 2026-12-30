@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { Notice, PanelBody, TextControl, ToggleControl } from '@wordpress/components';
 import { ColorControl } from '../../../../../../../bpl-tools/Components';
 
-// Login & Register forms: account options (includes/blocks/form/AuthOptions.php, and AccountPro.php for Pro).
+// Login & Register forms: account options (includes/blocks/form/AuthOptions.php).
 const AccountOptions = ({ attributes, updateObj }) => {
 	const { form = {}, loginOptions = {}, registerOptions = {} } = attributes;
 	const { forgotPassword = {} } = loginOptions;

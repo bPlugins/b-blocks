@@ -63,8 +63,7 @@ const TypeOptions = ({ attributes, setAttributes, device, formType, siblingNames
 	</>;
 
 	return <PanelBody className='bPlPanelBody'
-		// title={titles[type]}
-		title='demo title'
+		title={titles[type]}
 		initialOpen={false}>
 		{'text' === type && <>
 			{number('minLength', __('Minimum length', 'b-blocks'), { min: 0 })}

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { __ } from '@wordpress/i18n';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
 
 const CN = 'bBlocks-interactive-checklist';
@@ -54,7 +55,7 @@ const Checklist = ( { attributes, id } ) => {
 
 	const doReset = () => {
 		// eslint-disable-next-line no-alert
-		if ( ! window.confirm( 'Reset your checklist progress?' ) ) {
+		if ( ! window.confirm( __( 'Reset your checklist progress?', 'b-blocks' ) ) ) {
 			return;
 		}
 		setChecked( {} );
@@ -79,7 +80,7 @@ const Checklist = ( { attributes, id } ) => {
 			{ showProgress && total > 0 && (
 				<div className={ `${ CN }-progress` }>
 					<p className={ `${ CN }-progress-text` } aria-live='polite' aria-atomic='true'>
-						{ `${ done } of ${ total } complete` }
+						{ /* translators: %1$s: number of ticked items, %2$s: number of all items. */ __( '%1$s of %2$s complete', 'b-blocks' ).replace( '%1$s', done ).replace( '%2$s', total ) }
 					</p>
 					<div className={ `${ CN }-progress-track` } aria-hidden='true'>
 						<span className={ `${ CN }-progress-fill` } style={ { width: `${ pct }%` } } />
@@ -88,7 +89,7 @@ const Checklist = ( { attributes, id } ) => {
 			) }
 
 			{ 0 === total ? (
-				<p className={ `${ CN }-empty` }>No checklist items to display.</p>
+				<p className={ `${ CN }-empty` }>{ __( 'No checklist items to display.', 'b-blocks' ) }</p>
 			) : (
 				<ul className={ `${ CN }-list` }>
 					{ clean.map( ( it ) => {
@@ -113,7 +114,7 @@ const Checklist = ( { attributes, id } ) => {
 
 			{ showReset && total > 0 && (
 				<button type='button' className={ `${ CN }-reset` } onClick={ doReset }>
-					Reset progress
+					{ __( 'Reset progress', 'b-blocks' ) }
 				</button>
 			) }
 		</div>

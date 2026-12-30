@@ -4,6 +4,14 @@ msgstr ""
 "X-Generator: babel-plugin-makepot\n"
 
 #: build/index.js:1
+msgid "None"
+msgstr ""
+
+#: build/index.js:1
+msgid "Step 1: Sign Up"
+msgstr ""
+
+#: build/index.js:1
 msgid ""
 "Create your free account in seconds. Just enter your email address and "
 "choose a secure password to get started."
@@ -24,10 +32,6 @@ msgid "Step 3: Add Content"
 msgstr ""
 
 #: build/index.js:1
-msgid "FAQ"
-msgstr ""
-
-#: build/index.js:1
 msgid ""
 "Start adding your content using our intuitive editor. Import existing data "
 "or create new content from scratch."
@@ -41,6 +45,70 @@ msgstr ""
 msgid ""
 "When you're ready, publish your work and share it with your audience. Track "
 "performance with built-in analytics."
+msgstr ""
+
+#: build/index.js:1
+msgid "FAQ"
+msgstr ""
+
+#: build/index.js:1
+msgid "Black"
+msgstr ""
+
+#: build/index.js:1
+msgid "White"
+msgstr ""
+
+#: build/index.js:1
+msgid "Light Gray"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gray"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dark Gray"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blue"
+msgstr ""
+
+#: build/index.js:1
+msgid "Indigo"
+msgstr ""
+
+#: build/index.js:1
+msgid "Purple"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pink"
+msgstr ""
+
+#: build/index.js:1
+msgid "Red"
+msgstr ""
+
+#: build/index.js:1
+msgid "Orange"
+msgstr ""
+
+#: build/index.js:1
+msgid "Yellow"
+msgstr ""
+
+#: build/index.js:1
+msgid "Green"
+msgstr ""
+
+#: build/index.js:1
+msgid "Teal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cyan"
 msgstr ""
 
 #: build/index.js:1
@@ -96,10 +164,6 @@ msgid "Minimal"
 msgstr ""
 
 #: build/index.js:1
-msgid "Do you offer customer support?"
-msgstr ""
-
-#: build/index.js:1
 msgid "Custom"
 msgstr ""
 
@@ -112,13 +176,17 @@ msgid "Apply Template"
 msgstr ""
 
 #: build/index.js:1
-msgid ""
-"Yes! Our customer support team is available 24/7 via email, phone, and live "
-"chat to assist you with any questions."
+msgid "Do you offer customer support?"
 msgstr ""
 
 #: build/index.js:1
 msgid "Select a pre-built template to get started quickly"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Yes! Our customer support team is available 24/7 via email, phone, and live "
+"chat to assist you with any questions."
 msgstr ""
 
 #: build/index.js:1
@@ -142,11 +210,11 @@ msgid "Font Size"
 msgstr ""
 
 #: build/index.js:1
-msgid "Product Features"
+msgid "Padding"
 msgstr ""
 
 #: build/index.js:1
-msgid "Padding"
+msgid "Product Features"
 msgstr ""
 
 #: build/index.js:1
@@ -166,10 +234,6 @@ msgid "Border Radius"
 msgstr ""
 
 #: build/index.js:1
-msgid "Easy to Use"
-msgstr ""
-
-#: build/index.js:1
 msgid "Icon & Animation"
 msgstr ""
 
@@ -178,13 +242,17 @@ msgid "Icon Color"
 msgstr ""
 
 #: build/index.js:1
-msgid ""
-"Our intuitive interface makes it simple to get started. No technical "
-"knowledge required - just install and start creating."
+msgid "Easy to Use"
 msgstr ""
 
 #: build/index.js:1
 msgid "Animation Speed (ms)"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Our intuitive interface makes it simple to get started. No technical "
+"knowledge required - just install and start creating."
 msgstr ""
 
 #: build/index.js:1
@@ -196,21 +264,21 @@ msgid "Remove Item"
 msgstr ""
 
 #: build/index.js:1
+msgid "Accordion content..."
+msgstr ""
+
+#: build/index.js:1
 msgid "Fully Customizable"
 msgstr ""
 
 #: build/index.js:1
-msgid "Accordion content..."
+msgid "No accordion items yet. Click \"Add Item\" to get started."
 msgstr ""
 
 #: build/index.js:1
 msgid ""
 "Customize every aspect of your accordion with our powerful theme editor. "
 "Colors, spacing, fonts - it's all under your control."
-msgstr ""
-
-#: build/index.js:1
-msgid "No accordion items yet. Click \"Add Item\" to get started."
 msgstr ""
 
 #: build/index.js:1
@@ -300,10 +368,6 @@ msgid "Enterprise Plan - Custom"
 msgstr ""
 
 #: build/index.js:1
-msgid "None"
-msgstr ""
-
-#: build/index.js:1
 msgid ""
 "For large organizations with specific needs. Unlimited storage, dedicated "
 "support team, custom integrations, and SLA guarantees."
@@ -314,11 +378,121 @@ msgid "Steps Guide"
 msgstr ""
 
 #: build/index.js:1
-msgid "Step 1: Sign Up"
+msgid "Cursor and Click Effects"
+msgstr ""
+
+#: build/index.js:1
+msgid "Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pricing"
+msgstr ""
+
+#: build/index.js:1
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/index.js:1
+msgid "Welcome"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blocks"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Preview Area - Please move the mouse pointer inside the box below and click "
+"to see the changes."
+msgstr ""
+
+#: build/index.js:1
+msgid "bBlocks – The ultimate block collection"
+msgstr ""
+
+#: build/index.js:1
+msgid "and Gutenberg page builder."
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"is a Gutenberg addon that powers up your Block editor. It can be used as a "
+"WordPress page-building tool, which contains a variety of beautiful blocks. "
+"It is optimized for performance and provides you with maximum options to "
+"achieve your design goals."
+msgstr ""
+
+#: build/index.js:1
+msgid "See Demo"
+msgstr ""
+
+#: build/index.js:1
+msgid "Customize"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Customize every block as per your design requirement. All blocks have their "
+"settings."
+msgstr ""
+
+#: build/index.js:1
+msgid "Layouts"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Some of the blocks have layouts/themes. It provides the custom pre-designed "
+"structure of the block."
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon Library"
+msgstr ""
+
+#: build/index.js:1
+msgid "Include custom icon library. Implements in which blocks are needed."
+msgstr ""
+
+#: build/index.js:1
+msgid "Effect Type"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lines Count"
+msgstr ""
+
+#: build/index.js:1
+msgid "Radius"
+msgstr ""
+
+#: build/index.js:1
+msgid "Extra Scale"
+msgstr ""
+
+#: build/index.js:1
+msgid "Spark Size"
 msgstr ""
 
 #: build/index.js:1
 msgid "Easing"
+msgstr ""
+
+#: build/index.js:1
+msgid "Starburst Size"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duration (s)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Effect Style"
 msgstr ""
 
 #: build/index.js:1
@@ -354,6 +528,14 @@ msgid "Select Cursor Source"
 msgstr ""
 
 #: build/index.js:1
+msgid "Saving..."
+msgstr ""
+
+#: build/index.js:1
+msgid "Save"
+msgstr ""
+
+#: build/index.js:1
 msgid "Follow Cursor"
 msgstr ""
 
@@ -367,6 +549,14 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Blob Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cursor Size"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cursor Color"
 msgstr ""
 
 #: build/index.js:1
@@ -805,10 +995,6 @@ msgid "Saving…"
 msgstr ""
 
 #: build/index.js:1
-msgid "Save"
-msgstr ""
-
-#: build/index.js:1
 msgid ""
 "bBlocks blocks print their CSS inside the page. This writes it to one file "
 "per post (uploads/b-blocks/css/) and loads that instead, so browsers can "
@@ -1103,8 +1289,8 @@ msgstr ""
 #: build/index.js:1
 msgid ""
 "Reuse the rendered header and footer instead of rebuilding them on every "
-"request. Unlike the page cache this also helps logged-in visitors and "
-"first-time views. Only logged-out output is shared."
+"request. Unlike the page cache this also helps first-time views. Only "
+"logged-out output is shared."
 msgstr ""
 
 #: build/index.js:1
@@ -1486,7 +1672,9 @@ msgstr ""
 msgid ""
 "Once your website is complete, we recommend turning on a set of speed "
 "optimizations — combine & inline block CSS, defer scripts, lazy-load "
-"images, and remove WordPress bloat. Apply them in one click."
+"images, and remove WordPress bloat. Two upload rules are switched on too: "
+"images need a meaningful filename, and alt text before they are used. Apply "
+"them in one click."
 msgstr ""
 
 #: build/index.js:1
@@ -1888,6 +2076,334 @@ msgid "Stat Cards"
 msgstr ""
 
 #: build/index.js:1
+msgid "Dual Color Heading"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Path"
+msgstr ""
+
+#: build/index.js:1
+msgid "Feature Boxes"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Boxes"
+msgstr ""
+
+#: build/index.js:1
+msgid "Qr Code"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cards"
+msgstr ""
+
+#: build/index.js:1
+msgid "Carousel"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slider"
+msgstr ""
+
+#: build/index.js:1
+msgid "Testimonials"
+msgstr ""
+
+#: build/index.js:1
+msgid "Toggle Content"
+msgstr ""
+
+#: build/index.js:1
+msgid "Expand Content"
+msgstr ""
+
+#: build/index.js:1
+msgid "Off-Canvas Drawer"
+msgstr ""
+
+#: build/index.js:1
+msgid "Process Steps"
+msgstr ""
+
+#: build/index.js:1
+msgid "Infographic"
+msgstr ""
+
+#: build/index.js:1
+msgid "Team Members"
+msgstr ""
+
+#: build/index.js:1
+msgid "Table Of Content"
+msgstr ""
+
+#: build/index.js:1
+msgid "List"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blockquote"
+msgstr ""
+
+#: build/index.js:1
+msgid "Divider"
+msgstr ""
+
+#: build/index.js:1
+msgid "Interactive Checklist"
+msgstr ""
+
+#: build/index.js:1
+msgid "Document Library"
+msgstr ""
+
+#: build/index.js:1
+msgid "Creative Blocks"
+msgstr ""
+
+#: build/index.js:1
+msgid "Image Gallery"
+msgstr ""
+
+#: build/index.js:1
+msgid "bBlocks Navigation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Scroll To Top"
+msgstr ""
+
+#: build/index.js:1
+msgid "Video"
+msgstr ""
+
+#: build/index.js:1
+msgid "Image Comparison"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gif Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Svg Draw"
+msgstr ""
+
+#: build/index.js:1
+msgid "Image Scroller"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lottie Player"
+msgstr ""
+
+#: build/index.js:1
+msgid "Info Box"
+msgstr ""
+
+#: build/index.js:1
+msgid "Countdown Timer"
+msgstr ""
+
+#: build/index.js:1
+msgid "Counters"
+msgstr ""
+
+#: build/index.js:1
+msgid "Layout Blocks"
+msgstr ""
+
+#: build/index.js:1
+msgid "Emoji Stack Separator"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon Box"
+msgstr ""
+
+#: build/index.js:1
+msgid "Skill Bar"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shape Divider"
+msgstr ""
+
+#: build/index.js:1
+msgid "Audio Player"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dynamic Blocks"
+msgstr ""
+
+#: build/index.js:1
+msgid "Table"
+msgstr ""
+
+#: build/index.js:1
+msgid "Chart"
+msgstr ""
+
+#: build/index.js:1
+msgid "News Ticker"
+msgstr ""
+
+#: build/index.js:1
+msgid "Posts"
+msgstr ""
+
+#: build/index.js:1
+msgid "HTML"
+msgstr ""
+
+#: build/index.js:1
+msgid "Form Blocks"
+msgstr ""
+
+#: build/index.js:1
+msgid "Marketing Blocks"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pricing Table"
+msgstr ""
+
+#: build/index.js:1
+msgid "Price Lists"
+msgstr ""
+
+#: build/index.js:1
+msgid "Services"
+msgstr ""
+
+#: build/index.js:1
+msgid "Mail To"
+msgstr ""
+
+#: build/index.js:1
+msgid "Star Rating"
+msgstr ""
+
+#: build/index.js:1
+msgid "Comparison Table"
+msgstr ""
+
+#: build/index.js:1
+msgid "Social Blocks"
+msgstr ""
+
+#: build/index.js:1
+msgid "WhatsApp Chat"
+msgstr ""
+
+#: build/index.js:1
+msgid "Instagram Feed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Facebook Embed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Facebook Page"
+msgstr ""
+
+#: build/index.js:1
+msgid "Social Share"
+msgstr ""
+
+#: build/index.js:1
+msgid "WooCommerce Blocks"
+msgstr ""
+
+#: build/index.js:1
+msgid "Woo Product Grid"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add to Cart Button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hero Section"
+msgstr ""
+
+#: build/index.js:1
+msgid "Woo Product Images"
+msgstr ""
+
+#: build/index.js:1
+msgid "Woo Product Price"
+msgstr ""
+
+#: build/index.js:1
+msgid "Woo Product Details"
+msgstr ""
+
+#: build/index.js:1
+msgid "Woo Product Rating"
+msgstr ""
+
+#: build/index.js:1
+msgid "Container"
+msgstr ""
+
+#: build/index.js:1
+msgid "Row"
+msgstr ""
+
+#: build/index.js:1
+msgid "3D Viewer"
+msgstr ""
+
+#: build/index.js:1
+msgid "Advanced Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Alert"
+msgstr ""
+
+#: build/index.js:1
+msgid "Media & Text Section"
+msgstr ""
+
+#: build/index.js:1
+msgid "Animated Text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Accordion Block"
+msgstr ""
+
+#: build/index.js:1
+msgid "Advanced Tabs"
+msgstr ""
+
+#: build/index.js:1
+msgid "Breadcrumb"
+msgstr ""
+
+#: build/index.js:1
+msgid "Button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Button Group"
+msgstr ""
+
+#: build/index.js:1
+msgid "Content Blocks"
+msgstr ""
+
+#: build/index.js:1
+msgid "Section Heading"
+msgstr ""
+
+#: build/index.js:1
 msgid "75+ Custom Blocks"
 msgstr ""
 
@@ -1964,7 +2480,294 @@ msgid "Premium Templates"
 msgstr ""
 
 #: build/index.js:1
+msgid ""
+"bBlocks is a Gutenberg addon that powers up your Block editor. It can be "
+"used as a WordPress page-building tool, which contains a variety of "
+"beautiful blocks. It is optimized for performance and provides you with "
+"maximum options to achieve your design goals."
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Power up the block editor with 75+ lightweight, responsive Gutenberg blocks "
+"— no code required."
+msgstr ""
+
+#: build/index.js:1
+msgid "Popular Blocks"
+msgstr ""
+
+#: build/index.js:1
+msgid "Accordion"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tabs"
+msgstr ""
+
+#: build/index.js:1
+msgid "Countdown"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lottie"
+msgstr ""
+
+#: build/index.js:1
+msgid "Image Compare"
+msgstr ""
+
+#: build/index.js:1
+msgid "Open the Block Editor"
+msgstr ""
+
+#: build/index.js:1
+msgid "Edit any post or page where you want to add a bBlock."
+msgstr ""
+
+#: build/index.js:1
+msgid "Insert a Block"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Click <strong>+</strong> (Add block), search for <code>bBlocks</code> or a "
+"block name, and insert it."
+msgstr ""
+
+#: build/index.js:1
+msgid "Customize Inline"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tune options from the sidebar — every change previews live in the editor."
+msgstr ""
+
+#: build/index.js:1
+msgid "Template Library"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"In the editor toolbar, click the <strong>Template Library</strong> button "
+"to browse ready-made pages and sections. An administrator connects the "
+"library the first time."
+msgstr ""
+
+#: build/index.js:1
+msgid "Preview & Import"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Preview any page or section template, then click <strong>Import</strong> to "
+"add it to your page."
+msgstr ""
+
+#: build/index.js:1
+msgid "Make It Yours"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Swap the placeholder text and images for your own content — every block "
+"stays fully editable."
+msgstr ""
+
+#: build/index.js:1
+msgid "Patterns"
+msgstr ""
+
+#: build/index.js:1
+msgid "Open the Template Library"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"In the editor, click <strong>Template Library</strong> in the top toolbar "
+"and switch to the <strong>Patterns</strong> tab. An administrator connects "
+"the library the first time."
+msgstr ""
+
+#: build/index.js:1
+msgid "Pick a Pattern"
+msgstr ""
+
+#: build/index.js:1
+msgid "Browse the categories and choose a ready-made section."
+msgstr ""
+
+#: build/index.js:1
+msgid "Import & Edit"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Click <strong>Import</strong> to add the pattern, then replace the content "
+"with your own."
+msgstr ""
+
+#: build/index.js:1
+msgid "Start Now"
+msgstr ""
+
+#: build/index.js:1
+msgid "Buy Now ➜"
+msgstr ""
+
+#: build/index.js:1
+msgid "Set Max Tokens"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"<p>Content will be generated based on the Token Limits you have set. For "
+"more information on Token Limits, you can check out this <a target='_blank' "
+"rel='noreferrer' "
+"href='https://platform.openai.com/settings/organization/limits'>link.</a></"
+"p>"
+msgstr ""
+
+#: build/index.js:1
+msgid "Api Key"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"<p>Enter your Api Key. get it from <a target='_blank' rel='noreferrer' "
+"href='https://platform.openai.com/account/api-keys'>Open Ai "
+"Platform</a></p><p><strong>Note:</strong> You need to add credits to your "
+"account after getting the API key.</p>"
+msgstr ""
+
+#: build/index.js:1
+msgid "App ID"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"<p>Enter your App ID. get it from <a target='_blank' rel='noreferrer' "
+"href='https://developers.facebook.com/apps'>Facebook Platform</a></p>"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"<p>Lets the GIF block search GIPHY. On the <a target='_blank' "
+"rel='noreferrer' href='https://developers.giphy.com/dashboard/'>GIPHY "
+"Developers dashboard</a> create an app, choose <strong>API</strong>, then "
+"copy its <strong>API Key</strong>.</p><p><strong>Used by:</strong> the GIF "
+"block in the editor. The editor's browser sends this key to GIPHY with each "
+"search, so anyone who can edit posts can see it. GIFs already added keep "
+"showing without a key.</p>"
+msgstr ""
+
+#: build/index.js:1
+msgid "Access Token"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"<p>Enter a long-lived Instagram access token. Create one from the <a "
+"target='_blank' rel='noreferrer' "
+"href='https://developers.facebook.com/apps'>Meta for Developers</a> "
+"console, under Instagram &rsaquo; API setup.</p><p><strong>Used "
+"by:</strong> The Instagram Feed block. The token is kept on your server and "
+"every request to Instagram is made from PHP, so it is never exposed on a "
+"published page.</p><p><strong>Note:</strong> Long-lived tokens expire after "
+"60 days unless refreshed. Saving a new token here clears the cached feed "
+"straight away.</p>"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"<p>Protects Form blocks from spam with a privacy-friendly check. In the <a "
+"target='_blank' rel='noreferrer' "
+"href='https://dash.cloudflare.com/?to=/:account/turnstile'>Cloudflare "
+"dashboard</a> add a Turnstile widget for this domain, then copy its "
+"<strong>Site Key</strong> and <strong>Secret "
+"Key</strong>.</p><p><strong>Use it:</strong> in a form, open Spam "
+"Protection and choose Cloudflare Turnstile. The secret is kept on the "
+"server and never shown again after saving.</p>"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"<p>Protects Form blocks from spam without a visible challenge. In the <a "
+"target='_blank' rel='noreferrer' "
+"href='https://www.google.com/recaptcha/admin/create'>reCAPTCHA admin "
+"console</a> create a <strong>score-based (v3)</strong> key for this domain, "
+"then copy the <strong>Site Key</strong> and <strong>Secret "
+"Key</strong>.</p><p><strong>Use it:</strong> in a form, open Spam "
+"Protection and choose reCAPTCHA v3. Submissions scoring below 0.5 are "
+"refused. Google shows its badge on pages with such a form.</p>"
+msgstr ""
+
+#: build/index.js:1
+msgid "Site Key"
+msgstr ""
+
+#: build/index.js:1
+msgid "Secret Key"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"<p>Protects Form blocks with Google's \"I'm not a robot\" checkbox. In the "
+"<a target='_blank' rel='noreferrer' "
+"href='https://www.google.com/recaptcha/admin/create'>reCAPTCHA admin "
+"console</a> create a <strong>Challenge (v2) → \"I'm not a robot\" "
+"Checkbox</strong> key, add this site's domain (and <code>localhost</code> "
+"for a local site), then copy the <strong>Site Key</strong> and "
+"<strong>Secret Key</strong>.</p><p><strong>Use it:</strong> in a form, open "
+"Spam Protection (or Security on Login and Register forms) and choose "
+"reCAPTCHA v2. A v3 key does not work here: the checkbox then shows "
+"\"Invalid key type\".</p>"
+msgstr ""
+
+#: build/index.js:1
+msgid "API Key"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"<p>Adds people who send a Form block to a Mailchimp audience. Create a key "
+"in Mailchimp under <a target='_blank' rel='noreferrer' "
+"href='https://us1.admin.mailchimp.com/account/api/'>Account &rsaquo; Extras "
+"&rsaquo; API keys</a>; it ends with <code>-us</code> and a "
+"number.</p><p><strong>Use it:</strong> anyone who can edit a form can open "
+"Email List in it, choose Mailchimp and pick an audience. Double opt-in is "
+"on by default. By default, a form with a consent box adds only people who "
+"tick it; the person who edits the form can turn this off.</p>"
+msgstr ""
+
+#: build/index.js:1
+msgid "GPT-4.1 Mini (Recommended)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add Caption..."
+msgstr ""
+
+#: build/index.js:1
 msgid "Custom Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Featured Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Warning !!!"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Seems like you have not added a Featured Image for this post. Please make "
+"sure to add a Featured Image and try again."
+msgstr ""
+
+#: build/index.js:1
+msgid "Choose Your Image Source"
 msgstr ""
 
 #: build/index.js:1
@@ -1980,6 +2783,11 @@ msgid "Styles"
 msgstr ""
 
 #: build/index.js:1
+#. %s: shape name, e.g. Circle
+msgid "Please Use Equal 'Height' & 'Width' For Perfect %s Shape."
+msgstr ""
+
+#: build/index.js:1
 msgid "Size"
 msgstr ""
 
@@ -1989,6 +2797,12 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Link"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"If you want to link the image, please enter the URL. If not want to link "
+"leave as blank"
 msgstr ""
 
 #: build/index.js:1
@@ -2084,6 +2898,94 @@ msgid "Typography"
 msgstr ""
 
 #: build/index.js:1
+msgid "Octagon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rhombus"
+msgstr ""
+
+#: build/index.js:1
+msgid "Triangle"
+msgstr ""
+
+#: build/index.js:1
+msgid "Thumbnail"
+msgstr ""
+
+#: build/index.js:1
+msgid "Medium"
+msgstr ""
+
+#: build/index.js:1
+msgid "Large"
+msgstr ""
+
+#: build/index.js:1
+msgid "Full"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cover"
+msgstr ""
+
+#: build/index.js:1
+msgid "Contain"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fill"
+msgstr ""
+
+#: build/index.js:1
+msgid "No Effect"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom in"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom out"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blur"
+msgstr ""
+
+#: build/index.js:1
+msgid "Justify"
+msgstr ""
+
+#: build/index.js:1
+msgid "Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Center"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top"
+msgstr ""
+
+#: build/index.js:1
+msgid "Middle"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rounded"
+msgstr ""
+
+#: build/index.js:1
 msgid "Bounce"
 msgstr ""
 
@@ -2120,6 +3022,14 @@ msgid "Number"
 msgstr ""
 
 #: build/index.js:1
+msgid "Tab Title"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tab SubTitle"
+msgstr ""
+
+#: build/index.js:1
 msgid "Initial Active"
 msgstr ""
 
@@ -2136,7 +3046,7 @@ msgid "Icon Type"
 msgstr ""
 
 #: build/index.js:1
-msgid "Icon Library"
+msgid "Library"
 msgstr ""
 
 #: build/index.js:1
@@ -2145,6 +3055,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Tab Lists"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tab"
 msgstr ""
 
 #: build/index.js:1
@@ -2180,11 +3094,31 @@ msgid "Justify "
 msgstr ""
 
 #: build/index.js:1
+msgid "Start"
+msgstr ""
+
+#: build/index.js:1
+msgid "End"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stretch"
+msgstr ""
+
+#: build/index.js:1
 msgid "Tab Content Alignment"
 msgstr ""
 
 #: build/index.js:1
 msgid "Wrap"
+msgstr ""
+
+#: build/index.js:1
+msgid "No Wrap"
+msgstr ""
+
+#: build/index.js:1
+msgid "Wrap Reverse"
 msgstr ""
 
 #: build/index.js:1
@@ -2216,11 +3150,15 @@ msgid "Icon Position"
 msgstr ""
 
 #: build/index.js:1
-msgid "Color"
+msgid "Active"
 msgstr ""
 
 #: build/index.js:1
-msgid "Tabs"
+msgid "Normal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover"
 msgstr ""
 
 #: build/index.js:1
@@ -2249,6 +3187,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Alert Message"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hide will only work in frontend"
 msgstr ""
 
 #: build/index.js:1
@@ -2596,10 +3538,6 @@ msgid "Flash"
 msgstr ""
 
 #: build/index.js:1
-msgid "Audio Player"
-msgstr ""
-
-#: build/index.js:1
 msgid "Upload an audio file or pick one from your media library."
 msgstr ""
 
@@ -2622,6 +3560,42 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
+msgid "Audio"
+msgstr ""
+
+#: build/index.js:1
+msgid "Audio File:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Audio file URL"
+msgstr ""
+
+#: build/index.js:1
+msgid "Track Title"
+msgstr ""
+
+#: build/index.js:1
+msgid "Episode title or leave empty"
+msgstr ""
+
+#: build/index.js:1
+msgid "Artist / Speaker"
+msgstr ""
+
+#: build/index.js:1
+msgid "Author or speaker name"
+msgstr ""
+
+#: build/index.js:1
+msgid "Album Art:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Album art image URL"
+msgstr ""
+
+#: build/index.js:1
 msgid "Tracks (playlist / coverflow)"
 msgstr ""
 
@@ -2629,6 +3603,10 @@ msgstr ""
 msgid ""
 "The track list is used by the Playlist and Coverflow themes. Other themes "
 "play the single Audio file above."
+msgstr ""
+
+#: build/index.js:1
+msgid "Track"
 msgstr ""
 
 #: build/index.js:1
@@ -2701,10 +3679,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Artist"
-msgstr ""
-
-#: build/index.js:1
-msgid "Album Art:"
 msgstr ""
 
 #: build/index.js:1
@@ -2820,10 +3794,6 @@ msgid "Track Size"
 msgstr ""
 
 #: build/index.js:1
-msgid "Progress Fill Size"
-msgstr ""
-
-#: build/index.js:1
 msgid "Track Color"
 msgstr ""
 
@@ -2840,19 +3810,7 @@ msgid "Stop Button"
 msgstr ""
 
 #: build/index.js:1
-msgid "Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Right"
-msgstr ""
-
-#: build/index.js:1
 msgid "Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Track Title"
 msgstr ""
 
 #: build/index.js:1
@@ -2904,22 +3862,6 @@ msgid "Audio player"
 msgstr ""
 
 #: build/index.js:1
-msgid "Track"
-msgstr ""
-
-#: build/index.js:1
-msgid "Coverflow (multi-track)"
-msgstr ""
-
-#: build/index.js:1
-msgid "Playlist (multi-track)"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center"
-msgstr ""
-
-#: build/index.js:1
 msgid "Bar (compact)"
 msgstr ""
 
@@ -2933,6 +3875,14 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Vinyl (spinning record)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Coverflow (multi-track)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Playlist (multi-track)"
 msgstr ""
 
 #: build/index.js:1
@@ -2956,11 +3906,11 @@ msgid "Short (3-8 words)"
 msgstr ""
 
 #: build/index.js:1
-msgid "Medium (10-15 words)"
+msgid "Generate AI Content"
 msgstr ""
 
 #: build/index.js:1
-msgid "Generate AI Content"
+msgid "Medium (10-15 words)"
 msgstr ""
 
 #: build/index.js:1
@@ -3036,11 +3986,11 @@ msgid "Generated Content Preview:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Professional"
+msgid "Replace"
 msgstr ""
 
 #: build/index.js:1
-msgid "Replace"
+msgid "Professional"
 msgstr ""
 
 #: build/index.js:1
@@ -3049,10 +3999,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Inspirational"
-msgstr ""
-
-#: build/index.js:1
-msgid "Template Library"
 msgstr ""
 
 #: build/index.js:1
@@ -3172,7 +4118,11 @@ msgid "Quotation — large decorative mark"
 msgstr ""
 
 #: build/index.js:1
-msgid "Rounded"
+msgid "Template"
+msgstr ""
+
+#: build/index.js:1
+msgid "Current Page"
 msgstr ""
 
 #: build/index.js:1
@@ -3233,18 +4183,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Breadcrumb Styles"
-msgstr ""
-
-#: build/index.js:1
-msgid "Normal"
-msgstr ""
-
-#: build/index.js:1
-msgid "Hover"
-msgstr ""
-
-#: build/index.js:1
-msgid "Active"
 msgstr ""
 
 #: build/index.js:1
@@ -3320,11 +4258,19 @@ msgid "Container Width:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Gap:"
+msgid "Vertical"
 msgstr ""
 
 #: build/index.js:1
-msgid "Fill"
+msgid "Horizontal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Space Between"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gap:"
 msgstr ""
 
 #: build/index.js:1
@@ -3369,10 +4315,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Only administrators and editors can add custom CSS."
-msgstr ""
-
-#: build/index.js:1
-msgid "Button"
 msgstr ""
 
 #: build/index.js:1
@@ -3467,14 +4409,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Small"
-msgstr ""
-
-#: build/index.js:1
-msgid "Medium"
-msgstr ""
-
-#: build/index.js:1
-msgid "Large"
 msgstr ""
 
 #: build/index.js:1
@@ -3586,35 +4520,15 @@ msgid "Insert the link if you want; otherwise, leave it blank."
 msgstr ""
 
 #: build/index.js:1
-msgid "Some options will be change when you change the layout."
-msgstr ""
-
-#: build/index.js:1
-msgid "Columns:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Column Gap:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Row Gap:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Elements Settings"
-msgstr ""
-
-#: build/index.js:1
-msgid "Image Position:"
-msgstr ""
-
-#: build/index.js:1
 msgid "Show Category"
 msgstr ""
 
 #: build/index.js:1
 msgid "Title Position:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Content"
 msgstr ""
 
 #: build/index.js:1
@@ -3650,11 +4564,64 @@ msgid "Add or Remove Cards"
 msgstr ""
 
 #: build/index.js:1
+msgid "Card"
+msgstr ""
+
+#: build/index.js:1
 msgid "Layout Settings"
 msgstr ""
 
 #: build/index.js:1
 msgid "Layout:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Some options will be change when you change the layout."
+msgstr ""
+
+#: build/index.js:1
+msgid "Columns:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Column Gap:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Row Gap:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Elements Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Image Position:"
+msgstr ""
+
+#: build/index.js:1
+msgid "+ Add Slide"
+msgstr ""
+
+#: build/index.js:1
+msgid "Previous slide"
+msgstr ""
+
+#: build/index.js:1
+msgid "Next slide"
+msgstr ""
+
+#: build/index.js:1
+msgid "This is the first slide"
+msgstr ""
+
+#: build/index.js:1
+msgid "This is the last slide"
+msgstr ""
+
+#: build/index.js:1
+#. {{index}} is replaced by the number of the slide: keep it as it is
+msgid "Go to slide {{index}}"
 msgstr ""
 
 #: build/index.js:1
@@ -3683,6 +4650,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Enable Loop"
+msgstr ""
+
+#: build/index.js:1
+msgid "This feature will work on frontend only."
 msgstr ""
 
 #: build/index.js:1
@@ -3722,6 +4693,14 @@ msgid "Next Icon"
 msgstr ""
 
 #: build/index.js:1
+msgid "Position X"
+msgstr ""
+
+#: build/index.js:1
+msgid "Position Y"
+msgstr ""
+
+#: build/index.js:1
 msgid "Prev Position"
 msgstr ""
 
@@ -3739,14 +4718,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Enable Pagination Clickable"
-msgstr ""
-
-#: build/index.js:1
-msgid "Position X"
-msgstr ""
-
-#: build/index.js:1
-msgid "Position Y"
 msgstr ""
 
 #: build/index.js:1
@@ -3856,11 +4827,11 @@ msgid "Duplicate"
 msgstr ""
 
 #: build/index.js:1
-msgid "Cross"
+msgid "Add Dataset Value"
 msgstr ""
 
 #: build/index.js:1
-msgid "Add Dataset Value"
+msgid "Cross"
 msgstr ""
 
 #: build/index.js:1
@@ -3868,19 +4839,19 @@ msgid "Chart Settings"
 msgstr ""
 
 #: build/index.js:1
-msgid "Cross Rot"
-msgstr ""
-
-#: build/index.js:1
 msgid "Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'"
 msgstr ""
 
 #: build/index.js:1
-msgid "Dash"
+msgid "Cross Rot"
 msgstr ""
 
 #: build/index.js:1
 msgid "Show X Scale"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dash"
 msgstr ""
 
 #: build/index.js:1
@@ -3896,11 +4867,11 @@ msgid "Show Y Grid Line"
 msgstr ""
 
 #: build/index.js:1
-msgid "Line"
+msgid "Grid Line Color:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Grid Line Color:"
+msgid "Line"
 msgstr ""
 
 #: build/index.js:1
@@ -3912,11 +4883,11 @@ msgid "Title:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Rect"
+msgid "Title Font Size:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Title Font Size:"
+msgid "Rect"
 msgstr ""
 
 #: build/index.js:1
@@ -3924,11 +4895,11 @@ msgid "Show Subtitle"
 msgstr ""
 
 #: build/index.js:1
-msgid "Rect Rounded"
+msgid "Subtitle:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Subtitle:"
+msgid "Rect Rounded"
 msgstr ""
 
 #: build/index.js:1
@@ -3940,15 +4911,11 @@ msgid "Subtitle Color:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Rect Rot"
-msgstr ""
-
-#: build/index.js:1
 msgid "Download Settings"
 msgstr ""
 
 #: build/index.js:1
-msgid "Star"
+msgid "Rect Rot"
 msgstr ""
 
 #: build/index.js:1
@@ -3968,7 +4935,11 @@ msgid "Chart in right"
 msgstr ""
 
 #: build/index.js:1
-msgid "Triangle"
+msgid "Star"
+msgstr ""
+
+#: build/index.js:1
+msgid "Download Chart"
 msgstr ""
 
 #: build/index.js:1
@@ -3996,6 +4967,10 @@ msgid "Columns (Plans)"
 msgstr ""
 
 #: build/index.js:1
+msgid "Column"
+msgstr ""
+
+#: build/index.js:1
 msgid "Visually hidden but read by screen readers. Describe what is being compared."
 msgstr ""
 
@@ -4005,10 +4980,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "e.g. Most Popular"
-msgstr ""
-
-#: build/index.js:1
-msgid "Content"
 msgstr ""
 
 #: build/index.js:1
@@ -4065,14 +5036,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Header icon position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bottom"
 msgstr ""
 
 #: build/index.js:1
@@ -4209,10 +5172,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Add at least one column to edit cells."
-msgstr ""
-
-#: build/index.js:1
-msgid "Column"
 msgstr ""
 
 #: build/index.js:1
@@ -4402,6 +5361,26 @@ msgid "The dotted underline is the only cue that a tooltip exists."
 msgstr ""
 
 #: build/index.js:1
+msgid "Feature"
+msgstr ""
+
+#: build/index.js:1
+msgid "Not specified"
+msgstr ""
+
+#: build/index.js:1
+msgid "No comparison data to display. Add columns and rows in the block sidebar."
+msgstr ""
+
+#: build/index.js:1
+msgid "Scroll horizontally to see all columns."
+msgstr ""
+
+#: build/index.js:1
+msgid "Feature comparison across plans"
+msgstr ""
+
+#: build/index.js:1
 msgid "Default — classic grid"
 msgstr ""
 
@@ -4459,6 +5438,11 @@ msgstr ""
 
 #: build/index.js:1
 #. %s: shape position, Top or Bottom
+msgid "%s Upload Shape"
+msgstr ""
+
+#: build/index.js:1
+#. %s: shape position, Top or Bottom
 msgid "%s Shape Type"
 msgstr ""
 
@@ -4478,6 +5462,10 @@ msgid "%s Shape Color"
 msgstr ""
 
 #: build/index.js:1
+msgid "Bring to Front"
+msgstr ""
+
+#: build/index.js:1
 msgid "Wrapper"
 msgstr ""
 
@@ -4486,7 +5474,19 @@ msgid "Minimum Height:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Row"
+msgid "Ocean Wave"
+msgstr ""
+
+#: build/index.js:1
+msgid "Asymmetric Triangle [Left]"
+msgstr ""
+
+#: build/index.js:1
+msgid "Abstract Paintbrush"
+msgstr ""
+
+#: build/index.js:1
+msgid "Asymmetric Curve (Inverted)"
 msgstr ""
 
 #: build/index.js:1
@@ -4510,23 +5510,15 @@ msgid "Space evenly"
 msgstr ""
 
 #: build/index.js:1
-msgid "Start"
-msgstr ""
-
-#: build/index.js:1
-msgid "End"
-msgstr ""
-
-#: build/index.js:1
-msgid "Stretch"
-msgstr ""
-
-#: build/index.js:1
 msgid "Baseline"
 msgstr ""
 
 #: build/index.js:1
 msgid "No wrap"
+msgstr ""
+
+#: build/index.js:1
+msgid "Auto"
 msgstr ""
 
 #: build/index.js:1
@@ -4541,10 +5533,6 @@ msgstr ""
 msgid ""
 "Show expired content on expire, Hide box if value is 0, Hide Countdown on "
 "Mobile and Hide Countdown on Tablet are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Countdown"
 msgstr ""
 
 #: build/index.js:1
@@ -4736,10 +5724,6 @@ msgid "Show Label"
 msgstr ""
 
 #: build/index.js:1
-msgid "Counters"
-msgstr ""
-
-#: build/index.js:1
 msgid "Single Counter"
 msgstr ""
 
@@ -4749,6 +5733,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Add or Remove counters"
+msgstr ""
+
+#: build/index.js:1
+msgid "Counter"
 msgstr ""
 
 #: build/index.js:1
@@ -4777,14 +5765,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Cursor Shape"
-msgstr ""
-
-#: build/index.js:1
-msgid "Effect Type"
-msgstr ""
-
-#: build/index.js:1
-msgid "Effect Style"
 msgstr ""
 
 #: build/index.js:1
@@ -4821,10 +5801,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Preview DataTables"
-msgstr ""
-
-#: build/index.js:1
-msgid "Table"
 msgstr ""
 
 #: build/index.js:1
@@ -4872,11 +5848,19 @@ msgid "Regex Search"
 msgstr ""
 
 #: build/index.js:1
+msgid "Simple"
+msgstr ""
+
+#: build/index.js:1
 msgid "Let visitors enter regular expressions in the search box."
 msgstr ""
 
 #: build/index.js:1
 msgid "Column Sorting"
+msgstr ""
+
+#: build/index.js:1
+msgid "Simple Numbers"
 msgstr ""
 
 #: build/index.js:1
@@ -4896,6 +5880,10 @@ msgid "Shows \"Showing X to Y of Z entries\" text."
 msgstr ""
 
 #: build/index.js:1
+msgid "Full Numbers"
+msgstr ""
+
+#: build/index.js:1
 msgid "Layout & Toolbar"
 msgstr ""
 
@@ -4905,6 +5893,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Top Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "First Last Numbers"
 msgstr ""
 
 #: build/index.js:1
@@ -5121,10 +6113,6 @@ msgid "Pagination Style"
 msgstr ""
 
 #: build/index.js:1
-msgid "Settings"
-msgstr ""
-
-#: build/index.js:1
 msgid "Enable Header"
 msgstr ""
 
@@ -5150,6 +6138,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Input Field"
+msgstr ""
+
+#: build/index.js:1
+msgid "Focus"
 msgstr ""
 
 #: build/index.js:1
@@ -5255,10 +6247,6 @@ msgid "Add documents"
 msgstr ""
 
 #: build/index.js:1
-msgid "Document Library"
-msgstr ""
-
-#: build/index.js:1
 msgid ""
 "Upload or pick the documents to list. You can also add files by URL in the "
 "block settings."
@@ -5332,10 +6320,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Document"
-msgstr ""
-
-#: build/index.js:1
-msgid "Template"
 msgstr ""
 
 #: build/index.js:1
@@ -5475,10 +6459,6 @@ msgid "Divider Color:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Card"
-msgstr ""
-
-#: build/index.js:1
 msgid "Texts"
 msgstr ""
 
@@ -5500,10 +6480,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Load More Button"
-msgstr ""
-
-#: build/index.js:1
-msgid "Container"
 msgstr ""
 
 #: build/index.js:1
@@ -5535,15 +6511,7 @@ msgid "How long the change to the Focus look takes. 0 is instant."
 msgstr ""
 
 #: build/index.js:1
-msgid "Focus"
-msgstr ""
-
-#: build/index.js:1
 msgid "Grid"
-msgstr ""
-
-#: build/index.js:1
-msgid "List"
 msgstr ""
 
 #: build/index.js:1
@@ -5560,10 +6528,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Ink"
-msgstr ""
-
-#: build/index.js:1
-msgid "Teal"
 msgstr ""
 
 #: build/index.js:1
@@ -5656,6 +6620,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Sub Heading"
+msgstr ""
+
+#: build/index.js:1
+msgid "Upload"
 msgstr ""
 
 #: build/index.js:1
@@ -5838,7 +6806,11 @@ msgid "Button Style"
 msgstr ""
 
 #: build/index.js:1
-msgid "Facebook Embed"
+msgid "Show More Button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show Less Button"
 msgstr ""
 
 #: build/index.js:1
@@ -5847,6 +6819,14 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Embed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Set your Facebook App ID in the"
+msgstr ""
+
+#: build/index.js:1
+msgid "to use this block."
 msgstr ""
 
 #: build/index.js:1
@@ -5870,7 +6850,7 @@ msgid "Auto Play"
 msgstr ""
 
 #: build/index.js:1
-msgid "Facebook Page"
+msgid "Post"
 msgstr ""
 
 #: build/index.js:1
@@ -5879,6 +6859,14 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Items"
+msgstr ""
+
+#: build/index.js:1
+msgid "Events"
+msgstr ""
+
+#: build/index.js:1
+msgid "Messages"
 msgstr ""
 
 #: build/index.js:1
@@ -5984,6 +6972,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Add or Remove Boxes"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Box"
 msgstr ""
 
 #: build/index.js:1
@@ -6330,10 +7322,6 @@ msgid "Email Content Type"
 msgstr ""
 
 #: build/index.js:1
-msgid "HTML"
-msgstr ""
-
-#: build/index.js:1
 msgid "Plain text"
 msgstr ""
 
@@ -6502,6 +7490,10 @@ msgid "Audience"
 msgstr ""
 
 #: build/index.js:1
+msgid "Audience ID"
+msgstr ""
+
+#: build/index.js:1
 msgid "Mailchimp: add the API key first."
 msgstr ""
 
@@ -6584,6 +7576,10 @@ msgid "Enforce Terms & Conditions"
 msgstr ""
 
 #: build/index.js:1
+msgid "Spinner"
+msgstr ""
+
+#: build/index.js:1
 msgid "Show Demo spinner"
 msgstr ""
 
@@ -6600,15 +7596,23 @@ msgid "Block"
 msgstr ""
 
 #: build/index.js:1
+msgid "First Text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Second Linkable Text"
+msgstr ""
+
+#: build/index.js:1
 msgid "Form Width"
 msgstr ""
 
 #: build/index.js:1
-msgid "Field Gap"
+msgid "Full Width (100%)"
 msgstr ""
 
 #: build/index.js:1
-msgid "Messages"
+msgid "Field Gap"
 msgstr ""
 
 #: build/index.js:1
@@ -6644,6 +7648,14 @@ msgid "Custom Form"
 msgstr ""
 
 #: build/index.js:1
+msgid "Space Around"
+msgstr ""
+
+#: build/index.js:1
+msgid "Space Evenly"
+msgstr ""
+
+#: build/index.js:1
 msgid "Password"
 msgstr ""
 
@@ -6669,22 +7681,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Username"
-msgstr ""
-
-#: build/index.js:1
-msgid "#f5222d"
-msgstr ""
-
-#: build/index.js:1
-msgid "#fa8c16"
-msgstr ""
-
-#: build/index.js:1
-msgid "#fadb14"
-msgstr ""
-
-#: build/index.js:1
-msgid "#7cb305"
 msgstr ""
 
 #: build/index.js:1
@@ -6729,6 +7725,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Insert GIF"
+msgstr ""
+
+#: build/index.js:1
+msgid "Search Gif:"
 msgstr ""
 
 #: build/index.js:1
@@ -6900,10 +7900,6 @@ msgid "Auto (fits content)"
 msgstr ""
 
 #: build/index.js:1
-msgid "Middle"
-msgstr ""
-
-#: build/index.js:1
 msgid "HTML Code"
 msgstr ""
 
@@ -6934,10 +7930,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "After Image:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Image Comparison"
 msgstr ""
 
 #: build/index.js:1
@@ -7018,6 +8010,10 @@ msgid "Load more"
 msgstr ""
 
 #: build/index.js:1
+msgid "Preview"
+msgstr ""
+
+#: build/index.js:1
 msgid "Previous image"
 msgstr ""
 
@@ -7028,6 +8024,14 @@ msgstr ""
 #: build/index.js:1
 #. %d: number of the image (or of the carousel position)
 msgid "Go to image %d"
+msgstr ""
+
+#: build/index.js:1
+msgid "Play autoplay"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pause autoplay"
 msgstr ""
 
 #: build/index.js:1
@@ -7053,14 +8057,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Add Images"
-msgstr ""
-
-#: build/index.js:1
-msgid "Slider"
-msgstr ""
-
-#: build/index.js:1
-msgid "Carousel"
 msgstr ""
 
 #: build/index.js:1
@@ -7326,10 +8322,6 @@ msgid "Full (original)"
 msgstr ""
 
 #: build/index.js:1
-msgid "Thumbnail"
-msgstr ""
-
-#: build/index.js:1
 msgid "Layout: Justified and Hexagon are Pro options."
 msgstr ""
 
@@ -7410,6 +8402,10 @@ msgid "A styled lightbox shows this gallery only."
 msgstr ""
 
 #: build/index.js:1
+msgid "Upload Image"
+msgstr ""
+
+#: build/index.js:1
 msgid "Container Height"
 msgstr ""
 
@@ -7423,14 +8419,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Scroll Duration (ms)"
-msgstr ""
-
-#: build/index.js:1
-msgid "Vertical"
-msgstr ""
-
-#: build/index.js:1
-msgid "Horizontal"
 msgstr ""
 
 #: build/index.js:1
@@ -7798,10 +8786,6 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
-msgid "Divider"
-msgstr ""
-
-#: build/index.js:1
 msgid "Weight"
 msgstr ""
 
@@ -7811,10 +8795,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Backdrop behind the icon when View is set to Stacked."
-msgstr ""
-
-#: build/index.js:1
-msgid "Radius"
 msgstr ""
 
 #: build/index.js:1
@@ -7963,14 +8943,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Back In Out"
-msgstr ""
-
-#: build/index.js:1
-msgid "Cover"
-msgstr ""
-
-#: build/index.js:1
-msgid "Contain"
 msgstr ""
 
 #: build/index.js:1
@@ -8178,10 +9150,6 @@ msgid "Show Required Icon"
 msgstr ""
 
 #: build/index.js:1
-msgid "Bubble"
-msgstr ""
-
-#: build/index.js:1
 msgid "Minimum length"
 msgstr ""
 
@@ -8214,11 +9182,11 @@ msgid "Value source"
 msgstr ""
 
 #: build/index.js:1
-msgid "Phone Options"
+msgid "Static value (Default Value)"
 msgstr ""
 
 #: build/index.js:1
-msgid "Static value (Default Value)"
+msgid "Phone Options"
 msgstr ""
 
 #: build/index.js:1
@@ -8444,11 +9412,11 @@ msgid "Optional. Checked against the value as typed."
 msgstr ""
 
 #: build/index.js:1
-msgid "Text Options"
+msgid "Minimum"
 msgstr ""
 
 #: build/index.js:1
-msgid "Minimum"
+msgid "Text Options"
 msgstr ""
 
 #: build/index.js:1
@@ -8477,6 +9445,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Above"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bubble"
 msgstr ""
 
 #: build/index.js:1
@@ -8590,6 +9562,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Password Styles"
+msgstr ""
+
+#: build/index.js:1
+msgid "Meter"
 msgstr ""
 
 #: build/index.js:1
@@ -8792,7 +9768,8 @@ msgstr ""
 
 #: build/index.js:1
 msgid ""
-"Zero fetches on every page load, which Instagram rate-limits. Thirty "
+"How long the feed is kept before it is fetched again. Visitors get a new "
+"feed after 5 minutes at the earliest, also when you enter less. Thirty "
 "minutes suits most feeds."
 msgstr ""
 
@@ -9061,23 +10038,11 @@ msgid "View on Instagram"
 msgstr ""
 
 #: build/index.js:1
-msgid "Previous slide"
-msgstr ""
-
-#: build/index.js:1
-msgid "Next slide"
-msgstr ""
-
-#: build/index.js:1
 msgid "Zoom Out"
 msgstr ""
 
 #: build/index.js:1
 msgid "Grayscale"
-msgstr ""
-
-#: build/index.js:1
-msgid "Blur"
 msgstr ""
 
 #: build/index.js:1
@@ -9137,7 +10102,7 @@ msgid "Your Checklist"
 msgstr ""
 
 #: build/index.js:1
-#. 1: done, 2: total
+#. %1$s: number of ticked items, %2$s: number of all items.
 msgid "%1$s of %2$s complete"
 msgstr ""
 
@@ -9218,6 +10183,14 @@ msgid "Progress Fill Background"
 msgstr ""
 
 #: build/index.js:1
+msgid "Reset your checklist progress?"
+msgstr ""
+
+#: build/index.js:1
+msgid "No checklist items to display."
+msgstr ""
+
+#: build/index.js:1
 msgid "H2"
 msgstr ""
 
@@ -9235,6 +10208,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "New item"
+msgstr ""
+
+#: build/index.js:1
+msgid "Write your list text"
 msgstr ""
 
 #: build/index.js:1
@@ -9266,10 +10243,6 @@ msgid "Lists Style"
 msgstr ""
 
 #: build/index.js:1
-msgid "Space Between"
-msgstr ""
-
-#: build/index.js:1
 msgid "Marker Style"
 msgstr ""
 
@@ -9279,6 +10252,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Icon/Emoji Size"
+msgstr ""
+
+#: build/index.js:1
+msgid "Disc"
 msgstr ""
 
 #: build/index.js:1
@@ -9436,6 +10413,18 @@ msgid "Send E-mail"
 msgstr ""
 
 #: build/index.js:1
+msgid "Style 1"
+msgstr ""
+
+#: build/index.js:1
+msgid "Style 2"
+msgstr ""
+
+#: build/index.js:1
+msgid "Style 3"
+msgstr ""
+
+#: build/index.js:1
 msgid "Mail Settings"
 msgstr ""
 
@@ -9544,6 +10533,10 @@ msgid "Object Fit"
 msgstr ""
 
 #: build/index.js:1
+msgid "Row Reverse"
+msgstr ""
+
+#: build/index.js:1
 msgid "Split Ratio"
 msgstr ""
 
@@ -9604,11 +10597,27 @@ msgid "Min Width (PX)"
 msgstr ""
 
 #: build/index.js:1
+msgid "Close Icon"
+msgstr ""
+
+#: build/index.js:1
 msgid "Navigation Link/Item"
 msgstr ""
 
 #: build/index.js:1
 msgid "Caret"
+msgstr ""
+
+#: build/index.js:1
+msgid "OFF"
+msgstr ""
+
+#: build/index.js:1
+msgid "MOBILE"
+msgstr ""
+
+#: build/index.js:1
+msgid "ALWAYS"
 msgstr ""
 
 #: build/index.js:1
@@ -9632,7 +10641,7 @@ msgid "Scrolling Speed"
 msgstr ""
 
 #: build/index.js:1
-msgid "Lower values are slower, higher values are faster"
+msgid "Seconds for one round: a higher value is slower"
 msgstr ""
 
 #: build/index.js:1
@@ -9718,15 +10727,15 @@ msgid "Select Posts"
 msgstr ""
 
 #: build/index.js:1
+msgid "The list shows the newest 100. Search to find older ones."
+msgstr ""
+
+#: build/index.js:1
 msgid "No pages found."
 msgstr ""
 
 #: build/index.js:1
 msgid "No posts found for this post type and category selection."
-msgstr ""
-
-#: build/index.js:1
-msgid "Preview"
 msgstr ""
 
 #: build/index.js:1
@@ -9739,10 +10748,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "posts found"
-msgstr ""
-
-#: build/index.js:1
-msgid "News Ticker"
 msgstr ""
 
 #: build/index.js:1
@@ -9795,10 +10800,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Drawer Height"
-msgstr ""
-
-#: build/index.js:1
-msgid "Full"
 msgstr ""
 
 #: build/index.js:1
@@ -10181,6 +11182,10 @@ msgid "Button Align:"
 msgstr ""
 
 #: build/index.js:1
+msgid "Comments of %s"
+msgstr ""
+
+#: build/index.js:1
 msgid "Ticker"
 msgstr ""
 
@@ -10217,10 +11222,6 @@ msgid "Overlay Half Content"
 msgstr ""
 
 #: build/index.js:1
-msgid "Auto"
-msgstr ""
-
-#: build/index.js:1
 msgid "Fill Available Space"
 msgstr ""
 
@@ -10238,10 +11239,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Descending"
-msgstr ""
-
-#: build/index.js:1
-msgid "Justify"
 msgstr ""
 
 #: build/index.js:1
@@ -10323,10 +11320,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Button Label:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Pricing Table"
 msgstr ""
 
 #: build/index.js:1
@@ -10429,7 +11422,7 @@ msgid "Badge type"
 msgstr ""
 
 #: build/index.js:1
-msgid "Add a Font Awesome class on each step in the Steps panel."
+msgid "Choose an icon for each step in the Steps panel."
 msgstr ""
 
 #: build/index.js:1
@@ -10529,11 +11522,11 @@ msgid "Min Height:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Align Content"
+msgid "Column Reverse"
 msgstr ""
 
 #: build/index.js:1
-msgid "Scroll To Top"
+msgid "Align Content"
 msgstr ""
 
 #: build/index.js:1
@@ -10720,6 +11713,11 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Select Skill"
+msgstr ""
+
+#: build/index.js:1
+#. %d: number of the skill
+msgid "Skill %d"
 msgstr ""
 
 #: build/index.js:1
@@ -11108,10 +12106,6 @@ msgid "Rating"
 msgstr ""
 
 #: build/index.js:1
-msgid "Star Rating"
-msgstr ""
-
-#: build/index.js:1
 msgid "Unmarked Icon Color"
 msgstr ""
 
@@ -11140,15 +12134,23 @@ msgid "SVG Type"
 msgstr ""
 
 #: build/index.js:1
-msgid "Upload"
-msgstr ""
-
-#: build/index.js:1
-msgid "Library"
+msgid "Custom SVG"
 msgstr ""
 
 #: build/index.js:1
 msgid "Fill Duration"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duration on SVG files (in ms)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duration on SVG draws (in ms)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Alternate"
 msgstr ""
 
 #: build/index.js:1
@@ -11165,6 +12167,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Open Parent Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Type / to choose a block"
 msgstr ""
 
 #: build/index.js:1
@@ -11200,7 +12206,15 @@ msgid "Anchors By Tags"
 msgstr ""
 
 #: build/index.js:1
+msgid "Headings are displayed in a hierarchical structure."
+msgstr ""
+
+#: build/index.js:1
 msgid "Enable Nesting"
+msgstr ""
+
+#: build/index.js:1
+msgid "Markup view"
 msgstr ""
 
 #: build/index.js:1
@@ -11224,31 +12238,83 @@ msgid "List Item"
 msgstr ""
 
 #: build/index.js:1
-msgid "Bar Color"
+msgid "No headings were found on this page!"
 msgstr ""
 
 #: build/index.js:1
-msgid "Title Color"
+msgid "Square Caret Up"
 msgstr ""
 
 #: build/index.js:1
-msgid "Space Top"
+msgid "Dot Circle"
 msgstr ""
 
 #: build/index.js:1
-msgid "Space Bottom"
+msgid "Chevron Down"
 msgstr ""
 
 #: build/index.js:1
-msgid "List Space Bottom"
+msgid "Circle Chevron Down"
 msgstr ""
 
 #: build/index.js:1
-msgid "List Font Size"
+msgid "Angle Down"
 msgstr ""
 
 #: build/index.js:1
-msgid "Tree Color"
+msgid "Angle Double Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Caret Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Square Caret Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Chevron Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Circle Chevron Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Angle Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Angle Double Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Caret Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Numbers"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bullets"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add Row Above"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add Row Below"
+msgstr ""
+
+#: build/index.js:1
+msgid "Delete Row"
+msgstr ""
+
+#: build/index.js:1
+msgid "Row Actions"
 msgstr ""
 
 #: build/index.js:1
@@ -11552,14 +12618,6 @@ msgid "Fullscreen"
 msgstr ""
 
 #: build/index.js:1
-msgid "Zoom in"
-msgstr ""
-
-#: build/index.js:1
-msgid "Zoom out"
-msgstr ""
-
-#: build/index.js:1
 msgid "Save screenshot"
 msgstr ""
 
@@ -11633,6 +12691,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Add Social Link"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add new social"
 msgstr ""
 
 #: build/index.js:1
@@ -11712,6 +12774,14 @@ msgid "Add or Remove Members"
 msgstr ""
 
 #: build/index.js:1
+msgid "Team Member"
+msgstr ""
+
+#: build/index.js:1
+msgid "upload"
+msgstr ""
+
+#: build/index.js:1
 msgid "Enter your name"
 msgstr ""
 
@@ -11721,10 +12791,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Enter your review"
-msgstr ""
-
-#: build/index.js:1
-msgid "Testimonials"
 msgstr ""
 
 #: build/index.js:1
@@ -11797,10 +12863,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Theme-6"
-msgstr ""
-
-#: build/index.js:1
-msgid "Text Path"
 msgstr ""
 
 #: build/index.js:1
@@ -11993,10 +13055,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Distance From Marker"
-msgstr ""
-
-#: build/index.js:1
-msgid "Alternate"
 msgstr ""
 
 #: build/index.js:1
@@ -12216,6 +13274,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Round Corner:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Your browser does not support the video tag."
 msgstr ""
 
 #: build/index.js:1
@@ -12616,14 +13678,6 @@ msgid "View Cart link state"
 msgstr ""
 
 #: build/index.js:1
-msgid "Blue"
-msgstr ""
-
-#: build/index.js:1
-msgid "Black"
-msgstr ""
-
-#: build/index.js:1
 msgid "Choose an option"
 msgstr ""
 
@@ -12766,10 +13820,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Enable at least one tab."
-msgstr ""
-
-#: build/index.js:1
-msgid "Tab Title"
 msgstr ""
 
 #: build/index.js:1
@@ -13253,6 +14303,26 @@ msgid "Prev-Next"
 msgstr ""
 
 #: build/index.js:1
+msgid "Catalogue"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bold"
+msgstr ""
+
+#: build/index.js:1
+msgid "Soft"
+msgstr ""
+
+#: build/index.js:1
+msgid "Storefront"
+msgstr ""
+
+#: build/index.js:1
+msgid "Editorial"
+msgstr ""
+
+#: build/index.js:1
 msgid ""
 "No product here: on this page the block shows nothing. Use it in the Single "
 "Product template or in a product loop; these are sample images."
@@ -13502,10 +14572,6 @@ msgid "Hide Thumbnails On"
 msgstr ""
 
 #: build/index.js:1
-msgid "Featured Image"
-msgstr ""
-
-#: build/index.js:1
 msgid "Enable Adaptive Height"
 msgstr ""
 
@@ -13623,10 +14689,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Cube"
-msgstr ""
-
-#: build/index.js:1
-msgid "Cards"
 msgstr ""
 
 #: build/index.js:1
@@ -13979,10 +15041,6 @@ msgid "Required"
 msgstr ""
 
 #: build/index.js:1
-msgid "Blocks"
-msgstr ""
-
-#: build/index.js:1
 msgid "View All"
 msgstr ""
 
@@ -14067,10 +15125,6 @@ msgid "Clear filter"
 msgstr ""
 
 #: build/index.js:1
-msgid "Feature"
-msgstr ""
-
-#: build/index.js:1
 msgid "No features match your search."
 msgstr ""
 
@@ -14146,10 +15200,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Upgrade Pro"
-msgstr ""
-
-#: build/index.js:1
-msgid "Pricing"
 msgstr ""
 
 #: build/index.js:1
@@ -14579,10 +15629,6 @@ msgid "Upgrade to Pro"
 msgstr ""
 
 #: build/index.js:1
-msgid "Duration (s)"
-msgstr ""
-
-#: build/index.js:1
 msgid "Border & Shadow"
 msgstr ""
 
@@ -14649,10 +15695,6 @@ msgid "%s Image"
 msgstr ""
 
 #: build/index.js:1
-msgid "Upload Image"
-msgstr ""
-
-#: build/index.js:1
 msgid "X Position"
 msgstr ""
 
@@ -14706,10 +15748,6 @@ msgid "Button %d"
 msgstr ""
 
 #: build/index.js:1
-msgid "Button Group"
-msgstr ""
-
-#: build/index.js:1
 msgid "Repeat:"
 msgstr ""
 
@@ -14743,10 +15781,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Global Colors"
-msgstr ""
-
-#: build/index.js:1
-msgid "Customize"
 msgstr ""
 
 #: build/index.js:1
@@ -15222,10 +16256,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Try again"
-msgstr ""
-
-#: build/index.js:1
-msgid "Patterns"
 msgstr ""
 
 #: build/index.js:1

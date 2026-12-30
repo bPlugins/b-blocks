@@ -56,6 +56,8 @@ class BBlocksEnqueueScripts{
 			'homeUrl'           => home_url( '/' ),
 			// GIF block: the administrator's GIPHY key (Settings → Integration). The editor's browser sends it to GIPHY.
 			'giphyKey'          => get_option( 'bBlocksApiKeys', [] )['giphy']['key'] ?? '',
+			// Facebook blocks: whether an administrator saved an App ID (yes or no, for the notice in the block settings).
+			'hasFacebookApp'    => ! empty( get_option( 'bBlocksApiKeys', [] )['facebook']['key'] ),
 		] );
 
 		// Document Embed / Library: the texts their shared preview components read (labels.<key>), the same map

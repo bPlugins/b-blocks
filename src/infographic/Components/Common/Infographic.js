@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { TITLE_TAGS, getActiveAnimation, getActiveItem, getDefaultItemId, getSegmentAngle, getSegmentWedges, getStaggerOrder, getVisibleItems, getWrapperClasses, isScrollTriggered, toMs, withUnit } from '../../utils/options';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
 import { sanitizeURL } from '../../../../../bpl-tools/utils/common';
+import oldClass from '../../../utils/oldClass';
 
 const SegmentIcon = ({ buttonIcon = {}, label }) => {
 	const { type = 'icon', icon = '', url = '' } = buttonIcon;
@@ -203,7 +204,7 @@ const Infographic = ({ attributes, isBackend = false, custom = {} }) => {
 				const counter = labelCounter(angle);
 
 				const segmentProps = {
-					className: ['b-blocks-infographic-segment', isActive ? 'active' : '', isBackend && index === custom?.activeIndex ? 'bPlNowEditing' : ''].filter(Boolean).join(' '),
+					className: ['b-blocks-infographic-segment', isActive ? `b-blocks-infographic-segment-active${oldClass('active')}` : '', isBackend && index === custom?.activeIndex ? 'bPlNowEditing' : ''].filter(Boolean).join(' '),
 					// Indexed, not given an id: two blocks on a page would
 					// share ids, and the per-wedge CSS keys off this.
 					'data-index': index,

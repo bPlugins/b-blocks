@@ -6,7 +6,7 @@ import Gallery from './Components/Frontend/Gallery';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 
 // Fonts load from Google Fonts only after an administrator turned on Settings → Privacy → Load Google Fonts (includes/RegisterBlocks.php prints the flag).
-setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
+setGoogleFonts(true === window.bBlocksGoogleFonts);
 
 const SELECTOR = '.wp-block-b-blocks-woo-product-images[data-attributes]';
 

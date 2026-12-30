@@ -62,10 +62,13 @@ const useAudioPlayer = (attributes, isBackend = false) => {
 	const track = list[Math.min(index, list.length - 1)] || {};
 	const url = track.url || '';
 
+	// The whole file is loaded only once the visitor plays or seeks, so a page view alone does not download it. Then
+	// seeking also works on a server without range requests.
+	const [isUsed, setIsUsed] = useState(false);
 	const [mediaSrc, setMediaSrc] = useState(url);
+	useEffect(() => { setMediaSrc(url); }, [url]);
 	useEffect(() => {
-		setMediaSrc(url);
-		if (!url || typeof fetch === 'undefined') return undefined;
+		if (!isUsed || !url || typeof fetch === 'undefined') return undefined;
 		let cancelled = false;
 		fetch(url)
 			.then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
@@ -83,7 +86,7 @@ const useAudioPlayer = (attributes, isBackend = false) => {
 			})
 			.catch(() => { /* keep the direct URL (e.g. cross-origin without CORS) */ });
 		return () => { cancelled = true; };
-	}, [url]);
+	}, [url, isUsed]);
 
 	useEffect(() => () => { if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current); }, []);
 
@@ -115,7 +118,7 @@ const useAudioPlayer = (attributes, isBackend = false) => {
 		const el = audioRef.current;
 		if (!el) return undefined;
 
-		const onPlay = () => setPlaying(true);
+		const onPlay = () => { setPlaying(true); setIsUsed(true); };
 		const onPause = () => setPlaying(false);
 		const onMeta = () => {
 			if (el.duration === Infinity) {
@@ -241,6 +244,7 @@ const useAudioPlayer = (attributes, isBackend = false) => {
 		const val = clampTime(t);
 		if (val === null) return;
 		setCurrentTime(val);
+		setIsUsed(true);
 		const el = audioRef.current;
 		if (el) {
 			try { el.currentTime = val; } catch (err) { /* not seekable yet */ }

@@ -51,7 +51,7 @@ const Style = ( { attributes, id, isBackend = false } ) => {
 			${ getTypoCSS( labelSl, item.typography ).styles }
 			${ labelSl }{
 				${ isValidCSS( 'color', item.color ) }
-				padding-left: calc(${ sanitizeCSSValue(cbSize) } + 12px);
+				padding-inline-start: calc(${ sanitizeCSSValue(cbSize) } + 12px);
 			}
 			${ checkboxSl }{ width: ${ sanitizeCSSValue(cbSize) }; height: ${ sanitizeCSSValue(cbSize) }; }
 			${ boxSl }{

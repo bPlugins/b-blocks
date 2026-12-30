@@ -25,10 +25,6 @@ const Settings = (props) => {
                     <General {...props} />
                 </>} 
 
-                {/* {'style' === tab.name && <>
-                    <Style {...props} />
-                </>} */}
-
                 {'style' === tab.name && <>
                     <Advanced advanced={advanced} onChange={val => setAttributes({ advanced: val })} enabled={enabledAdvOptions} />
                 </>}

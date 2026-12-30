@@ -24,9 +24,9 @@ const General = (props) => {
 			<Flex className="bPlMT10" gap={5}>
 				<Flex gap={2} className='flex1'><Label className='bPlMB0'>{__('Alignment', 'b-blocks')}</Label><Device /></Flex>
 				<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={alignment?.[device]} onChange={(val) => updateObj('wrapper', val, 'alignment', device)} isDeselectable>
-					<ToggleGroupControlOptionIcon label="Left" value="flex-start" icon={LeftIcon} />
-					<ToggleGroupControlOptionIcon label="Center" value="center" icon={CenterIcon} />
-					<ToggleGroupControlOptionIcon label="Right" value="flex-end" icon={RightIcon} />
+					<ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value="flex-start" icon={LeftIcon} />
+					<ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value="center" icon={CenterIcon} />
+					<ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value="flex-end" icon={RightIcon} />
 				</ToggleGroupControl>
 			</Flex>
 
@@ -89,16 +89,6 @@ const General = (props) => {
 			</TabPanel>
 
 		</PanelBody>
-
-		{/* <PanelBody className='bPlPanelBody' title={__('Link', 'b-blocks')} initialOpen={true}>
-
-			<TextControl label={__('Wrapper Link', 'b-blocks')} value={wrapper?.wrapperLink?.url} onChange={val => updateObj('wrapper', val, 'wrapperLink', 'url')} placeholder={__('https://example.com', 'b-blocks')} />
-
-			<ToggleControl className='bPlMT10' checked={wrapper?.wrapperLink?.openInNewTab} value={wrapper?.wrapperLink?.openInNewTab} onChange={val => updateObj('wrapper', val, 'wrapperLink', 'openInNewTab')} label={__('Open In New Tab', 'b-blocks')} />
-
-			<ToggleControl className='bPlMT10' checked={wrapper?.wrapperLink?.nofollow} value={wrapper?.wrapperLink?.nofollow} onChange={val => updateObj('wrapper', val, 'wrapperLink', 'nofollow')} label={__('No Follow', 'b-blocks')} />
-
-		</PanelBody> */}
 
 	</>
 }

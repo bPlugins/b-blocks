@@ -1,6 +1,6 @@
 export const changeLog = [
     {
-        version: '2.2.1 - 28 December 2026',
+        version: '2.2.1 - 30 December 2026',
         list: [
             "Security: SVG files in the Container (shapes), SVG Draw and Dual Color Heading blocks are cleaned before they are drawn on the page, and Infographic colors and sizes are checked before they go into the page CSS. An SVG address on another site shows as a normal picture.",
             "Fixed: bBlocks blocks no longer stop with an error on the Appearance → Widgets screen, and an empty Video block can be selected and deleted like any other block.",
@@ -12,12 +12,36 @@ export const changeLog = [
             'Security: The HTML block no longer runs scripts, on… attributes or javascript: links for anyone; CSS, forms and iframes still work for users allowed to post unfiltered HTML. Template Library content is cleaned on import, page scripts accept settings only from real blocks, javascript: addresses in block settings are removed, and the Woo Product Grid no longer shows password-protected products or private taxonomies.',
             'Fixed: Opening a saved post with a Navigation or Table of Contents block no longer marks it as changed, Table of Contents links always reach their heading, and the Navigation block\'s Open on Click setting works in WordPress 7.',
             'Changed: The QR Code block draws its code in the browser (goQR.me is no longer used), and the Lottie Player runs on lottie-web 5.13 and also opens version 2 .lottie files. An imported template no longer loads anything from another site, templates.bplugins.com included.',
-            'Changed: The bBlocks category comes last in the block inserter. More class names have a bBlocks prefix, for example in Container, Testimonials, Slider, Cards, Flip Boxes, Team Members and Pricing Table; the old names stay for this release.',
+            'Changed: The bBlocks category comes last in the block inserter. The class names and page ids of the blocks have a bBlocks prefix, for example in Container, Testimonials, Slider, Cards, Countdown, Flip Boxes, Team Members and Pricing Table. Sites that already used bBlocks keep the old names too; new sites get only the new ones (filter: b_blocks_old_class_names).',
             'Changed: Updated Chart.js 4.6.4, Font Awesome 7.3.1, anime.js 5.1.0 and Easy Ticker 3.5.0. Some icons, such as arrows and the close sign, look slightly different.',
             'Fixed: Masonry layouts of the Posts and Testimonials blocks keep their columns and gap.',
             'Fixed: Several Team Members, Flip Boxes, Feature Boxes, Counters, Cards, Price Lists or Pricing Table blocks on one page no longer share ids, so each item keeps its own colors.',
             "Security: The Table block cleans its labels, and the rows it gets from a server address, before they go on the page. Image backgrounds and Infographic ids are checked before they go into the page CSS, a cleaned SVG icon can no longer add attributes to the text around it, and the Woo Product Grid sends sold counts only to grids that show them.",
             "Fixed: The Cards block's Description typography and Link settings work, Off-Canvas Drawer is in the dashboard's block list, product grids keep filtering and paging on pages from an old cache, and a post's own cursor shows only on that post's page.",
+            'Security: Block settings typed by hand into a footnote or a gallery caption are removed when the page is shown, as they already were in the post content, and an HTML anchor can no longer carry a block\'s styles to the rest of the page.',
+            'Fixed: In WordPress 7, the Divider, Comparison Table, Media & Text Section and Timeline blocks no longer disappear from the page when their HTML anchor starts with a number or has a dot in it.',
+            "Fixed: The tablet and phone settings of the Button Group, Table, Table Cell, Scroll To Top and Breadcrumb blocks now work. Values saved earlier start to apply, so check these blocks on small screens after the update.",
+            "Fixed: The audio file, title, artist and cover of an Audio Player can be changed after the block is added, and the Button block's hover border keeps the other hover settings.",
+            "Fixed: The hover transition of Table Row and Table Body, the Table block's cell border, footer typography and transitions, and the Table of Contents' Max Height now apply on the page.",
+            "Changed: The Facebook Page block no longer loads Facebook's script, and the missing-key notices of the Facebook and Instagram blocks are right for every user, not only for administrators.",
+            "Changed: The News Ticker settings list the newest 100 posts, with a search for older ones. More editor and dashboard texts can be translated, and a few settings that did nothing (such as the Carousel's Direction) are gone.",
+            "Security: The Scroll To Top block's saved position can no longer carry other CSS into the page.",
+            "Security: Block settings typed by hand into a synced pattern or a navigation menu are removed when the page is shown, as they already were in the post content.",
+            "Fixed: A template import no longer uses another picture of the same file name from the Media Library, and also copies smaller image sizes.",
+            "Security: Excerpts in the Posts block go through WordPress' own excerpt filters, so text that a membership plugin hides stays hidden.",
+            "Security: The login lockout and rate limit of a Login form apply to the whole site only when an administrator made the form. Any other form counts only its own wrong logins.",
+            "Fixed: People whose password is weaker than today's rules can log in with the Login form again.",
+            "Fixed: Forms placed in a widget area can be sent.",
+            "Fixed: The tablet and phone settings of the Advanced Tabs, Carousel and Media & Text blocks now work, and so do the Cards block's image alignment, Scroll To Top's text hover, the Table block's content transition and the Services block's link hover background.",
+            "Fixed: A product grid in random order with Load More or pages no longer shows a product twice or leaves one out: its order changes once a day.",
+            "Fixed: An unfinished value in a block's color or size field no longer breaks the styles after it, and one block with an error no longer stops the other blocks of its kind on the page.",
+            "Fixed: The custom cursor no longer disappears when its shape draws nothing, and the first item of an Accordion opens with its animation.",
+            "Changed: Right-to-left languages get their own block styles again. A left or right side chosen in a block's settings stays as chosen.",
+            "Fixed: On right-to-left sites, Animated Text no longer shows English text backwards, Text Path shows its text, and the lines of the Process Steps, List and Testimonials blocks are on the correct side.",
+            "Changed: The Audio Player loads the whole file only when a visitor plays it.",
+            "Changed: The texts visitors see on the page can be translated in every block, screen reader labels included. A default label, such as 'Show More', 'Read More' or 'Days', is translated too; your own text stays.",
+            "Fixed: The width set in the Advanced Image block also applies when it shows the post's featured image.",
+            "Changed: After activation, only bBlocks' own page asks about Freemius. The notice on the other admin pages is gone.",
         ]
     },
     {
@@ -35,9 +59,7 @@ export const changeLog = [
             'Fixed: The shadow settings of WhatsApp Chat and Team Members now apply on the page.',
             'Changed: While bBlocks Pro is active, the free plugin stays idle and its notice on the Plugins screen can be hidden. Activation stays on the Plugins screen, and bBlocks\' Freemius notices show only on bBlocks screens and the Plugins screen.',
             'Changed: Performance features start off on new installs, page caching needs WordPress 6.9 or later, cached headers and footers are used only for logged-out visitors, and the cache now lives in the uploads folder (uploads/b-blocks/cache).',
-            'Changed: New Facebook Page and Embed blocks start empty, the WeChat share button shows a QR code drawn in the browser, and the custom cursor loads only on pages that use it.',
-            'Security: Block settings typed by hand into a footnote or a gallery caption are removed when the page is shown, as they already were in the post content, and an HTML anchor can no longer carry a block\'s styles to the rest of the page.',
-            'Fixed: In WordPress 7, the Divider, Comparison Table, Media & Text Section and Timeline blocks no longer disappear from the page when their HTML anchor starts with a number or has a dot in it.'
+            'Changed: New Facebook Page and Embed blocks start empty, the WeChat share button shows a QR code drawn in the browser, and the custom cursor loads only on pages that use it.'
         ],
         type: 'update'
     },
@@ -141,7 +163,7 @@ export const changeLog = [
         type: 'new'
     },
     {
-        version: '2.1.8 - 22 September, 2026',
+        version: '2.1.8 - 27 September, 2026',
         list: [
             'Security: Sanitized SVG output.',
             'Security: Sanitized pricing feature titles in the admin dashboard.',
@@ -370,7 +392,7 @@ export const changeLog = [
         type: 'new'
     },
     {
-        version: '2.0.26 - 15 Jan 2026',
+        version: '2.0.26 - 17 Jan 2026',
         list: [
             'Added Scroll To Top Block.',
             'Fixed Accordion Block issues.',

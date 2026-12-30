@@ -28,5 +28,5 @@ $attributes = BBlocks\Inc\Sanitize::attributes( $view );
 	<?php echo get_block_wrapper_attributes(); ?>
 	id='<?php echo esc_attr( $id ); ?>'
 	<?php // HEX flags: quotes and brackets in the captions stay JSON escapes, so reading the attribute can't break the JSON. ?>
-	data-attributes='<?php echo esc_attr( wp_json_encode( $attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
+	data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT, false ) ); ?>'
 ></div>

@@ -2,13 +2,35 @@ const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const TerserPlugin = require("terser-webpack-plugin");
 const path = require('path');
-
-// No *-rtl.css files in the build.
-const plugins = defaultConfig.plugins.filter(p => 'RtlCssPlugin' !== p.constructor.name);
+const { sources } = require('webpack');
+const { rename } = require('./src/bplToolsNames');
 
 const defaultEntry = Object.fromEntries(
 	Object.entries(defaultConfig.entry()).filter(([key, __]) => !key.includes('index'))
 );
+
+// WordPress loads the right-to-left file only of a block's own style (view-rtl.css). Nothing loads these.
+const unusedRTL = /^(index|admin-dashboard|script|template-library|advanced|cursor\/(cursor|settings)|b-blocks-ai\/content-generate-ai|image-gallery\/swiper-lazy)-rtl\.css$/;
+
+// The last look at the files before they are written: removes the unused ones, and no list of dependencies (*.asset.php)
+// answers when its address is opened directly.
+class LastStep {
+	apply(compiler) {
+		compiler.hooks.compilation.tap('LastStep', compilation => {
+			compilation.hooks.processAssets.tap({ name: 'LastStep', stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_REPORT }, assets => {
+				Object.keys(assets).forEach(name => {
+					if (unusedRTL.test(name)) {
+						compilation.deleteAsset(name);
+					} else if (name.endsWith('.css')) {
+						compilation.updateAsset(name, source => new sources.RawSource(source.source().toString().replace(/\/\*\s*rtl:(begin|end):ignore\s*\*\//g, '')));
+					} else if (name.endsWith('.asset.php')) {
+						compilation.updateAsset(name, source => new sources.RawSource(source.source().toString().replace(/^<\?php (?!if )/, "<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ")));
+					}
+				});
+			});
+		});
+	}
+}
 
 // Swiper and DataTables style plain class names and :root, so their CSS would also reach the sliders and tables of
 // other plugins and of the theme. This PostCSS plugin keeps it inside our blocks. :where() adds no specificity.
@@ -18,9 +40,18 @@ const tableSl = `:where([class*='wp-block-b-blocks-'], body > .dtfh-floatingpare
 // Swiper's :root variables become the fallback where they are used: a site can still set them itself.
 const swiperVars = { '--swiper-theme-color': '#007aff', '--swiper-navigation-size': '44px' };
 
+// The build turns left and right around for right-to-left languages (view-rtl.css). These rules keep their side: the user
+// chose it, the block's script sets the position too, or the drawing has no other side (a circle, a check mark).
+const keepSide = new RegExp([
+	'bBlocks-blockquote-align-', 'bBlocksProcessStepsAlign', 'b-blocks-divider-align-', 'b-blocks-comparison-table-align-', 'b-blocks-off-canvas-(align|side|overlay)-',
+	'bBlocksNavigation-(vertical|horizontal)-align-', 'bBlocksSliderContent-(top|center|bottom)-', 'bBlocks-fbPage-wrapper', 'b-blocks-facebookEmbed-wrapper',
+	'bBlocksFlipBoxesItem\\[data-direction', 'b-blocks-comparison-table-tooltip', 'wp-block-b-blocks-image-comparison', 'wp-block-b-blocks-infographic', 'bBlocksInfographic',
+	'b-blocks-instagram-nav', 'skill-circular svg', 'b-blocks-b-form-checkmark:after',
+].join('|'));
+
 const scopeLibraryCSS = {
 	postcssPlugin: 'b-blocks-scope-library-css',
-	OnceExit(root) {
+	OnceExit(root, { Comment }) {
 		const keyframes = {};
 
 		root.walk(node => {
@@ -32,9 +63,10 @@ const scopeLibraryCSS = {
 				return;
 			}
 
-			// Styles of bPlugins' Pro plugins (Pro filter, Get Access button, premium notice): the free plugin shows none of them.
+			// Styles of bPlugins' Pro plugins (Pro filter, Get Access button, premium notice, license switch) and helpers
+			// that no part of this plugin uses.
 			if ('rule' === node.type && /[\\/]bpl-tools[\\/]/.test(file)) {
-				const selectors = node.selectors.filter(sl => !/\.(toPricing|is-pro|sidebarAccess)\b|\.bPlNotice\.premium\b/.test(sl));
+				const selectors = node.selectors.filter(sl => !/\.(toPricing|is-pro|sidebarAccess|pricingLicense(Switcher|Btn)|DayPicker[\w-]*|bPlGap(0|3|5|10|15|20|35)|bPlMB(3|30|35)|bplAdvRangeColor)\b|\.bPlNotice\.premium\b/.test(sl));
 				if (!selectors.length) {
 					node.remove();
 					return;
@@ -72,7 +104,8 @@ const scopeLibraryCSS = {
 
 			node.selectors = node.selectors.map(sl => {
 				// Parts on <body> themselves, not inside one of the parts above.
-				if (/^(html\.dark )?div\.(dt-button-info|dt-button-background|dtr-modal)/.test(sl)) return sl;
+				if (/^(html\.dark )?div\.dtr-modal/.test(sl)) return sl.replace('div.dtr-modal', 'body > div.dtr-modal');
+				if (/^(html\.dark )?div\.(dt-button-info|dt-button-background)/.test(sl)) return sl;
 				if (':root' === sl) return tableSl;
 
 				// Dark mode and text direction are set on <html>, outside the block.
@@ -84,6 +117,24 @@ const scopeLibraryCSS = {
 		root.walkDecls(/^(-\w+-)?animation(-name)?$/, decl => {
 			if (!/[\\/]node_modules[\\/]/.test(decl.source?.input?.file || '')) return;
 			decl.value = decl.value.replace(/[\w-]+/g, word => keyframes[word] || word);
+		});
+
+		// src/bplToolsNames.js, for the styles.
+		root.walk(node => {
+			['selector', 'params', 'prop', 'value'].forEach(key => {
+				if ('string' === typeof node[key] && /\bb[Pp]l/.test(node[key])) node[key] = rename(node[key]);
+			});
+		});
+
+		// Swiper and DataTables have their own right-to-left rules.
+		root.walk(node => {
+			if ('rule' !== node.type && !/keyframes$/.test(node.name || '')) return;
+			for (let up = node.parent; up; up = up.parent) {
+				if ('rule' === up.type || /keyframes$/.test(up.name || '')) return;
+			}
+			if (!/[\\/]node_modules[\\/](swiper|datatables\.net)/.test(node.source?.input?.file || '') && !keepSide.test(node.selector || node.params)) return;
+			node.before(new Comment({ text: 'rtl:begin:ignore' }));
+			node.after(new Comment({ text: 'rtl:end:ignore' }));
 		});
 	},
 };
@@ -117,7 +168,9 @@ module.exports = {
 		rules: [
 			...rules,
 			// Before Babel, so the translation files see the fixed code too.
-			{ test: /[\\/]bpl-tools[\\/](?!node_modules).*\.js$/, enforce: 'pre', loader: path.resolve(__dirname, 'src/bplToolsFixes.js') },
+			// Loaders run from the last to the first: the fixes look for bpl-tools' own names.
+			{ test: /[\\/]bpl-tools[\\/](?!node_modules).*\.js$/, enforce: 'pre', use: [path.resolve(__dirname, 'src/bplToolsNames.js'), path.resolve(__dirname, 'src/bplToolsFixes.js')] },
+			{ test: /\.js$/, include: path.resolve(__dirname, 'src'), enforce: 'pre', loader: path.resolve(__dirname, 'src/bplToolsNames.js') },
 		],
 	},
 	resolve: {
@@ -132,8 +185,9 @@ module.exports = {
 		},
 	},
 	plugins: [
-		...plugins,
+		...defaultConfig.plugins,
 		new ESLintPlugin(),
+		new LastStep(),
 	],
 	optimization: {
 		minimizer: [

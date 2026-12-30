@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { __ } from '@wordpress/i18n';
 
 import { chartConfig } from '../../utils/config';
 import { prefix } from '../../utils/data';
+import oldClass from '../../../utils/oldClass';
 
 const RenderChart = ({ attributes, id, isBackend = false }) => {
 	const { data, type, textColor, isXScale, isXGridLine, isYScale, isYGridLine, gridLineColor, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = attributes;
@@ -13,8 +15,7 @@ const RenderChart = ({ attributes, id, isBackend = false }) => {
 
 	useEffect(() => {
 		if (isBackend) {
-			chartCtxWrap.current.innerHTML = '';
-			chartCtxWrap.current.innerHTML = `<canvas>Your browser does not support the canvas element.</canvas>`;
+			chartCtxWrap.current.innerHTML = '<canvas></canvas>';
 		}
 		const doc = chartCtxWrap.current.ownerDocument;
 
@@ -33,12 +34,12 @@ const RenderChart = ({ attributes, id, isBackend = false }) => {
 	}, dependency);
 
 	return <>
-		{isDownload && <div className='bBlocksChartDownloadArea downloadArea'>
-			<div className='bBlocksChartDownload downloadChart' ref={downloadChart}>Download Chart</div>
+		{isDownload && <div className={`bBlocksChartDownloadArea${oldClass('downloadArea')}`}>
+			<div className={`bBlocksChartDownload${oldClass('downloadChart')}`} ref={downloadChart}>{__('Download Chart', 'b-blocks')}</div>
 		</div>}
 
 		<div className={prefix} ref={chartCtxWrap}>
-			<canvas>Your browser does not support the canvas element.</canvas>
+			<canvas role='img' aria-label={isTitle && title ? title : __('Chart', 'b-blocks')} />
 		</div>
 	</>
 }

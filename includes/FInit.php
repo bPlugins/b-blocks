@@ -99,7 +99,12 @@ if ( ! function_exists( 'b_blocks_fs' ) ) {
 	// plugin's notice manager, so other plugins' Freemius notices are not affected.
 	b_blocks_fs()->add_filter(
 		'show_admin_notice',
-		static function ( $show ) {
+		static function ( $show, $msg = [] ) {
+			// The SDK's reminder "You are just one step away - Complete ... Activation Now" is never shown: bBlocks is
+			// already active without the opt-in, and the notice has no close button. The bBlocks page still asks.
+			if ( 'update-nag' === ( $msg['type'] ?? '' ) && empty( $msg['sticky'] ) ) {
+				return false;
+			}
 			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 			if ( ! $screen ) {
 				return $show;
@@ -108,7 +113,9 @@ if ( ! function_exists( 'b_blocks_fs' ) ) {
 			// covers the network Plugins screen.
 			$own = 'b-blocks' === $screen->parent_base || 'plugins' === $screen->base;
 			return $own ? $show : false;
-		}
+		},
+		10,
+		2
 	);
 	// The SDK still answers the addresses of its hidden Pricing and Contact pages (no menu links to them, but after an
 	// opt-in the Account page's Upgrade links do). Its Pricing page loads Google Analytics and a remote checkout script,

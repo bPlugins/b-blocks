@@ -18,8 +18,8 @@ const Style = props => {
 			<Typography value={title.typo} onChange={(val) => updateObj('styles', val, 'title', 'typo')} />
 
 			<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => setNormal(val)} >
-				<ToggleGroupControlOption label='Normal' value="normal" />
-				<ToggleGroupControlOption label='Hover' value="hover" />
+				<ToggleGroupControlOption label={__('Normal', 'b-blocks')} value="normal" />
+				<ToggleGroupControlOption label={__('Hover', 'b-blocks')} value="hover" />
 			</ToggleGroupControl>
 
 			<ColorControl value={title[normal]?.color} onChange={(val) => updateObj('styles', val, 'title', normal, 'color')} />

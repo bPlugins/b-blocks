@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { prefix } from '../../../utils/data';
 import useDragg from '../../hooks/useDragg';
 import "./style.scss";
+import oldClass from '../../../../utils/oldClass';
 const ImageCompareTwo = ({ beforeLabelEl, height, afterLabelEl, beforeImg, afterImg, orientation, label, captionEl, ...props }) => {
 
 	const [position, setPosition] = useState(50);
@@ -75,7 +76,7 @@ const ImageCompareTwo = ({ beforeLabelEl, height, afterLabelEl, beforeImg, after
 				{afterLabelEl}
 			</div>
 			<div
-				className={`b-blocks-comparison-slider-handle b-blocks-slider-${orientation} default`}
+				className={`b-blocks-comparison-slider-handle b-blocks-slider-${orientation} b-blocks-slider-default${oldClass('default')}`}
 				style={{
 					left: orientation === "horizontal" ? `${position}%` : "",
 					top: orientation === "vertical" ? `${position}%` : "",

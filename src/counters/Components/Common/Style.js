@@ -8,14 +8,14 @@ const Style = ({ attributes, id, itemId = 'counter' }) => {
 
 	const mainSl = `#${id}`;
 	const countersSl = `${mainSl} .${prefix}`;
-	const gCounterSl = `${countersSl} .counter`;
+	const gCounterSl = `${countersSl} .bBlocksCountersItem`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 		${getTypoCSS('', numberTypo)?.googleFontLink}
 		${getTypoCSS('', labelTypo)?.googleFontLink}
-		${getTypoCSS(`${gCounterSl} .counterNumber`, numberTypo)?.styles}
-		${getTypoCSS(`${gCounterSl} .counterLabel`, labelTypo)?.styles}
+		${getTypoCSS(`${gCounterSl} .bBlocksCountersNumber`, numberTypo)?.styles}
+		${getTypoCSS(`${gCounterSl} .bBlocksCountersLabel`, labelTypo)?.styles}
 		
 		${countersSl}{
 			grid-gap: ${sanitizeCSSValue(rowGap)} ${sanitizeCSSValue(columnGap)};
@@ -30,8 +30,8 @@ const Style = ({ attributes, id, itemId = 'counter' }) => {
 			${getBorderCSS(counterBorder)}
 			box-shadow: ${sanitizeCSSValue(getShadowCSS(counterShadow))};
 		}
-		${gCounterSl} .counterIcon,
-		${gCounterSl} .counterIconLabel{
+		${gCounterSl} .bBlocksCountersIcon,
+		${gCounterSl} .bBlocksCountersIconLabel{
 			font-size: ${sanitizeCSSValue(iconSize || 50)}px;
 		}
 
@@ -40,18 +40,18 @@ const Style = ({ attributes, id, itemId = 'counter' }) => {
 			const counterSl = `${mainSl} #${itemId}-${index}`;
 
 			return `
-				${counterSl} .counter{
+				${counterSl} .bBlocksCountersItem{
 					${getBackgroundCSS(background)}
 				}
-				${counterSl} .counterIcon i,
-				${counterSl} .counterIconLabel i{
+				${counterSl} .bBlocksCountersIcon i,
+				${counterSl} .bBlocksCountersIconLabel i{
 					${getIconCSS({ ...icon, gradient: icon?.gradient && sanitizeCSSValue(icon.gradient) })}
 					font-size: inherit;
 				}
-				${counterSl} .counterNumber{
+				${counterSl} .bBlocksCountersNumber{
 					color: ${sanitizeCSSValue(number.color)};
 				}
-				${counterSl} .counterLabel{
+				${counterSl} .bBlocksCountersLabel{
 					color: ${sanitizeCSSValue(label.color)};
 				}
 			`;

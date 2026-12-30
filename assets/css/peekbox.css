@@ -1,10 +1,11 @@
-/*! Peekbox | MIT License | (c) bPlugins | Source: https://github.com/bPlugins/peekbox */
+/*! Peekbox | MIT License | (c) bPlugins | Source: https://github.com/bPlugins/peekbox
+ * Changed for bBlocks: the rules of the viewer itself match only a <dialog>, the element Peekbox adds. */
 
 /* ==================================================================== */
 /* Viewer                                                               */
 /* ==================================================================== */
 
-.peekbox {
+dialog.peekbox {
 	--peekbox-backdrop: rgb(13 14 18 / 0.97);
 	--peekbox-text: #f1f2f4;
 	--peekbox-muted: rgb(241 242 244 / 0.72);
@@ -47,7 +48,7 @@
 	-webkit-tap-highlight-color: transparent;
 }
 
-.peekbox[open] {
+dialog.peekbox[open] {
 	display: block;
 }
 
@@ -65,12 +66,12 @@
 	background: var(--peekbox-backdrop);
 }
 
-.peekbox::backdrop {
+dialog.peekbox::backdrop {
 	background: transparent;
 }
 
 /* The backdrop is a layer of its own so it can fade while you pull to close. */
-.peekbox::before {
+dialog.peekbox::before {
 	content: '';
 	position: absolute;
 	inset: 0;
@@ -80,11 +81,11 @@
 	transition: opacity var(--peekbox-speed) ease;
 }
 
-.peekbox[dir='rtl'] {
+dialog.peekbox[dir='rtl'] {
 	--peekbox-x: -1;
 }
 
-.peekbox--light {
+dialog.peekbox--light {
 	--peekbox-backdrop: rgb(247 248 250 / 0.97);
 	--peekbox-text: #17191e;
 	--peekbox-muted: rgb(23 25 30 / 0.7);
@@ -95,7 +96,7 @@
 }
 
 @media (prefers-color-scheme: light) {
-	.peekbox--auto {
+	dialog.peekbox--auto {
 		--peekbox-backdrop: rgb(247 248 250 / 0.97);
 		--peekbox-text: #17191e;
 		--peekbox-muted: rgb(23 25 30 / 0.7);
@@ -106,16 +107,16 @@
 	}
 }
 
-.peekbox.is-entering,
-.peekbox.is-leaving {
+dialog.peekbox.is-entering,
+dialog.peekbox.is-leaving {
 	opacity: 0;
 }
 
-.peekbox.is-entering .peekbox-stage {
+dialog.peekbox.is-entering .peekbox-stage {
 	transform: scale(0.97);
 }
 
-.peekbox [hidden] {
+dialog.peekbox [hidden] {
 	display: none !important;
 }
 
@@ -267,7 +268,7 @@
 }
 
 .peekbox-item.is-instant,
-.peekbox.is-dragging .peekbox-item {
+dialog.peekbox.is-dragging .peekbox-item {
 	transition: none;
 }
 
@@ -301,16 +302,16 @@
 	transform: translate3d(0, var(--peekbox-pull, 0px), 0);
 }
 
-.peekbox:not(.is-dragging) .peekbox-item.is-current .peekbox-item__area,
-.peekbox:not(.is-dragging) .peekbox-item.is-current .peekbox-caption {
+dialog.peekbox:not(.is-dragging) .peekbox-item.is-current .peekbox-item__area,
+dialog.peekbox:not(.is-dragging) .peekbox-item.is-current .peekbox-caption {
 	transition: transform var(--peekbox-speed) var(--peekbox-ease);
 }
 
-.peekbox.is-pulled-down .peekbox-item.is-current .peekbox-item__area {
+dialog.peekbox.is-pulled-down .peekbox-item.is-current .peekbox-item__area {
 	transform: translate3d(0, 60vh, 0);
 }
 
-.peekbox.is-pulled-up .peekbox-item.is-current .peekbox-item__area {
+dialog.peekbox.is-pulled-up .peekbox-item.is-current .peekbox-item__area {
 	transform: translate3d(0, -60vh, 0);
 }
 
@@ -357,7 +358,7 @@
 	cursor: grab;
 }
 
-.peekbox.is-dragging .peekbox-media--image.is-zoomed .peekbox-image {
+dialog.peekbox.is-dragging .peekbox-media--image.is-zoomed .peekbox-image {
 	cursor: grabbing;
 }
 
@@ -460,7 +461,7 @@
 	color: var(--peekbox-text);
 }
 
-.peekbox.is-zoomed .peekbox-caption {
+dialog.peekbox.is-zoomed .peekbox-caption {
 	visibility: hidden;
 }
 
@@ -485,12 +486,12 @@
 	inset-inline-end: 12px;
 }
 
-.peekbox[dir='rtl'] .peekbox-arrow svg,
+dialog.peekbox[dir='rtl'] .peekbox-arrow svg,
 .peekbox-slider.is-rtl .peekbox-slider__arrow svg {
 	transform: scaleX(-1);
 }
 
-.peekbox.is-zoomed .peekbox-arrow {
+dialog.peekbox.is-zoomed .peekbox-arrow {
 	opacity: 0;
 	pointer-events: none;
 }
@@ -604,11 +605,11 @@
 	pointer-events: none;
 }
 
-.peekbox[dir='rtl'] .peekbox-progress {
+dialog.peekbox[dir='rtl'] .peekbox-progress {
 	transform-origin: 100% 0;
 }
 
-.peekbox.is-playing .peekbox-progress.is-running {
+dialog.peekbox.is-playing .peekbox-progress.is-running {
 	animation: peekbox-progress var(--peekbox-interval, 4000ms) linear forwards;
 }
 
@@ -621,7 +622,7 @@
 /* Small screens ------------------------------------------------------ */
 
 @media (max-width: 560px) {
-	.peekbox {
+	dialog.peekbox {
 		--peekbox-button-size: 40px;
 		--peekbox-side: 0px;
 		--peekbox-thumb-width: 64px;
@@ -639,7 +640,7 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.peekbox,
-	.peekbox::before,
+	dialog.peekbox::before,
 	.peekbox-stage,
 	.peekbox-item,
 	.peekbox-item__area,

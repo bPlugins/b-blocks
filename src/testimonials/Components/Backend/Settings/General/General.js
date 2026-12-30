@@ -8,7 +8,7 @@ const General = ({ attributes, setAttributes, setActiveIndex, activeIndex }) => 
     const { items } = attributes;
     return <>
         <PanelBody title={__('Testimonials', 'b-blocks')}>
-            <ItemsPanel value={items} onChange={setAttributes} attributes={attributes} setAttributes={setAttributes} arrKey="items" newItem={newItem} ItemSettings={ItemSettings} itemLabel="Item" activeIndex={activeIndex} setActiveIndex={setActiveIndex} design="sortable" title="name" />
+            <ItemsPanel value={items} onChange={setAttributes} attributes={attributes} setAttributes={setAttributes} arrKey="items" newItem={newItem} ItemSettings={ItemSettings} itemLabel={__('Item', 'b-blocks')} activeIndex={activeIndex} setActiveIndex={setActiveIndex} design="sortable" title="name" />
         </PanelBody>
     </>
 }

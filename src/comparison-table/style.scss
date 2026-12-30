@@ -261,7 +261,7 @@
 		font-size: 12px;
 		font-weight: 400;
 		line-height: 1.4;
-		text-align: left;
+		text-align: start;
 		pointer-events: none;
 
 		&.is-flipped {
@@ -298,8 +298,6 @@
 		.b-blocks-comparison-table-table {
 			border-collapse: separate !important;
 			border-spacing: 10px 0 !important;
-			// margin-left: -10px;
-			// margin-right: -10px;
 		}
 
 		.b-blocks-comparison-table-table thead th {
@@ -338,9 +336,6 @@
 		.b-blocks-comparison-table-table {
 			border-collapse: separate !important;
 			border-spacing: 8px 0 !important;
-
-			// margin-left: -8px;
-			// margin-right: -8px;
 		}
 
 		.b-blocks-comparison-table-table thead th {
@@ -397,8 +392,6 @@
 		.b-blocks-comparison-table-table {
 			border-collapse: separate !important;
 			border-spacing: 10px 0 !important;
-			// margin-left: -10px;
-			// margin-right: -10px;
 		}
 
 		.b-blocks-comparison-table-table thead th {

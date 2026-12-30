@@ -30,12 +30,12 @@ const Style = (props) => {
 			<Typography className='bPlMT20' value={typo} onChange={(val) => updateObj('styles', val, 'typo')} />
 
 			<TabPanel className='bPlTabPanel small bPlMT20' activeClass='activeTab' tabs={[
-				{ title: 'Normal', name: 'normal' },
-				{ title: 'Active', name: 'active' },
+				{ title: __('Normal', 'b-blocks'), name: 'normal' },
+				{ title: __('Active', 'b-blocks'), name: 'active' },
 			]}>
 				{({ name: active }) => <TabPanel className='bPlTabPanel small bPlMT10' activeClass='activeTab' tabs={[
-					{ title: 'Normal', name: 'normal' },
-					{ title: 'Hover', name: 'hover' },
+					{ title: __('Normal', 'b-blocks'), name: 'normal' },
+					{ title: __('Hover', 'b-blocks'), name: 'hover' },
 				]}>
 					{({ name: hover }) => <ColorControl className='bPlMT10' label={__('Text', 'b-blocks')} value={colors[active][hover]} onChange={(val) => updateObj('styles', val, 'colors', active, hover)} />}
 				</TabPanel>}
@@ -53,8 +53,8 @@ const Style = (props) => {
 			</PanelRow>} value={caret.size[device]} onChange={(val) => updateObj('caret', val, 'size', device)} min={0} max={100} />
 
 			<TabPanel className='bPlTabPanel small bPlMT20' activeClass='activeTab' tabs={[
-				{ title: 'Normal', name: 'normal' },
-				{ title: 'Hover', name: 'hover' },
+				{ title: __('Normal', 'b-blocks'), name: 'normal' },
+				{ title: __('Hover', 'b-blocks'), name: 'hover' },
 			]}>
 				{({ name }) => <ColorControl className='bPlMT10' label={__('Color', 'b-blocks')} value={caret.color[name]} onChange={(val) => updateObj('caret', val, 'color', name)} />}
 			</TabPanel>

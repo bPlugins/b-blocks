@@ -21,7 +21,7 @@ $first = WooProductImages::firstImage( $data['product']['images'][0] );
 
 $id   = wp_unique_id( 'bBlocksWooProductImages-' );
 $data = Sanitize::attributes( $data );
-$json = wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+$json = BBlocks\Inc\Sanitize::json( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT, false );
 
 ?>
 <div

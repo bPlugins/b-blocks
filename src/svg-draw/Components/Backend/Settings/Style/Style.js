@@ -17,7 +17,7 @@ const Style = (props) => {
 
 			<UnitControl label={__('Width', 'b-blocks')} labelPosition='edge' className='bPlMT10' value={attributes.style.width} onChange={(value) => setAttributes({ style: updateData(attributes.style, value, 'width'), })} />
 
-			<BtnGroup label={__('Alignment', 'b-blocks')} className='bPlMT10' options={[{ label: 'Left', value: 'left', icon: <AiOutlineAlignLeft /> }, { label: 'Center', value: 'center', icon: <AiOutlineAlignCenter />, }, { label: 'Right', value: 'right', icon: <AiOutlineAlignRight /> },]} value={style.align} onChange={(value) => setAttributes({ style: updateData(style, value, 'align') })} isIcon={true} />
+			<BtnGroup label={__('Alignment', 'b-blocks')} className='bPlMT10' options={[{ label: __('Left', 'b-blocks'), value: 'left', icon: <AiOutlineAlignLeft /> }, { label: __('Center', 'b-blocks'), value: 'center', icon: <AiOutlineAlignCenter />, }, { label: __('Right', 'b-blocks'), value: 'right', icon: <AiOutlineAlignRight /> },]} value={style.align} onChange={(value) => setAttributes({ style: updateData(style, value, 'align') })} isIcon={true} />
 
 			<RangeControl label={__('Path Thickness', 'b-blocks')} className='bPlMT10' value={style.strokeWidth} onChange={(value) => setAttributes({ style: updateData(style, value, 'strokeWidth') })} step={0.1} min={0} max={100} />
 

@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { useRef, useState, useEffect } from '@wordpress/element';
 import { useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
 import { DropdownMenu, Popover } from '@wordpress/components';
@@ -59,9 +60,9 @@ const Edit = props => {
 	const mergedRef = useMergeRefs([trRef, innerBlocksProps.ref]);
 
 	const menuControls = [
-		{ title: 'Add Row Above', icon: 'table-row-before', onClick: addRowAbove },
-		{ title: 'Add Row Below', icon: 'table-row-after', onClick: addRowBelow },
-		{ title: 'Delete Row', icon: 'trash', onClick: deleteRow },
+		{ title: __('Add Row Above', 'b-blocks'), icon: 'table-row-before', onClick: addRowAbove },
+		{ title: __('Add Row Below', 'b-blocks'), icon: 'table-row-after', onClick: addRowBelow },
+		{ title: __('Delete Row', 'b-blocks'), icon: 'trash', onClick: deleteRow },
 	];
 
 	const updateObj = updateAttributes(attributes, setAttributes);
@@ -86,7 +87,7 @@ const Edit = props => {
 			>
 				<DropdownMenu
 					icon='ellipsis'
-					label='Row Actions'
+					label={__('Row Actions', 'b-blocks')}
 					controls={menuControls}
 					className='b-blocks-row-action-menu'
 				/>

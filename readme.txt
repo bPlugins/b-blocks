@@ -154,7 +154,7 @@ Cloudflare Privacy Policy: https://www.cloudflare.com/privacypolicy/
 Turnstile Privacy Addendum: https://www.cloudflare.com/turnstile-privacy-policy/
 
 **Mailchimp** (`https://<dc>.api.mailchimp.com`)
-Only after an administrator adds their own API key and connects a form to a list. On submit, your server sends the visitor's email address and name (if the form has a consent box, only when it is ticked). It also loads your lists in the editor (for administrators only) and checks the key once when it is saved.
+Only after an administrator adds their own API key. Then anyone who can edit the form can turn on **Email List** in it and choose the audience. On submit, your server sends the visitor's email address and name. By default, a form with a consent box sends them only when the box is ticked; the person who edits the form can turn this off. It also loads your lists in the editor (for administrators only) and checks the key once when it is saved.
 Mailchimp Terms of Use: https://mailchimp.com/legal/terms/
 Intuit (Mailchimp) Privacy Statement: https://www.intuit.com/privacy/statement/
 
@@ -163,12 +163,12 @@ Used by the Instagram Feed block, only after an administrator adds their own acc
 Meta Platform Terms: https://developers.facebook.com/terms/
 Instagram Privacy Policy: https://privacycenter.instagram.com/policy/
 
-**Facebook** (`https://connect.facebook.net`, `https://www.facebook.com`)
-The Facebook Page and Facebook Embed blocks show Facebook content in an iframe and load Facebook's SDK, only on pages (and in the editor) that use them. Facebook receives the visitor's IP address and may set cookies. Nothing loads from Facebook until you enter a page, post or video address.
+**Facebook** (`https://www.facebook.com`)
+The Facebook Page and Facebook Embed blocks show Facebook content in an iframe; no Facebook script is loaded. Your pages show it only after an administrator adds a Facebook App ID and the block has a page, post or video address. The editor preview loads as soon as that address is entered. Facebook receives the address, the App ID and the visitor's IP address, and may set cookies.
 Meta Terms of Service: https://www.facebook.com/terms.php
 Meta Privacy Policy: https://www.facebook.com/privacy/policy/
 
-**Document viewers** (`https://docs.google.com`, `https://view.officeapps.live.com`, Google Drive, Dropbox, Box)
+**Document viewers** (`https://docs.google.com`, `https://view.officeapps.live.com`, Google Drive, Dropbox with `https://dl.dropboxusercontent.com`, Box)
 Used by the Document Library block. Office files, and PDFs from other sites, are previewed by Google or Microsoft, which receive the file's public URL. Files from Google Drive, Dropbox or Box load from that service. PDFs from your own site open in the bundled viewer and are not sent anywhere.
 Google Terms of Service: https://policies.google.com/terms
 Google Privacy Policy: https://policies.google.com/privacy
@@ -184,7 +184,7 @@ Used by the 3D Viewer block, only when its AR option is on (off by default) and 
 Google Terms of Service: https://policies.google.com/terms
 Google Privacy Policy: https://policies.google.com/privacy
 
-**GIPHY** (`https://api.giphy.com`, `https://media.giphy.com`)
+**GIPHY** (`https://api.giphy.com`, `https://media.giphy.com`, `https://media0.giphy.com` to `https://media4.giphy.com`)
 Used by the GIF block, only after an administrator adds their own API key. The GIPHY key is sent to the browsers of users who open the editor, and the editor asks GIPHY for trending GIFs and search results (the key and search words are sent). The chosen GIF loads from GIPHY for visitors.
 GIPHY Terms of Service: https://giphy.com/terms
 GIPHY Privacy Policy: https://giphy.com/privacy
@@ -200,7 +200,7 @@ Freemius Terms of Service: https://freemius.com/terms/
 Freemius Privacy Policy: https://freemius.com/privacy/
 
 **Social Share block**
-The share buttons are plain links: a network receives the page address and title only when a visitor clicks its button. The WeChat button and the QR Code block draw their QR codes in the visitor's browser and send nothing.
+The share buttons are plain links: a network receives the page address and title only when a visitor clicks its button. The WeChat button and the QR Code block draw their QR codes in the visitor's browser and send nothing. After a click, the terms and privacy policy of that network apply.
 Google Terms of Service: https://policies.google.com/terms
 Google Privacy Policy: https://policies.google.com/privacy
 
@@ -224,15 +224,15 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 **In `assets` and `vendor`**
 
 * Chart.js 4.6.4 (MIT): https://github.com/chartjs/Chart.js
-* Plyr 3.8.5 (MIT): https://github.com/sampotts/plyr
+* Plyr 3.8.5 (MIT, modified: the styles of its fullscreen fallback match only a Plyr player): https://github.com/sampotts/plyr
 * model-viewer 4.4.0 (Apache-2.0), with three.js (MIT): https://github.com/google/model-viewer
-* Draco and Basis Universal decoders from three.js 0.187.0 (Apache-2.0): https://github.com/mrdoob/three.js/tree/dev/examples/jsm/libs
+* Draco and Basis Universal decoders from three.js 0.188.0 (Apache-2.0): https://github.com/mrdoob/three.js/tree/r188/examples/jsm/libs
 * PDF.js 6.5.438 legacy viewer (Apache-2.0), with OpenJPEG (BSD-2-Clause), PDFium JBIG2 (BSD-3-Clause) and qcms (MIT): https://github.com/mozilla/pdf.js
 * Animate.css 4.1.1 (MIT): https://github.com/animate-css/animate.css
 * jQuery Easy Ticker 3.5.0 (MIT, modified: adds the gap option the Posts ticker uses): https://github.com/vaakash/jquery-easy-ticker
 * goodshare.js 6.3.0 (MIT). Changed for bBlocks: the share-count requests are removed, so a share button contacts no network until it is clicked, and so is its WeChat button, because bBlocks draws that QR code itself. https://github.com/koddr/goodshare.js
 * Font Awesome Free 7.3.1 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT). Its CSS is modified for icons saved with version 6: they keep their width, the version 6 font names still work, and the vector-square icon of 6.7.2 is kept: https://github.com/FortAwesome/Font-Awesome
-* PeekBox 1.1.1 (MIT): https://github.com/bPlugins/peekbox
+* PeekBox 1.1.1 (MIT, modified: its styles match only the viewer it opens): https://github.com/bPlugins/peekbox
 * svg-sanitize 1.1.1 (GPL-2.0-or-later): https://github.com/darylldoyle/svg-sanitizer
 * Freemius SDK 2.13.5 (GPL-3.0), in `vendor/freemius`, for the opt-in screen and Account page: https://github.com/Freemius/wordpress-sdk
 
@@ -340,25 +340,19 @@ To build it yourself, with Node.js 20 or later and npm 10 or later:
 
 == Changelog ==
 
-= 2.2.1 - 28 December 2026 =
-* Security: SVG files in the Container (shapes), SVG Draw and Dual Color Heading blocks are cleaned before they are drawn on the page, and Infographic colors and sizes are checked before they go into the page CSS. An SVG address on another site shows as a normal picture.
-* Fixed: bBlocks blocks no longer stop with an error on the Appearance → Widgets screen, and an empty Video block can be selected and deleted like any other block.
-* Fixed: Form Submissions also lists entries saved while a site was back on version 2.1.x, and pages that a cache saved before 2.2.0 show their contact forms, Lottie animations, container shapes and Social Share colors again, without script errors.
-* Changed: The code editors (HTML block, Custom CSS) use Ace directly. react-ace and prop-types are no longer included.
-* Changed: Entrance animation styles apply only to bBlocks blocks, so they no longer touch a theme's own data-aos elements.
-* Changed: The Template Library code has no purchase button: every template it lists can be imported.
-* Changed: The Upgrade links on the Account page open bBlocks' own Pricing page. Freemius' pricing page, which loads Google Analytics, can no longer be opened.
-* Security: The HTML block no longer runs scripts, on… attributes or javascript: links for anyone; CSS, forms and iframes still work for users allowed to post unfiltered HTML. Template Library content is cleaned on import, page scripts accept settings only from real blocks, javascript: addresses in block settings are removed, and the Woo Product Grid no longer shows password-protected products or private taxonomies.
-* Fixed: Opening a saved post with a Navigation or Table of Contents block no longer marks it as changed, Table of Contents links always reach their heading, and the Navigation block's Open on Click setting works in WordPress 7.
-* Changed: The QR Code block draws its code in the browser (goQR.me is no longer used), and the Lottie Player runs on lottie-web 5.13 and also opens version 2 .lottie files. An imported template no longer loads anything from another site, templates.bplugins.com included.
-* Changed: The bBlocks category comes last in the block inserter. More class names have a bBlocks prefix, for example in Container, Testimonials, Slider, Cards, Flip Boxes, Team Members and Pricing Table; the old names stay for this release.
-* Changed: Updated Chart.js 4.6.4, Font Awesome 7.3.1, anime.js 5.1.0 and Easy Ticker 3.5.0. Some icons, such as arrows and the close sign, look slightly different.
-* Fixed: Masonry layouts of the Posts and Testimonials blocks keep their columns and gap.
-* Fixed: Several Team Members, Flip Boxes, Feature Boxes, Counters, Cards, Price Lists or Pricing Table blocks on one page no longer share ids, so each item keeps its own colors.
-* Security: The Table block cleans its labels, and the rows it gets from a server address, before they go on the page. Image backgrounds and Infographic ids are checked before they go into the page CSS, a cleaned SVG icon can no longer add attributes to the text around it, and the Woo Product Grid sends sold counts only to grids that show them.
-* Fixed: The Cards block's Description typography and Link settings work, Off-Canvas Drawer is in the dashboard's block list, product grids keep filtering and paging on pages from an old cache, and a post's own cursor shows only on that post's page.
-* Security: Block settings typed by hand into a footnote or a gallery caption are removed when the page is shown, as they already were in the post content, and an HTML anchor can no longer carry a block's styles to the rest of the page.
-* Fixed: In WordPress 7, the Divider, Comparison Table, Media & Text Section and Timeline blocks no longer disappear from the page when their HTML anchor starts with a number or has a dot in it.
+= 2.2.1 - 30 December 2026 =
+* Security: The HTML block no longer runs scripts, on… attributes or javascript: links for anyone. CSS, forms and iframes still work for users allowed to post unfiltered HTML.
+* Security: SVG files, block settings, Table data from a server address and Template Library content are checked before they go on the page. Block settings typed by hand into a footnote, a caption, a synced pattern or a menu are removed.
+* Security: The Woo Product Grid no longer shows password-protected products or private taxonomies, excerpts go through WordPress' own excerpt filters, and only an administrator's Login form can set the login lockout of the whole site.
+* Fixed: In WordPress 7, some blocks no longer disappear from the page when their HTML anchor starts with a number, and bBlocks blocks work on the Appearance → Widgets screen.
+* Fixed: The tablet and phone settings of the Button Group, Table, Table Cell, Scroll To Top, Breadcrumb, Advanced Tabs, Carousel and Media & Text blocks now work. Values saved earlier start to apply, so check these blocks on small screens after the update.
+* Fixed: Several settings of the Cards, Table, Table of Contents, Navigation, Services, Button and Audio Player blocks that did nothing now work, and several blocks of one kind on a page keep their own colors.
+* Fixed: Forms in a widget area can be sent, Form Submissions lists every saved entry, and product grids in random order show each product once.
+* Changed: The blocks' class names and page ids have a bBlocks prefix. Sites that already used bBlocks keep the old names too; new sites get only the new ones (filter: b_blocks_old_class_names).
+* Changed: QR codes are drawn in the browser, the Facebook Page block no longer loads Facebook's script, and an imported template loads nothing from another site.
+* Changed: Updated Chart.js 4.6.4, Font Awesome 7.3.1, anime.js 5.1.0, Easy Ticker 3.5.0 and lottie-web 5.13. Right-to-left languages get their own block styles, and more texts can be translated.
+
+Every change is listed in [changelog.txt](https://github.com/bPlugins/b-blocks/blob/2.2.1/changelog.txt).
 
 = 2.2.0 - 20 December 2026 =
 * Changed: Every feature in the free plugin works without a licence. Pro-only blocks and code are removed from the free plugin, and the Template Library lists only templates it can import.

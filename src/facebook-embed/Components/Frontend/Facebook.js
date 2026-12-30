@@ -1,3 +1,5 @@
+import oldClass from '../../../utils/oldClass';
+
 const Facebook = ({ attributes, facebookKey }) => {
     const { facebook } = attributes;
     const videoSrc = `https://www.facebook.com/plugins/video.php?` +
@@ -16,7 +18,7 @@ const Facebook = ({ attributes, facebookKey }) => {
     return (
         <div className={`b-blocks-facebookEmbed-wrapper ${facebook.alignment}`}>
             {facebook.type === "video" && (
-                <div className="bBlocksFacebookEmbedVideo fb-video-container">
+                <div className={`bBlocksFacebookEmbedVideo${oldClass('fb-video-container')}`}>
                     <iframe
                         src={videoSrc}
                         width={facebook.width || "500"}
@@ -30,7 +32,7 @@ const Facebook = ({ attributes, facebookKey }) => {
                 </div>
             )}
             {facebook.type === "post" && (
-                <div className="bBlocksFacebookEmbedPost fb-post-container">
+                <div className={`bBlocksFacebookEmbedPost${oldClass('fb-post-container')}`}>
                     <iframe
                         src={postSrc}
                         width={facebook.width || "500"}

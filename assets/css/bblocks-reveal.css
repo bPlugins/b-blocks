@@ -2,7 +2,7 @@
  * bBlocks scroll reveal (GPL-2.0-or-later), with assets/js/bblocks-reveal.js.
  * Entrance effects for the Button block and the Advanced → Animation setting. They keep the effect names saved
  * in data-aos (fade-up, zoom-in, flip-left, ...), so existing blocks need no change. An element starts in its
- * effect's "before" state and moves to its normal state when the script adds .aos-animate.
+ * effect's "before" state and moves to its normal state when the script adds .bblocks-reveal-show.
  * Only elements of bBlocks blocks: a theme or plugin can use data-aos for its own effects. :where() adds no specificity.
  */
 [data-aos]:where([class*='wp-block-b-blocks-'], [class*='wp-block-b-blocks-'] *) {
@@ -47,12 +47,12 @@
 [data-aos="flip-down"]:where([class*='wp-block-b-blocks-'], [class*='wp-block-b-blocks-'] *) { transform: perspective(2500px) rotateX(100deg); }
 
 /* Shown */
-[data-aos]:where([class*='wp-block-b-blocks-'], [class*='wp-block-b-blocks-'] *).aos-animate {
+[data-aos]:where([class*='wp-block-b-blocks-'], [class*='wp-block-b-blocks-'] *).bblocks-reveal-show {
 	opacity: 1;
 	transform: none;
 }
 
-[data-aos^="flip"]:where([class*='wp-block-b-blocks-'], [class*='wp-block-b-blocks-'] *).aos-animate {
+[data-aos^="flip"]:where([class*='wp-block-b-blocks-'], [class*='wp-block-b-blocks-'] *).bblocks-reveal-show {
 	transform: perspective(2500px) rotateX(0) rotateY(0);
 }
 

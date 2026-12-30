@@ -152,7 +152,8 @@ Release zips are built by GitHub Actions ([`.github/workflows/release.yml`](.git
 2. builds the plugin with the `bpl-tools` version named in `readme.txt`;
 3. looks for the tag of that version:
    - no tag yet: it creates the tag and the [GitHub Release](https://github.com/bPlugins/b-blocks/releases), with `b-blocks-<version>.zip`;
-   - the tag exists: it replaces the zip of that release and moves the tag to the pushed commit.
+   - the tag exists on the pushed commit: nothing to do, the release is already there;
+   - the tag exists on another commit: it stops with an error. A released version never changes, so raise the version number.
 
 To start a new release, raise the version number and push. Pushing a version tag, or running the workflow by hand from the Actions tab, also works.
 

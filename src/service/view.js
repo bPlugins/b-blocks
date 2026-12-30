@@ -4,6 +4,7 @@ import { sanitizeHTML, sanitizeURL } from '../../../bpl-tools/utils/common';
 
 import Style from './Components/Common/Style';
 import Service from './Components/Common/Service';
+import oldClass from '../utils/oldClass';
 
 document.addEventListener('DOMContentLoaded', () => {
 	const serviceEls = document.querySelectorAll('.wp-block-b-blocks-service[data-attributes]');
@@ -17,11 +18,11 @@ document.addEventListener('DOMContentLoaded', () => {
 			<Service attributes={attributes}>
 				{isTitle && title && <>
 					{'title' === linkIn && link ?
-						<a href={sanitizeURL(link)}><h3 className='bBlocksServiceTitle title' dangerouslySetInnerHTML={{ __html: sanitizeHTML(title) }} /></a> :
-						<h3 className='bBlocksServiceTitle title' dangerouslySetInnerHTML={{ __html: sanitizeHTML(title) }} />}
+						<a href={sanitizeURL(link)}><h3 className={`bBlocksServiceTitle${oldClass('title')}`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(title) }} /></a> :
+						<h3 className={`bBlocksServiceTitle${oldClass('title')}`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(title) }} />}
 				</>}
 
-				{isDesc && desc && <p className='bBlocksServiceDescription description' dangerouslySetInnerHTML={{ __html: sanitizeHTML(desc) }} />}
+				{isDesc && desc && <p className={`bBlocksServiceDescription${oldClass('description')}`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(desc) }} />}
 			</Service>
 		</>);
 

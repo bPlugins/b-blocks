@@ -13,8 +13,8 @@ const Style = ({ attributes, id, isBackend = false }) => {
 	const { typo, desktop, tablet, mobile, colors } = captionStyle;
 
 	const mainSl = `#${id} .${prefix}`;
-	const imageSl = `${mainSl} .image`;
-	const captionSl = `${imageSl} .caption`;
+	const imageSl = `${mainSl} .bBlocksAdvancedImageFigure`;
+	const captionSl = `${imageSl} .bBlocksAdvancedImageCaption`;
 
 	const animationFunc = (prefix, t, d, dl, i) => `bBlocksAdvancedImage-${sanitizeCSSValue(t)} ${sanitizeCSSValue(d)}ms ${t == prefix + 'Spin' ? 'linear' : t === prefix + 'Ping' ? 'cubic-bezier(0, 0, 0.2, 1)' : 'ease-in-out'} ${sanitizeCSSValue(dl)}ms ${sanitizeCSSValue(i)};`;
 
@@ -28,7 +28,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		}
 
 		${imageSl}{
-			width : ${sanitizeCSSValue(image.source?.url ? width.desktop : '100%')};
+			width : ${sanitizeCSSValue('featured' === image.sourceType || image.source?.url ? width.desktop : '100%')};
 			height: ${sanitizeCSSValue(isAutoHeight ? 'auto' : height.desktop)};
 			border-radius: ${sanitizeCSSValue(optionType === 'rounded' ? '15px' : optionType === 'square' ? '0px' : (optionType === 'Circle' ? '100%' : '0'))};
 			${isValidCSS("clip-path", optionType === 'Triangle' ? 'polygon(50% 0%, 0% 100%, 100% 100%)' :
@@ -72,7 +72,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 			}
 
 			${imageSl}{
-				width : ${sanitizeCSSValue(image.source?.url ? width.tablet : '100%')};
+				width : ${sanitizeCSSValue('featured' === image.sourceType || image.source?.url ? width.tablet : '100%')};
 				height: ${sanitizeCSSValue(isAutoHeight ? 'auto' : height.tablet)};
 			}
 
@@ -91,7 +91,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 			}
 
 			${imageSl}{
-				width : ${sanitizeCSSValue(image.source?.url ? width.mobile : '100%')};
+				width : ${sanitizeCSSValue('featured' === image.sourceType || image.source?.url ? width.mobile : '100%')};
 				height: ${sanitizeCSSValue(isAutoHeight ? 'auto' : height.mobile)};
 			}
 

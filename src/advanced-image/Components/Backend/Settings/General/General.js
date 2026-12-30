@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { PanelBody, SelectControl, TextControl, ToggleControl } from '@wordpress/components';
 
 import { imgSizes, imgSrcOptions, imgStyleOptions } from '../../../../utils/options';
@@ -26,7 +26,7 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 				labelPosition='left'
 				value={optionType}
 				options={imgStyleOptions}
-				help={optionType === 'Circle' || optionType === 'Rhombus' || optionType === 'Octagon' || optionType === 'Triangle' ? `Please Use Equal 'Height' & 'Width' For Perfect ${optionType} Shape.` : ''}
+				help={optionType === 'Circle' || optionType === 'Rhombus' || optionType === 'Octagon' || optionType === 'Triangle' ? /* translators: %s: shape name, e.g. Circle */ sprintf(__('Please Use Equal \'Height\' & \'Width\' For Perfect %s Shape.', 'b-blocks'), imgStyleOptions.find(o => o.value === optionType).label) : ''}
 				onChange={(v) => updateObj('style', v, 'optionType')}
 			/>
 
@@ -71,7 +71,7 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 				className='bPlMT20'
 				label={__('Link', 'b-blocks')}
 				placeholder='https://example.com'
-				help='If you want to link the image, please enter the URL. If not want to link leave as blank'
+				help={__('If you want to link the image, please enter the URL. If not want to link leave as blank', 'b-blocks')}
 				value={link.url}
 				onChange={(v) => updateObj('image', v, 'link', 'url')}
 			/>

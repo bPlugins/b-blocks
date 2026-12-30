@@ -24,7 +24,7 @@ const Carousel = ({ feed }) => {
 	};
 
 	return <div className={`${prefix}-carousel`}>
-		<div className={`${prefix}-slides`} ref={strip}>
+		<div className={`${prefix}-slides`} dir='ltr' ref={strip}>
 			{slides.map((slide) => <div className={`${prefix}-slide`} key={slide.id}>
 				{slide.thumbnail_url
 					? <video controls poster={slide.thumbnail_url} src={slide.media_url} />

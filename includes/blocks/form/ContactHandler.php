@@ -138,8 +138,8 @@ class BBlocksFormContactHandler {
 	/**
 	 * The saved form block with this id, searched in: the post the editor saved it in, the page it
 	 * was shown on, synced patterns and template parts those reference, then every template part
-	 * and template of the active theme. The location found is cached; its content is always read
-	 * fresh, so an edited form is never answered with old settings.
+	 * and template of the active theme, and the block widgets of its sidebars. The location found is
+	 * cached; its content is always read fresh, so an edited form is never answered with old settings.
 	 */
 	public function find_form( $form_id, $candidates ) {
 		$this->form_source = null; // set by the search that finds the form, innermost first
@@ -173,6 +173,10 @@ class BBlocksFormContactHandler {
 			}
 		}
 
+		foreach ( array_keys( $this->widgets() ) as $widget ) {
+			$locations[] = [ 'widget', $widget ];
+		}
+
 		foreach ( $locations as $location ) {
 			$block = $this->search_location( $location, $form_id );
 			if ( $block ) {
@@ -186,7 +190,7 @@ class BBlocksFormContactHandler {
 
 	private function search_location( $location, $form_id ) {
 		list( $kind, $id ) = $location;
-		$content = 'post' === $kind ? $this->readable_content( $id ) : $this->template_content( $id, $kind );
+		$content = 'post' === $kind ? $this->readable_content( $id ) : ( 'widget' === $kind ? $this->widgets()[ $id ] ?? '' : $this->template_content( $id, $kind ) );
 		if ( '' === $content || false === strpos( $content, $form_id ) ) {
 			// Cheap pre-check; synced patterns and template parts it references are searched below.
 			if ( '' === $content || ( false === strpos( $content, 'wp:block' ) && false === strpos( $content, 'wp:template-part' ) ) ) {
@@ -215,6 +219,24 @@ class BBlocksFormContactHandler {
 			return '';
 		}
 		return $post->post_content;
+	}
+
+	/** The content of the block widgets that are in a sidebar now (not the inactive ones): widget number => content. */
+	private function widgets() {
+		$saved  = get_option( 'widget_block', [] );
+		$active = [];
+		foreach ( (array) get_option( 'sidebars_widgets', [] ) as $sidebar => $ids ) {
+			if ( ! is_array( $ids ) || 'wp_inactive_widgets' === $sidebar || 0 === strpos( (string) $sidebar, 'orphaned_widgets' ) ) {
+				continue;
+			}
+			foreach ( $ids as $id ) {
+				$number = 0 === strpos( (string) $id, 'block-' ) ? (int) substr( $id, 6 ) : 0;
+				if ( $number && is_array( $saved ) && is_string( $saved[ $number ]['content'] ?? null ) ) {
+					$active[ $number ] = $saved[ $number ]['content'];
+				}
+			}
+		}
+		return $active;
 	}
 
 	private function template_content( $id, $type ) {
@@ -693,7 +715,8 @@ class BBlocksFormContactHandler {
 						return $err( 'step' );
 					}
 				}
-				return $out( (string) ( $n + 0 ) );
+				// As typed: 00123 can be a customer number.
+				return $out( trim( (string) $value ) );
 
 			case 'select':
 			case 'radio':

@@ -21,7 +21,6 @@ const General = ({ attributes, updateColumnWidth, device, MINWIDTH, columns }) =
                 min={MINWIDTH}
                 max={'desktop' === device ? maxColWidth : 100}
                 step={0.01}
-            // disabled={'desktop' === device && !nextClientId ? true : false}
             />
         </PanelBody>
     </>

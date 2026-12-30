@@ -7,7 +7,7 @@ export const generalStyleTabs = [
 ];
 
 export const buttonAlignment = [
-    { label: 'Left', value: 'left', icon: 'align-left' },
-    { label: 'Center', value: 'center', icon: 'align-center' },
-    { label: 'Right', value: 'right', icon: 'align-right' },
+    { label: __('Left', 'b-blocks'), value: 'left', icon: 'align-left' },
+    { label: __('Center', 'b-blocks'), value: 'center', icon: 'align-center' },
+    { label: __('Right', 'b-blocks'), value: 'right', icon: 'align-right' },
 ];

@@ -26,9 +26,9 @@ const TableStyleOptions = (props) => {
       <Label className='flex1'>{<Flex justify='flex-start'>{__('Alignment ', 'b-blocks')} <Device /></Flex>}</Label>
       <ToggleGroupControl className='flex1' size='small' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={content.align[device]} onChange={(val) => updateObj('styles', val, 'content', 'align', device)}>
 
-        <ToggleGroupControlOptionIcon label="Start" value="flex-start" icon={<AlignStartIcon style={{ rotate: '-90deg' }} />} />
-        <ToggleGroupControlOptionIcon label="Center" value="center" icon={<AlignCenterIcon style={{ rotate: '-90deg' }} />} />
-        <ToggleGroupControlOptionIcon label="End" value="flex-end" icon={<AlignEndIcon style={{ rotate: '-90deg' }} />} />
+        <ToggleGroupControlOptionIcon label={__('Start', 'b-blocks')} value="flex-start" icon={<AlignStartIcon style={{ rotate: '-90deg' }} />} />
+        <ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value="center" icon={<AlignCenterIcon style={{ rotate: '-90deg' }} />} />
+        <ToggleGroupControlOptionIcon label={__('End', 'b-blocks')} value="flex-end" icon={<AlignEndIcon style={{ rotate: '-90deg' }} />} />
 
       </ToggleGroupControl>
     </Flex>
@@ -37,12 +37,12 @@ const TableStyleOptions = (props) => {
     <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => {
       setNormal(val)
     }}>
-      <ToggleGroupControlOption label='Normal' value='normal' />
-      <ToggleGroupControlOption label='Hover' value='hover' />
+      <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
+      <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
     </ToggleGroupControl>
 
     <BorderBoxControl className="bPlMT10" label={__('Border', 'b-blocks')} value={content[normal].border} onChange={val => updateObj('styles', val, 'content', normal, 'border')} />
-    <BoxControl className='bPlMT10' label={__('Border Radius', 'b-blocks')} values={content[normal].radius[device]} onChange={val => updateObj('styles', val, 'content', normal, 'radius', device)} />
+    <BoxControl className='bPlMT10' label={<Flex justify='flex-start'>{__('Border Radius', 'b-blocks')} <Device /></Flex>} values={content[normal].radius[device]} onChange={val => updateObj('styles', val, 'content', normal, 'radius', device)} />
 
     {
       normal === 'hover' && <RangeControl

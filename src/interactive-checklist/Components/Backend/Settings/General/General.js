@@ -52,7 +52,7 @@ const General = ({ attributes, setAttributes, updateObj }) => {
 				help={__('Line-through and dim items once checked.', 'b-blocks')}
 			/>
 
-			<ItemsPanel {...{ attributes, setAttributes, updateObj }} newItem={newItem()} design='sortable' itemLabel='Item' arrKey='items' title='label' ItemSettings={ItemSettings} />
+			<ItemsPanel {...{ attributes, setAttributes, updateObj }} newItem={newItem()} design='sortable' itemLabel={__('Item', 'b-blocks')} arrKey='items' title='label' ItemSettings={ItemSettings} />
 
 		</PanelBody>
 	</>;

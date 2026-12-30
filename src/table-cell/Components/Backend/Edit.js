@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { InnerBlocks, useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
 
 import Settings from './Settings/Settings';
@@ -9,7 +10,7 @@ import useInnerTemplate from '../../../utils/useInnerTemplate';
 const Edit = props => {
 	const { attributes, setAttributes, clientId, device, innerBlocks, parentClientId } = props;
 
-	useInnerTemplate(clientId, [['core/paragraph', { placeholder: 'Type / to choose a block' }]]);
+	useInnerTemplate(clientId, [['core/paragraph', { placeholder: __('Type / to choose a block', 'b-blocks') }]]);
 
 	const { settings, tagName: Tag = 'td',className } = attributes;
 	const innerBlocksProps = useInnerBlocksProps(

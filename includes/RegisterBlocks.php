@@ -18,8 +18,30 @@ class RegisterBlocks
 		// do_blocks() runs on the_content at priority 9: note whose post content is rendering around it.
 		add_filter( 'the_content', [$this, 'contentStart'], 8 );
 		add_filter( 'the_content', [$this, 'contentEnd'], 10 );
+		// Content inside the page that is not the post's own: a template part, a block widget, a synced pattern.
+		add_filter( 'widget_block_content', [$this, 'templateStart'], 8 );
+		add_filter( 'widget_block_content', [$this, 'contentEnd'], 10 );
+		add_filter( 'render_block_data', [$this, 'partStart'], 1 );
+		add_filter( 'render_block_core/template-part', [$this, 'contentEnd'], PHP_INT_MAX );
+		add_filter( 'render_block_core/block', [$this, 'contentEnd'], PHP_INT_MAX );
 		add_filter( 'render_block_data', [$this, 'customCSSRender'] );
 		add_filter( 'render_block_data', [$this, 'safeAddresses'] );
+		add_filter( 'render_block', [$this, 'noEmptyAlign'], 10, 2 );
+	}
+
+	/** WordPress prints a bare "align" class for a block that has no alignment chosen: a name any theme can use. */
+	function noEmptyAlign( $html, $block )
+	{
+		if ( 0 !== strpos( (string) ( $block['blockName'] ?? '' ), 'b-blocks/' ) || ! is_string( $html ) || ! preg_match( '/^\s*<[a-z][^>]*\sclass=["\'][^"\']*\balign(?![\w-])/i', $html ) ) {
+			return $html;
+		}
+
+		$tags = new \WP_HTML_Tag_Processor( $html );
+		if ( $tags->next_tag() ) {
+			$tags->remove_class( 'align' );
+		}
+
+		return $tags->get_updated_html();
 	}
 
 	/** A block setting that holds an address (image, audio, video, 3D model, link) never prints a script address. */
@@ -32,8 +54,30 @@ class RegisterBlocks
 		return $block;
 	}
 
-	/** Authors of the post contents rendering now (a stack: post content can render another post's content). */
-	private $contentAuthors = [];
+	/**
+	 * Authors of the contents rendering now (a stack: post content can render another post's content). null: a template
+	 * part, a widget or other text that is not a post.
+	 */
+	private static $contentAuthors = [];
+
+	/**
+	 * Who wrote the content that renders now: a user ID, or null when it belongs to the site's design (a template, a
+	 * template part, a widget).
+	 */
+	public static function contentAuthor()
+	{
+		if ( self::$contentAuthors ) {
+			return end( self::$contentAuthors );
+		}
+
+		// A block theme renders its template before the page's <head>, and nothing else before that is outside a content.
+		if ( ! empty( $GLOBALS['_wp_current_template_content'] ) && did_action( 'template_redirect' ) && ! did_action( 'wp_head' ) ) {
+			return null;
+		}
+
+		$postId = get_the_ID();
+		return $postId ? (int) get_post_field( 'post_author', $postId ) : 0;
+	}
 
 	/**
 	 * Custom CSS (the addCSS field of the Button, Countdown and PDF Embed blocks, and Advanced → Custom CSS of every
@@ -121,14 +165,34 @@ class RegisterBlocks
 	{
 		$postId                 = get_the_ID();
 		// null: the_content run on text that is not a post (a widget, a theme option); its blocks are left alone.
-		$this->contentAuthors[] = $postId ? (int) get_post_field( 'post_author', $postId ) : null;
+		self::$contentAuthors[] = $postId ? (int) get_post_field( 'post_author', $postId ) : null;
 		return $content;
 	}
 
 	function contentEnd( $content )
 	{
-		array_pop( $this->contentAuthors );
+		array_pop( self::$contentAuthors );
 		return $content;
+	}
+
+	function templateStart( $content )
+	{
+		self::$contentAuthors[] = null;
+		return $content;
+	}
+
+	/** A template part belongs to the site's design, a synced pattern to the person who made it. Both end with contentEnd(). */
+	function partStart( $block )
+	{
+		if ( 'core/template-part' === ( $block['blockName'] ?? '' ) ) {
+			self::$contentAuthors[] = null;
+		} elseif ( 'core/block' === ( $block['blockName'] ?? '' ) ) {
+			$author                 = (int) get_post_field( 'post_author', absint( $block['attrs']['ref'] ?? 0 ) );
+			// A pattern without an author (made by a script) follows the content around it.
+			self::$contentAuthors[] = $author ? $author : self::contentAuthor();
+		}
+
+		return $block;
 	}
 
 	/**
@@ -138,11 +202,11 @@ class RegisterBlocks
 	 */
 	function customCSSRender( $block )
 	{
-		if ( ! $this->contentAuthors || 0 !== strpos( (string) ( $block['blockName'] ?? '' ), 'b-blocks/' ) || ( empty( $block['attrs']['addCSS'] ) && empty( $block['attrs']['advanced']['css'] ) ) ) {
+		if ( ! self::$contentAuthors || 0 !== strpos( (string) ( $block['blockName'] ?? '' ), 'b-blocks/' ) || ( empty( $block['attrs']['addCSS'] ) && empty( $block['attrs']['advanced']['css'] ) ) ) {
 			return $block;
 		}
 
-		$author = end( $this->contentAuthors );
+		$author = end( self::$contentAuthors );
 		if ( null === $author || Sanitize::authorCanUnfilteredHtml( $author ) ) {
 			return $block;
 		}
@@ -166,6 +230,13 @@ class RegisterBlocks
 		if ( $googleFonts ) {
 			wp_register_script( 'b-blocks-google-fonts', false, [], B_BLOCKS_VERSION, true );
 			wp_add_inline_script( 'b-blocks-google-fonts', 'window.bBlocksGoogleFonts = true;' );
+		}
+
+		// The same way for the class names of older versions: printed only on a site that may have CSS for them.
+		$oldClasses = self::oldClassNames();
+		if ( $oldClasses ) {
+			wp_register_script( 'b-blocks-old-class-names', false, [], B_BLOCKS_VERSION, true );
+			wp_add_inline_script( 'b-blocks-old-class-names', 'window.bBlocksOldClassNames = true;' );
 		}
 
 		foreach ( BlocksList::all() as $block ) {
@@ -196,6 +267,14 @@ class RegisterBlocks
 			// languages/b-blocks-<locale>-<md5>.json. Core registers block.json scripts without a path, which
 			// only looks in WP_LANG_DIR. Scripts without wp-i18n are left alone: this call would add it to them.
 			if ( $registered instanceof \WP_Block_Type ) {
+				// Right-to-left pages: WordPress looks for "-rtl.min.css" unless the style is printed in the page. Ours is "view-rtl.css".
+				foreach ( $registered->style_handles as $style_handle ) {
+					$style = wp_styles()->query( $style_handle, 'registered' );
+					if ( $style && 0 === strpos( $style_handle, 'b-blocks-' ) && 'replace' === ( $style->extra['rtl'] ?? '' ) ) {
+						$style->extra['suffix'] = '';
+					}
+				}
+
 				foreach ( $registered->view_script_handles as $view_handle ) {
 					$view_script = wp_scripts()->query( $view_handle, 'registered' );
 					if ( $view_script && in_array( 'wp-i18n', $view_script->deps, true ) ) {
@@ -203,6 +282,9 @@ class RegisterBlocks
 					}
 					if ( $view_script && $googleFonts && ! in_array( 'b-blocks-google-fonts', $view_script->deps, true ) ) {
 						$view_script->deps[] = 'b-blocks-google-fonts';
+					}
+					if ( $view_script && $oldClasses && ! in_array( 'b-blocks-old-class-names', $view_script->deps, true ) ) {
+						$view_script->deps[] = 'b-blocks-old-class-names';
 					}
 				}
 			}
@@ -226,6 +308,31 @@ class RegisterBlocks
 	}
 
 	/**
+	 * Until 2.2.1 the blocks printed short class names (flipBox, alert, icon) next to their own (bBlocksFlipBoxesItem). A
+	 * theme or another plugin can use the same ones, so a new site gets only our own. A site that already has our blocks
+	 * keeps both: its custom CSS may use the old names. Found out once, when this version runs for the first time.
+	 */
+	public static function oldClassNames()
+	{
+		$old = get_option( 'bblocks_old_class_names' );
+		if ( false === $old ) {
+			global $wpdb;
+			$old = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s LIMIT 1", '%' . $wpdb->esc_like( '<!-- wp:b-blocks/' ) . '%' ) ) // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- once per site.
+				|| false !== strpos( (string) wp_json_encode( get_option( 'widget_block', [] ), JSON_UNESCAPED_SLASHES ), 'wp:b-blocks/' ) ? '1' : '0';
+			update_option( 'bblocks_old_class_names', $old, true );
+		}
+
+		/** Return false to print only the bBlocks class names, true to add the old ones. */
+		return (bool) apply_filters( 'b_blocks_old_class_names', '1' === $old );
+	}
+
+	/** An old class name for a render.php, with a space before it, or nothing on a new site. */
+	public static function oldClass( $name )
+	{
+		return self::oldClassNames() ? " $name" : '';
+	}
+
+	/**
 	 * Adds window.bBlocksFormText: to the page-script handle above on the page, and before the
 	 * shared editor bundle in the editor.
 	 */
@@ -233,7 +340,7 @@ class RegisterBlocks
 	{
 		$data = 'window.bBlocksFormText = ' . wp_json_encode( self::formText(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_HEX_APOS ) . ';';
 		if ( doing_action( 'enqueue_block_editor_assets' ) ) {
-			wp_add_inline_script( 'b-blocks-index-script', $data, 'before' );
+			wp_add_inline_script( 'b-blocks-index-script', $data . ( self::oldClassNames() ? 'window.bBlocksOldClassNames = true;' : '' ), 'before' );
 		} else {
 			wp_add_inline_script( 'b-blocks-form-text', $data );
 		}
@@ -358,6 +465,11 @@ class RegisterBlocks
 		// plugin update browsers would keep the old CSS.
 		if ( is_string( $name ) && 0 === strpos( $name, 'b-blocks/' ) && empty( $metadata['version'] ) ) {
 			$metadata['version'] = B_BLOCKS_VERSION;
+		}
+
+		// The alignments WordPress knows: another value saved by hand would go into the page as a class name.
+		if ( is_string( $name ) && 0 === strpos( $name, 'b-blocks/' ) && 'string' === ( $metadata['attributes']['align']['type'] ?? '' ) ) {
+			$metadata['attributes']['align']['enum'] = [ '', 'left', 'center', 'right', 'wide', 'full' ];
 		}
 
 		if ( 'b-blocks/lottie-player' === $name && isset( $metadata['attributes']['file'] ) ) {

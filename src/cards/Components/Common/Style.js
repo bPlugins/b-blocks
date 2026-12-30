@@ -9,9 +9,7 @@ const Style = ({ attributes, id, itemId = `${prefix}-card` }) => {
 
 	const mainSl = `#${id}`;
 	const gCardSl = `${mainSl} .${prefix} .${prefix}-card`;
-	const cardDetailsSl = `${gCardSl} .cardDetails`;
-
-	// const imgAlign = 
+	const cardDetailsSl = `${gCardSl} .bBlocksCards-cardDetails`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
@@ -53,7 +51,7 @@ const Style = ({ attributes, id, itemId = `${prefix}-card` }) => {
 				${cardSl} .${prefix}-cardImage{
 					${getBorderCSS(imgBorder)}
 				}
-				${cardSl} .cardDetails .${prefix}-cardCategory{
+				${cardSl} .bBlocksCards-cardDetails .${prefix}-cardCategory{
 					color: ${sanitizeCSSValue(catColor)};
 				}
 				${cardSl} .${prefix}-cardTitle{

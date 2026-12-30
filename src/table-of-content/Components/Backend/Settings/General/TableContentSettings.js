@@ -30,21 +30,16 @@ const TableContentSettings = ({ attributes, setAttributes }) => {
         <Label>{__('Anchors By Tags', 'b-blocks')}</Label>
         <SelectTokenField options={tagOptions} value={tagName} onChange={(value) => setAttributes({ tagName: value })} />
         <br />
-        <ToggleControl help="Headings are displayed in a hierarchical structure." label={__('Enable Nesting','b-blocks')} checked={isNested} onChange={(value) => setAttributes({ isNested: value })} />
+        <ToggleControl help={__('Headings are displayed in a hierarchical structure.', 'b-blocks')} label={__('Enable Nesting','b-blocks')} checked={isNested} onChange={(value) => setAttributes({ isNested: value })} />
         
-        {/* <PanelRow className='bPlMT20'>
-        <Label className=''>Theme</Label>
-        <SelectControl value={theme} onChange={(value) => setAttributes({ theme: value })} options={themes} />
-      </PanelRow> */}
-
         {'default' === theme && <>
             <PanelRow className='bPlMT20'>
-                <Label className=''>Markup view</Label>
+                <Label className=''>{__('Markup view', 'b-blocks')}</Label>
                 <SelectControl value={markup.view} options={markups} onChange={(value) => setAttributes({ markup: { ...markup, view: value, icon: value === 'disc' && 'fa-solid fa-circle' } })} />
             </PanelRow>
 
             {markup.view === 'disc' && (
-                <IconPicker icons={bullets} label={'Icon'} renderFunction={(value) => setAttributes({ markup: { ...markup, icon: value, view: value === 'decimal' ? 'decimal' : 'disc', }, })} value={markup.icon} default={'decimal'} />
+                <IconPicker icons={bullets} label={__('Icon', 'b-blocks')} renderFunction={(value) => setAttributes({ markup: { ...markup, icon: value, view: value === 'decimal' ? 'decimal' : 'disc', }, })} value={markup.icon} default={'decimal'} />
             )}
         </>}
     </PanelBody>

@@ -9,7 +9,7 @@ const MessageStyles = ({ attributes, updateObj }) => {
     const { message } = styles;
 
     return <PanelBody className="bPlPanelBody" title={__("Messages", 'b-blocks')} initialOpen={false} >
-        <TabPanel className="bPlTabPanel small" activeClass="activeTab" tabs={[{ title: "Success", name: "success" }, { title: "Error", name: "error" }]} onSelect={tabController}>
+        <TabPanel className="bPlTabPanel small" activeClass="activeTab" tabs={[{ title: __('Success', 'b-blocks'), name: "success" }, { title: __('Error', 'b-blocks'), name: "error" }]} onSelect={tabController}>
             {tab => <>
                 
                 <BoxControl className="bPlMT10" label={__("Padding", 'b-blocks')} values={message[tab.name].padding} onChange={(val) => updateObj('styles', val, "message", tab.name, "padding")} />

@@ -357,11 +357,7 @@
 			"padding": false
 		}
 	},
-	"example": {
-		"attributes": {
-			"preview": true
-		}
-	},
+	"example": {},
 	"editorScript": "file:../index.js",
 	"style": [
 		"file:./view.css"

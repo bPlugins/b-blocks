@@ -49,7 +49,7 @@ const DataTableStyles = ({ attributes, setAttributes, updateObj, device }) => {
 
       <PanelBody className='bPlPanelBody' title={__('Column Styles', 'b-blocks')} initialOpen={false}>
 
-        <ItemsPanel value={datatableStyles.column}  handleAdd={handleAddTab} handleDelete={handleRemoveTab} newItem={newItem} design='sortable' itemLabel='Column' arrKey='column' title='title' ItemSettings={ItemSettings} handleCopy={handleCopyTab} minItem={0} updateObj={updateObj} />
+        <ItemsPanel value={datatableStyles.column}  handleAdd={handleAddTab} handleDelete={handleRemoveTab} newItem={newItem} design='sortable' itemLabel={__('Column', 'b-blocks')} arrKey='column' title='title' ItemSettings={ItemSettings} handleCopy={handleCopyTab} minItem={0} updateObj={updateObj} />
 
       </PanelBody>
 
@@ -76,16 +76,16 @@ const DataTableStyles = ({ attributes, setAttributes, updateObj, device }) => {
         <Typography value={search.input.typo} onChange={val => updateObj('datatableStyles', val, 'search', 'input', 'typo')} />
 
         <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normalFocus} onChange={(val) => { setNormalFocus(val) }}>
-          <ToggleGroupControlOption label='Normal' value='normal' />
-          <ToggleGroupControlOption label='Hover' value='hover' />
-          <ToggleGroupControlOption label='Focus' value='focus' />
+          <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
+          <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
+          <ToggleGroupControlOption label={__('Focus', 'b-blocks')} value='focus' />
         </ToggleGroupControl>
 
         <ColorControl label={__('Color', 'b-blocks')} value={search.input[normalFocus].color} onChange={val => updateObj('datatableStyles', val, 'search', 'input', normalFocus, 'color')} />
 
         <Background label={__('Background', 'b-blocks')} value={search.input[normalFocus].bg} onChange={val => updateObj('datatableStyles', val, 'search', 'input', normalFocus, 'bg')} />
         
-        <BorderBoxControl className='bPlMT10' label={<Flex>{__('Border', 'b-blocks')} <Device /></Flex>} value={search.input[normalFocus].border} onChange={val => updateObj('datatableStyles', val, 'search', 'input', normalFocus, 'border')} />
+        <BorderBoxControl className='bPlMT10' label={__('Border', 'b-blocks')} value={search.input[normalFocus].border} onChange={val => updateObj('datatableStyles', val, 'search', 'input', normalFocus, 'border')} />
 
         <BoxControl className='bPlMT10' label={__('Border Radius', 'b-blocks')} values={search.input[normalFocus].radius} onChange={val => updateObj('datatableStyles', val, 'search', 'input', normalFocus, 'radius')} />
         
@@ -131,16 +131,16 @@ const DataTableStyles = ({ attributes, setAttributes, updateObj, device }) => {
         <Typography value={pagination.typo} onChange={val => updateObj('datatableStyles', val, 'pagination', 'typo')} />
         
         <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={paginationNormal} onChange={(val) => { setPaginationNormal(val) }}>
-          <ToggleGroupControlOption label='Normal' value='normal' />
-          <ToggleGroupControlOption label='Hover' value='hover' />
-          <ToggleGroupControlOption label='Active' value='active' />
+          <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
+          <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
+          <ToggleGroupControlOption label={__('Active', 'b-blocks')} value='active' />
         </ToggleGroupControl>
 
         <ColorControl label={__('Color', 'b-blocks')} value={pagination[paginationNormal].color} onChange={val => updateObj('datatableStyles', val, 'pagination', paginationNormal, 'color')} />
 
         <Background label={__('Background', 'b-blocks')} value={pagination[paginationNormal].bg} onChange={val => updateObj('datatableStyles', val, 'pagination', paginationNormal, 'bg')} />
 
-        <BorderBoxControl className='bPlMT10' label={<Flex>{__('Border', 'b-blocks')} <Device /></Flex>} value={pagination[paginationNormal].border} onChange={val => updateObj('datatableStyles', val, 'pagination', paginationNormal, 'border')} />
+        <BorderBoxControl className='bPlMT10' label={__('Border', 'b-blocks')} value={pagination[paginationNormal].border} onChange={val => updateObj('datatableStyles', val, 'pagination', paginationNormal, 'border')} />
 
         <BoxControl className='bPlMT10' label={__('Border Radius', 'b-blocks')} values={pagination[paginationNormal].radius} onChange={val => updateObj('datatableStyles', val, 'pagination', paginationNormal, 'radius')} />
 
@@ -158,15 +158,15 @@ const DataTableStyles = ({ attributes, setAttributes, updateObj, device }) => {
         <Typography value={buttons.typo} onChange={val => updateObj('datatableStyles', val, 'buttons', 'typo')} />
 
         <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => { setNormal(val) }}>
-          <ToggleGroupControlOption label='Normal' value='normal' />
-          <ToggleGroupControlOption label='Hover' value='hover' />
+          <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
+          <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
         </ToggleGroupControl>
 
         <ColorControl label={__('Color', 'b-blocks')} value={buttons[normal].color} onChange={val => updateObj('datatableStyles', val, 'buttons', normal, 'color')} />
 
         <Background label={__('Background', 'b-blocks')} value={buttons[normal].bg} onChange={val => updateObj('datatableStyles', val, 'buttons', normal, 'bg')} />
 
-        <BorderBoxControl className='bPlMT10' label={<Flex>{__('Border', 'b-blocks')} <Device /></Flex>} value={buttons[normal].border} onChange={val => updateObj('datatableStyles', val, 'buttons', normal, 'border')} />
+        <BorderBoxControl className='bPlMT10' label={__('Border', 'b-blocks')} value={buttons[normal].border} onChange={val => updateObj('datatableStyles', val, 'buttons', normal, 'border')} />
 
         <BoxControl className='bPlMT10' label={__('Border Radius', 'b-blocks')} values={buttons[normal].radius} onChange={val => updateObj('datatableStyles', val, 'buttons', normal, 'radius')} />
 

@@ -81,12 +81,7 @@
 		],
 		"html": false
 	},
-	"example": {
-		"attributes": {
-			"preview": true,
-			"sourceType": "link"
-		}
-	},
+	"example": {},
 	"editorScript": ["file:../index.js","bblocks-plyr"],
 	"style": [
 		"file:./view.css",

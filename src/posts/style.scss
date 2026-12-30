@@ -182,7 +182,7 @@ $prefix: 'bBlocksPosts';
 		box-sizing: border-box;
 	}
 
-	.fillContentHeight {
+	.#{$prefix}-fillContentHeight {
 		&.#{$prefix}SLDefault {
 			display: flex;
 			flex-direction: column;
@@ -300,8 +300,7 @@ $prefix: 'bBlocksPosts';
 
 	@media only screen and (max-width: 640px) {
 
-		.swiper-button-prev,
-		.swiper-rtl .swiper-button-next {
+		.swiper-button-prev {
 			left: 0;
 
 			&::after {
@@ -309,8 +308,7 @@ $prefix: 'bBlocksPosts';
 			}
 		}
 
-		.swiper-button-next,
-		.swiper-rtl .swiper-button-prev {
+		.swiper-button-next {
 			right: 0;
 
 			&::after {
@@ -319,12 +317,6 @@ $prefix: 'bBlocksPosts';
 		}
 	}
 }
-
-// .#{$prefix}LayoutTicker {
-// 	>div {
-// 		width: 100%;
-// 	}
-// }
 
 .#{$prefix}Article {
 	border-radius: 5px;
@@ -438,7 +430,7 @@ $prefix: 'bBlocksPosts';
 		height: inherit;
 		display: flex;
 
-		&.grid {
+		&.#{$prefix}-grid {
 			display: grid;
 
 			&::before,
@@ -447,11 +439,11 @@ $prefix: 'bBlocksPosts';
 			}
 		}
 
-		&.leftImage {
+		&.#{$prefix}-leftImage {
 			grid-template-columns: 1fr 1.3fr;
 		}
 
-		&.rightImage {
+		&.#{$prefix}-rightImage {
 			grid-template-columns: 1.3fr 1fr;
 		}
 
@@ -465,7 +457,7 @@ $prefix: 'bBlocksPosts';
 			height: auto !important;
 			align-self: stretch !important;
 
-			&.rightImage {
+			&.#{$prefix}-rightImage {
 				.#{$prefix}ElThumb {
 					margin-top: auto;
 				}

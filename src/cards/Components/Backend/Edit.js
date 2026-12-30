@@ -10,6 +10,7 @@ import { ImagePlaceholder } from '../../../../../bpl-tools/Components/Deprecated
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import { prefix } from '../../utils/data';
+import oldClass from '../../../utils/oldClass';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId } = props;
@@ -32,7 +33,7 @@ const Edit = props => {
 		<div {...useBlockProps()}>
 			<Style attributes={attributes} id={id} />
 
-			<div className={`${prefix} ${prefix}-${layout || 'vertical'} ${layout || 'vertical'} columns-${columns?.desktop} columns-tablet-${columns?.tablet} columns-mobile-${columns?.mobile}`}>
+			<div className={`${prefix} ${prefix}-${layout || 'vertical'}${oldClass(layout || 'vertical')} bBlocksColumns-${columns?.desktop} bBlocksColumnsTablet-${columns?.tablet} bBlocksColumnsMobile-${columns?.mobile}${oldClass(`columns-${columns?.desktop} columns-tablet-${columns?.tablet} columns-mobile-${columns?.mobile}`)}`}>
 				{cards?.map((item, index) => {
 					const { img, cat, title, desc } = item;
 
@@ -49,10 +50,10 @@ const Edit = props => {
 					</> : <ImagePlaceholder label={__(' Card Image:', 'b-blocks')} value={img} onChange={val => updateCard('img', val)} />;
 
 					return <div key={index} onClick={() => setActiveIndex(index)} className={`${index === activeIndex ? 'bPlNowEditing' : ''}`} id={`${prefix}-card-${index}`}>
-						<div className={`${prefix}-card ${'bottom' === imgPos ? 'bottomImg' : 'topImg'}`}>
+						<div className={`${prefix}-card ${prefix}-${'bottom' === imgPos ? 'bottomImg' : 'topImg'}${oldClass('bottom' === imgPos ? 'bottomImg' : 'topImg')}`}>
 							{'top' === imgPos && CardImage}
 
-							<div className='bBlocksCards-cardDetails cardDetails'>
+							<div className={`bBlocksCards-cardDetails${oldClass('cardDetails')}`}>
 								{isCat && <RichText className={`${prefix}-cardCategory`} tagName='h6' value={cat} onChange={val => updateCard('cat', val)} placeholder={__('Card category', 'b-blocks')} inlineToolbar />}
 
 								{'content' === titlePos && CardTitle}

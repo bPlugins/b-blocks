@@ -11,6 +11,7 @@ import { ImagePlaceholder } from '../../../../../bpl-tools/Components/Deprecated
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import { prefix } from '../../utils/data';
+import oldClass from '../../../utils/oldClass';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, isSelected } = props;
@@ -42,30 +43,30 @@ const Edit = props => {
 		<div {...useBlockProps()}>
 			<Style attributes={attributes} id={`block-${clientId}`} />
 
-			<div className={`${prefix} ${prefix}-${layout || 'vertical'} ${layout || 'vertical'} columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
+			<div className={`${prefix} ${prefix}-${layout || 'vertical'}${oldClass(layout || 'vertical')} bBlocksColumns-${desktop} bBlocksColumnsTablet-${tablet} bBlocksColumnsMobile-${mobile}${oldClass(`columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`)}`}>
 				{members.map((item, index) => {
 					const { photo, name, title, bio, social = [] } = item;
 
-					return <div key={index} onClick={() => setActiveIndex(index)} className={`bBlocksTeamMembersItem teamMember ${index === activeIndex ? 'bPlNowEditing' : ''}`} id={`teamMember-${index}`}>
+					return <div key={index} onClick={() => setActiveIndex(index)} className={`bBlocksTeamMembersItem${oldClass('teamMember')} ${index === activeIndex ? 'bPlNowEditing' : ''}`} id={`teamMember-${index}`}>
 						{photo?.url ? <>
-							<img className={`bBlocksTeamMembersPhoto memberPhoto ${photo?.id ? `wp-image-${photo?.id}` : null}`} src={photo?.url} alt={photo?.alt} />
+							<img className={`bBlocksTeamMembersPhoto${oldClass('memberPhoto')} ${photo?.id ? `wp-image-${photo?.id}` : null}`} src={photo?.url} alt={photo?.alt} />
 							{isBlobURL(photo?.url) && <Spinner />}
 						</> : <ImagePlaceholder label={__(' Member Photo:', 'b-blocks')} value={photo} onChange={val => updateMember(index, 'photo', val)} />}
 
-						<div className='bBlocksTeamMembersDetails memberDetails'>
-							<RichText className='bBlocksTeamMembersName memberName' tagName='h4' value={name} onChange={val => updateMember(index, 'name', val)} placeholder={__('Member name', 'b-blocks')} inlineToolbar />
+						<div className={`bBlocksTeamMembersDetails${oldClass('memberDetails')}`}>
+							<RichText className={`bBlocksTeamMembersName${oldClass('memberName')}`} tagName='h4' value={name} onChange={val => updateMember(index, 'name', val)} placeholder={__('Member name', 'b-blocks')} inlineToolbar />
 
-							{isTitle && <RichText className='bBlocksTeamMembersTitle memberTitle' tagName='p' value={title} onChange={val => updateMember(index, 'title', val)} placeholder={__('Member designation/title', 'b-blocks')} inlineToolbar />}
+							{isTitle && <RichText className={`bBlocksTeamMembersTitle${oldClass('memberTitle')}`} tagName='p' value={title} onChange={val => updateMember(index, 'title', val)} placeholder={__('Member designation/title', 'b-blocks')} inlineToolbar />}
 
-							{isSep && <span className='bBlocksTeamMembersSeparator memberSeparator' />}
+							{isSep && <span className={`bBlocksTeamMembersSeparator${oldClass('memberSeparator')}`} />}
 
-							{isBio && <RichText className='bBlocksTeamMembersBio memberBio' tagName='p' value={bio} onChange={val => updateMember(index, 'bio', val)} placeholder={__('Biography of the member', 'b-blocks')} inlineToolbar />}
+							{isBio && <RichText className={`bBlocksTeamMembersBio${oldClass('memberBio')}`} tagName='p' value={bio} onChange={val => updateMember(index, 'bio', val)} placeholder={__('Biography of the member', 'b-blocks')} inlineToolbar />}
 
-							{isSocial && <ul className='bBlocksTeamMembersSocial memberSocial'>
+							{isSocial && <ul className={`bBlocksTeamMembersSocial${oldClass('memberSocial')}`}>
 								{social?.map((socialItem, socialIndex) => {
 									const { icon } = socialItem;
 
-									return <li key={socialIndex} onClick={() => setSelectedSocial(socialIndex)} className={`bBlocksTeamMembersIcon icon icon-${index}-${socialIndex} ${isSelected && index === activeIndex && socialIndex === selectedSocial ? 'isSelected' : null}`}>
+									return <li key={socialIndex} onClick={() => setSelectedSocial(socialIndex)} className={`bBlocksTeamMembersIcon${oldClass(`icon icon-${index}-${socialIndex}`)} ${isSelected && index === activeIndex && socialIndex === selectedSocial ? 'isSelected' : null}`}>
 										<a href='#'><i className={icon?.class} /></a>
 									</li>;
 								})}
@@ -90,7 +91,7 @@ const Edit = props => {
 										link: '#', icon: { class: 'fab fa-facebook-f' }
 									}]);
 									setSelectedSocial(social.length);
-								}}><i className='fa fa-plus' /> Add new social</Button>
+								}}><i className='fa fa-plus' /> {__('Add new social', 'b-blocks')}</Button>
 							</div>}
 						</div>
 					</div>;

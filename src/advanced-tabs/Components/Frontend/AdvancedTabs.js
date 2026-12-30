@@ -66,7 +66,6 @@ const AdvancedTabs = ({ attributes, templateContent }) => {
 		<div>
 			<div className="b-blocks-advanced-tabs-main-wrapper">
 				<div className={`b-blocks-advanced-tabs-wrapper`} data-close-all={tabs?.isCloseAllTab}>
-					{/* <div className="b-blocks-advanced-tabs-button-wrapper"> */}
 					<div className="b-blocks-advanced-tabs-button-lists">
 						{(tabLists || []).map((item, index) => {
 							return (
@@ -82,7 +81,6 @@ const AdvancedTabs = ({ attributes, templateContent }) => {
 									<div className="b-blocks-advanced-tabs-button-title-container">
 										{tabs.isShowTitle && <span
 											className="b-blocks-advanced-tabs-button-title"
-											placeholder="Tab Title"
 											dangerouslySetInnerHTML={{ __html: sanitizeHtml( item.title ) }}
 										/>}
 
@@ -94,7 +92,6 @@ const AdvancedTabs = ({ attributes, templateContent }) => {
 							);
 						})}
 					</div>
-					{/* </div> */}
 
 					<div className="b-blocks-advanced-tabs-contents" ref={wrapperRef}>
 					</div>

@@ -13,4 +13,3 @@ $api_keys   = get_option( 'bBlocksApiKeys', [] );
 	data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes ) ); ?>'
 	data-facebookkey='<?php echo esc_attr( $api_keys['facebook']['key'] ?? '' ); ?>'>
 </div>
-<div id="fb-root"></div>

@@ -10,8 +10,8 @@ const PositionSettings = (props) => {
 
   return <PanelBody title={__('Position', 'b-blocks')} className='bPlPanelBody' initialOpen={false}>
           <ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={scroll.position} onChange={(val) => updateObj('scroll', val, 'position')} isDeselectable>
-            <ToggleGroupControlOption label="Bottom Left" value="left" />
-            <ToggleGroupControlOption label="Bottom Right" value="right" />
+            <ToggleGroupControlOption label={__('Bottom Left', 'b-blocks')} value="left" />
+            <ToggleGroupControlOption label={__('Bottom Right', 'b-blocks')} value="right" />
     </ToggleGroupControl>
 
     {scroll.position === 'right' && <Flex align='center'>

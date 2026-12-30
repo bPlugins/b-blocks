@@ -11,7 +11,7 @@ const Edit = props => {
 	const { images } = attributes;
 
 	// The Pro fallbacks (without Pro the preview shows what the page shows) are in ImageGalleryFrontend and Style, as on
-	// the page. The editor's texts are translated; the page shows the English ones.
+	// the page. The page gets the same texts from render.php.
 	const viewAttributes = {
 		...attributes,
 		bbTexts: {
@@ -20,10 +20,13 @@ const Edit = props => {
 			// translators: 1: number of images shown, 2: number of images in the chosen category
 			shown: __('Images shown: %1$d of %2$d', 'b-blocks'),
 			loadMore: __('Load more', 'b-blocks'),
+			preview: __('Preview', 'b-blocks'),
 			prev: __('Previous image', 'b-blocks'),
 			next: __('Next image', 'b-blocks'),
 			// translators: %d: number of the image (or of the carousel position)
 			goTo: __('Go to image %d', 'b-blocks'),
+			play: __('Play autoplay', 'b-blocks'),
+			pause: __('Pause autoplay', 'b-blocks'),
 			gallery: __('Image gallery', 'b-blocks'),
 			// translators: what screen readers call the carousel region (as in "Image gallery, carousel")
 			carousel: __('carousel', 'b-blocks')

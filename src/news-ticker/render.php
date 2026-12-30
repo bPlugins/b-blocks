@@ -30,7 +30,11 @@ $font_weight = preg_match( '/^([1-9]00|normal|bold|bolder|lighter)$/', $font_wei
 // Font names, quotes, commas and spaces only (the Font Family list saves e.g. "Times New Roman", serif).
 $font_family = (string) ( $attributes['fontFamily'] ?? '' );
 $font_family = preg_match( '/^[a-z0-9 ,"\'_-]+$/i', $font_family ) ? $font_family : '';
-$heading_text = isset( $attributes['headingText'] ) ? $attributes['headingText'] : __( 'News:', 'b-blocks' );
+$heading_text = $attributes['headingText'] ?? 'News:';
+// The block's default text is shown translated, the author's own as typed.
+if ( 'News:' === $heading_text ) {
+	$heading_text = __( 'News:', 'b-blocks' );
+}
 
 if ( $select_all_categories && ! empty( $selected_categories ) ) {
 	$taxonomies = get_object_taxonomies( $post_type, 'objects' );
@@ -90,17 +94,17 @@ $item_style = ( $text_color ? 'color: ' . $text_color . ';' : '' )
 	. ( $font_weight ? ' font-weight: ' . $font_weight . ';' : '' )
 	. ( $font_family ? ' font-family: ' . $font_family . ';' : '' );
 
-$item_class = $enable_click ? 'bBlocksNewsTickerItem news-ticker-item' : 'bBlocksNewsTickerItem news-ticker-item bBlocksNewsTickerNoClick no-click';
+$item_class = 'bBlocksNewsTickerItem' . \BBlocks\Inc\RegisterBlocks::oldClass( 'news-ticker-item' ) . ( $enable_click ? '' : ' bBlocksNewsTickerNoClick' . \BBlocks\Inc\RegisterBlocks::oldClass( 'no-click' ) );
 ?>
 
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>>
 
-	<div class="bBlocksNewsTickerWrapper news-ticker-wrapper">
-		<div class="bBlocksNewsTickerLabel news-ticker-label" style="background-color: rgba(0, 0, 0, 0.2);<?php echo $text_color ? esc_attr( ' color: ' . $text_color . ';' ) : ''; ?>">
+	<div class="bBlocksNewsTickerWrapper<?php echo esc_attr( \BBlocks\Inc\RegisterBlocks::oldClass( 'news-ticker-wrapper' ) ); ?>">
+		<div class="bBlocksNewsTickerLabel<?php echo esc_attr( \BBlocks\Inc\RegisterBlocks::oldClass( 'news-ticker-label' ) ); ?>" style="background-color: rgba(0, 0, 0, 0.2);<?php echo $text_color ? esc_attr( ' color: ' . $text_color . ';' ) : ''; ?>">
 			<?php echo esc_html( $heading_text ); ?>
 		</div>
-		<div class="bBlocksNewsTickerContent news-ticker-content">
-			<div class="bBlocksNewsTickerItems news-ticker-items" style="--ticker-speed: <?php echo esc_attr( $speed ); ?>s;">
+		<div class="bBlocksNewsTickerContent<?php echo esc_attr( \BBlocks\Inc\RegisterBlocks::oldClass( 'news-ticker-content' ) ); ?>">
+			<div class="bBlocksNewsTickerItems<?php echo esc_attr( \BBlocks\Inc\RegisterBlocks::oldClass( 'news-ticker-items' ) ); ?>" style="--ticker-speed: <?php echo esc_attr( $speed ); ?>s;">
 				<?php
 				while ( $query->have_posts() ) {
 					$query->the_post();

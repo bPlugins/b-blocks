@@ -1,19 +1,19 @@
-:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).accordion-block {
+:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).b-blocks-accordion {
 	margin: 0;
 	padding: 0;
 
-	.accordion-items {
+	.b-blocks-accordion-items {
 		display: flex;
 		flex-direction: column;
 		gap: 12px;
 	}
 
-	.accordion-item {
+	.b-blocks-accordion-item {
 		overflow: hidden;
 		transition: all 0.3s ease;
 	}
 
-	.accordion-header {
+	.b-blocks-accordion-header {
 		width: 100%;
 		display: flex;
 		align-items: center;
@@ -28,12 +28,12 @@
 		outline: none;
 	}
 
-	.accordion-title {
+	.b-blocks-accordion-title {
 		flex: 1;
 		font-weight: 600;
 	}
 
-	.accordion-icon {
+	.b-blocks-accordion-icon {
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -46,23 +46,22 @@
 		margin-left: 12px;
 	}
 
-	.accordion-content {
+	.b-blocks-accordion-content {
 		max-height: 0;
 		overflow: hidden;
 		transition: max-height 0.3s ease, padding 0.3s ease;
 	}
 
-	.accordion-item.is-open {
-		.accordion-icon {
+	.b-blocks-accordion-item.is-open {
+		.b-blocks-accordion-icon {
 			transform: rotate(45deg);
 		}
 
-		.accordion-content {
-			// max-height: 2000px;
+		.b-blocks-accordion-content {
 		}
 	}
 
-	.accordion-text {
+	.b-blocks-accordion-text {
 		p {
 			margin: 0;
 			line-height: 1.6;
@@ -75,15 +74,15 @@
 }
 
 /* Modern Theme */
-:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).accordion-theme-modern {
-	.accordion-item {
+:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).b-blocks-accordion-theme-modern {
+	.b-blocks-accordion-item {
 		background: #ffffff;
 		border-radius: 12px;
 		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 		border: 1px solid #e9ecef;
 	}
 
-	.accordion-header {
+	.b-blocks-accordion-header {
 		padding: 20px 24px;
 		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 		color: #ffffff;
@@ -96,12 +95,12 @@
 		}
 	}
 
-	.accordion-title {
+	.b-blocks-accordion-title {
 		font-size: 18px;
 		color: #ffffff;
 	}
 
-	.accordion-icon {
+	.b-blocks-accordion-icon {
 		color: #ffffff;
 		background: rgba(255, 255, 255, 0.2);
 		border-radius: 50%;
@@ -110,29 +109,29 @@
 		font-size: 18px;
 	}
 
-	.accordion-content {
+	.b-blocks-accordion-content {
 		padding: 0 24px;
 	}
 
-	.accordion-item.is-open .accordion-content {
+	.b-blocks-accordion-item.is-open .b-blocks-accordion-content {
 		padding: 24px;
 	}
 
-	.accordion-text {
+	.b-blocks-accordion-text {
 		color: #495057;
 		font-size: 16px;
 	}
 }
 
 /* Classic Theme */
-:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).accordion-theme-classic {
-	.accordion-item {
+:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).b-blocks-accordion-theme-classic {
+	.b-blocks-accordion-item {
 		border: 2px solid #dee2e6;
 		border-radius: 8px;
 		background: #ffffff;
 	}
 
-	.accordion-header {
+	.b-blocks-accordion-header {
 		padding: 18px 20px;
 		background: #f8f9fa;
 		color: #212529;
@@ -144,35 +143,35 @@
 		}
 	}
 
-	.accordion-title {
+	.b-blocks-accordion-title {
 		font-size: 17px;
 		font-weight: 600;
 	}
 
-	.accordion-icon {
+	.b-blocks-accordion-icon {
 		color: #495057;
 		font-size: 24px;
 	}
 
-	.accordion-content {
+	.b-blocks-accordion-content {
 		padding: 0 20px;
 		background: #ffffff;
 	}
 
-	.accordion-item.is-open .accordion-content {
+	.b-blocks-accordion-item.is-open .b-blocks-accordion-content {
 		padding: 20px;
 		border-top: none;
 	}
 
-	.accordion-text {
+	.b-blocks-accordion-text {
 		color: #495057;
 		font-size: 15px;
 	}
 }
 
 /* Minimal Theme */
-:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).accordion-theme-minimal {
-	.accordion-item {
+:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).b-blocks-accordion-theme-minimal {
+	.b-blocks-accordion-item {
 		border-bottom: 1px solid #e9ecef;
 		background: transparent;
 
@@ -181,7 +180,7 @@
 		}
 	}
 
-	.accordion-header {
+	.b-blocks-accordion-header {
 		padding: 16px 0;
 		background: transparent;
 		color: #212529;
@@ -192,39 +191,39 @@
 		}
 	}
 
-	.accordion-title {
+	.b-blocks-accordion-title {
 		font-size: 16px;
 		font-weight: 500;
 	}
 
-	.accordion-icon {
+	.b-blocks-accordion-icon {
 		color: #6c757d;
 		font-size: 20px;
 	}
 
-	.accordion-content {
+	.b-blocks-accordion-content {
 		padding: 0;
 	}
 
-	.accordion-item.is-open .accordion-content {
+	.b-blocks-accordion-item.is-open .b-blocks-accordion-content {
 		padding: 0 0 16px 0;
 	}
 
-	.accordion-text {
+	.b-blocks-accordion-text {
 		color: #6c757d;
 		font-size: 15px;
 	}
 }
 
 /* Custom Theme */
-:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).accordion-theme-custom {
-	.accordion-item {
+:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).b-blocks-accordion-theme-custom {
+	.b-blocks-accordion-item {
 		background: var(--bBlocks-accordion-content-bg, #ffffff);
 		border: var(--bBlocks-accordion-borderWidth, 1px) solid var(--bBlocks-accordion-border-color, #dee2e6);
 		border-radius: var(--bBlocks-accordion-borderRadius, 8px);
 	}
 
-	.accordion-header {
+	.b-blocks-accordion-header {
 		padding: var(--bBlocks-accordion-headerPadding, 16px);
 		background: var(--bBlocks-accordion-header-bg, #f8f9fa);
 		color: var(--bBlocks-accordion-header-text, #212529);
@@ -236,31 +235,31 @@
 		}
 	}
 
-	.accordion-title {
+	.b-blocks-accordion-title {
 		font-size: var(--bBlocks-accordion-header-font-size, 18px);
 	}
 
-	.accordion-icon {
+	.b-blocks-accordion-icon {
 		color: var(--bBlocks-accordion-icon-color, #212529);
 	}
 
-	.accordion-content {
+	.b-blocks-accordion-content {
 		padding: 0;
 		transition: max-height var(--bBlocks-accordion-animation-speed, 300ms) ease, padding var(--bBlocks-accordion-animation-speed, 300ms) ease;
 	}
 
-	.accordion-item.is-open .accordion-content {
+	.b-blocks-accordion-item.is-open .b-blocks-accordion-content {
 		padding: var(--bBlocks-accordion-content-padding, 16px);
 	}
 
-	.accordion-text {
+	.b-blocks-accordion-text {
 		color: var(--bBlocks-accordion-content-text, #495057);
 		font-size: var(--bBlocks-accordion-content-font-size, 16px);
 	}
 }
 
 /* Empty state */
-:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).accordion-empty {
+:where(.wp-block-b-blocks-accordion-block, .wp-block-b-blocks-accordion-block *).b-blocks-accordion-empty {
 	text-align: center;
 	padding: 40px 20px;
 	background: #f8f9fa;

@@ -211,16 +211,16 @@ const Style = ({ attributes, id }) => {
 				${strengthStyles(meter, 'desktop')}
 			}
 			
-			${strengthMeterSl}>.veryWeakPass{
+			${strengthMeterSl}>.b-blocks-input-field-veryWeakPass{
 					${isValidCSS('background-color', password.strength.colors.veryWeak)}
 			}
-			${strengthMeterSl}>.weakPass{
+			${strengthMeterSl}>.b-blocks-input-field-weakPass{
 					${isValidCSS('background-color', password.strength.colors.weak)}
 			}
-			${strengthMeterSl}>.mediumPass{
+			${strengthMeterSl}>.b-blocks-input-field-mediumPass{
 					${isValidCSS('background-color', password.strength.colors.medium)}
 			}
-			${strengthMeterSl}>.strongPass{
+			${strengthMeterSl}>.b-blocks-input-field-strongPass{
 					${isValidCSS('background-color', password.strength.colors.strong)}
 			}
 
@@ -228,16 +228,16 @@ const Style = ({ attributes, id }) => {
 					${isValidCSS('margin', getBoxCSS(text.desktop.margin))}
 			}
 
-			${strengthTextSl}>.veryWeakPass{
+			${strengthTextSl}>.b-blocks-input-field-veryWeakPass{
 					${isValidCSS('color', password.strength.colors.veryWeak)}
 			}
-			${strengthTextSl}>.weakPass{
+			${strengthTextSl}>.b-blocks-input-field-weakPass{
 					${isValidCSS('color', password.strength.colors.weak)}
 			}
-			${strengthTextSl}>.mediumPass{
+			${strengthTextSl}>.b-blocks-input-field-mediumPass{
 					${isValidCSS('color', password.strength.colors.medium)}
 			}
-			${strengthTextSl}>.strongPass{
+			${strengthTextSl}>.b-blocks-input-field-strongPass{
 					${isValidCSS('color', password.strength.colors.strong)}
 			}
 

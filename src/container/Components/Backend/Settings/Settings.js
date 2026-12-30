@@ -4,8 +4,6 @@ import { TabPanel } from '@wordpress/components';
 import Advanced from '../../../../../../bpl-tools/Advanced';
 
 import { generalStyleTabs } from '../../../../utils/options';
-// import Content from './General/Content';
-// import ItemsLayout from './General/ItemsLayout';
 import Wrapper from './General/Wrapper';
 import Shape from './General/Shape';
 import { enabledAdvOptions } from '../../../utils/options';
@@ -21,8 +19,6 @@ const Settings = (props) => {
 				{'general' === tab.name && <>
 					<Wrapper {...props} />
 
-					{/* <Content {...props} />
-					<ItemsLayout {...props} /> */}
 					<Layout {...props} />
 					<Shape {...props} />
 				</>}

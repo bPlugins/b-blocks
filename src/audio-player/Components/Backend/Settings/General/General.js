@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
-import { PanelBody, PanelRow, SelectControl, ToggleControl, RangeControl, Notice, Flex, __experimentalUnitControl as UnitControl, __experimentalToggleGroupControl as ToggleGroupControl, __experimentalToggleGroupControlOptionIcon as ToggleGroupControlOptionIcon } from '@wordpress/components';
+import { PanelBody, PanelRow, SelectControl, TextControl, ToggleControl, RangeControl, Notice, Flex, __experimentalUnitControl as UnitControl, __experimentalToggleGroupControl as ToggleGroupControl, __experimentalToggleGroupControlOptionIcon as ToggleGroupControlOptionIcon } from '@wordpress/components';
 
-import { Label, Device, ItemsPanel } from '../../../../../../../bpl-tools/Components';
+import { Label, Device, InlineMediaUpload, ItemsPanel } from '../../../../../../../bpl-tools/Components';
 import { UNITS } from '../../../../utils/options';
 import { playerStyleOptions, alignmentOptions } from '../../../../utils/data';
 import TrackItemSettings from './TrackItemSettings';
@@ -9,7 +9,8 @@ import TrackItemSettings from './TrackItemSettings';
 const emptyTrack = { url: '', id: 0, title: '', artist: '', art: { url: '', id: 0 } };
 
 const General = ({ attributes, updateObj, setAttributes, device = 'desktop', activeIndex, setActiveIndex }) => {
-	const { behavior = {}, layout = {} } = attributes;
+	const { audio = {}, behavior = {}, layout = {} } = attributes;
+	const { url, trackTitle, artistName, albumArt } = audio;
 	const { autoPlay, loop, showDownload, showTimecode, showVolume, showSkip, skipSeconds = 10, showRestart, showStop, showRepeat, showSpeed, showRemaining, showSeek } = behavior;
 
 	const isMulti = layout.style === 'playlist' || layout.style === 'coverflow';
@@ -21,7 +22,7 @@ const General = ({ attributes, updateObj, setAttributes, device = 'desktop', act
 	};
 
 	return <>
-		{/* <PanelBody className='bPlPanelBody' title={__('Audio', 'b-blocks')} initialOpen={true}>
+		<PanelBody className='bPlPanelBody' title={__('Audio', 'b-blocks')} initialOpen={true}>
 			<Label className=''>{__('Audio File:', 'b-blocks')}</Label>
 			<InlineMediaUpload
 				value={url}
@@ -40,7 +41,7 @@ const General = ({ attributes, updateObj, setAttributes, device = 'desktop', act
 				onChange={(val) => updateObj('audio', { url: val || '', id: 0 }, 'albumArt')}
 				placeholder={__('Album art image URL', 'b-blocks')}
 			/>
-		</PanelBody> */}
+		</PanelBody>
 
 		<PanelBody className='bPlPanelBody' title={__('Tracks (playlist / coverflow)', 'b-blocks')} initialOpen={false}>
 			{!isMulti && (
@@ -54,7 +55,7 @@ const General = ({ attributes, updateObj, setAttributes, device = 'desktop', act
 				setAttributes={setAttributes}
 				arrKey='tracks'
 				newItem={emptyTrack}
-				itemLabel='Track'
+				itemLabel={__('Track', 'b-blocks')}
 				title='title'
 				design='sortable'
 				minItem={0}

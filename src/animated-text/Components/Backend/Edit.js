@@ -5,6 +5,7 @@ import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import { animateText } from '../../utils/animateText';
 import { prefix } from '../../utils/data';
+import oldClass from '../../../utils/oldClass';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId } = props;
@@ -27,7 +28,7 @@ const Edit = props => {
 			<Style attributes={attributes} id={id} />
 
 			<div className={prefix}>
-				<p className='bBlocksAnimatedTextContent content' ref={contentRef} />
+				<p className={`bBlocksAnimatedTextContent${oldClass('content')}`} ref={contentRef} />
 			</div>
 		</div>
 	</>;

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
+import oldClass from '../utils/oldClass';
 
 const FrontEnd = ({ attributes }) => {
     const { items, theme, customStyles } = attributes;
@@ -30,12 +31,10 @@ const FrontEnd = ({ attributes }) => {
         if (!root) return;
 
         const getItems = () => Array.from(root.querySelectorAll('[data-accordion-item]'));
-        const firstItem = getItems()?.[0];
-        if (firstItem) firstItem.classList.add('is-open');
         const closeItem = (item) => {
             const toggle = item.querySelector('[data-accordion-toggle]');
             const content = item.querySelector('[data-accordion-content]');
-            const icon = toggle?.querySelector('.accordion-icon');
+            const icon = toggle?.querySelector('.b-blocks-accordion-icon');
 
             if (!toggle || !content) return;
 
@@ -48,29 +47,20 @@ const FrontEnd = ({ attributes }) => {
         const openItem = (item) => {
             const toggle = item.querySelector('[data-accordion-toggle]');
             const content = item.querySelector('[data-accordion-content]');
-            const icon = toggle?.querySelector('.accordion-icon');
+            const icon = toggle?.querySelector('.b-blocks-accordion-icon');
 
             if (!toggle || !content) return;
 
             item.classList.add('is-open');
-            // content.style.maxHeight = content.scrollHeight + 'px';
             content.style.maxHeight = 'unset';
             toggle.setAttribute('aria-expanded', 'true');
             if (icon) icon.textContent = '−';
         };
 
 
-        getItems().forEach((item) => {
-            const content = item.querySelector('[data-accordion-content]');
-            if (!content) return;
+        // The first item starts open: its sign and aria-expanded say so too.
+        getItems().forEach((item, index) => 0 === index ? openItem(item) : closeItem(item));
 
-            if (item.classList.contains('is-open')) {
-                // content.style.maxHeight = content.scrollHeight + 'px';
-                content.style.maxHeight = 'unset';
-            } else {
-                content.style.maxHeight = '0';
-            }
-        });
         const onClick = (e) => {
             const toggle = e.target.closest('[data-accordion-toggle]');
             if (!toggle || !root.contains(toggle)) return;
@@ -98,7 +88,6 @@ const FrontEnd = ({ attributes }) => {
                 const open = root.querySelector('[data-accordion-item].is-open');
                 if (!open) return;
                 const content = open.querySelector('[data-accordion-content]');
-                // if (content) content.style.maxHeight = content.scrollHeight + 'px';
                 if (content) content.style.maxHeight = 'unset';
             }, 200);
         };
@@ -114,26 +103,26 @@ const FrontEnd = ({ attributes }) => {
     }, [accordionRef]);
 
     return <div ref={accordionRef} {...{
-        className: `b-blocks-accordion accordion-block accordion-theme-${theme}`,
+        className: `b-blocks-accordion b-blocks-accordion-theme-${theme}${oldClass(`accordion-block accordion-theme-${theme}`)}`,
         style: getInlineStyles()
     }}>
-        <div className="b-blocks-accordion-items accordion-items">
+        <div className={`b-blocks-accordion-items${oldClass('accordion-items')}`}>
             {items.map((item, index) => (
-                <div key={index} className="b-blocks-accordion-item accordion-item" data-accordion-item>
+                <div key={index} className={`b-blocks-accordion-item${oldClass('accordion-item')}`} data-accordion-item>
                     <button
-                        className="b-blocks-accordion-header accordion-header"
+                        className={`b-blocks-accordion-header${oldClass('accordion-header')}`}
                         data-accordion-toggle
                         type="button"
                         aria-expanded="false"
                     >
                         <span
                             dangerouslySetInnerHTML={{ __html: sanitizeHtml( item.title ) }}
-                            className="b-blocks-accordion-title accordion-title"
+                            className={`b-blocks-accordion-title${oldClass('accordion-title')}`}
                         />
-                        <span className="b-blocks-accordion-icon accordion-icon" aria-hidden="true">+</span>
+                        <span className={`b-blocks-accordion-icon${oldClass('accordion-icon')}`} aria-hidden="true">+</span>
                     </button>
-                    <div className="b-blocks-accordion-content accordion-content" data-accordion-content>
-                        <div className="b-blocks-accordion-text accordion-text">
+                    <div className={`b-blocks-accordion-content${oldClass('accordion-content')}`} data-accordion-content>
+                        <div className={`b-blocks-accordion-text${oldClass('accordion-text')}`}>
                             <div
                                 dangerouslySetInnerHTML={{ __html: sanitizeHtml( item.content ) }}
                             />

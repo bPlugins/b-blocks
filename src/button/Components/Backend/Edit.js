@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import Button from '../Common/Button';
 import Style from '../Common/Style';
 import Settings from './Settings/Settings';
+import oldClass from '../../../utils/oldClass';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId } = props;
@@ -17,12 +18,12 @@ const Edit = props => {
 		// Editor preview of the entrance effect (front end: assets/js/bblocks-reveal.js).
 		buttonEl.current.style.transitionDuration = `${(Number(animationDuration) || 0.4) * 1000}ms`;
 
-		btnClassList.remove('aos-init');
-		btnClassList.remove('aos-animate');
+		btnClassList.remove('bblocks-reveal-init');
+		btnClassList.remove('bblocks-reveal-show');
 
 		setTimeout(() => {
-			btnClassList.add('aos-init');
-			btnClassList.add('aos-animate');
+			btnClassList.add('bblocks-reveal-init');
+			btnClassList.add('bblocks-reveal-show');
 		}, 500);
 	}, [animationType, animationDuration]);
 
@@ -33,7 +34,7 @@ const Edit = props => {
 			<Style {...{ attributes, id: `block-${clientId}` }} />
 
 			<Button {...{ attributes, ref: buttonEl, isBackend: true }}>
-				<RichText className='bBlocksBtnText btnText' tagName='span' value={text} onChange={val => setAttributes({ text: val })} placeholder={__('Button Text', 'b-blocks')} />
+				<RichText className={`bBlocksBtnText${oldClass('btnText')}`} tagName='span' value={text} onChange={val => setAttributes({ text: val })} placeholder={__('Button Text', 'b-blocks')} />
 			</Button>
 		</div>
 	</>;

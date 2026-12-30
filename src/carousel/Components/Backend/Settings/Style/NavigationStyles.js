@@ -19,8 +19,8 @@ const NavigationStyles = ({ attributes, updateObj, device }) => {
     <BoxControl className='bPlMT10' label={<Flex>{__('Padding', 'b-blocks')} <Device /></Flex>} values={navigation[device].padding} onChange={val => updateObj('styles', val, 'navigation', device, 'padding')} />
 
     <ToggleGroupControl className='flex1 bPlMT10' style={{ padding: '2px' }} __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={normal} onChange={setNormal}>
-      <ToggleGroupControlOption label="Normal" value="normal" />
-      <ToggleGroupControlOption label="Hover" value="hover" />
+      <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value="normal" />
+      <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value="hover" />
     </ToggleGroupControl>
 
     <ColorControl label={__("Color", "b-blocks")} value={navigation[normal].color} onChange={val => updateObj('styles', val, 'navigation', normal, 'color')} />

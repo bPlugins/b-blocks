@@ -15,8 +15,6 @@
 	}
 
 	.b-blocks-expand-content-innerBlocks.is-clamped {
-		// max-height: var(--bb-ec-editor-preview-height, 200px);
-
 		// content + positioning only; height and gradient are emitted per
 		// instance (with the exact fade color) by Components/Common/Style.js.
 		&::after {

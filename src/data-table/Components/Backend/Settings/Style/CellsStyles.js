@@ -16,7 +16,7 @@ const CellsStyles = ({ attributes, updateObj, device }) => {
 
     <Typography value={cells.typography} onChange={val => updateObj('styles', val, 'cells', 'typography')} />
 
-    <BorderBoxControl label={__('Border', 'b-blocks')} onChange={val => updateObj('styles', val, 'cells', 'border')} values={cells.border} />
+    <BorderBoxControl label={__('Border', 'b-blocks')} onChange={val => updateObj('styles', val, 'cells', 'border')} value={cells.border} />
     
     <BoxControl className='bPlMT10' label={<Flex>{__('Border Radius', 'b-blocks')}<Device /></Flex>} values={cells[device].radius} onChange={val => updateObj('styles', val, 'cells', device, 'radius')} />
 
@@ -24,8 +24,8 @@ const CellsStyles = ({ attributes, updateObj, device }) => {
               <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => {
                 setNormal(val)
               }}>
-                <ToggleGroupControlOption label='Normal' value='normal' />
-                <ToggleGroupControlOption label='Hover' value='hover' />
+                <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
+                <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
     </ToggleGroupControl>  
     
     <ColorControl label={__('Odd Row Text Color', 'b-blocks')} value={cells.oddCell[normal].color} onChange={val => updateObj('styles', val, 'cells', 'oddCell', normal, 'color')} />

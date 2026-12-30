@@ -702,11 +702,7 @@
 		],
 		"html": false
 	},
-	"example": {
-		"attributes": {
-			"preview": true
-		}
-	},
+	"example": {},
 	"editorScript": [
 		"file:../index.js"
 	],

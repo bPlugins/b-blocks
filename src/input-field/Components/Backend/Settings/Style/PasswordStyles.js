@@ -17,9 +17,9 @@ const PasswordStyles = ({ attributes, updateObj, device }) => {
     <ColorControl label={__('Strong Password', 'b-blocks')} value={strength.colors.strong} onChange={val => updateObj('styles', val, 'password', 'strength', 'colors', 'strong')} defaultColor='#7cb305' />
     
     <ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={group} onChange={(val) => { setGroup(val) }} className="bPlMT10 bPlMB10" >
-      <ToggleGroupControlOption label="Container" value="container" />
-      <ToggleGroupControlOption label="Meter" value="meter" />
-      <ToggleGroupControlOption label="Text" value="text" />
+      <ToggleGroupControlOption label={__('Container', 'b-blocks')} value="container" />
+      <ToggleGroupControlOption label={__('Meter', 'b-blocks')} value="meter" />
+      <ToggleGroupControlOption label={__('Text', 'b-blocks')} value="text" />
     </ToggleGroupControl>
     {group === 'meter' && <Flex className='bPlMB10'>
       <Label className='flex2'>{__('Meter Gap', 'b-blocks')}</Label>

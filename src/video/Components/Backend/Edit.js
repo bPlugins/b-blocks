@@ -4,7 +4,6 @@ import { MediaPlaceholder } from '../../../../../bpl-tools/Components';
 
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
-// import Video from '../Common/Video';
 import VideoBackend from './VideoBackend';
 
 const Edit = props => {

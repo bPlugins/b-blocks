@@ -15,8 +15,8 @@ const Style = props => {
 			<ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => {
 				setNormal(val)
 			}}>
-				<ToggleGroupControlOption label='Default' value='normal' />
-				<ToggleGroupControlOption label='Hover' value='hover' />
+				<ToggleGroupControlOption label={__('Default', 'b-blocks')} value='normal' />
+				<ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
 			</ToggleGroupControl>
 
 			<Background label={__('Background', 'b-blocks')} value={styles[normal].bg} onChange={val => updateObj('styles', val, normal, 'bg')} />

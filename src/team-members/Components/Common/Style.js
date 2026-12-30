@@ -8,18 +8,18 @@ const Style = ({ attributes, id, itemId = 'teamMember' }) => {
 
 	const mainSl = `#${id}`;
 	const membersSl = `${mainSl} .${prefix}`;
-	const gMemberSl = `${membersSl} .teamMember`;
-	const gMemberDetailsSl = `${gMemberSl} .memberDetails`;
-	const gMemberSocialSl = `${gMemberDetailsSl} .memberSocial`;
+	const gMemberSl = `${membersSl} .bBlocksTeamMembersItem`;
+	const gMemberDetailsSl = `${gMemberSl} .bBlocksTeamMembersDetails`;
+	const gMemberSocialSl = `${gMemberDetailsSl} .bBlocksTeamMembersSocial`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 		${getTypoCSS('', nameTypo)?.googleFontLink}
 		${getTypoCSS('', titleTypo)?.googleFontLink}
 		${getTypoCSS('', bioTypo)?.googleFontLink}
-		${getTypoCSS(`${gMemberDetailsSl} .memberName`, nameTypo)?.styles}
-		${getTypoCSS(`${gMemberDetailsSl} .memberTitle`, titleTypo)?.styles}
-		${getTypoCSS(`${gMemberDetailsSl} .memberBio`, bioTypo)?.styles}
+		${getTypoCSS(`${gMemberDetailsSl} .bBlocksTeamMembersName`, nameTypo)?.styles}
+		${getTypoCSS(`${gMemberDetailsSl} .bBlocksTeamMembersTitle`, titleTypo)?.styles}
+		${getTypoCSS(`${gMemberDetailsSl} .bBlocksTeamMembersBio`, bioTypo)?.styles}
 
 		${membersSl}{
 			grid-gap: ${sanitizeCSSValue(rowGap)} ${sanitizeCSSValue(columnGap)};
@@ -28,27 +28,27 @@ const Style = ({ attributes, id, itemId = 'teamMember' }) => {
 			text-align: ${sanitizeCSSValue(textAlign)};
 			padding: ${getSpaceCSS(padding)};
 		}
-		${gMemberSl} .memberPhoto{
+		${gMemberSl} .bBlocksTeamMembersPhoto{
 			width: ${sanitizeCSSValue(photoWidth)};
 			margin: ${sanitizeCSSValue('horizontal' === layout ? '0 20px 0 0' : `${getSpaceCSS(photoMargin)}`)};
 		}
-		${gMemberDetailsSl} .memberName{
+		${gMemberDetailsSl} .bBlocksTeamMembersName{
 			margin: ${getSpaceCSS(nameMargin)};
 		}
-		${gMemberDetailsSl} .memberTitle{
+		${gMemberDetailsSl} .bBlocksTeamMembersTitle{
 			margin: ${getSpaceCSS(titleMargin)};
 		}
-		${gMemberDetailsSl} .memberSeparator{
+		${gMemberDetailsSl} .bBlocksTeamMembersSeparator{
 			margin: ${getSpaceCSS(sepMargin)};
 		}
-		${gMemberDetailsSl} .memberBio{
+		${gMemberDetailsSl} .bBlocksTeamMembersBio{
 			margin: ${getSpaceCSS(bioMargin)};
 		}
-		${gMemberSocialSl} .icon,
+		${gMemberSocialSl} .bBlocksTeamMembersIcon,
 		${gMemberSocialSl} .memberSocialAdd{
 			margin: ${getSpaceCSS(socialIconMargin)};
 		}
-		${gMemberSocialSl} .icon i,
+		${gMemberSocialSl} .bBlocksTeamMembersIcon i,
 		${gMemberSocialSl} .memberSocialAdd i{
 			font-size: ${sanitizeCSSValue(socialSize)};
 			width: ${sanitizeCSSValue(socialSize)};
@@ -58,8 +58,8 @@ const Style = ({ attributes, id, itemId = 'teamMember' }) => {
 			const { background, border, shadow, photoBorder, nameColor, titleColor, separator, bioColor, socialIconColors, iconStyle = {} } = item;
 
 			const memberSl = `${mainSl} #${itemId}-${index}`;
-			const memberDetailsSl = `${memberSl} .memberDetails`;
-			const memberSocialSl = `${memberDetailsSl} .memberSocial`;
+			const memberDetailsSl = `${memberSl} .bBlocksTeamMembersDetails`;
+			const memberSocialSl = `${memberDetailsSl} .bBlocksTeamMembersSocial`;
 
 			return `
 				${memberSl}{
@@ -67,19 +67,19 @@ const Style = ({ attributes, id, itemId = 'teamMember' }) => {
 					${getBorderCSS(border)}
 					box-shadow: ${sanitizeCSSValue(getMultiShadowCSS(shadow?.shadow || (shadow?.color ? [shadow] : shadow)))};
 				}
-				${memberSl} .memberPhoto{
+				${memberSl} .bBlocksTeamMembersPhoto{
 					${getBorderCSS(photoBorder)}
 				}
-				${memberDetailsSl} .memberName{
+				${memberDetailsSl} .bBlocksTeamMembersName{
 					color: ${sanitizeCSSValue(nameColor)};
 				}
-				${memberDetailsSl} .memberTitle{
+				${memberDetailsSl} .bBlocksTeamMembersTitle{
 					color: ${sanitizeCSSValue(titleColor)};
 				}
-				${memberSl} .memberSeparator{
+				${memberSl} .bBlocksTeamMembersSeparator{
 					${getSeparatorCSS({ ...separator, height: separator?.height && sanitizeCSSValue(separator.height), style: separator?.style && sanitizeCSSValue(separator.style), color: separator?.color && sanitizeCSSValue(separator.color) })}
 				}
-				${memberDetailsSl} .memberBio{
+				${memberDetailsSl} .bBlocksTeamMembersBio{
 					color: ${sanitizeCSSValue(bioColor)};
 				}
 				${memberSocialSl}{

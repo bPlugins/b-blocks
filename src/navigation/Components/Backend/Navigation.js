@@ -5,6 +5,7 @@ import { dispatch, select } from '@wordpress/data';
 
 import { prefix } from '../../utils/data';
 import useInnerTemplate from '../../../utils/useInnerTemplate';
+import oldClass from '../../../utils/oldClass';
 
 const withInspectorControls = createHigherOrderComponent((BlockEdit) => {
 	return (props) => {
@@ -17,13 +18,10 @@ const withInspectorControls = createHigherOrderComponent((BlockEdit) => {
 		const parentBlock = select('core/block-editor').getBlockParents(clientId);
 		let isParentBlockNavigation = false;
 
-		// let parentAttributes = {};
-
 		parentBlock.map((block) => {
 			const thisProps = select('core/block-editor').getBlock(block);
 			if (thisProps && thisProps.name == 'b-blocks/navigation') {
 				isParentBlockNavigation = true;
-				// parentAttributes = { ...thisProps.attributes };
 			}
 		});
 
@@ -46,9 +44,6 @@ const withInspectorControls = createHigherOrderComponent((BlockEdit) => {
 
 			if (inspector) {
 				setTimeout(() => {
-					// inspector.querySelector(
-					//	'.block-editor-block-card'
-					// ).style.display = 'none';
 
 					let nodes = inspector.children;
 
@@ -119,7 +114,6 @@ const Navigation = ({ attributes, clientId }) => {
 	const navRef = useRef();
 
 	const parentBlocks = select('core/block-editor').getBlocksByClientId(clientId)[0];
-	// const { replaceInnerBlocks, updateBlockAttributes } = dispatch('core/block-editor');
 	const { updateBlockAttributes } = dispatch('core/block-editor');
 
 	// A saved menu is not changed when the post is opened: its settings are written for a new menu, and when one of these changes.
@@ -147,7 +141,7 @@ const Navigation = ({ attributes, clientId }) => {
 	}, [settings]);
 	const align = layout.orientation === 'is-vertical' ? 'vertical-align-' + layout.verticalAlignment : 'horizontal-align-' + layout.alignment;
 
-	const className = `${orientation} ${displayMenu} ${isWrapMultipleLine ? '' : 'no-wrap'} ${align}`;
+	const className = `${orientation} ${prefix}-${displayMenu} ${isWrapMultipleLine ? '' : `${prefix}-no-wrap`} ${prefix}-${align}${oldClass(`${displayMenu} ${isWrapMultipleLine ? '' : 'no-wrap '}${align}`)}`;
 
 	return <div className={`${prefix} ${className}`}>
 		<InnerBlocks

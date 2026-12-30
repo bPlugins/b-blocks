@@ -10,7 +10,6 @@ import Style from './Style/Style';
 
 const defEnabled = {
 	dimension: ['padding', 'margin', 'width','height'],
-	// dimension: ['padding', 'margin', 'width', 'minWidth', 'maxWidth', 'height', 'minHeight', 'maxHeight'],
 	background: ['normal', 'hover', 'overlay'],
 	borderShadow: ['normal', 'hover', 'border', 'shadow'],
 	animation: true,

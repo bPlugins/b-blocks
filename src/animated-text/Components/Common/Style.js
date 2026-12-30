@@ -10,7 +10,7 @@ const Style = ({ attributes, id }) => {
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 		${getTypoCSS('', typography)?.googleFontLink}
-		${getTypoCSS(`${animatedTextSl} .content`, typography)?.styles}
+		${getTypoCSS(`${animatedTextSl} .bBlocksAnimatedTextContent`, typography)?.styles}
 
 		${animatedTextSl}{
 			text-align: ${sanitizeCSSValue(textAlign)};
@@ -18,7 +18,7 @@ const Style = ({ attributes, id }) => {
 			padding: ${getSpaceCSS(padding)};
 			${getBorderCSS(border)}
 		}
-		${animatedTextSl} .content{
+		${animatedTextSl} .bBlocksAnimatedTextContent{
 			color: ${sanitizeCSSValue(color)};
 		}
 		`.replace(/\s+/g, ' ')

@@ -1,3 +1,5 @@
+import oldClass from '../../../utils/oldClass';
+
 const FacebookBackend = ({ attributes, facebookKey }) => {
     const { facebook } = attributes;
 
@@ -7,17 +9,17 @@ const FacebookBackend = ({ attributes, facebookKey }) => {
         `&show_text=${facebook.fullPost}` +
         `&show_captions=${facebook.caption}` +
         `&autoplay=${facebook.autoPlay}` +
-        `&appId=${facebookKey}`;
+        (facebookKey ? `&appId=${facebookKey}` : '');
     const postSrc = `https://www.facebook.com/plugins/post.php?` +
         `href=${encodeURIComponent(facebook.url?.post || "")}` +
         `&width=${facebook.width || "500"}` +
         `&show_text=${facebook.fullPost}` +
-        `&appId=${facebookKey}`;
+        (facebookKey ? `&appId=${facebookKey}` : '');
 
     return (
         <div className={`b-blocks-facebookEmbed-wrapper ${facebook.alignment}`}>
             {facebook.type === "video" && (
-                <div className="bBlocksFacebookEmbedVideo fb-video-container">
+                <div className={`bBlocksFacebookEmbedVideo${oldClass('fb-video-container')}`}>
                     <iframe
                         src={videoSrc}
                         width={facebook.width || "500"}
@@ -31,7 +33,7 @@ const FacebookBackend = ({ attributes, facebookKey }) => {
                 </div>
             )}
             {facebook.type === "post" && (
-                <div className="bBlocksFacebookEmbedPost fb-post-container">
+                <div className={`bBlocksFacebookEmbedPost${oldClass('fb-post-container')}`}>
                     <iframe
                         src={postSrc}
                         width={facebook.width || "500"}

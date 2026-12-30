@@ -3,13 +3,14 @@ import SideImage from './SideImage';
 import Overlay from './Overlay';
 import { classNames } from '../../../utils/functions';
 import { prefix } from '../../../utils/data';
+import oldClass from '../../../../utils/oldClass';
 
 const SubLayout = ({ post, attributes }) => {
 	const { subLayout, content = { height: 'auto' } } = attributes;
 
 	const { id, thumbnail } = post;
-	const postClass = classNames(`${prefix}Article`, `${prefix}Article-${id}`, `${content?.height}ContentHeight`, {
-		'hasThumbnail': thumbnail.url
+	const postClass = classNames(`${prefix}Article`, `${prefix}Article-${id}`, `${prefix}-${content?.height}ContentHeight${oldClass(`${content?.height}ContentHeight`)}`, {
+		[`${prefix}-hasThumbnail${oldClass('hasThumbnail')}`]: thumbnail.url
 	});
 
 	switch (subLayout) {

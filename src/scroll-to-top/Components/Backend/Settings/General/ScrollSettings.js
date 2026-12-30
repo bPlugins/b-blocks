@@ -14,9 +14,9 @@ const ScrollSettings = (props) => {
     <Flex align="center">
     <Label className='flex1'>{<Flex>{__('Alignment', 'b-blocks')} <Device /></Flex>}</Label>
       <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={scroll[device].align} onChange={(val) => updateObj('scroll', val, device, 'align')}>
-        <ToggleGroupControlOptionIcon label="Left" value="flex-start" icon={LeftIcon} />
-        <ToggleGroupControlOptionIcon label="Center" value="center" icon={CenterIcon} />
-        <ToggleGroupControlOptionIcon label="Right" value="flex-end" icon={RightIcon} />
+        <ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value="flex-start" icon={LeftIcon} />
+        <ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value="center" icon={CenterIcon} />
+        <ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value="flex-end" icon={RightIcon} />
       </ToggleGroupControl>
     </Flex>
 

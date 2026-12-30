@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // eslint-disable-next-line no-console
             console.warn('Carousel: Invalid attributes JSON', e);
         }
-        const slidesHost = carousel.querySelector('.crb-carousel-slides');
+        const slidesHost = carousel.querySelector('.b-blocks-carousel-slides, .crb-carousel-slides');
         if (!slidesHost) return;
 
         createRoot(carousel).render(<>

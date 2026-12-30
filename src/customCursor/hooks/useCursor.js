@@ -15,18 +15,14 @@ export const useCursor = (eventEl = window) => {
 
         const handleMouseDown = () => setIsClicking(true);
         const handleMouseUp = () => setIsClicking(false);
-        // if (!eventEl) return;
         eventEl.addEventListener('mousemove', moveCursor);
         eventEl.addEventListener('mousedown', handleMouseDown);
         eventEl.addEventListener('mouseup', handleMouseUp);
-
-        // domEl.style.cursor = 'none';
 
         return () => {
             eventEl.removeEventListener('mousemove', moveCursor);
             eventEl.removeEventListener('mousedown', handleMouseDown);
             eventEl.removeEventListener('mouseup', handleMouseUp);
-            // domEl.style.cursor = 'auto';
         };
     }, [eventEl, cursorPosition]);
 

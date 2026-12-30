@@ -61,7 +61,7 @@ const EmojiStackSeparator = ({ attributes }) => {
                 const randomTranslateY = Math.random() * 20 - 10;
 
                 em.style.fontSize = `${sizeConfig.fontSize}rem`;
-                em.style.marginRight = `${sizeConfig.overlap}rem`;
+                em.style.marginInlineEnd = `${sizeConfig.overlap}rem`;
                 em.style.setProperty('--b-blocks-emoji-stack-separator-rotation', `${randomRotation}deg`);
                 em.style.setProperty('--b-blocks-emoji-stack-separator-index', j);
                 em.style.transform = `rotate(${randomRotation}deg) translateY(${randomTranslateY}px)`;

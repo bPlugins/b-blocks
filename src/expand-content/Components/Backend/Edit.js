@@ -27,7 +27,6 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 		<Settings attributes={attributes} setAttributes={setAttributes} updateObj={updateObj} />
 
 		<div {...useBlockProps()}>
-			{/* <style dangerouslySetInnerHTML={{ __html: css }} /> */}
 			<Style attributes={attributes} id={id} isBackend={true} />
 			<div>
 

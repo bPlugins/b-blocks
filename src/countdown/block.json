@@ -347,7 +347,6 @@
 	},
 	"example": {
 		"attributes": {
-			"preview": true,
 			"boxWidth": "120px",
 			"boxHeight": "100px",
 			"boxSpace": "15px",

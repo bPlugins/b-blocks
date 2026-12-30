@@ -18,9 +18,9 @@ const FieldStyles = ({ attributes, updateObj, device }) => {
     <Typography label={__('Typography', 'b-blocks')} value={inputField.typo} onChange={val=>updateObj('styles',val,'inputField','typo')} />
     
     <ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={group} onChange={(val) => { setGroup(val) }} className="bPlMT10" >
-      <ToggleGroupControlOption label="Normal" value="normal" />
-      <ToggleGroupControlOption label="Hover" value="hover" />
-      <ToggleGroupControlOption label="Focus" value="focus" />
+      <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value="normal" />
+      <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value="hover" />
+      <ToggleGroupControlOption label={__('Focus', 'b-blocks')} value="focus" />
     </ToggleGroupControl>
 
     <Background label={__('Background', 'b-blocks')} value={inputField[group].bg} onChange={val => updateObj('styles', val, 'inputField', group, 'bg')} isImage={false} />

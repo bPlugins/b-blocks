@@ -9,6 +9,7 @@ import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import { prefix } from '../../utils/data';
 import { withSelect } from '@wordpress/data';
+import oldClass from '../../../utils/oldClass';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, isSelected, device } = props;
@@ -21,37 +22,20 @@ const Edit = props => {
 	return <>
 		<Settings attributes={attributes} setAttributes={setAttributes} device={device} updateObj={updateObj} />
 
-		{/* <div {...useBlockProps()}>
-			<Style attributes={attributes} id={`block-${clientId}`} />
-
-			<div className={prefix}>
-				<div className='bBlocksBtn bBlocksFirstBtn firstBtn'>
-					<RichText className={`bBlocksBtnOne btnOne btn-${btnType}`} tagName='a' href={sanitizeURL(btnOneLink)} value={btnOne} onChange={val => setAttributes({ btnOne: val })} placeholder={__('First Button', 'b-blocks')} inlineToolbar />
-
-					{isSep && <div className='bBlocksBtnSeparator btnSeparator'>
-						{'text' === sepType ? <span>{sepText}</span> : 'icon' === sepType && sepIcon?.class ? <i className={sepIcon?.class}></i> : ''}
-					</div>}
-				</div>
-
-				<div className='bBlocksBtn bBlocksSecondBtn secondBtn'>
-					<RichText className={`bBlocksBtnTwo btnTwo btn-${btnType}`} tagName='a' href={sanitizeURL(btnTwoLink)} value={btnTwo} onChange={val => setAttributes({ btnTwo: val })} placeholder={__('Second Button', 'b-blocks')} inlineToolbar />
-				</div>
-			</div>
-		</div> */}
 		<div {...useBlockProps()}>
 			<Style attributes={attributes} id={`block-${clientId}`} />
 
-			<div className={`${prefix} layout-${layout}`}>
-				<div className='bBlocksBtn bBlocksFirstBtn firstBtn'>
-					<RichText className={`bBlocksBtnOne btnOne btn-${btnType}`} tagName='a' href={sanitizeURL(btnOneLink)} value={btnOne} onChange={val => setAttributes({ btnOne: val })} placeholder={__('First Button', 'b-blocks')} inlineToolbar />
+			<div className={`${prefix} ${prefix}Layout-${layout}${oldClass(`layout-${layout}`)}`}>
+				<div className={`bBlocksBtn bBlocksFirstBtn${oldClass('firstBtn')}`}>
+					<RichText className={`bBlocksBtnOne${oldClass(`btnOne btn-${btnType}`)}`} tagName='a' href={sanitizeURL(btnOneLink)} value={btnOne} onChange={val => setAttributes({ btnOne: val })} placeholder={__('First Button', 'b-blocks')} inlineToolbar />
 				</div>
 
-				{isSep && <div className='bBlocksBtnSeparator btnSeparator'>
+				{isSep && <div className={`bBlocksBtnSeparator${oldClass('btnSeparator')}`}>
 					{'text' === sepType ? <span>{sepText}</span> : 'icon' === sepType && sepIcon?.class ? <i className={sepIcon?.class}></i> : ''}
 				</div>}
 
-				<div className='bBlocksBtn bBlocksSecondBtn secondBtn'>
-					<RichText className={`bBlocksBtnTwo btnTwo btn-${btnType}`} tagName='a' href={sanitizeURL(btnTwoLink)} value={btnTwo} onChange={val => setAttributes({ btnTwo: val })} placeholder={__('Second Button', 'b-blocks')} inlineToolbar />
+				<div className={`bBlocksBtn bBlocksSecondBtn${oldClass('secondBtn')}`}>
+					<RichText className={`bBlocksBtnTwo${oldClass(`btnTwo btn-${btnType}`)}`} tagName='a' href={sanitizeURL(btnTwoLink)} value={btnTwo} onChange={val => setAttributes({ btnTwo: val })} placeholder={__('Second Button', 'b-blocks')} inlineToolbar />
 				</div>
 			</div>
 		</div>

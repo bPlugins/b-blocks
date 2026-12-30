@@ -73,11 +73,11 @@ class BBlocksCustomCursor{
 
 		// Saved from the dashboard's Custom Cursor page only.
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) ), 'bblocks_dashboard' ) ) {
-			wp_send_json_error( 'invalid request' );
+			wp_send_json_error( __( 'invalid request', 'b-blocks' ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( 'Unauthorized' );
+			wp_send_json_error( __( 'Unauthorized', 'b-blocks' ) );
 		}
 
 		$data = json_decode( sanitize_text_field( wp_unslash( $_POST['bBlocksCustomCursor'] ?? '' ) ), true );
@@ -102,7 +102,7 @@ class BBlocksCustomCursor{
 		// Read by the cursor on the site and in the editor (bblocks_cursor) and by the dashboard's playground.
 		$nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
 		if ( ! wp_verify_nonce( $nonce, 'bblocks_cursor' ) && ! wp_verify_nonce( $nonce, 'bblocks_dashboard' ) ) {
-			wp_send_json_error('invalid request');
+			wp_send_json_error(__( 'invalid request', 'b-blocks' ));
 		}
 
 		$data = get_option('bBlocks_custom_cursor_settings', []);
@@ -129,12 +129,27 @@ class BBlocksCustomCursor{
 
 		// On the site only when a site-wide cursor is set (a post with its own cursor loads it in bBlocksTheContent);
 		// in the editor always, for the cursor preview.
-		if ( is_admin() || ! empty( $settings ) ) {
+		if ( is_admin() || $this->isCursorSet( $settings ) ) {
 			wp_enqueue_script( 'bBlocks-cursor' );
 			wp_enqueue_style( 'bBlocks-cursor' );
 		}
 	}
 	
+	/** "Default" saves its settings too: only a shape, an image or a click effect needs the cursor's files. */
+	private function isCursorSet( $settings ) {
+		if ( ! is_array( $settings ) ) {
+			return false;
+		}
+
+		$source = $settings['source'] ?? '';
+		$shape  = isset( $settings['shape'] ) && is_array( $settings['shape'] ) ? $settings['shape'] : [];
+
+		return ! empty( $settings['effect']['type'] )
+			|| ( 'shape' === $source && ( ! empty( $shape['type'] ) || false === ( $settings['enableCursor'] ?? true ) ) )
+			|| ( 'predefined' === $source && ! empty( $shape['customImg']['img'] ) )
+			|| ( 'customUrl' === $source && ! empty( $shape['customImg']['url'] ) );
+	}
+
 	/**
 	 * The build's asset file for build/cursor/<name>.js: [ 'dependencies' => [...], 'version' => '...' ].
 	 */

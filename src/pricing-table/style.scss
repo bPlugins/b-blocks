@@ -25,21 +25,21 @@ $prefix: 'bBlocksPricingTable';
 			margin: 0;
 		}
 
-		.priceName {
+		.bBlocksPricingTableName {
 			font-size: 25px;
 			margin-bottom: 25px;
 		}
 
-		.priceAmountWrap {
+		.bBlocksPricingTableAmountWrap {
 			font-size: 22px;
 			margin-bottom: 25px;
 		}
 
-		.priceFeatures {
+		.bBlocksPricingTableFeatures {
 			display: inline-block;
 			margin: 0 auto auto auto;
 
-			.priceFeature {
+			.bBlocksPricingTableFeature {
 				display: flex;
 				align-items: center;
 				margin-bottom: 15px;
@@ -48,24 +48,24 @@ $prefix: 'bBlocksPricingTable';
 					margin-right: 10px;
 				}
 
-				.priceFeatureEnabled {
+				.bBlocksPriceFeatureEnabled {
 					width: 17px;
 					height: 17px;
 				}
 
-				.priceFeatureDisabled {
+				.bBlocksPriceFeatureDisabled {
 					width: 13px;
 					height: 19px;
 					margin-right: 14px;
 				}
 
-				.priceFeatureLabel {
+				.bBlocksPricingTableFeatureLabel {
 					font-size: 15px;
 				}
 			}
 		}
 
-		.priceLink {
+		.bBlocksPricingTableLink {
 			width: fit-content;
 			align-self: center;
 			display: inline-block;
@@ -78,7 +78,7 @@ $prefix: 'bBlocksPricingTable';
 		.bBlocksPricingTableItem {
 			position: relative;
 
-			.priceName {
+			.bBlocksPricingTableName {
 				position: absolute;
 				left: 0;
 				top: 0;
@@ -101,11 +101,11 @@ $prefix: 'bBlocksPricingTable';
 				}
 			}
 
-			.priceFeatures {
+			.bBlocksPricingTableFeatures {
 				margin-top: 100px;
 			}
 
-			.priceAmountWrap {
+			.bBlocksPricingTableAmountWrap {
 				font-size: 50px;
 				position: relative;
 				margin-top: 45px;
@@ -145,11 +145,11 @@ $prefix: 'bBlocksPricingTable';
 				z-index: -1;
 			}
 
-			.priceName {
+			.bBlocksPricingTableName {
 				font-size: 45px;
 			}
 
-			.priceAmountWrap {
+			.bBlocksPricingTableAmountWrap {
 				font-size: 24px;
 			}
 		}
@@ -166,11 +166,11 @@ $prefix: 'bBlocksPricingTable';
 		.bBlocksPricingTableItem {
 			margin-left: 60px;
 
-			.priceName {
+			.bBlocksPricingTableName {
 				font-size: 45px;
 			}
 
-			.priceAmountWrap {
+			.bBlocksPricingTableAmountWrap {
 				font-size: 24px;
 				line-height: 100%;
 				width: 300px;
@@ -186,11 +186,11 @@ $prefix: 'bBlocksPricingTable';
 				border-top-left-radius: 20px;
 				border-top-right-radius: 20px;
 
-				.priceAmount {
+				.bBlocksPricingTableAmount {
 					margin-right: 5px;
 				}
 
-				.pricePeriod {
+				.bBlocksPricingTablePeriod {
 					margin-left: 5px;
 				}
 			}

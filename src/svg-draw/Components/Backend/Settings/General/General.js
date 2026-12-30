@@ -25,7 +25,7 @@ const General = (props) => {
     return <>
         <PanelBody className='bPlPanelBody' title={__('Icon', 'b-blocks')} initialOpen={true} >
 
-            <SelectControl label={__('SVG Type', 'b-blocks')} labelPosition='left' options={[{ label: 'Icon', value: 'icon' }, { label: 'Custom SVG', value: 'custom' },]} value={icon.type.svgType} onChange={(value) => setAttributes({ icon: updateData(icon, value, 'type', 'svgType') })} />
+            <SelectControl label={__('SVG Type', 'b-blocks')} labelPosition='left' options={[{ label: __('Icon', 'b-blocks'), value: 'icon' }, { label: __('Custom SVG', 'b-blocks'), value: 'custom' },]} value={icon.type.svgType} onChange={(value) => setAttributes({ icon: updateData(icon, value, 'type', 'svgType') })} />
 
             {icon.type.svgType === 'custom' && (
                 <>
@@ -38,7 +38,7 @@ const General = (props) => {
                     <BButtonGroup label={__('Icon Type', 'b-blocks')} options={[{ label: __('Upload', 'b-blocks'), value: 'upload' }, { label: __('Library', 'b-blocks'), value: 'library' },]} value={icon.type.iconType} onChange={(value) => setAttributes({ icon: updateData(icon, value, 'type', 'iconType') })} />
 
                     {icon.type.iconType === 'upload' && <MediaArea types={['image/svg+xml']} onClick={enableSVGUpload} label={__('Upload SVG', 'b-blocks')} value={{ url: icon.upload }} default={cloudIcon} onChange={async (value) => {
-                        const svgStr = value?.url ? await svgSanitizer.sanitizeFile(value?.url) : '';
+                        const svgStr = value?.url ? svgSanitizer.sanitize(await (await fetch(value.url)).text()) : '';
                         setAttributes({ icon: updateData(icon, svgStr, 'upload') });
                     }} isSvgEnabled={true} />}
 
@@ -53,11 +53,11 @@ const General = (props) => {
 
             <NumberControl label={__('Fill Duration', 'b-blocks')} labelPosition='edge' value={options.duration} onChange={(value) => setAttributes({ options: updateData(options, value, 'duration') })} />
 
-            <small>Duration on SVG files (in ms)</small>
+            <small>{__('Duration on SVG files (in ms)', 'b-blocks')}</small>
             <NumberControl className='bPlMT10' label={__('Delay', 'b-blocks')} labelPosition='edge' value={options.delay} onChange={(value) => setAttributes({ options: updateData(options, value, 'delay') })} />
 
-            <small>Duration on SVG draws (in ms)</small>
-            <SelectControl className='bPlMT10 bPlMB10' label={__('Direction', 'b-blocks')} labelPosition='edge' options={[{ label: 'Normal', value: 'normal' }, { label: 'Reverse', value: 'reverse' }, { label: 'Alternate', value: 'alternate' },]} value={options.direction} onChange={(value) => setAttributes({ options: updateData(options, value, 'direction'), })} />
+            <small>{__('Duration on SVG draws (in ms)', 'b-blocks')}</small>
+            <SelectControl className='bPlMT10 bPlMB10' label={__('Direction', 'b-blocks')} labelPosition='edge' options={[{ label: __('Normal', 'b-blocks'), value: 'normal' }, { label: __('Reverse', 'b-blocks'), value: 'reverse' }, { label: __('Alternate', 'b-blocks'), value: 'alternate' },]} value={options.direction} onChange={(value) => setAttributes({ options: updateData(options, value, 'direction'), })} />
 
             <ToggleControl label={__('Repeat Drawing', 'b-blocks')} checked={options.repeat} value={options.repeat} onChange={(value) => setAttributes({ options: updateData(options, value, 'repeat') })} />
 

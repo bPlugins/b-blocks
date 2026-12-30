@@ -13,17 +13,17 @@ $green: #7cb305;
 	.b-blocks-input-field-container{
 		display: flex;
 		width: 100%;
-		&.label-position-top{
+		&.b-blocks-label-position-top{
 			flex-direction: column;
 		}
-		&.label-position-bottom{
+		&.b-blocks-label-position-bottom{
 			flex-direction: column-reverse;
 		}
-		&.label-position-left{
+		&.b-blocks-label-position-left{
 			flex-direction: row;
 			align-items: center;
 		}
-		&.label-position-right{
+		&.b-blocks-label-position-right{
 			flex-direction: row-reverse;
 			align-items: center;
 		}
@@ -81,16 +81,16 @@ $green: #7cb305;
 				width: 100%;
 				background-color: #e3e3e3;
 				transition: all 0.2s ease-in-out;
-				&.veryWeakPass{
+				&.b-blocks-input-field-veryWeakPass{
 					background-color: $red;
 				}
-				&.weakPass{
+				&.b-blocks-input-field-weakPass{
 					background-color: $orange;
 				}
-				&.mediumPass{
+				&.b-blocks-input-field-mediumPass{
 					background-color: $yellow;
 				}
-				&.strongPass{
+				&.b-blocks-input-field-strongPass{
 					background-color: $green;
 				}
 			}

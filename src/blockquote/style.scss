@@ -91,7 +91,8 @@
 	.bBlocks-blockquote-wrapper.bBlocks-blockquote-align-right { text-align: right; }
 
 	.bBlocks-blockquote-wrapper.bBlocks-blockquote-align-center .bBlocks-blockquote-caption { justify-content: center; }
-	.bBlocks-blockquote-wrapper.bBlocks-blockquote-align-right .bBlocks-blockquote-caption { justify-content: flex-end; }
+	.bBlocks-blockquote-wrapper.bBlocks-blockquote-align-left .bBlocks-blockquote-caption { justify-content: left; }
+	.bBlocks-blockquote-wrapper.bBlocks-blockquote-align-right .bBlocks-blockquote-caption { justify-content: right; }
 
 	// ---------- Layout: quotation ----------
 	// Large decorative ❝ SVG that sits in normal flow above the quote. Its

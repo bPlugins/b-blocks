@@ -6,7 +6,6 @@ import Style from './Style';
 
 
 const Settings = (props) => {
-	// const { alignment } = attributes
 	return <>
 		<InspectorControls>
 			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={[

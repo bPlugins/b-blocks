@@ -42,16 +42,16 @@ const ItemSettings = ({ attributes, setAttributes, index, updateObj }) => {
     <Label>{__('Icon Type', 'b-blocks')}</Label>
 
     <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={tab.iconType} onChange={(val) => updateObj('tabLists', val, index, 'iconType')}>
-      <ToggleGroupControlOption label='None' value='none' />
-      <ToggleGroupControlOption label='Library' value='library' />
-      <ToggleGroupControlOption label='Upload SVG' value='svg' />
+      <ToggleGroupControlOption label={__('None', 'b-blocks')} value='none' />
+      <ToggleGroupControlOption label={__('Library', 'b-blocks')} value='library' />
+      <ToggleGroupControlOption label={__('Upload SVG', 'b-blocks')} value='svg' />
     </ToggleGroupControl>
 
     {tab.iconType === 'library' && <IconLibrary className='bPlMT10' label={__('Icon Library', 'b-blocks')} value={tab.library} onChange={val => updateObj('tabLists', val, index, 'library')} />}
     {
       tab.iconType === 'svg' && <>
         <MediaArea className='bPlMT10' label={__('Upload SVG', 'b-blocks')} types={['image/svg+xml']} onClick={enableSVGUpload} value={{ url: tab.svg }} onChange={async (value) => {
-          const svgStr = value?.url ? await svgSanitizer.sanitizeFile(value?.url) : '';
+          const svgStr = value?.url ? svgSanitizer.sanitize(await (await fetch(value.url)).text()) : '';
           updateObj('tabLists', svgStr, index, 'svg');
         }} isSvgEnabled={true} />
       </>

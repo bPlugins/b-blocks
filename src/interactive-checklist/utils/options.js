@@ -1,6 +1,5 @@
 import { __ } from '@wordpress/i18n';
 
-export const prefix = 'bBlocksInteractiveChecklist';
 export const UNITS = [
 	{ label: 'px', value: 'px' },
 	{ label: 'em', value: 'em' },
@@ -23,12 +22,6 @@ export const HEADING_TAG_OPTIONS = [
 export const CHECKBOX_STYLE_OPTIONS = [
 	{ label: __( 'Square', 'b-blocks' ), value: 'square' },
 	{ label: __( 'Round', 'b-blocks' ), value: 'round' },
-];
-
-export const ALIGN_OPTIONS = [
-	{ label: __( 'Left', 'b-blocks' ), value: 'left' },
-	{ label: __( 'Center', 'b-blocks' ), value: 'center' },
-	{ label: __( 'Right', 'b-blocks' ), value: 'right' },
 ];
 
 export const newId = () => `item-${ Date.now().toString( 36 ) }-${ Math.random().toString( 36 ).slice( 2, 6 ) }`;

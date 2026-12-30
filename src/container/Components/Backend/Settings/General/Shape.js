@@ -12,7 +12,7 @@ const Shape = ({ attributes, setAttributes }) => {
 		<TabPanel className='bPlTabPanel small' activeClass='activeTab' tabs={shapeTabs}>{tab => <>
 			{'top' === tab.name && <ShapePanel
 				{...top}
-				labelPrefix='Top'
+				labelPrefix={__('Top', 'b-blocks')}
 				shape={shape}
 				attributes={attributes}
 				setAttributes={setAttributes}
@@ -22,7 +22,7 @@ const Shape = ({ attributes, setAttributes }) => {
 
 			{'bottom' === tab.name && <ShapePanel
 				{...bottom}
-				labelPrefix='Bottom'
+				labelPrefix={__('Bottom', 'b-blocks')}
 				shape={shape}
 				attributes={attributes}
 				setAttributes={setAttributes}

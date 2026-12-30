@@ -6,7 +6,7 @@ import AddToCart from './Components/Frontend/AddToCart';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 
 // Fonts load from Google Fonts only after an administrator turned on Settings → Privacy → Load Google Fonts (includes/RegisterBlocks.php prints the flag).
-setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
+setGoogleFonts(true === window.bBlocksGoogleFonts);
 
 const SELECTOR = '.wp-block-b-blocks-woo-add-to-cart[data-attributes]';
 

@@ -6,7 +6,7 @@ import Blockquote from './Components/Frontend/Blockquote';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 
 // Fonts load from Google Fonts only after an administrator turned on Settings → Privacy → Load Google Fonts (includes/RegisterBlocks.php prints the flag).
-setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
+setGoogleFonts(true === window.bBlocksGoogleFonts);
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	const blockquoteEls = document.querySelectorAll( '.wp-block-b-blocks-blockquote[data-attributes]' );

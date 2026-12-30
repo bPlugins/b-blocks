@@ -3,9 +3,6 @@ export const getPassLength = (password) => {
   if (password.length >= 6) {
     strength += 1;
   }
-  // if (/[a-z]/.test(password)) {
-  //   strength += 1;
-  // }
   if (/[A-Z]/.test(password)) {
     strength += 1;
   }

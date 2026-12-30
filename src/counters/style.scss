@@ -12,12 +12,12 @@
 			justify-content: center;
 		}
 
-		.counter {
+		.bBlocksCountersItem {
 			display: flex;
 			flex-direction: column;
 			justify-content: center;
 
-			.counterIcon {
+			.bBlocksCountersIcon {
 				margin-bottom: 5px;
 
 				i {
@@ -25,16 +25,16 @@
 				}
 			}
 
-			.counterNumber {
+			.bBlocksCountersNumber {
 				margin: 0;
 				margin-bottom: 10px;
 			}
 
-			.counterLabel {
+			.bBlocksCountersLabel {
 				margin: 0;
 			}
 
-			.counterIconLabel {
+			.bBlocksCountersIconLabel {
 				display: inline-flex;
 				align-items: center;
 				justify-content: center;

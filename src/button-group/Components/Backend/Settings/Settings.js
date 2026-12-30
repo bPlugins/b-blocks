@@ -10,8 +10,8 @@ import { primaryColor, secondaryColor } from '../../../../../../bpl-tools/utils/
 
 import { pluginSlug } from '../../../../utils/data';
 const sepTypes = [
-	{ label: 'Icon', value: 'icon', icon: 'Icon' },
-	{ label: 'Text', value: 'text', icon: 'Text' }
+	{ label: __('Icon', 'b-blocks'), value: 'icon', icon: 'Icon' },
+	{ label: __('Text', 'b-blocks'), value: 'text', icon: 'Text' }
 ];
 const btnGroupTabs = [
 	{ name: 'btn-one', title: __('Button One', 'b-blocks') },
@@ -33,8 +33,8 @@ const Settings = ({ attributes, setAttributes, device, updateObj }) => {
 					<Label className='flex1'>{__('Layout', 'b-blocks')}</Label>
 					<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={layout} onChange={(val) => setAttributes({ layout: val })}>
 
-						<ToggleGroupControlOption label="Vertical" value="column" />
-						<ToggleGroupControlOption label="Horizontal" value="row" />
+						<ToggleGroupControlOption label={__('Vertical', 'b-blocks')} value="column" />
+						<ToggleGroupControlOption label={__('Horizontal', 'b-blocks')} value="row" />
 
 					</ToggleGroupControl>
 				</Flex>
@@ -43,9 +43,9 @@ const Settings = ({ attributes, setAttributes, device, updateObj }) => {
 					<Flex><Label className='flex1'>{__('Alignment', 'b-blocks')}<Device /></Label></Flex>
 					<ToggleGroupControl className='flex1' size='default' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={alignment?.[device]?.vertical} onChange={(val) => updateObj('alignment', val, device, 'vertical')}>
 
-						<ToggleGroupControlOptionIcon label="Left" value="left" icon='editor-alignleft' />
-						<ToggleGroupControlOptionIcon label="Center" value="center" icon='editor-aligncenter' />
-						<ToggleGroupControlOptionIcon label="Right" value="right" icon='editor-alignright' />
+						<ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value="left" icon='editor-alignleft' />
+						<ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value="center" icon='editor-aligncenter' />
+						<ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value="right" icon='editor-alignright' />
 
 					</ToggleGroupControl>
 				</Flex>}
@@ -54,10 +54,10 @@ const Settings = ({ attributes, setAttributes, device, updateObj }) => {
 					<Flex><Label className='flex1'>{__('Alignment', 'b-blocks')}<Device /></Label></Flex>
 					<ToggleGroupControl className='flex1' size='default' __next40pxDefaultSize __nextHasNoMarginBottom isBlock isDeselectable value={alignment?.[device]?.horizontal} onChange={(val) => updateObj('alignment', val, device, 'horizontal')}>
 
-						<ToggleGroupControlOptionIcon label="Left" value="flex-start" icon='editor-alignleft' />
-						<ToggleGroupControlOptionIcon label="Center" value="center" icon='editor-aligncenter' />
-						<ToggleGroupControlOptionIcon label="Right" value="flex-end" icon='editor-alignright' />
-						<ToggleGroupControlOptionIcon label="Space Between" value="space-between" icon='editor-justify' />
+						<ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value="flex-start" icon='editor-alignleft' />
+						<ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value="center" icon='editor-aligncenter' />
+						<ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value="flex-end" icon='editor-alignright' />
+						<ToggleGroupControlOptionIcon label={__('Space Between', 'b-blocks')} value="space-between" icon='editor-justify' />
 
 					</ToggleGroupControl>
 				</Flex>}

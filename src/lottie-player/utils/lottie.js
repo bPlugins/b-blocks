@@ -90,7 +90,7 @@ export const loadFile = async (file, activeId = '') => {
 	// administrator allows them (Settings → Privacy & Data); other text uses the fonts of the page.
 	data.fonts?.list?.forEach(font => {
 		const isGoogle = ('g' === font.fOrigin || 1 === font.origin) && /^https:\/\/fonts\.googleapis\.com\//.test(font.fPath || '');
-		if (!isGoogle || !window.bBlocksGoogleFonts) font.fPath = '';
+		if (!isGoogle || true !== window.bBlocksGoogleFonts) font.fPath = '';
 	});
 
 	return { data, ids };

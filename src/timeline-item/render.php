@@ -8,19 +8,19 @@ $attributes = BBlocks\Inc\Sanitize::attributes( $attributes );
 
 $item = isset( $attributes['item'] ) && is_array( $attributes['item'] ) ? $attributes['item'] : array();
 
-$side = isset( $item['side'] ) ? sanitize_key( (string) $item['side'] ) : '';
+$side = isset( $item['side'] ) && is_string( $item['side'] ) ? sanitize_key( $item['side'] ) : '';
 $side = in_array( $side, array( 'left', 'right' ), true ) ? $side : '';
 
 // Empty means follow the parent Timeline, so only an explicit choice emits a
 // class. Mirrors getTimelineItemClasses in the parent's utils/functions.js.
-$arrowAlign = isset( $item['arrowAlign'] ) ? sanitize_key( (string) $item['arrowAlign'] ) : '';
+$arrowAlign = isset( $item['arrowAlign'] ) && is_string( $item['arrowAlign'] ) ? sanitize_key( $item['arrowAlign'] ) : '';
 $arrowAlign = in_array( $arrowAlign, array( 'start', 'center', 'end' ), true ) ? $arrowAlign : '';
 
 // The date is a RichText field, so it can carry inline formatting — bold,
 // links, colour. wp_kses_post keeps exactly what a post is allowed to hold
 // and strips the rest, matching how every other RichText in the plugin is
 // rendered.
-$date = isset( $attributes['date'] ) ? (string) $attributes['date'] : '';
+$date = isset( $attributes['date'] ) && is_string( $attributes['date'] ) ? $attributes['date'] : '';
 
 /**
  * The marker icon is an inline SVG from the bpl-tools icon library rather
@@ -89,7 +89,7 @@ $iconAllowed = array(
 	'polygon'  => $shapeAttr,
 );
 
-$icon = isset( $attributes['icon'] ) ? (string) $attributes['icon'] : '';
+$icon = isset( $attributes['icon'] ) && is_string( $attributes['icon'] ) ? $attributes['icon'] : '';
 
 $itemClasses = trim(
 	'b-blocks-timeline-item'

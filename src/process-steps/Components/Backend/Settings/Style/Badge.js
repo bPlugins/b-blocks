@@ -17,7 +17,7 @@ const Badge = ({ attributes, updateObj }) => {
 			options={BADGE_TYPE_OPTIONS}
 			onChange={(val) => updateObj('badge', val, 'type')}
 			help={type === 'icon'
-				? __('Add a Font Awesome class on each step in the Steps panel.', 'b-blocks')
+				? __('Choose an icon for each step in the Steps panel.', 'b-blocks')
 				: __('Numbers are auto-incremented starting at 1.', 'b-blocks')}
 			__nextHasNoMarginBottom
 		/>

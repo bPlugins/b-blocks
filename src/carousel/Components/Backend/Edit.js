@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
 
 import Settings from './Settings/Settings';
@@ -13,7 +14,6 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 import { A11y, Autoplay, Navigation, Pagination } from 'swiper/modules';
-// import { Swiper, SwiperSlide } from 'swiper/react';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import Swiper from 'swiper';
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
@@ -90,6 +90,14 @@ const Edit = props => {
 
 		swiperInstanceRef.current = new Swiper(el, {
 			modules: [A11y, Autoplay, Navigation, Pagination],
+			a11y: {
+				prevSlideMessage: __('Previous slide', 'b-blocks'),
+				nextSlideMessage: __('Next slide', 'b-blocks'),
+				firstSlideMessage: __('This is the first slide', 'b-blocks'),
+				lastSlideMessage: __('This is the last slide', 'b-blocks'),
+				/* translators: {{index}} is replaced by the number of the slide: keep it as it is */
+				paginationBulletMessage: __('Go to slide {{index}}', 'b-blocks')
+			},
 
 			slidesPerView: isVertical ? 'auto' : slideView,
 			spaceBetween: space,
@@ -157,7 +165,7 @@ const Edit = props => {
 			<Style attributes={attributes} id={`block-${clientId}`} isBackend={true} />
 			<div className="swiper-editor__controls" style={{ marginBottom: 10 }}>
 				<Button variant="primary" onClick={addSlide}>
-					+ Add Slide
+					{__('+ Add Slide', 'b-blocks')}
 				</Button>
 			</div>
 			<div className='bBlock-carousel-main-wrapper'>
@@ -165,7 +173,6 @@ const Edit = props => {
 					<div className='bBlocks-carousel-wrapper' style={style} ref={swiperWrapperRef}>
 						<div className="swiper" ref={swiperElRef}>
 							<div {...innerBlocksProps} />
-							{/* <div className="swiper-scrollbar" /> */}
 						</div>
 						{navigation.navigation && <><div className="swiper-button-prev" dangerouslySetInnerHTML={{ __html: sanitizeHtml( navigation.prevIcon.library ) }} />
 							<div className="swiper-button-next" dangerouslySetInnerHTML={{ __html: sanitizeHtml( navigation.nextIcon.library ) }} /></>}

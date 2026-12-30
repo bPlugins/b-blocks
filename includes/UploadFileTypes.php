@@ -54,6 +54,13 @@ class UploadFileTypes
 			return $data;
 		}
 
+		// The caller gave its own list of file types and this one is not on it (a form that takes images only): it stays refused.
+		if ( is_array( $mimes ) && ! array_filter( array_keys( $mimes ), static function ( $types ) use ( $ext ) {
+			return in_array( $ext, explode( '|', strtolower( (string) $types ) ), true );
+		} ) ) {
+			return $data;
+		}
+
 		// The name alone proves nothing: the file must be what its extension says. A binary 3D model starts with
 		// "glTF", a glTF text model is JSON with asset.version, a Lottie animation is JSON with "v" and "layers",
 		// and a .lottie file is a ZIP archive. Anything else is refused, like a type WordPress does not allow.

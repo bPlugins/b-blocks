@@ -21,7 +21,7 @@ const Edit = props => {
 
 	const updateObj = updateAttributes(attributes, setAttributes);
 	return <>
-		<Settings {...{ attributes, updateObj, facebookKey }} />
+		<Settings {...{ attributes, updateObj }} />
 
 		<div {...useBlockProps()}>
 			<Style attributes={attributes} id={`block-${clientId}`} />

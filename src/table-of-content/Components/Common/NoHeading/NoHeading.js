@@ -1,7 +1,9 @@
+import { __ } from '@wordpress/i18n';
+
 const NoHeading = () => {
     return <div style={{ padding: '14px' }}>
         <p style={{ margin: '0px' }}>
-            No headings were found on this page!
+            {__('No headings were found on this page!', 'b-blocks')}
         </p>
     </div>
 };

@@ -5,58 +5,58 @@
 		box-sizing: border-box;
 	}
 
-	&.horizontal {
-		.teamMember {
+	&.bBlocksTeamMembers-horizontal {
+		.bBlocksTeamMembersItem {
 			display: flex;
 			align-items: center;
 
-			.memberPhoto {
+			.bBlocksTeamMembersPhoto {
 				width: calc(38% - 20px);
 				max-width: 38%;
 			}
 
-			.memberDetails {
+			.bBlocksTeamMembersDetails {
 				padding: 0 20px 0 0;
 				width: 62%;
 			}
 		}
 	}
 
-	&.vertical {
-		.teamMember {
-			.memberDetails {
+	&.bBlocksTeamMembers-vertical {
+		.bBlocksTeamMembersItem {
+			.bBlocksTeamMembersDetails {
 				padding: 0 20px;
 			}
 		}
 	}
 
-	.teamMember {
+	.bBlocksTeamMembersItem {
 		position: relative;
 
-		.memberPhoto {
+		.bBlocksTeamMembersPhoto {
 			max-width: 100%;
 			height: auto;
 			display: inline-block;
 		}
 
-		.memberName {
+		.bBlocksTeamMembersName {
 			font-weight: 600;
 			margin: 0;
 		}
 
-		.memberTitle {
+		.bBlocksTeamMembersTitle {
 			margin: 0;
 		}
 
-		.memberSeparator {
+		.bBlocksTeamMembersSeparator {
 			display: inline-block;
 		}
 
-		.memberBio {
+		.bBlocksTeamMembersBio {
 			display: block;
 		}
 
-		ul.memberSocial {
+		ul.bBlocksTeamMembersSocial {
 			list-style-type: none;
 			line-height: 1;
 			margin: 0;

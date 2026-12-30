@@ -7,8 +7,8 @@ const Style = ({ attributes, id }) => {
 	const { textAlign, titleTypo, titleColor, titleMargin, separator, sepMargin, descTypo, descColor, descMargin } = attributes;
 
 	const headingSl = `#${id} .${prefix}`;
-	const titleSl = `${headingSl} .sectionHeadingTitle`;
-	const descSl = `${headingSl} .sectionHeadingDescription`;
+	const titleSl = `${headingSl} .bBlocksSectionHeadingTitle`;
+	const descSl = `${headingSl} .bBlocksSectionHeadingDescription`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
@@ -24,7 +24,7 @@ const Style = ({ attributes, id }) => {
 			${isValidCSS('color', titleColor)}
 			margin: ${getSpaceCSS(titleMargin)};
 		}
-		${headingSl} .sectionHeadingSeparator{
+		${headingSl} .bBlocksSectionHeadingSeparator{
 			${getSeparatorCSS({ ...separator, height: separator?.height && sanitizeCSSValue(separator.height), style: separator?.style && sanitizeCSSValue(separator.style), color: separator?.color && sanitizeCSSValue(separator.color) })}
 			margin: ${getSpaceCSS(sepMargin)};
 		}

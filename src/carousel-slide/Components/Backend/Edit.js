@@ -13,7 +13,6 @@ const Edit = props => {
 	const { attributes, clientId, innerBlocks, removeBlock } = props;
 
 	return <>
-		{/* <Settings {...{ attributes, setAttributes, updateObj }} /> */}
 
 		<div {...useBlockProps({ className: 'swiper-slide'})}>
 			<Style attributes={attributes} id={`block-${clientId}`} />

@@ -6,11 +6,8 @@ export const generalStyleTabs = [
 ];
 
 export const pathTypeOptions = [
-	{Label:__('Wave','b-blocks'),value:'wave'},
-	{Label:__('Arc','b-blocks'),value:'arc'},
-	{Label:__('Circle','b-blocks'),value:'circle'},
-	// {Label:__('Line','b-blocks'),value:'line'},
-	// {Label:__('Oval','b-blocks'),value:'oval'},
-	// {Label:__('Spiral','b-blocks'),value:'spiral'},
-	{Label:__('Custom','b-blocks'),value:'custom'}
+	{label:__('Wave','b-blocks'),value:'wave'},
+	{label:__('Arc','b-blocks'),value:'arc'},
+	{label:__('Circle','b-blocks'),value:'circle'},
+	{label:__('Custom','b-blocks'),value:'custom'}
 ]

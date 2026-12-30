@@ -7,13 +7,24 @@ if ( ! class_exists( 'BBlocksDocumentEmbedHandler' ) ) {
 	return;
 }
 
-$id = wp_unique_id( 'document-library-' );
+$id = wp_unique_id( 'bBlocksDocumentLibrary-' );
 // Texts are shown as text by the page script (React escapes them), so they are kept as written: run through the
 // HTML filter, "Report <final> & notes" would show as "Report  &amp; notes" on the page but as typed in the editor.
 $attributes = BBlocks\Inc\Sanitize::attributes( $attributes, [ 'title', 'description', 'author', 'category', 'date', 'size', 'text' ] );
 
 // Keys added to block.json after the block was saved.
 $attributes = BBlocksDocumentEmbedHandler::withDefaults( $attributes, $block->block_type );
+
+// The block's default texts are shown translated, the author's own as typed.
+if ( 'Document Library' === ( $attributes['header']['title'] ?? '' ) ) {
+	$attributes['header']['title'] = __( 'Document Library', 'b-blocks' );
+}
+if ( 'View' === ( $attributes['viewButton']['text'] ?? '' ) ) {
+	$attributes['viewButton']['text'] = __( 'View', 'b-blocks' );
+}
+if ( 'Download' === ( $attributes['downloadButton']['text'] ?? '' ) ) {
+	$attributes['downloadButton']['text'] = __( 'Download', 'b-blocks' );
+}
 
 // New badge: Media Library documents uploaded within this many days (0 = off). Worked out when the page is built,
 // so a cached page keeps its badges until the cache is refreshed.
@@ -121,5 +132,5 @@ BBlocksDocumentEmbedHandler::printLabels( 'b-blocks-document-library-view-script
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
 	<?php echo get_block_wrapper_attributes(); ?>
 	id='<?php echo esc_attr( $id ); ?>'
-	data-attributes='<?php echo esc_attr( wp_json_encode( $attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
+	data-attributes='<?php echo esc_attr( BBlocks\Inc\Sanitize::json( $attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT, false ) ); ?>'
 ></div>

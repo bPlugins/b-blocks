@@ -13,57 +13,53 @@ const Style = ({ attributes, id }) => {
 		${getTypoCSS('', degTypo)?.googleFontLink}
 		${getTypoCSS('', textTypo)?.googleFontLink}
 		${getTypoCSS('', expandedTypo)?.googleFontLink}
-		${getTypoCSS(`${mainEl} .layoutSection .bBlocksTestimonialsItem .name`, nameTypo)?.styles}
-		${getTypoCSS(`${mainEl} .layoutSection .bBlocksTestimonialsItem .deg`, degTypo)?.styles}
-		${getTypoCSS(`${mainEl} .layoutSection .bBlocksTestimonialsItem .reviewText`, textTypo)?.styles}
+		${getTypoCSS(`${mainEl} .bBlocksTestimonialsLayout .bBlocksTestimonialsItem .bBlocksTestimonialsName`, nameTypo)?.styles}
+		${getTypoCSS(`${mainEl} .bBlocksTestimonialsLayout .bBlocksTestimonialsItem .bBlocksTestimonialsDeg`, degTypo)?.styles}
+		${getTypoCSS(`${mainEl} .bBlocksTestimonialsLayout .bBlocksTestimonialsItem .bBlocksTestimonialsReviewText`, textTypo)?.styles}
 
-		${mainEl} .slider-layout .swiper-slide {
+		${mainEl} .bBlocksTestimonialsLayout-slider .swiper-slide {
 			 
 		} 
 
-		${mainEl} .layoutSection {
+		${mainEl} .bBlocksTestimonialsLayout {
 			grid-gap: ${sanitizeCSSValue(rowGap)} ${sanitizeCSSValue(columnGap)};
 		}
 
-		${mainEl} .theme_2 .bBlocksTestimonialsItem .bBlocksTestimonialsTop, ${mainEl} .masonry .bBlocksTestimonialsItem .bBlocksTestimonialsTop {
+		${mainEl} .bBlocksTestimonialsTheme-theme_2 .bBlocksTestimonialsItem .bBlocksTestimonialsTop {
 			background:${sanitizeCSSValue(grid2Bg)};
 			padding:${sanitizeCSSValue(getBoxValue(grid2Padding))};
 		}
 
-		${mainEl} .masonry .bBlocksTestimonialsItem .bBlocksTestimonialsTop::after {
-			border-right: 27px solid ${sanitizeCSSValue(grid2Bg)};
-		}
-
-		${mainEl} .theme_4 .bBlocksTestimonialsItem .bBlocksTestimonialsBottom{
+		${mainEl} .bBlocksTestimonialsTheme-theme_4 .bBlocksTestimonialsItem .bBlocksTestimonialsBottom{
 			border-top:${sanitizeCSSValue(border?.width)} ${sanitizeCSSValue(border?.style)} ${sanitizeCSSValue(border?.color)};
 		}
 
-		${mainEl} .theme_4 .bBlocksTestimonialsItem .bBlocksTestimonialsInfo {
-			border-left: ${sanitizeCSSValue(border?.width)} ${sanitizeCSSValue(border?.style)} ${sanitizeCSSValue(border?.color)};
+		${mainEl} .bBlocksTestimonialsTheme-theme_4 .bBlocksTestimonialsItem .bBlocksTestimonialsInfo {
+			border-inline-start: ${sanitizeCSSValue(border?.width)} ${sanitizeCSSValue(border?.style)} ${sanitizeCSSValue(border?.color)};
 		}
 
-		${mainEl} .layoutSection .bBlocksTestimonialsItem {
+		${mainEl} .bBlocksTestimonialsLayout .bBlocksTestimonialsItem {
 			background:${sanitizeCSSValue(background)};
 			padding:${sanitizeCSSValue(getBoxValue(padding))};
 			${getBorderCSS(border)};
 			box-shadow: ${sanitizeCSSValue(getShadowCSS(shadow))};
 		}
  
-		${mainEl} .layoutSection .bBlocksTestimonialsItem .img{
+		${mainEl} .bBlocksTestimonialsLayout .bBlocksTestimonialsItem .bBlocksTestimonialsImg{
 			width:${sanitizeCSSValue(image?.width)}px;
 			height:${sanitizeCSSValue(image?.height)}px;
 			${getBorderCSS(imgBorder)};
 		}
 
-		${mainEl} .layoutSection .bBlocksTestimonialsItem .name{
+		${mainEl} .bBlocksTestimonialsLayout .bBlocksTestimonialsItem .bBlocksTestimonialsName{
 			color:${sanitizeCSSValue(nameColor)};
 		}
 
-		${mainEl} .layoutSection .bBlocksTestimonialsItem .deg{
+		${mainEl} .bBlocksTestimonialsLayout .bBlocksTestimonialsItem .bBlocksTestimonialsDeg{
 			color:${sanitizeCSSValue(degColor)};
 		}
 
-		${mainEl} .layoutSection .bBlocksTestimonialsItem .reviewText{
+		${mainEl} .bBlocksTestimonialsLayout .bBlocksTestimonialsItem .bBlocksTestimonialsReviewText{
 			color:${sanitizeCSSValue(textColor)};
 		}
 

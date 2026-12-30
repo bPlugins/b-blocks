@@ -61,7 +61,7 @@ const TextPath = ({
 	const customSvg = type==='custom'? iconType==='library'? pathIcon.library : pathIcon.upload : '' 
 
 	const pathId = useMemo(
-		() => `textPath-${Math.random().toString(36).slice(2)}`,
+		() => `bBlocksTextPathLine-${Math.random().toString(36).slice(2)}`,
 		[]
 	);
 
@@ -169,12 +169,11 @@ const TextPath = ({
 			className="b-blocks-text-path-container"
 		>
 			<svg
-				// width={pathSize}
-				// height={pathSize}
 				viewBox={svgViewBox}
 				style={{
-					// transform: `rotate(${rotate}deg)`,
 					transition: "transform 0.3s ease",
+					// The path starts on the left, so the text does too. Arabic or Hebrew letters still run their own way.
+					direction: 'ltr',
 				}}
 				className="b-blocks-text-path-svg"
 			>
@@ -218,18 +217,9 @@ const TextPath = ({
 				<text
 					className='b-blocks-text-path-title'
 					textAnchor={alignment}
-					// style={{
-					// 	transition: "fill 0.3s ease, font-size 0.3s ease",
-					// 	fontSize: isHovered ? fontSize * 1.05 : fontSize,
-					// }}
 				>
 					<textPath
 						href={`#${pathId}`}
-						// startOffset={
-						// 	typeof startOffset === "number"
-						// 		? `${startOffset * 100}%`
-						// 		: startOffset
-						// }
 						startOffset={path.staringPoint}
 						style={{ textAnchor: alignment }}
 					>

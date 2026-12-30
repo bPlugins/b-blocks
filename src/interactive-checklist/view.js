@@ -1,3 +1,4 @@
+import '../utils/i18nFallback';
 import { createRoot } from 'react-dom/client';
 
 import './style.scss';
@@ -6,7 +7,7 @@ import Checklist from './Components/Frontend/Checklist';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 
 // Fonts load from Google Fonts only after an administrator turned on Settings → Privacy → Load Google Fonts (includes/RegisterBlocks.php prints the flag).
-setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
+setGoogleFonts(true === window.bBlocksGoogleFonts);
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	const els = document.querySelectorAll( '.wp-block-b-blocks-interactive-checklist[data-attributes]' );

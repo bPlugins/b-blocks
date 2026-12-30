@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import metadata from '../block.json';
 
 const box = ( top, right = top, bottom = top, left = right ) => ( { top, right, bottom, left } );
@@ -81,12 +82,12 @@ const shipped = () => Object.fromEntries(
 export const presets = {
 
 	default: {
-		label: 'Default',
+		label: __('Default', 'b-blocks'),
 		attributes: shipped()
 	},
 
 	editorial: {
-		label: 'Editorial',
+		label: __('Editorial', 'b-blocks'),
 		attributes: {
 			layout: {
 				actionPosition: 'below', actionAlign: 'center',
@@ -128,7 +129,7 @@ export const presets = {
 	},
 
 	catalogue: {
-		label: 'Catalogue',
+		label: __('Catalogue', 'b-blocks'),
 		attributes: {
 			layout: {
 				actionPosition: 'overlay', actionAlign: 'right',
@@ -169,7 +170,7 @@ export const presets = {
 	},
 
 	bold: {
-		label: 'Bold',
+		label: __('Bold', 'b-blocks'),
 		attributes: {
 			layout: {
 				actionPosition: 'overlay', actionAlign: 'bottom',
@@ -198,7 +199,7 @@ export const presets = {
 	},
 
 	soft: {
-		label: 'Soft',
+		label: __('Soft', 'b-blocks'),
 		attributes: {
 			layout: {
 				actionPosition: 'below', actionAlign: 'center',
@@ -225,7 +226,7 @@ export const presets = {
 		}
 	},
 	storefront: {
-		label: 'Storefront',
+		label: __('Storefront', 'b-blocks'),
 		attributes: {
 			layout: {
 				actionPosition: 'split', actionAlign: 'center',

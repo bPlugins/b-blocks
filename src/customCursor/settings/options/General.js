@@ -10,7 +10,6 @@ const General = (props) => {
   const { enableCursor = true } = csbAvScrData || {};
   return (
     <TabPanel className='bPlTabPanel mini bPlMT10' activeClass='activeTab' tabs={cursorShapeTabs} onSelect={tabController}
-    // initialTabName='effect'
     >
       {
         (tab) => <>

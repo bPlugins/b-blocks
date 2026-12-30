@@ -6,4 +6,4 @@ export const generalStyleTabs = [
 	{ name: 'advanced', title: __('Advanced', 'b-blocks') }
 ];
 
-export const pageAlignOptions = [{ label: "Left", value: "left", icon: alignLeftIcon }, { label: "Center", value: "center", icon: alignCenterIcon }, { label: "Right", value: "right", icon: alignRightIcon }]
+export const pageAlignOptions = [{ label: __('Left', 'b-blocks'), value: "left", icon: alignLeftIcon }, { label: __('Center', 'b-blocks'), value: "center", icon: alignCenterIcon }, { label: __('Right', 'b-blocks'), value: "right", icon: alignRightIcon }]

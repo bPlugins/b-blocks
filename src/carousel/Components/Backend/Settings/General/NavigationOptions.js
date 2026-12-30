@@ -14,7 +14,7 @@ const NavigationOptions = ({ attributes, updateObj, device }) => {
       <IconLibrary className='bPlMT10' label={__('Prev Icon', 'b-blocks')} value={navigation.prevIcon.library} onChange={val => updateObj('navigation', val, 'prevIcon', 'library')} />
         <IconLibrary className='bPlMT10' label={__('Next Icon', 'b-blocks')} value={navigation.nextIcon.library} onChange={val => updateObj('navigation', val, 'nextIcon', 'library')} />
         <br />
-        <b>Position X</b>
+        <b>{__('Position X', 'b-blocks')}</b>
         <Flex>
           <Label className='bPlMB0 flex2'>{__('Prev Position', 'b-blocks')} <Device /></Label>
           <UnitControl className='flex1' value={navigationStye[device].arrow.positionX.prev} onChange={val => updateObj('styles', val, 'navigation', device, 'arrow', 'positionX', 'prev')} />
@@ -24,7 +24,7 @@ const NavigationOptions = ({ attributes, updateObj, device }) => {
           <UnitControl className='flex1' value={navigationStye[device].arrow.positionX.next} onChange={val => updateObj('styles', val, 'navigation', device, 'arrow', 'positionX', 'next')} />
         </Flex>
 
-        <b>Position Y</b>
+        <b>{__('Position Y', 'b-blocks')}</b>
 
         <Flex>
           <Label className='bPlMB0 flex2'>{__('Prev Position', 'b-blocks')} <Device /></Label>

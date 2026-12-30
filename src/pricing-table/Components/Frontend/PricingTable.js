@@ -4,12 +4,13 @@ import { sanitizeHTML, sanitizeURL } from '../../../../../bpl-tools/utils/common
 
 import PriceFeatures from '../Common/PriceFeatures';
 import { prefix } from '../../utils/data';
+import oldClass from '../../../utils/oldClass';
 
 const PricingTable = ({ attributes, id, itemId, isBasic, isStandard, isUltimate }) => {
 	const { pricingTables, columns } = attributes;
 
 	useEffect(() => {
-		const priceFeaturesAll = document.querySelectorAll(`#${id} .bBlocksPricingTableItem .priceFeatures`);
+		const priceFeaturesAll = document.querySelectorAll(`#${id} .bBlocksPricingTableItem .bBlocksPricingTableFeatures`);
 		const priceFeaturesHeight = [];
 
 		priceFeaturesAll?.forEach(priceFeatures => {
@@ -38,26 +39,26 @@ const PricingTable = ({ attributes, id, itemId, isBasic, isStandard, isUltimate 
 			}
 		}, []);
 
-		const priceAmountEl = <span className='bBlocksPricingTableAmount priceAmount'>{priceCurrency}{price}</span>;
-		const pricePeriodEl = <span className='bBlocksPricingTablePeriod pricePeriod' dangerouslySetInnerHTML={{ __html: sanitizeHTML(period) }} />;
+		const priceAmountEl = <span className={`bBlocksPricingTableAmount${oldClass('priceAmount')}`}>{priceCurrency}{price}</span>;
+		const pricePeriodEl = <span className={`bBlocksPricingTablePeriod${oldClass('pricePeriod')}`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(period) }} />;
 
 		return <div key={index} id={`${itemId}-${index}`}>
-			<div className='bBlocksPricingTableItem priceItem' ref={priceTableEl}>
-				<h3 className='bBlocksPricingTableName priceName' dangerouslySetInnerHTML={{ __html: sanitizeHTML(name) }} />
+			<div className={`bBlocksPricingTableItem${oldClass('priceItem')}`} ref={priceTableEl}>
+				<h3 className={`bBlocksPricingTableName${oldClass('priceName')}`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(name) }} />
 
-				{isStandard || isUltimate ? <div className='bBlocksPricingTableAmountWrap priceAmountWrap' ref={priceAmountWrapEl}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}
+				{isStandard || isUltimate ? <div className={`bBlocksPricingTableAmountWrap${oldClass('priceAmountWrap')}`} ref={priceAmountWrapEl}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}
 
 				<PriceFeatures features={features} />
 
-				{!isStandard && !isUltimate ? <div className='bBlocksPricingTableAmountWrap priceAmountWrap'>{priceAmountEl}</div> : ''}
+				{!isStandard && !isUltimate ? <div className={`bBlocksPricingTableAmountWrap${oldClass('priceAmountWrap')}`}>{priceAmountEl}</div> : ''}
 				{!isBasic && <br />}
 
-				{linkLabel && <a className='bBlocksPricingTableLink priceLink' href={sanitizeURL(link)} dangerouslySetInnerHTML={{ __html: sanitizeHTML(linkLabel) }} />}
+				{linkLabel && <a className={`bBlocksPricingTableLink${oldClass('priceLink')}`} href={sanitizeURL(link)} dangerouslySetInnerHTML={{ __html: sanitizeHTML(linkLabel) }} />}
 			</div>
 		</div>;
 	}
 
-	return <div className={`${prefix} columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`}>
+	return <div className={`${prefix} bBlocksColumns-${columns.desktop} bBlocksColumnsTablet-${columns.tablet} bBlocksColumnsMobile-${columns.mobile}${oldClass(`columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile}`)}`}>
 		{pricingTables?.map((priceTable, index) => <PriceTable key={index} priceTable={priceTable} index={index} />)}
 	</div>
 }

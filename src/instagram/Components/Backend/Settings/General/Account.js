@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, PanelBody, __experimentalNumberControl as NumberControl } from '@wordpress/components';
 
 import { Label } from '../../../../../../../bpl-tools/Components';
 
-// import { apiSettingsPage } from '../../../../../utils/data';
-import { clearFeedCache, getAccount } from '../../../../utils/fetch';
+import { clearFeedCache } from '../../../../utils/fetch';
 import { Flex } from '@wordpress/components';
 
 /**
@@ -13,28 +12,10 @@ import { Flex } from '@wordpress/components';
  * It is never stored in the block attributes or exposed on a published page.
  */
 
-const Account = ({ attributes, updateObj, instagramKey = '' }) => {
+const Account = ({ attributes, updateObj }) => {
 	const { source = {} } = attributes;
 
-	// eslint-disable-next-line no-unused-vars
-	const [hasToken, setHasToken] = useState(Boolean(instagramKey));
-	const [status, setStatus] = useState(instagramKey ? '' : 'loading');
-
-	useEffect(() => {
-		let live = true;
-
-		if (instagramKey) {
-			setHasToken(true);
-			setStatus('');
-			return;
-		}
-
-		getAccount()
-			.then((data) => live && (setHasToken(Boolean(data?.hasToken)), setStatus('')))
-			.catch((error) => live && setStatus(error.message));
-
-		return () => { live = false; };
-	}, [instagramKey]);
+	const [status, setStatus] = useState('');
 
 	const refresh = () => {
 		setStatus('clearing');
@@ -45,23 +26,6 @@ const Account = ({ attributes, updateObj, instagramKey = '' }) => {
 	};
 
 	return <PanelBody className='bPlPanelBody' title={__('Account', 'b-blocks')} initialOpen={true}>
-		{/* {hasToken ? (
-			<Notice status='success' isDismissible={false}>
-				{__('Using the access token from', 'b-blocks')}{' '}
-				<a href={apiSettingsPage} target='_blank' rel='noopener noreferrer'>
-					{__('Dashboard → Settings → API Integrations', 'b-blocks')}
-				</a>.
-			</Notice>
-		) : (
-			'loading' !== status && <Notice className='bPlMB10' status='warning' isDismissible={false}>
-				{__('Add your Instagram Access Token in', 'b-blocks')}{' '}
-				<a href={apiSettingsPage} target='_blank' rel='noopener noreferrer'>
-					{__('Dashboard → Settings → API Integrations', 'b-blocks')}
-				</a>{' '}
-				{__('to load your feed.', 'b-blocks')}
-			</Notice>
-		)} */}
-
 		<Flex className='bPlMT10'>
 			<Label className=''>{__('Posts To Fetch', 'b-blocks')}</Label>
 
@@ -76,7 +40,7 @@ const Account = ({ attributes, updateObj, instagramKey = '' }) => {
 			<NumberControl value={source.cacheMinutes} onChange={(val) => updateObj('source', parseInt(val, 10) || 0, 'cacheMinutes')} min={0} max={10080} />
 		</Flex>
 
-		<small>{__('Zero fetches on every page load, which Instagram rate-limits. Thirty minutes suits most feeds.', 'b-blocks')}</small>
+		<small>{__('How long the feed is kept before it is fetched again. Visitors get a new feed after 5 minutes at the earliest, also when you enter less. Thirty minutes suits most feeds.', 'b-blocks')}</small>
 
 		{window.bBlocksInstagram?.canClear && <Button className='bPlMT10' variant='secondary' onClick={refresh} disabled={'clearing' === status}>
 			{'clearing' === status ? __('Clearing…', 'b-blocks') : __('Clear Cached Feed', 'b-blocks')}

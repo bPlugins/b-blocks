@@ -1,7 +1,5 @@
 import { __ } from '@wordpress/i18n';
 
-export const prefix = 'b-blocks-audio-player';
-
 export const playerStyleOptions = [
 	{ label: __( 'Bar (compact)', 'b-blocks' ), value: 'bar' },
 	{ label: __( 'Card (album art top)', 'b-blocks' ), value: 'card' },

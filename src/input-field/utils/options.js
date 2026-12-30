@@ -7,14 +7,7 @@ export const generalStyleTabs = [
 	{ name: 'style', title: __('Style', 'b-blocks') }
 ];
 
-export const inputType = [
-	{ label: __('Text', 'b-blocks'), value: 'text' },
-	{ label: __('Email', 'b-blocks'), value: 'email' },
-	{ label: __('Password', 'b-blocks'), value: 'password' },
-	{ label: __('URL', 'b-blocks'), value: 'url' }
-]
-
-// Grouped list for the Field Type select. `pro` types arrive in a later phase.
+// Grouped list for the Field Type select.
 export const typeGroups = [
 	{
 		label: __('Basic', 'b-blocks'), types: [

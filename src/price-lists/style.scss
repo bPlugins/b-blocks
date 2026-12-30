@@ -5,28 +5,28 @@
 		box-sizing: border-box;
 	}
 
-	&.horizontal {
+	&.bBlocksPriceLists-horizontal {
 		.bBlocksPriceListsItem {
 			display: flex;
 			align-items: center;
 
-			.productImage {
+			.bBlocksPriceListsImage {
 				width: 40%;
 			}
 
-			.productDetails {
+			.bBlocksPriceListsDetails {
 				padding: 0 20px 0 0;
 			}
 		}
 	}
 
-	&.vertical {
+	&.bBlocksPriceLists-vertical {
 		.bBlocksPriceListsItem {
-			.productDetails {
+			.bBlocksPriceListsDetails {
 				padding: 0 20px;
 			}
 
-			.productSeparator {
+			.bBlocksPriceListsSeparator {
 				left: 50%;
 				transform: translateX(-50%);
 			}
@@ -36,21 +36,21 @@
 	.bBlocksPriceListsItem {
 		position: relative;
 
-		.productImage {
+		.bBlocksPriceListsImage {
 			width: auto;
 			max-width: 100%;
 			height: auto;
 		}
 
-		.productName {
+		.bBlocksPriceListsName {
 			margin: 0;
 		}
 
-		.productDescription {
+		.bBlocksPriceListsDescription {
 			margin: 0;
 		}
 
-		.productSeparator {
+		.bBlocksPriceListsSeparator {
 			position: absolute;
 			bottom: 0;
 		}

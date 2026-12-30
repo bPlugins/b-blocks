@@ -15,8 +15,6 @@ const AutoPlay = ({ attributes, updateObj }) => {
     
     <ToggleControl label={__('Pause On Hover', 'b-blocks')} value={autoplay.isPauseOnHover} checked={autoplay.isPauseOnHover} onChange={val => updateObj('autoplay', val, 'isPauseOnHover')} />
     
-    {/* <SelectControl label={__('Easing: ', 'b-blocks')} value={autoplay.easing} onChange={val => updateObj('autoplay', val, 'easing')} options={easingOptions} /> */}
-
   </PanelBody>
 };
 

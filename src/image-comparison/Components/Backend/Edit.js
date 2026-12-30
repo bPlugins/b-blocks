@@ -7,6 +7,7 @@ import { withSelect } from '@wordpress/data';
 import { ImageCompare } from '../Common/ImageCompare';
 import Style from '../Common/Style';
 import Settings from './Settings/Settings';
+import oldClass from '../../../utils/oldClass';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, device } = props;
@@ -15,9 +16,9 @@ const Edit = props => {
 	const { url: bImgURL, alt: bImgAlt, title: bImgTitle } = beforeImg || {};
 	const { url: aImgURL, alt: aImgAlt, title: aImgTitle } = afterImg || {};
 
-	const beforeLabelEl = isLabel && <RichText className={`b-blocks-label b-blocks-before-label b-blocks-${orientation} ${orientation === "horizontal" ? 'bottom' : 'center'}`} tagName='div' value={beforeLabel} onChange={val => setAttributes({ beforeLabel: val })} placeholder={__('Before image label', 'b-blocks')} inlineToolbar />
+	const beforeLabelEl = isLabel && <RichText className={`b-blocks-label b-blocks-before-label b-blocks-${orientation} ${orientation === "horizontal" ? `b-blocks-label-bottom${oldClass('bottom')}` : `b-blocks-label-center${oldClass('center')}`}`} tagName='div' value={beforeLabel} onChange={val => setAttributes({ beforeLabel: val })} placeholder={__('Before image label', 'b-blocks')} inlineToolbar />
 
-	const afterLabelEl = isLabel && <RichText className={`b-blocks-label b-blocks-after-label b-blocks-${orientation} ${orientation === "horizontal" ? 'bottom' : 'center'}`} tagName='div' value={afterLabel} onChange={val => setAttributes({ afterLabel: val })} placeholder={__('After image label', 'b-blocks')} inlineToolbar />
+	const afterLabelEl = isLabel && <RichText className={`b-blocks-label b-blocks-after-label b-blocks-${orientation} ${orientation === "horizontal" ? `b-blocks-label-bottom${oldClass('bottom')}` : `b-blocks-label-center${oldClass('center')}`}`} tagName='div' value={afterLabel} onChange={val => setAttributes({ afterLabel: val })} placeholder={__('After image label', 'b-blocks')} inlineToolbar />
 
 	const captionEl = isCap && <RichText className='b-blocks-caption' tagName='div' value={cap} onChange={val => setAttributes({ cap: val })} placeholder={__('Caption of the image comparison', 'b-blocks')} inlineToolbar />
 

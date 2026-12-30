@@ -8,20 +8,9 @@
 	.bBlocks-carousel-wrapper {
 		position: relative;
 
-		// .swiper{
-		// 	max-width:0;
-		// 	width:100%;
-		// }
-		// .swiper {
-		// 	min-width: 0;
-		// 	width: 100%;
-		// }
-
 		.swiper-button-prev::after,
 		.swiper-button-next::after {
-			// position: absolute;
 			content: '' !important;
-			// font-size: 0 !important;
 		}
 
 		.swiper-button-prev {
@@ -40,7 +29,6 @@
 			width: unset;
 			margin-top: 0px;
 			outline: none;
-			// transform: translateY(50%);
 			transform: translateY(-50%);
 
 			&>svg {
@@ -64,12 +52,3 @@
 
 	}
 }
-
-// .wp-block-b-blocks-column,
-// .bBlocksColumn,
-// .wp-block-b-blocks-carousel,
-// .bBlocks-carousel-wrapper,
-// .wp-block-b-blocks-carousel .swiper {
-// 	min-width: 0;
-// 	width: 100%;
-// }

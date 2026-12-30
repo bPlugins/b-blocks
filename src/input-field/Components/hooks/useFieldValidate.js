@@ -18,7 +18,6 @@ export const useFieldValidate = (inputValues, type, errorMessage = {}, isRequire
   const { errorMessage: validationError} = validation;
   const [message, setMessage] = useState('');
   const [isValid, setIsValid] = useState(false);
-  // const setValue = (value) => { 
   const pass = passValidation(inputValues, options?.minLength, options?.isUpperCase, options?.isLowerCase, options?.isNumber, options?.isSpecialChar);
   useEffect(() => {
     // Spaces alone are no answer (the server trims too); a password is kept as typed.
@@ -33,7 +32,6 @@ export const useFieldValidate = (inputValues, type, errorMessage = {}, isRequire
         setMessage(errorMessage.email.invalid);
         setIsValid(true);
         if (!value) {
-          // setMessage(errorMessage.email.missing);
           setIsValid(false);
         }
       } else {
@@ -67,7 +65,6 @@ export const useFieldValidate = (inputValues, type, errorMessage = {}, isRequire
   }, [pass, isRequired, type, inputValues]);
 
  
-  // }
   return {
     message,
     isValid

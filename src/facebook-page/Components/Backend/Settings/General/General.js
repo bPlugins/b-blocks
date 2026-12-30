@@ -6,7 +6,7 @@ import { Notice } from '@wordpress/components';
 import { pageAlignOptions } from '../../../../utils/options';
 
 const General = (props) => {
-    const { attributes, updateObj, facebookKey } = props;
+    const { attributes, updateObj } = props;
     const { facebook } = attributes;
 
     return <>
@@ -14,22 +14,22 @@ const General = (props) => {
 
         <PanelBody className="bPlPanelBody" title={__("Items", "b-blocks")}>
 
-            {!facebookKey && <Notice className='bPlMB10' status='warning' isDismissible={false}>
-                Set your Facebook App ID in the <a href={`${window.bBlocksGlobal?.adminUrl || ''}admin.php?page=b-blocks#/settings/integration`} target="_blank" rel="noopener noreferrer"><em>Settings</em></a> to use this block.
+            {!window.bBlocksGlobal?.hasFacebookApp && <Notice className='bPlMB10' status='warning' isDismissible={false}>
+                {__('Set your Facebook App ID in the', 'b-blocks')}{' '}
+                <a href={`${window.bBlocksGlobal?.adminUrl || ''}admin.php?page=b-blocks#/settings/integration`} target="_blank" rel="noopener noreferrer"><em>{__('Settings', 'b-blocks')}</em></a>{' '}
+                {__('to use this block.', 'b-blocks')}
             </Notice>}
 
             <TextControl label={__("Link", "b-blocks")} value={facebook.link} onChange={(value) => updateObj('facebook', value, "link")} />
 
             <Label>{__("Layout", "b-blocks")}</Label>
-            <SelectTokenField value={facebook.layout} options={[{ label: "Timeline", value: "timeline" }, { label: "Events", value: "events" }, { label: "Messages", value: "messages" }]} onChange={(value) => updateObj('facebook', value, 'layout')} />
+            <SelectTokenField value={facebook.layout} options={[{ label: __('Timeline', 'b-blocks'), value: "timeline" }, { label: __('Events', 'b-blocks'), value: "events" }, { label: __('Messages', 'b-blocks'), value: "messages" }]} onChange={(value) => updateObj('facebook', value, 'layout')} />
 
             <ToggleControl className='bPlMT10' label={__("Small Header", "b-blocks")} checked={facebook.smallHeader} value={facebook.smallHeader} onChange={(value) => updateObj('facebook', value, "smallHeader")} />
 
             <ToggleControl className='bPlMT10' label={__("Cover Photo", "b-blocks")} checked={facebook.coverPhoto} value={facebook.coverPhoto} onChange={(value) => updateObj('facebook', value, "coverPhoto")} />
 
             <ToggleControl className='bPlMT10' label={__("Profile Photos", "b-blocks")} checked={facebook.profilePhotos} value={facebook.profilePhotos} onChange={(value) => updateObj('facebook', value, "profilePhotos")} />
-
-            {/* <ToggleControl className='bPlMT10' label={__("Custom CTA Button", "b-blocks")} checked={facebook.ctaButton} value={facebook.ctaButton} onChange={(value) => updateObj('facebook', value, "ctaButton")} /> */}
 
             <RangeControl className='bPlMT10' label={__("Width", "b-blocks")} value={facebook.width} onChange={(value) => updateObj('facebook', value, "width")} min={0} max={1000} />
 

@@ -6,7 +6,7 @@ import FeatureBoxes from './Components/Frontend/FeatureBoxes';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
 
 // Fonts load from Google Fonts only after an administrator turned on Settings → Privacy → Load Google Fonts (includes/RegisterBlocks.php prints the flag).
-setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
+setGoogleFonts(true === window.bBlocksGoogleFonts);
 
 document.addEventListener('DOMContentLoaded', () => {
 	const featureBoxesEls = document.querySelectorAll('.wp-block-b-blocks-feature-boxes');
@@ -17,8 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		const attributes = JSON.parse(featureBoxesEl.dataset.attributes);
 
-		// The items' ids (#feature-0…): a page can hold several of these blocks, so only the first one keeps the short ids.
-		const itemId = featureBoxesEl === featureBoxesEls[0] ? 'feature' : `${featureBoxesEl.id}-feature`;
+		// The items' ids (#feature-0…): a page can hold several of these blocks, so the short ids are only for the first one, on a site that had them before 2.2.1.
+		const itemId = true === window.bBlocksOldClassNames && featureBoxesEl === featureBoxesEls[0] ? 'feature' : `${featureBoxesEl.id}-feature`;
 
 		createRoot(featureBoxesEl).render(<>
 			<Style attributes={attributes} id={featureBoxesEl.id} itemId={itemId} />

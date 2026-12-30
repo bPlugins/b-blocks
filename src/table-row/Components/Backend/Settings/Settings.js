@@ -13,16 +13,6 @@ const Settings = (props) => {
 
 	return <>
 		<InspectorControls>
-			{/* <TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <>
-				{'general' === tab.name && <>
-					<General {...props} />
-				</>}
-
-
-				{'style' === tab.name && <>
-					<Style {...props} />
-				</>}
-			</>}</TabPanel> */}
 
 			<PanelBody initialOpen={true} >
 				<Button

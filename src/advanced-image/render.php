@@ -4,6 +4,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $id = wp_unique_id( 'bBlocksAdvancedImage-' );
+// Translated here, so the page script needs no wp-i18n.
+$attributes['featuredImageAlt'] = __( 'Featured Image', 'b-blocks' );
 
 ?>
 <div

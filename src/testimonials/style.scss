@@ -41,14 +41,14 @@ $primaryColor: #4527a4;
 		*column set
 		*/
 		@for $i from 1 through 12 {
-			.columns-#{$i} {
+			.bBlocksColumns-#{$i} {
 				grid-template-columns: repeat(#{$i}, 1fr);
 			}
 		}
 
 		@media (max-width: 768px) {
 			@for $i from 1 through 12 {
-				.columns-tablet-#{$i} {
+				.bBlocksColumnsTablet-#{$i} {
 					grid-template-columns: repeat(#{$i}, 1fr);
 				}
 			}
@@ -56,13 +56,13 @@ $primaryColor: #4527a4;
 
 		@media (max-width: 576px) {
 			@for $i from 1 through 12 {
-				.columns-mobile-#{$i} {
+				.bBlocksColumnsMobile-#{$i} {
 					grid-template-columns: repeat(#{$i}, 1fr);
 				}
 			}
 		}
 
-		.layoutSection {
+		.bBlocksTestimonialsLayout {
 			display: grid;
 
 			.swiper {
@@ -73,9 +73,9 @@ $primaryColor: #4527a4;
 
 			.bBlocksTestimonialsItem {
 
-				.authorImg {
+				.bBlocksTestimonialsAuthorImg {
 
-					.img {
+					.bBlocksTestimonialsImg {
 						border-radius: 50%;
 						overflow: hidden;
 
@@ -95,13 +95,13 @@ $primaryColor: #4527a4;
 					.bBlocksTestimonialsInfo {
 						flex: 1;
 
-						.name {}
+						.bBlocksTestimonialsName {}
 
-						.deg {}
+						.bBlocksTestimonialsDeg {}
 					}
 				}
 
-				.rating {
+				.bBlocksTestimonialsRating {
 					margin-top: 5px;
 
 					svg {
@@ -109,11 +109,11 @@ $primaryColor: #4527a4;
 					}
 				}
 
-				.reviewText {
+				.bBlocksTestimonialsReviewText {
 					display: initial;
 				}
 
-				.expandBtn {
+				.bBlocksTestimonialsExpandBtn {
 					margin-top: 0px;
 					display: inline-block;
 					cursor: pointer;
@@ -123,7 +123,7 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			&.theme_1 {
+			&.bBlocksTestimonialsTheme-theme_1 {
 				.bBlocksTestimonialsItem {
 					display: flex;
 					flex-direction: column;
@@ -141,7 +141,7 @@ $primaryColor: #4527a4;
 					.bBlocksTestimonialsFooter {
 						margin-top: auto;
 
-						.deg {
+						.bBlocksTestimonialsDeg {
 							position: relative;
 
 
@@ -154,14 +154,14 @@ $primaryColor: #4527a4;
 							}
 						}
 
-						.rating {
+						.bBlocksTestimonialsRating {
 							margin: 0;
 						}
 					}
 				}
 			}
 
-			&.theme_2 {
+			&.bBlocksTestimonialsTheme-theme_2 {
 				.bBlocksTestimonialsItem {
 					display: flex;
 					flex-direction: column;
@@ -179,7 +179,7 @@ $primaryColor: #4527a4;
 							left: 35px;
 						}
 
-						.expandBtn {
+						.bBlocksTestimonialsExpandBtn {
 							border: none;
 						}
 					}
@@ -189,8 +189,8 @@ $primaryColor: #4527a4;
 						align-items: center;
 						gap: 10px;
 
-						.authorImg {
-							.img {
+						.bBlocksTestimonialsAuthorImg {
+							.bBlocksTestimonialsImg {
 
 								img {}
 							}
@@ -199,16 +199,16 @@ $primaryColor: #4527a4;
 						.bBlocksTestimonialsInfo {
 							flex: 1;
 
-							.name {}
+							.bBlocksTestimonialsName {}
 
-							.deg {}
+							.bBlocksTestimonialsDeg {}
 						}
 					}
 				}
 
 			}
 
-			&.theme_3 {
+			&.bBlocksTestimonialsTheme-theme_3 {
 				.bBlocksTestimonialsItem {
 					display: flex;
 					flex-direction: column;
@@ -216,12 +216,12 @@ $primaryColor: #4527a4;
 					.bBlocksTestimonialsTop {
 						display: inline-block;
 
-						.expandBtn {
+						.bBlocksTestimonialsExpandBtn {
 							border: none;
 							margin-top: 0px;
 						}
 
-						.rating {
+						.bBlocksTestimonialsRating {
 							margin-top: 0px;
 						}
 					}
@@ -230,12 +230,12 @@ $primaryColor: #4527a4;
 						text-align: center;
 						margin-top: auto;
 
-						.authorImg {
+						.bBlocksTestimonialsAuthorImg {
 							display: flex;
 							justify-content: center;
 							margin-top: 5px;
 
-							.img {
+							.bBlocksTestimonialsImg {
 
 								img {}
 							}
@@ -245,16 +245,16 @@ $primaryColor: #4527a4;
 							flex: 1;
 							margin-top: 8px;
 
-							.name {}
+							.bBlocksTestimonialsName {}
 
-							.deg {}
+							.bBlocksTestimonialsDeg {}
 						}
 					}
 				}
 
 			}
 
-			&.theme_4 {
+			&.bBlocksTestimonialsTheme-theme_4 {
 				.bBlocksTestimonialsItem {
 					display: flex;
 					flex-direction: column;
@@ -268,7 +268,7 @@ $primaryColor: #4527a4;
 						margin: 15px 0px;
 						text-align: center;
 
-						.reviewText {
+						.bBlocksTestimonialsReviewText {
 							padding: 0px 10px;
 						}
 					}
@@ -291,8 +291,6 @@ $primaryColor: #4527a4;
 						}
 
 						.bBlocksTestimonialsInfo {
-							// border-left: 1px solid #4527a4;
-							// padding-left: 5px;
 							display: flex;
 							align-items: center;
 							gap: 5px;
@@ -300,13 +298,12 @@ $primaryColor: #4527a4;
 							box-sizing: border-box;
 							text-align: left;
 							padding: 10px;
-							// display: table-cell;
 							height: 100%;
 							vertical-align: middle;
 
-							.deg {}
+							.bBlocksTestimonialsDeg {}
 
-							.rating {
+							.bBlocksTestimonialsRating {
 								margin: 0;
 							}
 						}
@@ -315,7 +312,7 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			&.theme_5 {
+			&.bBlocksTestimonialsTheme-theme_5 {
 				.bBlocksTestimonialsItem {
 					display: flex;
 					flex-direction: column;
@@ -329,7 +326,7 @@ $primaryColor: #4527a4;
 							}
 						}
 
-						.img {
+						.bBlocksTestimonialsImg {
 
 							img {}
 						}
@@ -346,7 +343,7 @@ $primaryColor: #4527a4;
 							margin-top: 10px;
 						}
 
-						.rating {
+						.bBlocksTestimonialsRating {
 							margin-top: 0px;
 							text-align: right;
 						}
@@ -355,7 +352,7 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			&.theme_6 {
+			&.bBlocksTestimonialsTheme-theme_6 {
 
 				.bBlocksTestimonialsItem {
 					display: flex;
@@ -383,12 +380,12 @@ $primaryColor: #4527a4;
 						margin-top: auto;
 
 
-						.rating {
+						.bBlocksTestimonialsRating {
 							margin: 0;
 						}
 
-						.authorImg {
-							.img {
+						.bBlocksTestimonialsAuthorImg {
+							.bBlocksTestimonialsImg {
 								img {}
 							}
 						}
@@ -396,7 +393,7 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			&.masonry-layout {
+			&.bBlocksTestimonialsLayout-masonry {
 				display: initial;
 			}
 
@@ -404,7 +401,7 @@ $primaryColor: #4527a4;
 				width: 100%;
 			}
 
-			&.slider-layout {
+			&.bBlocksTestimonialsLayout-slider {
 				display: flex;
 
 				.swiper {
@@ -434,8 +431,8 @@ $primaryColor: #4527a4;
 
 			}
 
-			&.slider-layout.theme_1,
-			&.slider-layout.theme_4 {
+			&.bBlocksTestimonialsLayout-slider.bBlocksTestimonialsTheme-theme_1,
+			&.bBlocksTestimonialsLayout-slider.bBlocksTestimonialsTheme-theme_4 {
 				.swiper-slide {
 					padding-top: 50px;
 				}

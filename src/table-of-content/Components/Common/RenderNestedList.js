@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import oldClass from '../../../utils/oldClass';
 
 const RenderNestedList = ({ items, markup, bullets, contentsAttr, setContentsAttr, className = '', prefix = "" }) => {
     if (!items || items.length === 0) return null;
@@ -15,7 +16,7 @@ const RenderNestedList = ({ items, markup, bullets, contentsAttr, setContentsAtt
                             </span>
                         )}
                         <a
-                            className={`bblocks-tbcn-table-content-anchor-list ${item.id === contentsAttr ? "item-active" : ""}`}
+                            className={`bblocks-tbcn-table-content-anchor-list ${item.id === contentsAttr ? `bblocks-tbcn-item-active${oldClass('item-active')}` : ""}`}
                             href={`#${item.id}`}
                             onClick={() => setContentsAttr(item.id)}
                         >

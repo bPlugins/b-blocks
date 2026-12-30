@@ -15,9 +15,9 @@ const Style = ({ attributes, id, itemId = 'priceItem' }) => {
 		${getTypoCSS('', nameTypo)?.googleFontLink}
 		${getTypoCSS('', descTypo)?.googleFontLink}
 		${getTypoCSS('', priceTypo)?.googleFontLink}
-		${getTypoCSS(`${gPriceSl} .productName`, nameTypo)?.styles}
-		${getTypoCSS(`${gPriceSl} .productDescription`, descTypo)?.styles}
-		${getTypoCSS(`${gPriceSl} .productPrice`, priceTypo)?.styles}
+		${getTypoCSS(`${gPriceSl} .bBlocksPriceListsName`, nameTypo)?.styles}
+		${getTypoCSS(`${gPriceSl} .bBlocksPriceListsDescription`, descTypo)?.styles}
+		${getTypoCSS(`${gPriceSl} .bBlocksPriceListsPrice`, priceTypo)?.styles}
 
 		${priceListsSl}{
 			grid-gap: ${sanitizeCSSValue(rowGap)} ${sanitizeCSSValue(columnGap)};
@@ -26,13 +26,13 @@ const Style = ({ attributes, id, itemId = 'priceItem' }) => {
 			text-align: ${sanitizeCSSValue(textAlign)};
 			padding: ${getSpaceCSS(padding)};
 		}
-		${gPriceSl} .productImage{
+		${gPriceSl} .bBlocksPriceListsImage{
 			margin: ${getSpaceCSS(imgMargin)};
 		}
-		${gPriceSl} .productName{
+		${gPriceSl} .bBlocksPriceListsName{
 			margin: ${getSpaceCSS(nameMargin)};
 		}
-		${gPriceSl} .productDescription{
+		${gPriceSl} .bBlocksPriceListsDescription{
 			margin: ${getSpaceCSS(descMargin)};
 		}
 
@@ -44,19 +44,19 @@ const Style = ({ attributes, id, itemId = 'priceItem' }) => {
 				${priceSl}{
 					${getBackgroundCSS(background)}
 				}
-				${priceSl} .productImage{
+				${priceSl} .bBlocksPriceListsImage{
 					${getBorderCSS(imgBorder)}
 				}
-				${priceSl} .productName{
+				${priceSl} .bBlocksPriceListsName{
 					color: ${sanitizeCSSValue(nameColor)};
 				}
-				${priceSl} .productDescription{
+				${priceSl} .bBlocksPriceListsDescription{
 					color: ${sanitizeCSSValue(descColor)};
 				}
-				${priceSl} .productPrice{
+				${priceSl} .bBlocksPriceListsPrice{
 					color: ${sanitizeCSSValue(priceColor)};
 				}
-				${priceSl} .productSeparator{
+				${priceSl} .bBlocksPriceListsSeparator{
 					${getSeparatorCSS({ ...separator, height: separator?.height && sanitizeCSSValue(separator.height), style: separator?.style && sanitizeCSSValue(separator.style), color: separator?.color && sanitizeCSSValue(separator.color) })}
 				}
 			`;

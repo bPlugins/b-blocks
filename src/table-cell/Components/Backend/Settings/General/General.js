@@ -15,20 +15,20 @@ const General = (props) => {
 
 		<PanelBody className='bPlPanelBody' title={__('Table Cell', 'b-blocks')}>
 			<Flex align='center' justify='space-between'>
-				<Label className="">Alignment</Label>
+				<Label className="">{__('Alignment', 'b-blocks')}</Label>
 				<Device />
 			</Flex>
 			<BtnGroup className="bPlMT10" value={styles.alignment[device]} onChange={val => updateObj('styles', val, 'alignment', device)} options={imgAlignOptions} isIcon={true} size='default' />
 			
 			<RangeControl
 				className='bPlMT10'
-				label={<Flex>{__('Row Span', 'b-blocks')} <Device/></Flex>}
+				label={__('Row Span', 'b-blocks')}
 				value={settings.rowSpan}
 				onChange={val => updateObj('settings', val, 'rowSpan')}
 			/>
 
 			<RangeControl
-				label={<Flex>{__('Column Span', 'b-blocks')} <Device/></Flex>}
+				label={__('Column Span', 'b-blocks')}
 				value={settings.colSpan}
 				onChange={val => updateObj('settings', val, 'colSpan')}
 			/>

@@ -20,7 +20,7 @@ if ( ! $attributes ) {
 	return;
 }
 
-$id = wp_unique_id( 'woo-product-price-' );
+$id = wp_unique_id( 'bBlocksWooProductPrice-' );
 $attributes = BBlocks\Inc\Sanitize::attributes( $attributes );
 ?>
 <div

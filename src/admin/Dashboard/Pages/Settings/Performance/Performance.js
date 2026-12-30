@@ -184,7 +184,7 @@ const Performance = ({ nonce }) => {
                     <span className='bBlocksPerformance__bannerIcon'><BoltIcon /></span>
                     <div className='bBlocksPerformance__bannerText'>
                         <strong>{__('Boost your page speed', 'b-blocks')}</strong>
-                        <p>{__('Once your website is complete, we recommend turning on a set of speed optimizations — combine & inline block CSS, defer scripts, lazy-load images, and remove WordPress bloat. Apply them in one click.', 'b-blocks')}</p>
+                        <p>{__('Once your website is complete, we recommend turning on a set of speed optimizations — combine & inline block CSS, defer scripts, lazy-load images, and remove WordPress bloat. Two upload rules are switched on too: images need a meaningful filename, and alt text before they are used. Apply them in one click.', 'b-blocks')}</p>
                     </div>
                     <div className='bBlocksPerformance__bannerActions'>
                         <Button variant='primary' className='bBlocksPerformance__applyBtn' onClick={onApplyRecommended}>{__('Apply recommended settings', 'b-blocks')}</Button>

@@ -51,7 +51,7 @@ const ImageGalleryFrontend = ({ attributes, id = '', isBackend = false, renderCo
 	const { files, positions, wrapperHeight, setLoadedRatios, box } = useLayoutBox({ layout, isSwiper, images, imageSize, shown, rootRef, wrapperRef, swiper, thumbs });
 	const { announce, onFilter, onMore } = useFilterAndMore({ images, bbTexts, isSwiper, startCat, activeCat, visible, setChosen, isPaged, pageSize, pageCount, setPages, shown, wrapperRef, itemRefs });
 	const { isArrows, isDots, swiperEl, thumbsEl, slideKey, canLoop, nav, playing, rtl, autoplayStopped, goTo, onCarouselKey, onSlideFocus, onCarouselFocus } = useSwiper({ carousel, layout, isSwiper, isBackend, shown, box, swiper, thumbs });
-	const { captionOf, lightboxCaptions, isOwnLightbox, openLightbox } = useLightbox({ shown, captionSource, linkTo, lightbox, lightboxStyle, id });
+	const { captionOf, lightboxCaptions, isOwnLightbox, openLightbox } = useLightbox({ shown, captionSource, linkTo, lightbox, lightboxStyle, bbTexts, id });
 
 	const firstView = isSwiper ? ('slider' === layout ? 1 : Math.max(1, parseInt(columns?.desktop, 10) || 1)) : (isPaged ? pageSize : images.length);
 	const eager = new Set(images.map((image, index) => ({ image, index })).filter(({ image }) => !startCat || (Array.isArray(image?.categories) && image.categories.includes(startCat))).slice(0, firstView).map(({ index }) => index));

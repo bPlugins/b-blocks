@@ -16,6 +16,17 @@ import Layout from '../Common/Layout/Layout';
 import { upload } from '../../utils/icons';
 import { htmlTagsStrip } from '../../utils/functions';
 import { withDispatch } from '@wordpress/data';
+import oldClass from '../../../utils/oldClass';
+
+// What screen readers say about the slider: the same texts render.php prints for visitors.
+const a11y = {
+	prevSlideMessage: __('Previous slide', 'b-blocks'),
+	nextSlideMessage: __('Next slide', 'b-blocks'),
+	firstSlideMessage: __('This is the first slide', 'b-blocks'),
+	lastSlideMessage: __('This is the last slide', 'b-blocks'),
+	/* translators: {{index}} is replaced by the number of the slide: keep it as it is */
+	paginationBulletMessage: __('Go to slide {{index}}', 'b-blocks')
+};
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, isSelected, selectBlock } = props;
@@ -44,13 +55,13 @@ const Edit = props => {
 		return {
 			img: <div className="upload">
 				<MediaUploadCheck >
-					<MediaUpload allowedTypes={['image']} value={img} onSelect={({ id, url, alt, title }) => updateItem('img', { id, url, alt, title })} render={({ open }) => <ToolbarButton label="upload" icon={upload} onClick={open} />} />
+					<MediaUpload allowedTypes={['image']} value={img} onSelect={({ id, url, alt, title }) => updateItem('img', { id, url, alt, title })} render={({ open }) => <ToolbarButton label={__('upload', 'b-blocks')} icon={upload} onClick={open} />} />
 				</MediaUploadCheck>
 			</div>,
 
-			name: elements?.name && <RichText tagName="h3" className='bBlocksTestimonialsName name' value={name} onChange={(val) => updateItem("name", val)} placeholder={__('Enter your name', 'b-blocks')} inlineToolbar />,
+			name: elements?.name && <RichText tagName="h3" className={`bBlocksTestimonialsName${oldClass('name')}`} value={name} onChange={(val) => updateItem("name", val)} placeholder={__('Enter your name', 'b-blocks')} inlineToolbar />,
 
-			deg: elements?.deg && <RichText tagName="h5" className='bBlocksTestimonialsDeg deg' value={deg} onChange={(val) => updateItem("deg", val)} placeholder={__('Enter your designation', 'b-blocks')} inlineToolbar />,
+			deg: elements?.deg && <RichText tagName="h5" className={`bBlocksTestimonialsDeg${oldClass('deg')}`} value={deg} onChange={(val) => updateItem("deg", val)} placeholder={__('Enter your designation', 'b-blocks')} inlineToolbar />,
 
 			reviewText: <ReviewText attributes={attributes} elements={elements} contentLength={contentLength} textLength={textLength} reviewText={reviewText} updateItem={updateItem} />
 		}
@@ -62,8 +73,8 @@ const Edit = props => {
 		<div {...useBlockProps()} onClick={() => selectBlock(clientId)}>
 			<Style attributes={attributes} id={`block-${clientId}`} />
 
-			<div className="bBlocksTestimonialsDir btbTestimonialsDir">
-				<Layout itemsEls={itemsEls} ToolbarButton={ToolbarButton} MediaUpload={MediaUpload} MediaUploadCheck={MediaUploadCheck} isBackend={true} attributes={attributes} activeIndex={activeIndex} setActiveIndex={setActiveIndex} updateItem={updateItem} __={__} RichText={RichText} />
+			<div className={`bBlocksTestimonialsDir${oldClass('btbTestimonialsDir')}`}>
+				<Layout itemsEls={itemsEls} ToolbarButton={ToolbarButton} MediaUpload={MediaUpload} MediaUploadCheck={MediaUploadCheck} isBackend={true} attributes={{ ...attributes, a11y }} activeIndex={activeIndex} setActiveIndex={setActiveIndex} updateItem={updateItem} __={__} RichText={RichText} />
 			</div>
 		</div>
 	</>;
@@ -83,7 +94,7 @@ const ReviewText = ({ attributes, elements, contentLength, textLength, reviewTex
 	const [expanded, setExpanded] = useState(false);
 
 	return <>
-		{elements?.reviewText && <RichText tagName="p" className='bBlocksTestimonialsReviewText reviewText' value={reviewText} onChange={(val) => updateItem("reviewText", val)} placeholder={__('Enter your review', 'b-blocks')} inlineToolbar />}
+		{elements?.reviewText && <RichText tagName="p" className={`bBlocksTestimonialsReviewText${oldClass('reviewText')}`} value={reviewText} onChange={(val) => updateItem("reviewText", val)} placeholder={__('Enter your review', 'b-blocks')} inlineToolbar />}
 
 		{contentLength > textLength && <ExpandButton attributes={attributes} reviewText={reviewText} expanded={expanded} onChange={() => setExpanded(!expanded)} />}
 	</>

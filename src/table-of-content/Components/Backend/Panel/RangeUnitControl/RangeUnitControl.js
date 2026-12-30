@@ -39,12 +39,6 @@ const RangeUnitControl = ({ label, units, className, style, value = "0px", onCha
         };
     });
     const id = Math.floor(Math.random() * 999999);
-    // const wrapper = `#unitId-${id} .unitRangeWrapper`;
-    // const rangeWrapper = `${wrapper} .rangeControlWrapper`;
-    // const unitContainer = `${rangeWrapper} .unitControlWrapper`;
-    // const button = `${unitContainer} .unitControlBtn`;
-    // const unitWrapper = `${rangeWrapper} .unitListWrapper`;
-    // const unitList = `${rangeWrapper} .unitList`;
     return <>
         <style>{`
         .labelWrapper {

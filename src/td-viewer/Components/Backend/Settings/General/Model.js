@@ -12,35 +12,6 @@ const Model = ({ attributes, setAttributes }) => {
 		<Label className=''>{__('Model:', 'b-blocks')}</Label>
 		<InlineDetailMediaUpload types={['model/gltf-binary', 'model/gltf+json']} value={model} onChange={val => setAttributes({ model: val, animationName: '', variantName: '' })} placeholder={__('Enter Model URL', 'b-blocks')} />
 
-		{/* <PanelRow>
-			<Label className='bPlMB5'>{__('Source Type:', 'b-blocks')}</Label>
-			<BtnGroup value={sourceType} onChange={val => setAttributes({ sourceType: val })} options={sourceTypes} />
-		</PanelRow>
-		{'upload' === sourceType && <small>{__('Please refresh the page first, if you install the plugin for the first time from gutenberg editor', 'b-blocks')}</small>}
-
-		{'upload' === sourceType && <>
-			<Label>{__('Upload:', 'b-blocks')}</Label>
-
-			<div className='bPlEditImageHolder'>
-				<div className='mediaControl'>
-					<MediaUpload allowedTypes={['model/gltf-binary', 'model/gltf+json']} value={model?.id} onSelect={onModelSelect} render={({ open }) =>
-						!model.url ? <div className='btnControl'>
-							<Button icon='upload' onClick={open}>{__('Upload', 'b-blocks')}</Button>
-						</div> : <div className='btnControl'>
-							<Button icon='controls-repeat' onClick={open}>{__('Replace', 'b-blocks')}</Button>
-							<Button icon='exit' onClick={() => setAttributes({ model: { id: null, url: '', title: '' } })} className='btnRed'>{__('Remove', 'b-blocks')}</Button>
-						</div>} />
-				</div>
-
-				<model-viewer class='modelPreview' src={model?.url} alt={model?.title}></model-viewer>
-			</div>
-		</>}
-
-		{'link' === sourceType && <>
-			<Label>{__('Model Link:', 'b-blocks')}</Label>
-			<TextControl value={modelLink} onChange={val => setAttributes({ modelLink: val })} />
-		</>} */}
-
 		<UnitControl className='bPlMT20' label={__('Width:', 'b-blocks')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 		<small>{__('Keep width 0, to auto width.', 'b-blocks')}</small>
 

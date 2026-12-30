@@ -6,9 +6,10 @@ import './style.scss';
 import Style from './Components/Common/Style';
 import Countdown from './Components/Common/Countdown';
 import { setGoogleFonts } from '../../../bpl-tools/utils/googleFonts';
+import oldClass from '../utils/oldClass';
 
 // Fonts load from Google Fonts only after an administrator turned on Settings → Privacy → Load Google Fonts (includes/RegisterBlocks.php prints the flag).
-setGoogleFonts(Boolean(window.bBlocksGoogleFonts));
+setGoogleFonts(true === window.bBlocksGoogleFonts);
 
 document.addEventListener('DOMContentLoaded', () => {
 	const countdownEls = document.querySelectorAll('.wp-block-b-blocks-countdown[data-attributes]');
@@ -29,8 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
 const Box = (props) => {
 	const { is, boxClass, digit, isLabels, label } = props;
 
-	return is && <div className={`bBlocksCountdownItem countdownItem ${boxClass}`}>
-		<span className='bBlocksCountdownDigit digit'>{digit}</span>
-		{(isLabels && label) && <label className='bBlocksCountdownLabel label' dangerouslySetInnerHTML={{ __html: sanitizeHTML(label) }} />}
+	return is && <div className={`bBlocksCountdownItem${oldClass('countdownItem')} ${boxClass}`}>
+		<span className={`bBlocksCountdownDigit${oldClass('digit')}`}>{digit}</span>
+		{(isLabels && label) && <label className={`bBlocksCountdownLabel${oldClass('label')}`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(label) }} />}
 	</div>;
 };

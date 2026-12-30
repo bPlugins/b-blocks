@@ -4,10 +4,10 @@ import { useSelect, withSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
 import { Notice } from '../../../../../bpl-tools/Components';
-import { useWPAjax } from '../../../../../bpl-tools/hooks';
 import { updateAttributes } from '../../../../../bpl-tools/utils/functions';
 
 import { apiSettingsPage } from '../../../utils/data';
+import { getAccount } from '../../utils/fetch';
 import Instagram from '../Common/Instagram';
 import Style from '../Common/Style';
 import Settings from './Settings/Settings';
@@ -18,13 +18,12 @@ const Edit = (props) => {
 
 	const updateObj = updateAttributes(attributes, setAttributes);
 
-	const nonce = window.bBlocksGlobal?.nonce;
-	const { data, isLoading } = useWPAjax('bblocks_api_keys', { _wpnonce: nonce }, true);
-	const [instagramKey, setInstagramKey] = useState('');
+	// Yes or no for everyone who can edit posts, never the token. No notice until the answer is here.
+	const [hasToken, setHasToken] = useState(true);
 
 	useEffect(() => {
-		setInstagramKey(data?.instagram?.key || '');
-	}, [data, isLoading]);
+		getAccount().then((data) => setHasToken(!!data?.hasToken)).catch(() => {});
+	}, []);
 
 	// Derived from clientId, so a duplicated block gets a fresh id instead of
 	// sharing the original's scoped CSS. render.php builds the frontend id from it.
@@ -48,13 +47,13 @@ const Edit = (props) => {
 	const blockProps = useBlockProps();
 
 	return <>
-		<Settings {...{ ...props, updateObj, instagramKey }} />
+		<Settings {...{ ...props, updateObj }} />
 
 		<div {...blockProps}>
 
 			<Style attributes={attributes} id={id} isBackend={true} />
 
-			{!isLoading && !instagramKey && (
+			{!hasToken && (
 				<Notice status='warning' isIcon={false} className='bPlMB10'>
 					{__('Add your Instagram Access Token in ', 'b-blocks')}
 					<a href={apiSettingsPage} target='_blank' rel='noopener noreferrer'>{__('Dashboard → Settings → API Integrations', 'b-blocks')}</a>

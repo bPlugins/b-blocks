@@ -5,7 +5,7 @@ import { Button, Flex, Notice, PanelBody, SelectControl, Spinner, TextControl, T
 import { useSelect } from '@wordpress/data';
 
 // Email-list service.
-const providers = { mailchimp: { label: 'Mailchimp', pro: false, list: __('Audience', 'b-blocks') } };
+const providers = { mailchimp: { label: 'Mailchimp', list: __('Audience', 'b-blocks'), listId: __('Audience ID', 'b-blocks') } };
 
 // Relative to the editor, which always runs in wp-admin/ (also when WordPress is in a subfolder).
 const settingsUrl = (section) => `admin.php?page=b-blocks#/settings/integration/${section}`;
@@ -84,13 +84,13 @@ const LeadSettings = ({ attributes, updateObj, setAttributes, clientId }) => {
 				</Notice>}
 				{status?.[provider] && !status.canManage && <>
 					<Notice status='info' isDismissible={false}>{__('Only a site administrator can load the Mailchimp audiences. Paste the audience ID here, or ask an administrator to pick it.', 'b-blocks')}</Notice>
-					<TextControl label={`${providers[provider].list} ID`} value={list.listId || ''} onChange={(val) => setList('listId', val)} />
+					<TextControl label={providers[provider].listId} value={list.listId || ''} onChange={(val) => setList('listId', val)} />
 				</>}
 				{status?.[provider] && status.canManage && <>
 					{null === lists ? <Spinner /> : <>
 						{lists.length > 0 && <SelectControl label={providers[provider].list} value={list.listId || ''} onChange={(val) => setList('listId', val)} options={[{ label: __('Choose one', 'b-blocks'), value: '' }, ...lists.map((l) => ({ label: l.name, value: l.id }))]} />}
 						{listError && <Notice status='error' isDismissible={false}>{listError}</Notice>}
-						{(0 === lists.length || listError) && <TextControl label={`${providers[provider].list} ID`} value={list.listId || ''} onChange={(val) => setList('listId', val)} />}
+						{(0 === lists.length || listError) && <TextControl label={providers[provider].listId} value={list.listId || ''} onChange={(val) => setList('listId', val)} />}
 						<Button variant='link' onClick={() => loadLists(true)}>{__('Reload the list', 'b-blocks')}</Button>
 					</>}
 				</>}

@@ -1538,7 +1538,7 @@ class BBlocksPerformance {
 		}
 
 		$do  = sanitize_key( wp_unslash( $_REQUEST['do'] ?? '' ) );
-		$url = esc_url_raw( wp_unslash( $_REQUEST['url'] ?? '' ) );
+		$url = is_string( $_REQUEST['url'] ?? null ) ? esc_url_raw( wp_unslash( $_REQUEST['url'] ) ) : '';
 		// This site's own pages only: the host and the port (another port on this host is another server).
 		$home = wp_parse_url( home_url() );
 		$to   = wp_parse_url( $url );
@@ -1648,7 +1648,7 @@ class BBlocksPerformance {
 		// In wp-admin only on the bBlocks screens, the post lists and the editor. Elsewhere the menu's links
 		// still work, through admin-post.php and a reload.
 		$screen = is_admin() && function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( is_admin() && ! ( $screen && ( in_array( $screen->base, [ 'edit', 'post' ], true ) || false !== strpos( $screen->id, 'b-blocks' ) ) ) ) {
+		if ( is_admin() && ! ( $screen && ( in_array( $screen->base, [ 'edit', 'post' ], true ) || 'toplevel_page_b-blocks' === $screen->id ) ) ) {
 			return;
 		}
 		wp_enqueue_script( 'bblocks-cache-menu', B_BLOCKS_ASSETS . 'js/cache-menu.js', [], B_BLOCKS_VERSION, true );

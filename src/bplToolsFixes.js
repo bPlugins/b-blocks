@@ -15,6 +15,35 @@ const fixes = {
 		{ find: "`background-size: ${'custom' === size ? `${customSize} auto` : size};`", put: "isValidCSS('background-size', 'custom' === size ? `${customSize} auto` : size)", never: 'background-size: ${' },
 	],
 
+	// A value with a bracket or quote that is not closed would take the CSS after it along: it is dropped.
+	'utils/common.js': [
+		{
+			find: /return cssLoadsResource\(clean\) \? '' : clean;\s*\}/,
+			put: `return cssLoadsResource(clean) || !isClosed(clean) ? '' : clean;
+}
+
+const isClosed = css => {
+	const open = [];
+	let quote = '';
+	for (const char of css) {
+		if (quote) {
+			quote = quote === char ? '' : quote;
+		} else if ('"' === char || "'" === char) {
+			quote = char;
+		} else if ('(' === char || '[' === char) {
+			open.push('(' === char ? ')' : ']');
+		} else if ((')' === char || ']' === char) && open.pop() !== char) {
+			return false;
+		}
+	}
+	return !quote && !open.length;
+};`,
+			never: "cssLoadsResource(clean) ? ''",
+		},
+		// Not used here: every SVG goes through sanitize().
+		{ find: /\s*\/\/ Sanitize from a File object \/ URL\s*async sanitizeFile\(file\) \{[\s\S]*?\n\t\}/, put: '', never: 'sanitizeFile' },
+	],
+
 	// Template Library: this plugin lists only free templates, so it has no Free / Pro filter and no link to a pricing page.
 	'TemplateLibrary/Components/Templates.js': [
 		{ find: '!!canImport(item)', put: 'true', never: 'canImport(item)' },

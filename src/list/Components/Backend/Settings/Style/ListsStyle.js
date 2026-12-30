@@ -9,12 +9,9 @@ const ListsStyle = (props) => {
   const { lists } = styles;
 	return <PanelBody className='bPlPanelBody' title={__('Lists Style','b-blocks')} initialOpen={true}>
     <ColorControl label={__('Color','b-blocks')} value={lists.color} onChange={val => updateObj('styles', val, 'lists', 'color')} />
-    {/* <Background label={__('Background','b-blocks')} value={lists.bg} onChange={val => updateObj('styles', val, 'lists', 'bg')} /> */}
     <Typography value={lists.typography} onChange={val => updateObj('styles', val, 'lists', 'typography')} />
     
     <UnitControl className='bPlMT10' label={<Flex>{__('Space Between', 'b-blocks')} <Device /></Flex>} labelPosition='edge' value={lists[device].gap.horizontal} onChange={val => updateObj('styles', val, 'lists', device, 'gap', 'horizontal')} />
-    
-    {/* <UnitControl className='bPlMT10' label={<Flex>{__('Vertical Gap', 'b-blocks')} <Device /></Flex>} labelPosition='edge' value={lists[device].gap.vertical} onChange={val => updateObj('styles', val, device, 'gap', 'vertical')} /> */}
     
 	</PanelBody>
 }

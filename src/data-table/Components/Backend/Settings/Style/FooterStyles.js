@@ -13,14 +13,14 @@ const FooterStyles = ({ attributes, updateObj, device }) => {
 
     <Typography value={footer.typography} onChange={val => updateObj('styles', val, 'footer', 'typography') } />
 
-    <BoxControl className='bPlMT10' label={<Flex>{__('Padding','b-blocks')}<Device/></Flex>} value={footer.padding[device]} onChange={val=>updateObj('styles',val,'footer','padding',device)}  />
+    <BoxControl className='bPlMT10' label={<Flex>{__('Padding','b-blocks')}<Device/></Flex>} values={footer.padding[device]} onChange={val=>updateObj('styles',val,'footer','padding',device)}  />
       
 
     <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={normal} onChange={(val) => {
       setNormal(val)
     }}>
-      <ToggleGroupControlOption label='Normal' value='normal' />
-      <ToggleGroupControlOption label='Hover' value='hover' />
+      <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='normal' />
+      <ToggleGroupControlOption label={__('Hover', 'b-blocks')} value='hover' />
     </ToggleGroupControl>
 
     <ColorControl label={__('Color','b-blocks')} value={footer[normal].color} onChange={val=>updateObj('styles',val,'footer',normal,'color')} />

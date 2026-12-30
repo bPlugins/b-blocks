@@ -8,6 +8,7 @@ import ThemeFive from '../Themes/ThemeFive';
 import ThemeSix from '../Themes/ThemeSix';
 import Slider from './Slider';
 import WindowMasonry from '../../../../utils/WindowMasonry';
+import oldClass from '../../../../utils/oldClass';
 
 const Layout = ({ itemsEls, ToolbarButton, MediaUpload, MediaUploadCheck, attributes, setActiveIndex, activeIndex, updateItem, isBackend = false, __, RichText }) => {
     const { items, layout, theme, columns } = attributes;
@@ -39,7 +40,7 @@ const Layout = ({ itemsEls, ToolbarButton, MediaUpload, MediaUploadCheck, attrib
     }
 
     return (
-        <div className={`bBlocksTestimonialsLayout bBlocksTestimonialsLayout-${layout} bBlocksTestimonialsTheme-${theme} layoutSection ${layout}-layout ${theme} columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
+        <div className={`bBlocksTestimonialsLayout bBlocksTestimonialsLayout-${layout} bBlocksTestimonialsTheme-${theme}${oldClass(`layoutSection ${layout}-layout ${theme}`)} bBlocksColumns-${desktop} bBlocksColumnsTablet-${tablet} bBlocksColumnsMobile-${mobile}${oldClass(`columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`)}`}>
             {(() => {
                 switch (layout) {
                     case 'masonry':

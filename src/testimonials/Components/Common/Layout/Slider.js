@@ -15,12 +15,12 @@ import ThemeFive from '../Themes/ThemeFive';
 import ThemeSix from '../Themes/ThemeSix';
 
 const Slider = ({ attributes, itemsEls, itemProps }) => {
-    const { items, slider, columnGap, theme, columns } = attributes;
+    const { items, slider, columnGap, theme, columns, a11y = {} } = attributes;
     const { desktop, tablet, mobile } = columns;
     const { autoPlay, mouseWheel, navigation } = slider;
     const [rendered, setRendered] = useState(true);
 
-    const SwiperEl = () => <Swiper modules={[Navigation, A11y, Autoplay, Mousewheel]} spaceBetween={columnGap} slidesPerView={mobile} breakpoints={{ 576: { slidesPerView: tablet }, 768: { slidesPerView: desktop } }} autoplay={autoPlay} mousewheel={mouseWheel} navigation={navigation} pagination={true} scrollbar={{ draggable: true }} loop={true}  >
+    const SwiperEl = () => <Swiper modules={[Navigation, A11y, Autoplay, Mousewheel]} a11y={{ ...a11y }} spaceBetween={columnGap} slidesPerView={mobile} breakpoints={{ 576: { slidesPerView: tablet }, 768: { slidesPerView: desktop } }} autoplay={autoPlay} mousewheel={mouseWheel} navigation={navigation} pagination={true} scrollbar={{ draggable: true }} loop={true}  >
 
         {items.map((item, index) => {
             const itemProp = { item, index, itemEls: itemsEls[index], ...itemProps }

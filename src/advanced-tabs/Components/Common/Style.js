@@ -26,21 +26,21 @@ const style = (attributes, id) => {
 
 	const contentSl = `${blockSl} .b-blocks-advanced-tabs-contents`;
 
-	const row = (device='desktop') => tabs?.[device].direction === 'row-reverse' || tabs?.[device].direction === 'row';
-	const column = (device = 'desktop') => tabs?.[device].direction === 'column' || tabs?.[device].direction === 'column-reverse';
+	const row = (device='desktop') => tabs?.[device]?.direction === 'row-reverse' || tabs?.[device]?.direction === 'row';
+	const column = (device = 'desktop') => tabs?.[device]?.direction === 'column' || tabs?.[device]?.direction === 'column-reverse';
 
 	const buttonStyles = (active = 'normal', hover = 'normal', device = 'desktop') => `
-					${isValidCSS('margin', getBoxCSS(tabStyle[active][hover][device].margin))}
-					${isValidCSS('padding', getBoxCSS(tabStyle[active][hover][device].padding))}
-					${isValidCSS('border-radius', getBoxCSS(tabStyle[active][hover][device].radius))}
+					${isValidCSS('margin', getBoxCSS(tabStyle[active][hover][device]?.margin))}
+					${isValidCSS('padding', getBoxCSS(tabStyle[active][hover][device]?.padding))}
+					${isValidCSS('border-radius', getBoxCSS(tabStyle[active][hover][device]?.radius))}
 					${device === 'desktop' ? getBackgroundCSS(tabStyle[active][hover].bg) : ''}
 					${device === 'desktop' ? getBorderBoxCSS(tabStyle[active][hover].border) : ''}
 				`
 
 	const iconStyles = (active = 'normal', hover = 'normal', device = 'desktop') => `
-				${isValidCSS('margin', getBoxCSS(icon[active][hover][device].margin))}
-				${isValidCSS('padding', getBoxCSS(icon[active][hover][device].padding))}
-				${isValidCSS('border-radius', getBoxCSS(icon[active][hover][device].radius))}
+				${isValidCSS('margin', getBoxCSS(icon[active][hover][device]?.margin))}
+				${isValidCSS('padding', getBoxCSS(icon[active][hover][device]?.padding))}
+				${isValidCSS('border-radius', getBoxCSS(icon[active][hover][device]?.radius))}
 				${device === 'desktop' ? getBackgroundCSS(icon[active][hover].bg) : ''}
 				${device === 'desktop' ? getBorderBoxCSS(icon[active][hover].border) : ''}
 	`;
@@ -238,60 +238,60 @@ const style = (attributes, id) => {
 
 			${mobileBreakpoint}{
 				${tabsWrapperSl}{
-					${isValidCSS('flex-direction', tabs?.tablet?.direction)}
+					${isValidCSS('flex-direction', tabs?.mobile?.direction)}
 				}
 					${buttonListsSl}{
-					${isValidCSS('justify-content', column('tablet') ? tabs?.tablet?.columnJustify : tabs?.tablet?.rowJustify)}
-					${isValidCSS('flex-direction', row('tablet') ? 'column' : '')}
-					${isValidCSS('gap', tabStyle?.tablet?.gap)}
-					${isValidCSS('padding', getBoxCSS(tabContainer?.tablet?.padding))}
-					${isValidCSS('margin', getBoxCSS(tabContainer?.tablet?.margin))}
-					${isValidCSS('border-radius', getBoxCSS(tabContainer?.tablet?.radius))}
-					${layoutVal.includes(tabs?.tablet?.direction) ? isValidCSS('width', tabStyle?.tablet?.width) : ''}
-					${columnVal.includes(tabs?.tablet?.direction) ? isValidCSS('flex-wrap', tabs?.tablet?.wrap) : ''}
+					${isValidCSS('justify-content', column('mobile') ? tabs?.mobile?.columnJustify : tabs?.mobile?.rowJustify)}
+					${isValidCSS('flex-direction', row('mobile') ? 'column' : '')}
+					${isValidCSS('gap', tabStyle?.mobile?.gap)}
+					${isValidCSS('padding', getBoxCSS(tabContainer?.mobile?.padding))}
+					${isValidCSS('margin', getBoxCSS(tabContainer?.mobile?.margin))}
+					${isValidCSS('border-radius', getBoxCSS(tabContainer?.mobile?.radius))}
+					${layoutVal.includes(tabs?.mobile?.direction) ? isValidCSS('width', tabStyle?.mobile?.width) : ''}
+					${columnVal.includes(tabs?.mobile?.direction) ? isValidCSS('flex-wrap', tabs?.mobile?.wrap) : ''}
 				}
 
 				${buttonSl}{
-					${isValidCSS('width', column('tablet') && tabs?.tablet.columnJustify === 'stretch' ? '100%' : '')}
-					${isValidCSS('height', row('tablet') && tabs?.tablet.rowJustify === 'stretch' ? '100%' : '')}
-					${isValidCSS('justify-content', tabs?.tablet.contentAlign)}
-					${isValidCSS('flex-direction', icon?.tablet.position)}
-					${buttonStyles('normal', 'normal', 'tablet')}
+					${isValidCSS('width', column('mobile') && tabs?.mobile?.columnJustify === 'stretch' ? '100%' : '')}
+					${isValidCSS('height', row('mobile') && tabs?.mobile?.rowJustify === 'stretch' ? '100%' : '')}
+					${isValidCSS('justify-content', tabs?.mobile?.contentAlign)}
+					${isValidCSS('flex-direction', icon?.mobile?.position)}
+					${buttonStyles('normal', 'normal', 'mobile')}
 				}
 				${normalButtonSl}:hover{
-					${buttonStyles('normal', 'hover', 'tablet')}
+					${buttonStyles('normal', 'hover', 'mobile')}
 				}
 				
 				${activeButtonSl}{
-					${buttonStyles('active', 'normal', 'tablet')}
+					${buttonStyles('active', 'normal', 'mobile')}
 				}
 				${activeButtonSl}:hover{
-					${buttonStyles('active', 'hover', 'tablet')}
+					${buttonStyles('active', 'hover', 'mobile')}
 				}
 
 				${titleContainerSl}{
-					${isValidCSS('text-align', tabs?.tablet.contentAlign)}
+					${isValidCSS('text-align', tabs?.mobile?.contentAlign)}
 				}
 
 				${buttonSl}:hover .b-blocks-advanced-tabs-button-icon{
-					${iconStyles('normal', 'hover', 'tablet')}
+					${iconStyles('normal', 'hover', 'mobile')}
 				}
 
 				${iconSl}>svg{
-					${isValidCSS('height', icon?.tablet.size)}
-					${isValidCSS('width', icon?.tablet.size)}
+					${isValidCSS('height', icon?.mobile?.size)}
+					${isValidCSS('width', icon?.mobile?.size)}
 				}
 
 				${activeButtonSl} .b-blocks-advanced-tabs-button-icon{
-					${iconStyles('active', 'normal', 'tablet')}
+					${iconStyles('active', 'normal', 'mobile')}
 				}
 
 				${activeButtonSl}:hover .b-blocks-advanced-tabs-button-icon{
-						${iconStyles('active', 'hover', 'tablet')}
+						${iconStyles('active', 'hover', 'mobile')}
 				}
 
 				${contentSl}{
-					${layoutVal.includes(tabs?.tablet?.direction) && isValidCSS('max-width', content?.tablet.width)}
+					${layoutVal.includes(tabs?.mobile?.direction) && isValidCSS('max-width', content?.mobile?.width)}
 				}
 			}
 

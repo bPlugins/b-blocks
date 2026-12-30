@@ -11,43 +11,43 @@ export const dashboardInfo = (info) => {
     return {
         name: `bBlocks`,
         displayName: `bBlocks - Page Builder Blocks & Patterns Collection`,
-        description: 'bBlocks is a Gutenberg addon that powers up your Block editor. It can be used as a WordPress page-building tool, which contains a variety of beautiful blocks. It is optimized for performance and provides you with maximum options to achieve your design goals.',
+        description: __('bBlocks is a Gutenberg addon that powers up your Block editor. It can be used as a WordPress page-building tool, which contains a variety of beautiful blocks. It is optimized for performance and provides you with maximum options to achieve your design goals.', 'b-blocks'),
         slug,
         version,
         info,
         tagline:
-            'Power up the block editor with 75+ lightweight, responsive Gutenberg blocks — no code required.',
-        keywordsLabel: 'Popular Blocks',
-        keywords: ['Container', 'Slider', 'Accordion', 'Tabs', 'Countdown', 'Lottie', 'Image Compare'],
+            __('Power up the block editor with 75+ lightweight, responsive Gutenberg blocks — no code required.', 'b-blocks'),
+        keywordsLabel: __('Popular Blocks', 'b-blocks'),
+        keywords: [__('Container', 'b-blocks'), __('Slider', 'b-blocks'), __('Accordion', 'b-blocks'), __('Tabs', 'b-blocks'), __('Countdown', 'b-blocks'), __('Lottie', 'b-blocks'), __('Image Compare', 'b-blocks')],
         gettingStarted: { tabs: [
             {
                 key: 'gutenberg',
                 label: 'Gutenberg',
                 icon: gsIcons.gutenberg,
                 steps: [
-                    { num: 1, title: 'Open the Block Editor', body: 'Edit any post or page where you want to add a bBlock.' },
-                    { num: 2, title: 'Insert a Block', body: 'Click <strong>+</strong> (Add block), search for <code>bBlocks</code> or a block name, and insert it.' },
-                    { num: 3, title: 'Customize Inline', body: 'Tune options from the sidebar — every change previews live in the editor.' },
+                    { num: 1, title: __('Open the Block Editor', 'b-blocks'), body: __('Edit any post or page where you want to add a bBlock.', 'b-blocks') },
+                    { num: 2, title: __('Insert a Block', 'b-blocks'), body: __('Click <strong>+</strong> (Add block), search for <code>bBlocks</code> or a block name, and insert it.', 'b-blocks') },
+                    { num: 3, title: __('Customize Inline', 'b-blocks'), body: __('Tune options from the sidebar — every change previews live in the editor.', 'b-blocks') },
                 ],
             },
             {
                 key: 'template-library',
-                label: 'Template Library',
+                label: __('Template Library', 'b-blocks'),
                 icon: gsIcons.shortcode,
                 steps: [
-                    { num: 1, title: 'Open the Template Library', body: 'In the editor toolbar, click the <strong>Template Library</strong> button to browse ready-made pages and sections. An administrator connects the library the first time.' },
-                    { num: 2, title: 'Preview & Import', body: 'Preview any page or section template, then click <strong>Import</strong> to add it to your page.' },
-                    { num: 3, title: 'Make It Yours', body: 'Swap the placeholder text and images for your own content — every block stays fully editable.' },
+                    { num: 1, title: __('Open the Template Library', 'b-blocks'), body: __('In the editor toolbar, click the <strong>Template Library</strong> button to browse ready-made pages and sections. An administrator connects the library the first time.', 'b-blocks') },
+                    { num: 2, title: __('Preview & Import', 'b-blocks'), body: __('Preview any page or section template, then click <strong>Import</strong> to add it to your page.', 'b-blocks') },
+                    { num: 3, title: __('Make It Yours', 'b-blocks'), body: __('Swap the placeholder text and images for your own content — every block stays fully editable.', 'b-blocks') },
                 ],
             },
             {
                 key: 'patterns',
-                label: 'Patterns',
+                label: __('Patterns', 'b-blocks'),
                 icon: gsIcons.theme,
                 steps: [
-                    { num: 1, title: 'Open the Template Library', body: 'In the editor, click <strong>Template Library</strong> in the top toolbar and switch to the <strong>Patterns</strong> tab. An administrator connects the library the first time.' },
-                    { num: 2, title: 'Pick a Pattern', body: 'Browse the categories and choose a ready-made section.' },
-                    { num: 3, title: 'Import & Edit', body: 'Click <strong>Import</strong> to add the pattern, then replace the content with your own.' },
+                    { num: 1, title: __('Open the Template Library', 'b-blocks'), body: __('In the editor, click <strong>Template Library</strong> in the top toolbar and switch to the <strong>Patterns</strong> tab. An administrator connects the library the first time.', 'b-blocks') },
+                    { num: 2, title: __('Pick a Pattern', 'b-blocks'), body: __('Browse the categories and choose a ready-made section.', 'b-blocks') },
+                    { num: 3, title: __('Import & Edit', 'b-blocks'), body: __('Click <strong>Import</strong> to add the pattern, then replace the content with your own.', 'b-blocks') },
                 ],
             },
         ] },
@@ -71,7 +71,7 @@ export const dashboardInfo = (info) => {
         },
         changelogs: changeLog,
         startButton: {
-            label: 'Start Now',
+            label: __('Start Now', 'b-blocks'),
             url: `${info?.adminUrl || ''}post-new.php?post_type=page&title=bBlocks&content=<!-- wp:b-blocks/container /-->`
         }
     }
@@ -86,7 +86,7 @@ export const pricingInfo = {
         null
     ],
     button: {
-        label: 'Buy Now ➜'
+        label: __('Buy Now ➜', 'b-blocks')
     },
     featured: {
         selected: 3, // choose from licenses item

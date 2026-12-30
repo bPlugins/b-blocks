@@ -171,11 +171,9 @@ const aiContentEditorControls = createHigherOrderComponent((BlockEdit) => {
             const { editableEl = [] } = getSelectedRichText(props);
 
             if (isSelected && editableEl) {
-                // if (Array.isArray(editableEl)>0) {
                 Array.from(editableEl).forEach(el => {
                     el.onclick = () => setTargetedEl(el)
                 })
-                // }
             } else {
                 setTargetedEl(null)
             }
@@ -217,7 +215,6 @@ const aiContentEditorControls = createHigherOrderComponent((BlockEdit) => {
                                     <p>{__('Add your OpenAI API key.', 'b-blocks')} <a href={apiSettingsPage} target='_blank' rel='noreferrer'>{__('Go to Settings', 'b-blocks')}</a></p>
                                 </div>}
                                 <TextareaControl
-                                    // label={__('Enter your prompt:')}
                                     value={prompt}
                                     onChange={setPrompt}
                                     placeholder={__('Describe the content you want to generate...', 'b-blocks')}

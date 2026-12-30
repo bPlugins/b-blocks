@@ -1,6 +1,6 @@
 /*
  * bBlocks scroll reveal (GPL-2.0-or-later), with assets/css/bblocks-reveal.css.
- * Adds .aos-animate to every [data-aos] element of a bBlocks block when it scrolls into view (or the page jumps past it) and removes
+ * Adds .bblocks-reveal-show to every [data-aos] element of a bBlocks block when it scrolls into view (or the page jumps past it) and removes
  * it when the element goes back below the screen, so the effect plays again on the next scroll down. data-aos-duration and
  * data-aos-delay are milliseconds. Elements that blocks render later (React) are picked up as they appear.
  * No settings, no network requests.
@@ -15,7 +15,7 @@
 		// Very old browser: show everything without the effect.
 		document.addEventListener( 'DOMContentLoaded', function () {
 			document.querySelectorAll( TARGETS ).forEach( function ( el ) {
-				el.classList.add( 'aos-animate' );
+				el.classList.add( 'bblocks-reveal-show' );
 			} );
 		} );
 		return;
@@ -25,10 +25,10 @@
 		entries.forEach( function ( entry ) {
 			if ( entry.boundingClientRect.top > 0 && ! entry.isIntersecting ) {
 				// Below the screen again: plays on the next scroll down.
-				entry.target.classList.remove( 'aos-animate' );
+				entry.target.classList.remove( 'bblocks-reveal-show' );
 			} else {
 				// On screen, or already scrolled past (fast scroll, anchor link): shown.
-				entry.target.classList.add( 'aos-animate' );
+				entry.target.classList.add( 'bblocks-reveal-show' );
 			}
 		} );
 	}, { rootMargin: '0px 0px -120px 0px' } );
@@ -47,9 +47,9 @@
 			watched.forEach( function ( el ) {
 				var rect = el.getBoundingClientRect();
 				if ( rect.bottom < 0 ) {
-					el.classList.add( 'aos-animate' );
+					el.classList.add( 'bblocks-reveal-show' );
 				} else if ( rect.top > window.innerHeight ) {
-					el.classList.remove( 'aos-animate' );
+					el.classList.remove( 'bblocks-reveal-show' );
 				}
 			} );
 		} );
@@ -65,7 +65,7 @@
 			return;
 		}
 		el.dataset.bblocksReveal = '1';
-		el.classList.add( 'aos-init' );
+		el.classList.add( 'bblocks-reveal-init' );
 		el.style.transitionDuration = time( el.getAttribute( 'data-aos-duration' ) );
 		el.style.transitionDelay = time( el.getAttribute( 'data-aos-delay' ) );
 		watched.push( el );

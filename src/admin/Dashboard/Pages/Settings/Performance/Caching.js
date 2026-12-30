@@ -181,7 +181,7 @@ const Caching = ({ caching, set, stats, purging, onPurge, objectCache, status })
 			<ToggleControl
 				__nextHasNoMarginBottom
 				label={__('Cache header and footer', 'b-blocks')}
-				help={__('Reuse the rendered header and footer instead of rebuilding them on every request. Unlike the page cache this also helps logged-in visitors and first-time views. Only logged-out output is shared.', 'b-blocks')}
+				help={__('Reuse the rendered header and footer instead of rebuilding them on every request. Unlike the page cache this also helps first-time views. Only logged-out output is shared.', 'b-blocks')}
 				checked={caching.headerFooter}
 				onChange={(v) => set('caching', 'headerFooter', v)}
 			/>

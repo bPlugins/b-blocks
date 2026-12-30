@@ -14,7 +14,7 @@ const Steps = ({ attributes, setAttributes }) => {
 	};
 
 	return <PanelBody className='bPlPanelBody' title={__('Steps', 'b-blocks')} initialOpen={false}>
-		<ItemsPanel {...{ attributes, setAttributes }} newItem={newItem} design='sortable' itemLabel='Step' arrKey='steps' title='title' ItemSettings={ItemSettings} minItem={0} />
+		<ItemsPanel {...{ attributes, setAttributes }} newItem={newItem} design='sortable' itemLabel={__('Step', 'b-blocks')} arrKey='steps' title='title' ItemSettings={ItemSettings} minItem={0} />
 	</PanelBody>;
 };
 

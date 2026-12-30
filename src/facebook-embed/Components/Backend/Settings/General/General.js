@@ -5,11 +5,13 @@ import { BtnGroup } from '../../../../../../../bpl-tools/Components';
 import { embedAlignOptions, typeOptions } from '../../../../utils/options';
 import { Notice } from '@wordpress/components';
 
-const General = ({ attributes, updateObj, facebookKey }) => {
+const General = ({ attributes, updateObj }) => {
     const { facebook } = attributes;
     return <PanelBody className='bPlPanelBody' title={__('Embed', 'b-blocks')} initialOpen={true}>
-        {!facebookKey && <Notice className='bPlMB10' status='warning' isDismissible={false}>
-            Set your Facebook App ID in the <a href={`${window.bBlocksGlobal?.adminUrl || ''}admin.php?page=b-blocks#/settings/integration`} target="_blank" rel="noopener noreferrer"><em>Settings</em></a> to use this block.
+        {!window.bBlocksGlobal?.hasFacebookApp && <Notice className='bPlMB10' status='warning' isDismissible={false}>
+            {__('Set your Facebook App ID in the', 'b-blocks')}{' '}
+            <a href={`${window.bBlocksGlobal?.adminUrl || ''}admin.php?page=b-blocks#/settings/integration`} target="_blank" rel="noopener noreferrer"><em>{__('Settings', 'b-blocks')}</em></a>{' '}
+            {__('to use this block.', 'b-blocks')}
         </Notice>}
         <SelectControl label={__('Type', 'b-blocks')} labelPosition='edge' value={facebook.type} onChange={(value) => updateObj('facebook', value, 'type')} options={typeOptions} />
 

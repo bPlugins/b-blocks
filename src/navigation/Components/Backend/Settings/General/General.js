@@ -15,18 +15,6 @@ const General = (props) => {
 		<PanelBody className='bPlPanelBody' title={__('Layout', 'b-blocks')} initialOpen={true}>
 			<SelectControl label={__('Orientation', 'b-blocks')} labelPosition='left' value={layout.orientation} onChange={(val) => updateObj('layout', val, 'orientation')} options={orientations} />
 
-			{/* <SelectControl
-				className='bPlMT20'
-				label={__('Preset', 'b-blocks')} labelPosition='left'
-				options={[
-					{ label: 'Preset 1', value: 'preset-1' },
-					{ label: 'Preset 2', value: 'preset-2' },
-					{ label: 'Preset 3', value: 'preset-3' },
-				]}
-				value={layout.preset}
-				onChange={(val) => updateObj('layout', val, 'preset')}
-			/> */}
-
 			{layout.orientation === 'is-horizontal' && <>
 				<ToggleControl className='bPlMT20' label={__('Allow wrap to multiple lines', 'b-blocks')} checked={layout.isWrapMultipleLine} onChange={(val) => updateObj('layout', val, 'isWrapMultipleLine')} />
 

@@ -4,6 +4,7 @@ import { useBlockProps, InspectorControls, RichText } from '@wordpress/block-edi
 import { PanelBody, SelectControl, Button, RangeControl, ColorPalette } from '@wordpress/components';
 import '../../editor.scss';
 import { useState } from 'react';
+import oldClass from '../../../utils/oldClass';
 
 const TEMPLATES = {
     none: { label: __('None', 'b-blocks'), items: [] },
@@ -120,21 +121,21 @@ const TEMPLATES = {
 };
 
 const THEME_COLORS = [
-    { name: 'Black', color: '#000000' },
-    { name: 'White', color: '#FFFFFF' },
-    { name: 'Light Gray', color: '#f8f9fa' },
-    { name: 'Gray', color: '#6c757d' },
-    { name: 'Dark Gray', color: '#343a40' },
-    { name: 'Blue', color: '#0d6efd' },
-    { name: 'Indigo', color: '#6610f2' },
-    { name: 'Purple', color: '#6f42c1' },
-    { name: 'Pink', color: '#d63384' },
-    { name: 'Red', color: '#dc3545' },
-    { name: 'Orange', color: '#fd7e14' },
-    { name: 'Yellow', color: '#ffc107' },
-    { name: 'Green', color: '#198754' },
-    { name: 'Teal', color: '#20c997' },
-    { name: 'Cyan', color: '#0dcaf0' },
+    { name: __('Black', 'b-blocks'), color: '#000000' },
+    { name: __('White', 'b-blocks'), color: '#FFFFFF' },
+    { name: __('Light Gray', 'b-blocks'), color: '#f8f9fa' },
+    { name: __('Gray', 'b-blocks'), color: '#6c757d' },
+    { name: __('Dark Gray', 'b-blocks'), color: '#343a40' },
+    { name: __('Blue', 'b-blocks'), color: '#0d6efd' },
+    { name: __('Indigo', 'b-blocks'), color: '#6610f2' },
+    { name: __('Purple', 'b-blocks'), color: '#6f42c1' },
+    { name: __('Pink', 'b-blocks'), color: '#d63384' },
+    { name: __('Red', 'b-blocks'), color: '#dc3545' },
+    { name: __('Orange', 'b-blocks'), color: '#fd7e14' },
+    { name: __('Yellow', 'b-blocks'), color: '#ffc107' },
+    { name: __('Green', 'b-blocks'), color: '#198754' },
+    { name: __('Teal', 'b-blocks'), color: '#20c997' },
+    { name: __('Cyan', 'b-blocks'), color: '#0dcaf0' },
 ];
 
 const Edit = ({ attributes, setAttributes }) => {
@@ -143,7 +144,7 @@ const Edit = ({ attributes, setAttributes }) => {
     const [openItems, setOpenItems] = useState(items.map((item, index) => index === 0));
 
     const blockProps = useBlockProps({
-        className: `accordion-block accordion-theme-${theme}`
+        className: `b-blocks-accordion b-blocks-accordion-theme-${theme}${oldClass(`accordion-block accordion-theme-${theme}`)}`
     });
 
     const toggleItem = (index) => {
@@ -360,12 +361,12 @@ const Edit = ({ attributes, setAttributes }) => {
         </InspectorControls>
 
         <div {...blockProps} style={getInlineStyles()}>
-            <div className="b-blocks-accordion-items accordion-items">
+            <div className={`b-blocks-accordion-items${oldClass('accordion-items')}`}>
                 {items.map((item, index) => (
-                    <div key={index} className={`b-blocks-accordion-item accordion-item ${openItems[index] ? 'is-open' : ''}`}>
-                        <div className="b-blocks-accordion-header accordion-header">
+                    <div key={index} className={`b-blocks-accordion-item${oldClass('accordion-item')} ${openItems[index] ? 'is-open' : ''}`}>
+                        <div className={`b-blocks-accordion-header${oldClass('accordion-header')}`}>
                             <button
-                                className="accordion-toggle"
+                                className="b-blocks-accordion-toggle"
                                 onClick={() => toggleItem(index)}
                                 type="button"
                             >
@@ -374,9 +375,9 @@ const Edit = ({ attributes, setAttributes }) => {
                                     value={item.title}
                                     onChange={(value) => updateItem(index, 'title', value)}
                                     placeholder={__('Accordion title...', 'b-blocks')}
-                                    className="b-blocks-accordion-title accordion-title"
+                                    className={`b-blocks-accordion-title${oldClass('accordion-title')}`}
                                 />
-                                <span className="b-blocks-accordion-icon accordion-icon">
+                                <span className={`b-blocks-accordion-icon${oldClass('accordion-icon')}`}>
                                     {openItems[index] ? '−' : '+'}
                                 </span>
                             </button>
@@ -384,19 +385,19 @@ const Edit = ({ attributes, setAttributes }) => {
                                 isDestructive
                                 isSmall
                                 onClick={() => removeItem(index)}
-                                className="accordion-remove"
+                                className="b-blocks-accordion-remove"
                             >
                                 {__('Remove Item', 'b-blocks')}
                             </Button>
                         </div>
                         {openItems[index] && (
-                            <div className="b-blocks-accordion-content accordion-content" style={{ maxHeight: 'unset' }}>
+                            <div className={`b-blocks-accordion-content${oldClass('accordion-content')}`} style={{ maxHeight: 'unset' }}>
                                 <RichText
                                     tagName="div"
                                     value={item.content}
                                     onChange={(value) => updateItem(index, 'content', value)}
                                     placeholder={__('Accordion content...', 'b-blocks')}
-                                    className="b-blocks-accordion-text accordion-text"
+                                    className={`b-blocks-accordion-text${oldClass('accordion-text')}`}
                                 />
                             </div>
                         )}
@@ -404,7 +405,7 @@ const Edit = ({ attributes, setAttributes }) => {
                 ))}
             </div>
             {items.length === 0 && (
-                <div className="accordion-empty">
+                <div className="b-blocks-accordion-empty">
                     <p>{__('No accordion items yet. Click "Add Item" to get started.', 'b-blocks')}</p>
                     <Button variant="primary" onClick={addItem}>
                         {__('Add Item', 'b-blocks')}

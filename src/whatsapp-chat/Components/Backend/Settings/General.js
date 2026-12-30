@@ -30,9 +30,9 @@ const General = ({ attributes, setAttributes }) => {
                   <Flex className='bPlMT10'>
                     <Label className='flex1 bPlMB0'>{__('Alignment', 'b-blocks')}</Label>
                     <ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={alignment} onChange={(val) => setAttributes({ alignment: val })} isDeselectable >
-                      <ToggleGroupControlOptionIcon label='Left' value='flex-start' icon={LeftIcon} />
-                      <ToggleGroupControlOptionIcon label='Center' value='center' icon={CenterIcon} />
-                      <ToggleGroupControlOptionIcon label='Right' value='flex-end' icon={RightIcon} />
+                      <ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value='flex-start' icon={LeftIcon} />
+                      <ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value='center' icon={CenterIcon} />
+                      <ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value='flex-end' icon={RightIcon} />
                     </ToggleGroupControl>
                   </Flex>
             
@@ -111,18 +111,6 @@ const General = ({ attributes, setAttributes }) => {
                         setAttributes({ buttonSize: value })
                     }
                 />
-                {/* <RangeControl
-                    label={__(
-                        'Border Radius',
-                        'b-blocks'
-                    )}
-                    value={borderRadius}
-                    onChange={(value) =>
-                        setAttributes({ borderRadius: value })
-                    }
-                    min={0}
-                    max={100}
-                /> */}
                 <ToggleControl
                     label={__('Full Width', 'b-blocks')}
                     checked={fullWidth}
@@ -130,13 +118,6 @@ const General = ({ attributes, setAttributes }) => {
                         setAttributes({ fullWidth: value })
                     }
                 />
-                {/* <ToggleControl
-                    label={__('Drop Shadow', 'b-blocks')}
-                    checked={shadow}
-                    onChange={(value) =>
-                        setAttributes({ shadow: value })
-                    }
-                /> */}
             </PanelBody>
 
             <PanelBody
@@ -217,32 +198,6 @@ const General = ({ attributes, setAttributes }) => {
                 />
             </PanelBody>
 
-            {/* <PanelBody
-                title={__('Colors', 'b-blocks')}
-            initialOpen={false}
-            className='bPlPanelBody'
-            >
-                <p className="bBlocks-whatsapp-block-color-label">
-                    {__('Background Color', 'b-blocks')}
-                </p>
-                <ColorPicker
-                    color={backgroundColor}
-                    onChangeComplete={(value) =>
-                        setAttributes({ backgroundColor: value.hex })
-                    }
-                    disableAlpha
-                />
-                <p className="bBlocks-whatsapp-block-color-label" style={{ marginTop: '16px' }}>
-                    {__('Text Color', 'b-blocks')}
-                </p>
-                <ColorPicker
-                    color={textColor}
-                    onChangeComplete={(value) =>
-                        setAttributes({ textColor: value.hex })
-                    }
-                    disableAlpha
-                />
-            </PanelBody> */}
     </>
 };
 

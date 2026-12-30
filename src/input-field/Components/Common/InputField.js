@@ -7,6 +7,7 @@ import { ImEye, ImEyeBlocked } from "../../utils/icons";
 import PasswordStrengthMeter from "./PasswordStrengthMeter";
 import PasswordStrengthMeterText from "./PasswordStrengthMeterText";
 import { sanitizeHtml } from '../../../utils/sanitizeHtml';
+import oldClass from '../../../utils/oldClass';
 
 // Texts shown in the browser, translated by PHP (RegisterBlocks.php formText(), printed as
 // window.bBlocksFormText on the page and in the editor). English is the fallback.
@@ -59,7 +60,7 @@ const LegacyInput = ({ attributes, isEditor = false }) => {
     return type;
    }
   //'b-blocks-input-field-error-container'
-  return <div ref={containerRef} data-iserror={isValid || extra.hasError} className={`b-blocks-input-field-container label-position-${position} b-blocks-input-field-validation-${name}${demoError ? ' b-blocks-input-field-error-container' : ''}`}>
+  return <div ref={containerRef} data-iserror={isValid || extra.hasError} className={`b-blocks-input-field-container b-blocks-label-position-${position}${oldClass(`label-position-${position}`)} b-blocks-input-field-validation-${name}${demoError ? ' b-blocks-input-field-error-container' : ''}`}>
     {(text && isLabel) && <label htmlFor={fieldId} className='b-blocks-input-field-label'>{text} {(isRequired && isShowRequiredIcon) && <span className='b-blocks-input-field-required'>*</span> } </label>}
     <div className='b-blocks-input-field'>
         {(icon && isIcon) && <span className='b-blocks-input-field-icon' dangerouslySetInnerHTML={{ __html: sanitizeHtml( icon ) }}/>}

@@ -225,7 +225,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 
 		return [
 			itemStateCSS(sl, normal),
-			itemStateCSS(`${sl}.active`, active),
+			itemStateCSS(`${sl}.b-blocks-infographic-segment-active`, active),
 			itemStateCSS(`${sl}:hover`, hover),
 			itemStateCSS(`${sl}:focus-visible`, hover),
 			itemCenterCSS(discSl, normal),
@@ -271,7 +271,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		isValidCSS('border-radius', getBoxCSS(segment.radius))
 	)}
 		${segmentStateCSS(segmentSl, segmentNormal)}
-		${segmentStateCSS(`${segmentSl}.active`, segmentActive)}
+		${segmentStateCSS(`${segmentSl}.b-blocks-infographic-segment-active`, segmentActive)}
 		${segmentStateCSS(`${segmentSl}:hover`, segmentHover)}
 		${segmentStateCSS(`${segmentSl}:focus-visible`, segmentHover)}
 		${itemStylesCSS()}

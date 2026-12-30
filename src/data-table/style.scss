@@ -111,23 +111,7 @@ $primaryColor: #146ef5;
 		// Sortable, not yet sorted → show ↕ (bidirectional hint)
 		th.dt-orderable-asc:not(.dt-ordering-asc):not(.dt-ordering-desc),
 		th.dt-orderable-desc:not(.dt-ordering-asc):not(.dt-ordering-desc) {
-			// span.dt-column-order {
-			// 	&::before { content: '\2195'; opacity: 0.4; }
-			// 	&::after  { content: ''; }
-			// }
 		}
-
-		// Sorted ascending → show ↑
-		// th.dt-ordering-asc span.dt-column-order {
-		// 	&::before { content: '\2191'; opacity: 1; }
-		// 	&::after  { content: ''; }
-		// }
-
-		// // Sorted descending → show ↓
-		// th.dt-ordering-desc span.dt-column-order {
-		// 	&::before { content: '\2193'; opacity: 1; }
-		// 	&::after  { content: ''; }
-		// }
 	}
 }
 

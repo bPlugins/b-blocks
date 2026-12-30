@@ -24,7 +24,6 @@ const ButtonStyles = ({ attributes, updateObj, device }) => {
 
 		{
 			buttonTab === 'container' && <>
-				{/* <BoxControl label={<Flex>{__('Margin', 'b-blocks')} <Device/></Flex>} values={container[device].margin} onChange={val => updateObj('styles', val, 'buttonStyle', 'container', device, 'margin')} /> */}
 
 				<BoxControl className='bPlMT10' label={<Flex>{__('Margin', 'b-blocks')} <Device/></Flex>} values={container[device].margin} onChange={val=>updateObj('styles',val,'buttonStyle','container',device,'margin')} />
 
@@ -42,9 +41,9 @@ const ButtonStyles = ({ attributes, updateObj, device }) => {
 						<Flex align='center'>
 							<Label className='flex1'><Flex>{__('Alignment', 'b-blocks')} <Device/></Flex></Label>
 							<ToggleGroupControl className='flex1' __next40pxDefaultSize __nextHasNoMarginBottom isDeselectable value={container[device].align} onChange={(val) => updateObj('styles', val, 'buttonStyle','container',device, 'align')} >
-								<ToggleGroupControlOptionIcon label="Left" value="flex-start" icon={<LeftAlignIcon />} />
-								<ToggleGroupControlOptionIcon label="Center" value="center" icon={<CenterAlignIcon />} />
-								<ToggleGroupControlOptionIcon label="Right" value="flex-end" icon={<RightAlignIcon />} />
+								<ToggleGroupControlOptionIcon label={__('Left', 'b-blocks')} value="flex-start" icon={<LeftAlignIcon />} />
+								<ToggleGroupControlOptionIcon label={__('Center', 'b-blocks')} value="center" icon={<CenterAlignIcon />} />
+								<ToggleGroupControlOptionIcon label={__('Right', 'b-blocks')} value="flex-end" icon={<RightAlignIcon />} />
 							</ToggleGroupControl>
 						</Flex>
 
@@ -64,8 +63,8 @@ const ButtonStyles = ({ attributes, updateObj, device }) => {
 			<Typography label={__('Typography', 'b-blocks')} value={buttonStyle.button.typography} onChange={val => updateObj('styles', val, 'buttonStyle', 'button', 'typography')} />
 			
 				<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={btnHTab} onChange={(val) => { setBtnHTab(val) }} className="bPlMT10" >
-					<ToggleGroupControlOption label="Normal" value="normal" />
-					<ToggleGroupControlOption label="Hover" value="hover" />
+					<ToggleGroupControlOption label={__('Normal', 'b-blocks')} value="normal" />
+					<ToggleGroupControlOption label={__('Hover', 'b-blocks')} value="hover" />
 				</ToggleGroupControl>
 				
 				<ColorControl label={__('Color', 'b-blocks')} value={buttonStyle.button[btnHTab].color} onChange={val => updateObj('styles', val, 'buttonStyle', 'button', btnHTab, 'color')} />
@@ -83,7 +82,7 @@ const ButtonStyles = ({ attributes, updateObj, device }) => {
 
 		{
 			buttonTab === 'navigation' && !isLead && <>
-				<p className='bPlMT10'><strong>First Text</strong></p>
+				<p className='bPlMT10'><strong>{__('First Text', 'b-blocks')}</strong></p>
 				<ColorControl label={__('Color', 'b-blocks')} value={first.color} onChange={val => updateObj('styles', val, 'buttonStyle', 'navigation', 'first', 'color')} />
 
 				<BoxControl className='bPlMT10' label={<Flex>{__('Margin', 'b-blocks')} <Device /></Flex>} values={first[device].margin} onChange={val => updateObj('styles', val, 'buttonStyle', 'navigation', 'first', device, 'margin')} />
@@ -92,7 +91,7 @@ const ButtonStyles = ({ attributes, updateObj, device }) => {
 				
 				<hr />
 				
-				<strong>Second Linkable Text</strong>
+				<strong>{__('Second Linkable Text', 'b-blocks')}</strong>
 				<ColorControl label={__('Color', 'b-blocks')} value={second.color} onChange={val => updateObj('styles', val, 'buttonStyle', 'navigation', 'second', 'color')} />
 
 				<BoxControl className='bPlMT10' label={<Flex>{__('Margin', 'b-blocks')} <Device /></Flex>} values={second[device].margin} onChange={val => updateObj('styles', val, 'buttonStyle', 'navigation', 'second', device, 'margin')} />
@@ -101,7 +100,7 @@ const ButtonStyles = ({ attributes, updateObj, device }) => {
 			</>
 		}
 		<hr className='bPlMT10 bPlMB10' />
-		<strong>Spinner</strong>
+		<strong>{__('Spinner', 'b-blocks')}</strong>
 		<ToggleControl label={__('Show Demo spinner', 'b-blocks')} checked={buttonStyle.spinner.isDemo} value={buttonStyle.spinner.isDemo} onChange={val => updateObj('styles', val, 'buttonStyle', 'spinner', 'isDemo')} />
 		<UnitControl label={__('Size', 'b-blocks')} value={buttonStyle.spinner.size} onChange={val => updateObj('styles', val, 'buttonStyle', 'spinner', 'size')} />
 		<ColorControl label={__('Color', 'b-blocks')} value={buttonStyle.spinner.color} onChange={val => updateObj('styles', val, 'buttonStyle', 'spinner', 'color')} />

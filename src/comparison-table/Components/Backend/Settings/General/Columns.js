@@ -85,7 +85,7 @@ const Columns = ({ attributes, setAttributes, device = 'desktop' }) => {
 			value={columns}
 			onChange={onChange}
 			arrKey='columns'
-			itemLabel='Column'
+			itemLabel={__('Column', 'b-blocks')}
 			title='label'
 			design='sortable'
 			minItem={MIN_COLUMNS + 1}

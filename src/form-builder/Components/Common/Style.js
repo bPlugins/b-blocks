@@ -84,7 +84,6 @@ const Style = ({ attributes, id, isBackend = false }) => {
 	`
 
 	return <>
-		{/* <style dangerouslySetInnerHTML={{ __html: ` ${generateCSS(id, attributes.advanced, isBackend)}`, }} ></style> */}
 
 		<style dangerouslySetInnerHTML={{
 			__html: `
@@ -147,7 +146,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 					${isValidCSS('border-radius', getBoxCSS(button.hover.desktop.radius))}
 					${isValidCSS('box-shadow', getMultiShadowCSS(button.hover.desktop.shadow))}
 			}
-			${buttonSl}>.b-form-button-loading-spinner{
+			${buttonSl}>.b-blocks-b-form-button-loading-spinner{
 				${isValidCSS('color', getBoxCSS(buttonStyle.spinner.color))}
 				${isValidCSS('fill', getBoxCSS(buttonStyle.spinner.color))}
 				${isValidCSS('margin', getBoxCSS(buttonStyle.spinner.margin))}

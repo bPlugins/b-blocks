@@ -12,10 +12,10 @@ const HamburgerMenu = ({ attributes, updateObj, device }) => {
 
 	return <PanelBody className='bPlPanelBody' title={__('Hamburger Menu', 'b-blocks')} initialOpen={false}>
 		<TabPanel className='bPlTabPanel mini' activeClass='activeTab' tabs={[
-			{ title: 'Button', name: 'button' },
-			{ title: 'Container', name: 'container' },
-			{ title: 'Items', name: 'items' },
-			{ title: 'Close Icon', name: 'close' }
+			{ title: __('Button', 'b-blocks'), name: 'button' },
+			{ title: __('Container', 'b-blocks'), name: 'container' },
+			{ title: __('Items', 'b-blocks'), name: 'items' },
+			{ title: __('Close Icon', 'b-blocks'), name: 'close' }
 		]}>{({ name }) => <>
 			{name === 'button' && <>
 				<RangeControl className='bPlMT10 bPlMB20'
@@ -91,8 +91,8 @@ const HamburgerMenu = ({ attributes, updateObj, device }) => {
 				/>
 
 				<TabPanel className='bPlTabPanel small bPlMT20' activeClass='activeTab' tabs={[
-					{ title: 'Normal', name: 'normal' },
-					{ title: 'Hover', name: 'hover' },
+					{ title: __('Normal', 'b-blocks'), name: 'normal' },
+					{ title: __('Hover', 'b-blocks'), name: 'hover' },
 				]}>{({ name }) => <>
 					<ColorControl className='bPlMT10'
 						label={__('Text Color', 'b-blocks')}
@@ -117,9 +117,9 @@ const HamburgerMenu = ({ attributes, updateObj, device }) => {
 
 				<BtnGroup className='bPlMT20' label={__('Alignment', 'b-blocks')}
 					options={[
-						{ label: 'Left', value: 'left', icon: alignLeftIcon },
-						{ label: 'Center', value: 'center', icon: alignCenterIcon },
-						{ label: 'Right', value: 'right', icon: alignRightIcon }
+						{ label: __('Left', 'b-blocks'), value: 'left', icon: alignLeftIcon },
+						{ label: __('Center', 'b-blocks'), value: 'center', icon: alignCenterIcon },
+						{ label: __('Right', 'b-blocks'), value: 'right', icon: alignRightIcon }
 					]}
 					value={closeButton.alignment}
 					onChange={(val) => updateObj('hamburger', val, 'closeButton', 'alignment')} isIcon={true} />

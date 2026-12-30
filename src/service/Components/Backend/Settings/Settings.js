@@ -23,7 +23,7 @@ const Settings = ({ attributes, setAttributes }) => {
 		</PanelBody>
 
 		{isIcon && <PanelBody className='bPlPanelBody' title={__('Icon Settings', 'b-blocks')} initialOpen={false}>
-			<ToggleControl label='Upload Icon?' checked={isUpIcon} onChange={val => setAttributes({ isUpIcon: val })} />
+			<ToggleControl label={__('Upload Icon?', 'b-blocks')} checked={isUpIcon} onChange={val => setAttributes({ isUpIcon: val })} />
 
 			{isUpIcon ? <>
 				<Label>{__('Icon:', 'b-blocks')}</Label>

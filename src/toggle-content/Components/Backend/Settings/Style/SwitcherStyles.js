@@ -20,8 +20,8 @@ const SwitcherStyles = (props) => {
     </Flex>
 
     <ToggleGroupControl className='flex1 bPlMT10' __next40pxDefaultSize __nextHasNoMarginBottom isBlock value={active} onChange={(val) => setActive(val)} >
-      <ToggleGroupControlOption label='Normal' value='inactive' />
-      <ToggleGroupControlOption label='Active' value='active' />
+      <ToggleGroupControlOption label={__('Normal', 'b-blocks')} value='inactive' />
+      <ToggleGroupControlOption label={__('Active', 'b-blocks')} value='active' />
     </ToggleGroupControl>
 
     <Background label={__('Color', 'b-blocks')} value={toggle[active].color} onChange={val => updateObj('styles', val, 'toggle', active, 'color')} isImage={false} />

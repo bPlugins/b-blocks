@@ -125,7 +125,7 @@ const Edit = props => {
 			previewContainerRef.current.innerHTML = ''
 			previewContainerRef.current.appendChild(cleanTable)
 
-			const cfg = buildDtConfig(dt, true)
+			const cfg = buildDtConfig({ ...dt, language: { ...dt.language, lengthLabels: { '-1': __('All', 'b-blocks') } } }, true)
 			if (cfg) {
 				dtEditorInstance.current = new DataTable(cleanTable, cfg)
 				cleanTable.style.setProperty(

@@ -11,7 +11,7 @@ import { shapedOptions } from '../../../../utils/options';
 const ShapePanel = ({ labelPrefix, shape, setAttributes, uploadSvg, type, color, width = {}, height = {}, isUpload, isFlip, isFront, name, device }) => {
 
 	return <>
-		<ToggleControl className='bPlMT15' label={`${labelPrefix} Upload Shape`} checked={isUpload} onChange={val => setAttributes({ shape: updateData(shape, val, name, 'isUpload') })} />
+		<ToggleControl className='bPlMT15' label={/* translators: %s: shape position, Top or Bottom */ sprintf(__('%s Upload Shape', 'b-blocks'), labelPrefix)} checked={isUpload} onChange={val => setAttributes({ shape: updateData(shape, val, name, 'isUpload') })} />
 
 		{isUpload ? <MediaArea
 			className='bPlMT20'
@@ -26,7 +26,6 @@ const ShapePanel = ({ labelPrefix, shape, setAttributes, uploadSvg, type, color,
 			value={type}
 			options={shapedOptions}
 			onChange={val => setAttributes({ shape: updateData(shape, val, name, 'type') })}
-			proValues={['cloud', 'mountain', 'fire', 'sports', 'travel']}
 		/>}
 
 		<PanelRow className='bPlMT20'>
@@ -60,14 +59,14 @@ const ShapePanel = ({ labelPrefix, shape, setAttributes, uploadSvg, type, color,
 
 		<ToggleControl
 			className='bPlMT20'
-			label='Flip'
+			label={__('Flip', 'b-blocks')}
 			checked={isFlip}
 			onChange={val => setAttributes({ shape: updateData(shape, val, name, 'isFlip') })}
 		/>
 
 		<ToggleControl
 			className='bPlMT10'
-			label='Bring to Front'
+			label={__('Bring to Front', 'b-blocks')}
 			checked={isFront}
 			onChange={val => setAttributes({ shape: updateData(shape, val, name, 'isFront') })}
 		/>

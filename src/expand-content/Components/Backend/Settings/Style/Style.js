@@ -8,7 +8,7 @@ const Style = (props) => {
     const { buttons } = styles;
 
     return <PanelBody title={__('Button Style', 'b-blocks')} initialOpen={true} className='bPlPanelBody'>
-        <p className='bPlMB10'><b>Show More Button</b></p>
+        <p className='bPlMB10'><b>{__('Show More Button', 'b-blocks')}</b></p>
         <BoxControl label={__('Padding', 'b-blocks')} values={buttons.showMore.padding} onChange={val => updateObj('styles', val, 'buttons', 'showMore', 'padding')} />
 
         <Background value={buttons.showMore.bg} onChange={val => updateObj('styles', val, 'buttons', 'showMore', 'bg')} />
@@ -21,7 +21,7 @@ const Style = (props) => {
 
         <BoxControl className='bPlMT10' label={__('Border Radius', 'b-blocks')} values={buttons.showMore.radius} onChange={val => updateObj('styles', val, 'buttons', 'showMore', 'radius')} />
 
-        <p className='bPlMB10 bPlMT10'><b>Show Less Button</b></p>
+        <p className='bPlMB10 bPlMT10'><b>{__('Show Less Button', 'b-blocks')}</b></p>
         <BoxControl label={__('Padding', 'b-blocks')} values={buttons.showLess.padding} onChange={val => updateObj('styles', val, 'buttons', 'showLess', 'padding')} />
 
         <Background value={buttons.showLess.bg} onChange={val => updateObj('styles', val, 'buttons', 'showLess', 'bg')} />

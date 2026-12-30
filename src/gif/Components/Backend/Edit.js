@@ -130,7 +130,7 @@ const Edit = props => {
 						<span className='close' onClick={removePopup}>&times;</span>
 
 						<div className='gifModalHeader'>
-							<label htmlFor={`gifSrcBox-${clientId}`}>Search Gif:</label>
+							<label htmlFor={`gifSrcBox-${clientId}`}>{__('Search Gif:', 'b-blocks')}</label>
 
 							<TextControl className='gifSearchField' value={search} id={`gifSrcBox-${clientId}`} onChange={val => setSearch(val)} placeholder={__('Search gif here', 'b-blocks')} />
 						</div>
@@ -144,7 +144,7 @@ const Edit = props => {
 
 							<div className='gifData'>
 								{0 !== gifData.length && gifData.map(gif => <figure key={gif.id} onClick={() => {
-									setAttributes({ gif, width: `${parseInt(gif.images.original.width)}px` });
+									setAttributes({ gif, gifWidth: `${parseInt(gif.images.original.width)}px` });
 									removePopup();
 								}}>
 									<img src={gif.images.downsized.url} alt={gif.title} />

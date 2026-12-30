@@ -9,10 +9,23 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T04:04:43+00:00\n"
+"POT-Creation-Date: 2026-12-30T08:08:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: b-blocks\n"
+
+#: build/index.js:1
+#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
+#: build/cursor/settings.js:2
+#: build/infographic/view.js:2
+#: build/instagram/view.js:1
+msgid "None"
+msgstr ""
+
+#: build/index.js:1
+msgid "Step 1: Sign Up"
+msgstr ""
 
 #: build/index.js:1
 msgid "Create your free account in seconds. Just enter your email address and choose a secure password to get started."
@@ -31,10 +44,6 @@ msgid "Step 3: Add Content"
 msgstr ""
 
 #: build/index.js:1
-msgid "FAQ"
-msgstr ""
-
-#: build/index.js:1
 msgid "Start adding your content using our intuitive editor. Import existing data or create new content from scratch."
 msgstr ""
 
@@ -44,6 +53,70 @@ msgstr ""
 
 #: build/index.js:1
 msgid "When you're ready, publish your work and share it with your audience. Track performance with built-in analytics."
+msgstr ""
+
+#: build/index.js:1
+msgid "FAQ"
+msgstr ""
+
+#: build/index.js:1
+msgid "Black"
+msgstr ""
+
+#: build/index.js:1
+msgid "White"
+msgstr ""
+
+#: build/index.js:1
+msgid "Light Gray"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gray"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dark Gray"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blue"
+msgstr ""
+
+#: build/index.js:1
+msgid "Indigo"
+msgstr ""
+
+#: build/index.js:1
+msgid "Purple"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pink"
+msgstr ""
+
+#: build/index.js:1
+msgid "Red"
+msgstr ""
+
+#: build/index.js:1
+msgid "Orange"
+msgstr ""
+
+#: build/index.js:1
+msgid "Yellow"
+msgstr ""
+
+#: build/index.js:1
+msgid "Green"
+msgstr ""
+
+#: build/index.js:1
+msgid "Teal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cyan"
 msgstr ""
 
 #: build/index.js:1
@@ -96,11 +169,7 @@ msgid "Minimal"
 msgstr ""
 
 #: build/index.js:1
-msgid "Do you offer customer support?"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:34
+#: build/admin-dashboard.js:35
 #: build/b-blocks-ai/content-generate-ai.js:1
 #: build/cursor/settings.js:3
 msgid "Custom"
@@ -115,11 +184,15 @@ msgid "Apply Template"
 msgstr ""
 
 #: build/index.js:1
-msgid "Yes! Our customer support team is available 24/7 via email, phone, and live chat to assist you with any questions."
+msgid "Do you offer customer support?"
 msgstr ""
 
 #: build/index.js:1
 msgid "Select a pre-built template to get started quickly"
+msgstr ""
+
+#: build/index.js:1
+msgid "Yes! Our customer support team is available 24/7 via email, phone, and live chat to assist you with any questions."
 msgstr ""
 
 #: build/index.js:1
@@ -143,11 +216,11 @@ msgid "Font Size"
 msgstr ""
 
 #: build/index.js:1
-msgid "Product Features"
+msgid "Padding"
 msgstr ""
 
 #: build/index.js:1
-msgid "Padding"
+msgid "Product Features"
 msgstr ""
 
 #: build/index.js:1
@@ -155,19 +228,19 @@ msgid "Border & Spacing"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:60
+#: build/cursor/settings.js:4
 msgid "Border Color"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:60
+#: build/cursor/settings.js:4
 msgid "Border Width"
 msgstr ""
 
 #: build/index.js:1
 msgid "Border Radius"
-msgstr ""
-
-#: build/index.js:1
-msgid "Easy to Use"
 msgstr ""
 
 #: build/index.js:1
@@ -179,11 +252,15 @@ msgid "Icon Color"
 msgstr ""
 
 #: build/index.js:1
-msgid "Our intuitive interface makes it simple to get started. No technical knowledge required - just install and start creating."
+msgid "Easy to Use"
 msgstr ""
 
 #: build/index.js:1
 msgid "Animation Speed (ms)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Our intuitive interface makes it simple to get started. No technical knowledge required - just install and start creating."
 msgstr ""
 
 #: build/index.js:1
@@ -195,19 +272,19 @@ msgid "Remove Item"
 msgstr ""
 
 #: build/index.js:1
-msgid "Fully Customizable"
-msgstr ""
-
-#: build/index.js:1
 msgid "Accordion content..."
 msgstr ""
 
 #: build/index.js:1
-msgid "Customize every aspect of your accordion with our powerful theme editor. Colors, spacing, fonts - it's all under your control."
+msgid "Fully Customizable"
 msgstr ""
 
 #: build/index.js:1
 msgid "No accordion items yet. Click \"Add Item\" to get started."
+msgstr ""
+
+#: build/index.js:1
+msgid "Customize every aspect of your accordion with our powerful theme editor. Colors, spacing, fonts - it's all under your control."
 msgstr ""
 
 #: build/index.js:1
@@ -223,6 +300,7 @@ msgid "Works perfectly on all devices. Your accordions will look great whether v
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:29
 msgid "Timeline"
 msgstr ""
 
@@ -283,15 +361,6 @@ msgid "Enterprise Plan - Custom"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
-#: build/admin-dashboard.js:59
-#: build/cursor/settings.js:2
-#: build/infographic/view.js:1
-#: build/instagram/view.js:1
-msgid "None"
-msgstr ""
-
-#: build/index.js:1
 msgid "For large organizations with specific needs. Unlimited storage, dedicated support team, custom integrations, and SLA guarantees."
 msgstr ""
 
@@ -300,13 +369,162 @@ msgid "Steps Guide"
 msgstr ""
 
 #: build/index.js:1
-msgid "Step 1: Sign Up"
+#: build/admin-dashboard.js:8
+msgid "Cursor and Click Effects"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:8
+#: build/admin-dashboard.js:52
+#: build/admin-dashboard.js:61
+msgid "Settings"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:8
+#: build/admin-dashboard.js:10
+msgid "Pricing"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:8
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:8
+msgid "Welcome"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:8
+#: build/admin-dashboard.js:19
+msgid "Blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:57
+msgid "Preview Area - Please move the mouse pointer inside the box below and click to see the changes."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:57
+msgid "bBlocks – The ultimate block collection"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:57
+msgid "and Gutenberg page builder."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:57
+msgid "is a Gutenberg addon that powers up your Block editor. It can be used as a WordPress page-building tool, which contains a variety of beautiful blocks. It is optimized for performance and provides you with maximum options to achieve your design goals."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:57
+msgid "See Demo"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:35
+#: build/admin-dashboard.js:57
+#: build/cursor/settings.js:3
+msgid "Customize"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:57
+msgid "Customize every block as per your design requirement. All blocks have their settings."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:57
+msgid "Layouts"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:57
+msgid "Some of the blocks have layouts/themes. It provides the custom pre-designed structure of the block."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:57
+msgid "Icon Library"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:57
+msgid "Include custom icon library. Implements in which blocks are needed."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
+#: build/cursor/settings.js:2
+#: build/cursor/settings.js:5
+msgid "Effect Type"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:59
 #: build/cursor/settings.js:5
+msgid "Lines Count"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:59
+#: build/cursor/settings.js:5
+msgid "Radius"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:59
+#: build/cursor/settings.js:5
+msgid "Extra Scale"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:59
+#: build/cursor/settings.js:5
+msgid "Spark Size"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
+#: build/cursor/settings.js:5
 msgid "Easing"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:60
+#: build/cursor/settings.js:5
+msgid "Starburst Size"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:35
+#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
+#: build/cursor/settings.js:4
+#: build/cursor/settings.js:5
+msgid "Color"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
+#: build/cursor/settings.js:5
+msgid "Duration (s)"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
+#: build/cursor/settings.js:2
+msgid "Effect Style"
 msgstr ""
 
 #: build/index.js:1
@@ -316,171 +534,201 @@ msgid "Enable Default Cursor"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 msgid "Select Shape Type"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:4
 msgid "Blob Type"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/blockquote/view.js:3
 #: build/cursor/settings.js:4
 #: build/infographic/view.js:1
+#: build/table-of-content/view.js:2
+#: build/table-of-content/view.js:3
 #: build/timeline-item/view.js:2
 #: build/timeline/view.js:2
 msgid "Circle"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/blockquote/view.js:3
 #: build/cursor/settings.js:4
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
+#: build/table-of-content/view.js:3
 #: build/timeline-item/view.js:2
 #: build/timeline/view.js:2
 msgid "Square"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:4
+#: build/cursor/settings.js:5
 msgid "Cursor Duration"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:4
+#: build/cursor/settings.js:5
 msgid "Inner Cursor Duration"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
-#: build/cursor/settings.js:6
+#: build/admin-dashboard.js:61
+#: build/cursor/settings.js:5
 msgid "Select Cursor Source"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:61
+#: build/cursor/settings.js:6
+msgid "Saving..."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:61
+#: build/cursor/settings.js:6
+msgid "Save"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:4
 msgid "Follow Cursor"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:4
 msgid "Inner Cursor"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:4
 msgid "Blob Size"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:4
 msgid "Blob Color"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
+#: build/admin-dashboard.js:60
+#: build/cursor/settings.js:4
+msgid "Cursor Size"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:60
+#: build/cursor/settings.js:4
+msgid "Cursor Color"
+msgstr ""
+
+#: build/index.js:1
 #: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
 msgid "Shape Style"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
 #: build/admin-dashboard.js:59
 #: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 #: build/cursor/settings.js:2
-#: build/cursor/settings.js:6
+#: build/cursor/settings.js:5
 #: build/infographic/view.js:1
 #: build/td-viewer/view.js:2
 msgid "Default"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
 #: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
 msgid "Follow"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
 #: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
 msgid "Blob"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
 #: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
 msgid "Dot"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
 #: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
 #: build/infographic/view.js:1
 msgid "Elastic"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
 #: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
 msgid "Spark"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
 #: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
 msgid "Spark Simple"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
 #: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
 msgid "Starburst"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
 #: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
-#: build/cursor/settings.js:6
+#: build/cursor/settings.js:5
 msgid "Cursor"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
 #: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
 msgid "Click Effect"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:59
+#: build/admin-dashboard.js:60
 msgid "Shape"
 msgstr ""
 
 #. %d: number of selected entries.
 #. translators: %d: number of selected entries.
 #: build/index.js:1
-#: build/admin-dashboard.js:63
+#: build/admin-dashboard.js:64
 #, js-format
 msgid "%d selected"
 msgid_plural "%d selected"
@@ -488,82 +736,85 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:63
+#: build/admin-dashboard.js:64
 msgid "Mark as read"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
-#: build/admin-dashboard.js:63
+#: build/admin-dashboard.js:61
+#: build/admin-dashboard.js:64
 msgid "Mark as unread"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:61
+#: build/admin-dashboard.js:66
 msgid "Delete"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:66
 msgid "Select all"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:66
 msgid "Entry"
 msgstr ""
 
 #: build/index.js:1
 #: includes/blocks/form/Entries.php:297
-#: build/admin-dashboard.js:62
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:30
+#: build/admin-dashboard.js:63
+#: build/admin-dashboard.js:66
 msgid "Form"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:66
 msgid "Page"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:66
 msgid "Date"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:66
 msgid "No entries match these filters."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:66
 msgid "No entries yet. Submissions of Contact forms appear here."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:66
 msgid "Select entry"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:62
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:63
+#: build/admin-dashboard.js:66
 msgid "Unread"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:66
 msgid "(no text)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:66
 msgid "Email not sent"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:65
+#: build/data-table/render.php:23
+#: build/image-gallery/render.php:33
+#: build/admin-dashboard.js:66
 #: build/audio-player/view.js:4
 msgid "Previous"
 msgstr ""
@@ -571,32 +822,34 @@ msgstr ""
 #. 1: current page, 2: number of pages.
 #. translators: 1: current page, 2: number of pages.
 #: build/index.js:1
-#: build/admin-dashboard.js:66
+#: build/admin-dashboard.js:67
 #, js-format
 msgid "Page %1$s of %2$s"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1922
-#: build/admin-dashboard.js:66
+#: build/data-table/render.php:22
+#: build/image-gallery/render.php:34
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1957
+#: build/admin-dashboard.js:67
 #: build/audio-player/view.js:4
 msgid "Next"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Could not load the entries."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Some entries could not be updated."
 msgstr ""
 
 #. %d: number of entries.
 #. translators: %d: number of entries.
 #: build/index.js:1
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:66
 #, js-format
 msgid "Delete %d entry? This cannot be undone."
 msgid_plural "Delete %d entries? This cannot be undone."
@@ -604,215 +857,219 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:65
+#: build/admin-dashboard.js:66
 msgid "The entries could not be deleted."
 msgstr ""
 
 #: build/index.js:1
 #: includes/blocks/form/Entries.php:250
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:62
 msgid "Form Submissions"
 msgstr ""
 
 #. 1: number of entries, 2: number of unread entries.
 #. translators: 1: number of entries, 2: number of unread entries.
 #: build/index.js:1
-#: build/admin-dashboard.js:62
+#: build/admin-dashboard.js:63
 #, js-format
 msgid "%1$s entries, %2$s unread"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:62
+#: build/admin-dashboard.js:63
 msgid "Search entries"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:62
+#: build/admin-dashboard.js:63
 msgid "All forms"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:62
+#: build/admin-dashboard.js:63
 msgid "Status"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1025
-#: build/admin-dashboard.js:62
+#: build/data-table/render.php:35
+#: build/image-gallery/render.php:11
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1046
+#: build/admin-dashboard.js:63
 #: build/template-library.js:3
 msgid "All"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:62
+#: build/admin-dashboard.js:63
 msgid "Read"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Could not load this entry."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "This entry could not be updated."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Delete this entry? This cannot be undone."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "This entry could not be deleted."
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:841
-#: build/admin-dashboard.js:60
+#: includes/blocks/form/ContactHandler.php:864
+#: build/admin-dashboard.js:61
+#: build/comparison-table/view.js:10
 msgid "Yes"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
+#: build/comparison-table/view.js:10
 msgid "No"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "All entries"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Reply by email"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "The notification email for this entry could not be sent. Check the email settings of your site (an SMTP plugin is recommended)."
 msgstr ""
 
 #: build/index.js:1
 #: includes/blocks/form/Entries.php:304
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "IP address"
 msgstr ""
 
 #: build/index.js:1
 #: includes/blocks/form/Entries.php:304
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Browser"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Email list"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Subscribed"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Waiting for confirmation (double opt-in)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Unsubscribed earlier, not added again"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Already a contact: added to the list"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Could not load the form settings."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
-#: build/admin-dashboard.js:46
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:47
+#: build/admin-dashboard.js:55
 msgid "Settings saved."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:55
 msgid "Could not save the settings."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:55
 msgid "Forms"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Settings for Contact forms made with the Form block. Submissions are listed in Entries."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Notification emails"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "From name"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Used only when a From address is set below."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "From address"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Leave empty to use the WordPress default or your SMTP plugin. Use an address on your own domain so the emails are not marked as spam."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Entries and privacy"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Delete entries after (days)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "0 keeps entries until you delete them. Older entries are removed once a day."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Store IP address and browser"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Saved with each new entry. Mention this in your privacy policy if you turn it on."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Save Settings"
 msgstr ""
 
@@ -852,1024 +1109,1020 @@ msgid "Integrations"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:37
+#: build/admin-dashboard.js:38
 msgid "Connect bBlocks to external services to power features like AI content and social embeds. Your keys are stored in the database of this site and are never shared with us."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:37
+#: build/admin-dashboard.js:38
 msgid "How to connect"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:37
+#: build/admin-dashboard.js:38
 msgid "Model"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:37
+#: build/admin-dashboard.js:38
 msgid "Select the OpenAI model to use for AI content generation. Different models offer varying capabilities and performance."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:38
+#: build/admin-dashboard.js:39
 msgid "Hide key"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:38
+#: build/admin-dashboard.js:39
 msgid "Show key"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:38
+#: build/admin-dashboard.js:39
 msgid "Hide"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:38
+#: build/admin-dashboard.js:39
 msgid "Show"
 msgstr ""
 
 #. 1: service name, e.g. "Mailchimp"; 2: what is removed, e.g. "API Key".
 #. translators: 1: service name, e.g. "Mailchimp"; 2: what is removed, e.g. "API Key".
 #: build/index.js:1
-#: build/admin-dashboard.js:39
+#: build/admin-dashboard.js:40
 #, js-format
 msgid "Remove %1$s %2$s"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:39
+#: build/admin-dashboard.js:40
 msgid "Remove"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:39
+#: build/admin-dashboard.js:40
 msgid "Saved. Leave empty to keep it."
 msgstr ""
 
 #. 1: service name, e.g. "Mailchimp"; 2: what to enter, e.g. "API Key".
 #. translators: 1: service name, e.g. "Mailchimp"; 2: what to enter, e.g. "API Key".
 #: build/index.js:1
-#: build/admin-dashboard.js:38
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:39
+#: build/admin-dashboard.js:41
 #, js-format
 msgid "Enter your %1$s %2$s"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Redirect URI"
 msgstr ""
 
 #: build/index.js:1
 #: includes/blocks/document-embed/DocumentEmbedHandler.php:31
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Copied"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Copy redirect URI"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/data-table/render.php:57
+#: build/admin-dashboard.js:41
 #: build/mailto/view.js:7
 msgid "Copy"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 #: build/mailto/view.js:7
 msgid "Copied!"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Redirect URI copied"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Removed"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Saved"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Valid key saved"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "No key saved yet"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
-#: build/admin-dashboard.js:46
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:47
 #: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Saving…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
-msgid "Save"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "bBlocks blocks print their CSS inside the page. This writes it to one file per post (uploads/b-blocks/css/) and loads that instead, so browsers can cache it between visits. The file is rebuilt when the post is saved; if it cannot be written, the CSS simply stays in the page. Search results and archive pages keep their CSS in the page (a file for each search term would fill the disk)."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "e.g. jquery-core, my-script"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Delay JavaScript until user interaction"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Hold back the scripts of other plugins and the theme until the visitor scrolls, taps or moves the mouse, or the time below has passed. bBlocks block scripts (and what they need) always run at once, so blocks show and work right away; so do those under \"Exclude scripts\". A click or tap made before the delayed scripts have run is replayed once they have."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Timeout (seconds)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Run the delayed scripts anyway after this long, even with no interaction."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Minify inline CSS & JS"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Strip comments and whitespace from every inline <style> on the page, and indentation and blank lines from inline scripts."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Remove query strings from static assets"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Drop the ?ver= suffix from CSS and JS URLs. Only helps with some older proxies and CDNs; leave off if yours caches versioned files already."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Preconnect / DNS-prefetch domains"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Comma-separated third-party domains the page loads from, so the browser opens the connection early. Font hosts (fonts.gstatic.com, use.typekit.net) get the crossorigin flag font files need; entries that are not a domain are skipped."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "e.g. https://cdn.example.com"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Inline critical CSS"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Print the stylesheets of the blocks on the first screen straight into the page, so it can render without waiting for them. Worked out on the server from the order of blocks on the page — no external service."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Blocks counted as first screen"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "How many different block types, from the top of the page, count as the first screen (header blocks included)."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Load large page CSS asynchronously"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Large block stylesheets (of any plugin, not only bBlocks) below the first screen load without holding up the page. Theme, global and other non-block stylesheets are never changed."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Without \"Inline critical CSS\" every large block stylesheet loads late — including blocks on the first screen, which can then flash unstyled for a moment. Turn on \"Inline critical CSS\" too."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Minimum size (bytes)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Only block stylesheets at least this big load asynchronously; smaller ones are not worth the extra repaint."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Combine & inline block CSS"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Print the stylesheets of the blocks used on a page straight into the page, up to the budget below, so they need no extra request. Nothing is merged into a new file."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Inline threshold (bytes)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Total inline budget for block CSS on a page. WordPress itself inlines up to 40000 bytes (20000 before WordPress 6.9), so set a higher value to inline more. Block stylesheets are printed inline, smallest first, until the budget is used up; the rest load as files."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Load block CSS only on pages that use the block"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Skip the stylesheet of every block that is not on the current page, instead of loading all of them everywhere. Block themes on current WordPress already do this, so there it changes nothing."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Inactive: your theme is a classic theme. There the page content is printed after the <head>, so block stylesheets would arrive late and the page would flash unstyled. WordPress 6.9 and newer already load only the block CSS a page uses in classic themes, so nothing is lost."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Defer non-critical scripts"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Add defer to front-end scripts so they download in parallel and run after the page is parsed, instead of blocking the first paint."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Enable asset file generation"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Exclude scripts"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Comma-separated script handles to leave as they are — neither deferred nor delayed (an inline snippet is excluded through the handle it is attached to)."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Rebuild pages after saving"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "After a page is edited, rebuild its cached copy in the background so the next visitor does not pay for the render."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Store compressed copies"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Write a gzipped copy alongside each cached page and send it to browsers that accept gzip, so the page is not compressed again on every visit. Costs a little disk."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "pages cached"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "on disk"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "consolidated stylesheets"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Separate mobile cache"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Keep a second copy of every page for mobile visitors, for themes and blocks that send phones different HTML. It doubles the copies to build and store; a site whose pages differ only through responsive CSS can turn it off."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Cache pages in the background"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Every hour, quietly build cached copies of pages nobody has visited yet, a few at a time. Without this a page is only cached once someone waits for it. Pages that can never be cached, like cart and account pages, are dropped after a few tries rather than retried forever."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Pages per hour"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Purging…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Purge Cache"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Also preload these URLs"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Addresses of this site to cache first in every preload (the hourly one, \"Preload all pages now\" and WP-CLI), within the same \"Pages per hour\". Posts, pages and the busiest categories are preloaded already — add landing pages and the like. An address with a query parameter is cached only if that parameter is in \"Allowed query parameters\"."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "e.g. /landing/, /offers/"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Move inline CSS into cached files"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Block themes print tens of kilobytes of CSS into every page, which the browser cannot reuse between pages. This moves it into files it can cache once and share across your whole site — measured at 110KB down to 69KB per page on Twenty Twenty-Four."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Keep CSS inline below (bytes)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Cache header and footer"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
-msgid "Reuse the rendered header and footer instead of rebuilding them on every request. Unlike the page cache this also helps logged-in visitors and first-time views. Only logged-out output is shared."
+#: build/admin-dashboard.js:43
+msgid "Reuse the rendered header and footer instead of rebuilding them on every request. Unlike the page cache this also helps first-time views. Only logged-out output is shared."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Inactive: this needs WordPress 6.9 or newer. Older versions number layout classes per page or cannot replay the scripts of a cached header, so it would clash with the page around it. It will start working on its own after you update WordPress."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Expire after (seconds)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Cache template lookups"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Remember which block template each URL uses, instead of scanning the theme and querying the database every request."
 msgstr ""
 
 #: build/index.js:1
 #: includes/SiteScanner.php:243
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Full-page cache"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Inactive: this needs a persistent object cache (Redis or Memcached), which this site does not have. Without one, storing the lookup costs more database queries than repeating it — we measured 81 queries per request cached against 75 uncached — so the setting stays off rather than making your site slower. It will start working on its own if an object cache is added."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:40
+#: build/admin-dashboard.js:41
 msgid "Save each rendered page to disk so repeat visitors are served a finished HTML file instead of re-running WordPress, block parsing and theme rendering. Logged-in visitors, carts, previews, searches and password-protected pages are never cached."
 msgstr ""
 
 #. %s: name of the other caching plugin.
 #. translators: %s: name of the other caching plugin.
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 #, js-format
 msgid "Inactive: %s is already caching pages on this site. Two page caches would serve each other's stale copies, so bBlocks leaves page caching to it. Moving inline CSS into files, the header and footer cache and template lookups are not affected by it."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Cache which pages"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "\"Only pages built with bBlocks\" caches posts and pages whose content uses at least one bBlocks block; everything else is served fresh."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "All public pages"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Only pages built with bBlocks"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Expire after (hours, 0 = never; pages with a security token are rebuilt every 10 hours)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Allowed query parameters"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Any URL carrying a parameter not listed here is served fresh and never cached. Leave empty unless a parameter genuinely changes the page — this is what stops ?utm_source… from overwriting the cached copy of a page."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "e.g. lang, currency"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Never cache these URLs"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "e.g. /account/*, /cart"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Never cache when these cookies are set"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "A visitor who has one of these cookies (its name, or the start of it) always gets a fresh page and never fills the cache. Use it for a language, currency or cookie-consent plugin that changes the page through a cookie. Logged-in users and carts are already excluded."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "e.g. pll_language, wmc_current_currency"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Always purge these URLs"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "Cleared whenever any post or product is saved. A post's own page, the home page, its archives and its categories are cleared already — add pages that list posts some other way, such as a landing page with a \"Latest posts\" block. End with * to include everything under it."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:41
+#: build/admin-dashboard.js:42
 msgid "e.g. /landing/, /news/*"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Show text straight away in a fallback font while the web font loads, instead of leaving it invisible."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Preload the fonts this page uses"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Tell the browser to fetch the fonts this page uses (theme fonts and fonts chosen in bBlocks blocks) early, so text does not jump when the font arrives."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Max fonts to preload"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Host Google Fonts locally"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Download the Google Fonts your blocks use and serve them from this site — faster, and no visitor data is sent to Google. Works while Settings → Privacy & Data → Load Google Fonts is on."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Disable Google Fonts entirely"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Do not load any Google Fonts from bBlocks blocks; text falls back to the theme font."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Only load font weights in use"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Request only the weights and styles that blocks on the page actually use, instead of every weight of the family."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Use font-display: swap"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Add loading=\"lazy\" and decoding=\"async\" to images in bBlocks blocks that are printed in the page HTML (images a block draws later in the browser load as the block decides). The first images load at once; the first large one of them also gets high priority (small icons and SVG files are skipped), unless a larger image above it (a cover, a featured image) is the main image of the page."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Require alt text before an image is used"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Images with no alt text cannot be inserted from the media library, and a post that still contains one is saved as a draft rather than published, with a list of what to fix. Decorative images marked role=\"presentation\" or aria-hidden=\"true\" are allowed without alt text."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Alt text cannot be demanded while a file is uploading — WordPress only creates the field to type it into once the upload has finished. So this stops the image being used instead, which reaches the same result without throwing away a file someone just waited to upload."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Compression and WebP copies are made for new uploads only; images already in the media library keep their original files."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Eager (above-the-fold) images"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Set image dimensions (reduce layout shift)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Add width and height to images in bBlocks blocks that are missing them, so the browser reserves space before they load, preventing Cumulative Layout Shift (CLS)."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Serve responsive images (srcset)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Add a srcset/sizes to images in bBlocks blocks so browsers download a right-sized file for the screen instead of the full-size image. Big data saving on mobile."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Preload the largest image (faster LCP)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Preload the main image of the page when a bBlocks block shows it (the first large image that loads at once), so the browser starts fetching it sooner — best when that block is at the top of the page, where it is usually the largest image (Largest Contentful Paint). Lazy-loaded images, icons and SVG files are never preloaded."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Compression"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Compression strength"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "JPEG photos and every size made of them. PNG and GIF files keep their quality (WebP copies make PNG images smaller). Your original files are always kept beside the compressed copy. A new strength applies to images uploaded from then on. Measured on a 1.2 MB photo: 1x saved 25%, 2x saved 44%, 5x saved 63%."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Off"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "1x — light"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "2x — balanced (recommended)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "3x — strong"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "5x — maximum"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Also create WebP copies"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Save a modern WebP version beside each image, which is usually much smaller. The originals stay in place, so nothing that links to them breaks. A WebP is discarded if it would be bigger than the image it replaces. Pages show the WebP to browsers that announce WebP support (Chrome, Edge, older Firefox); with another page cache plugin active, pages keep the original images."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Optimize new uploads automatically"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Compress each new JPEG upload at the strength above as it is added to the media library. Off: uploads keep their quality, and WebP copies are still made when that option is on."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:42
+#: build/admin-dashboard.js:43
 msgid "Lazy-load images"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Upload standards"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Require meaningful filenames"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:43
+#: build/admin-dashboard.js:44
 msgid "Refuse images still named the way a camera or phone named them — IMG_4821.jpg, DSC00123.JPG, \"Screenshot 2024-05-01 at 10.02.33.png\". The upload is rejected with a message explaining what to rename it to. Filenames are read by search engines, and they are what everyone sees when hunting through the media library later."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Could not load the performance settings."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Loading performance settings…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:46
+#: build/admin-dashboard.js:55
 msgid "Performance"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Performance sections"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "The full-page cache and the options that rewrite the page's HTML (moving inline CSS into files, minifying inline CSS and JS, delaying JavaScript, WebP images, image and font preloads, critical and async CSS, and the Google Fonts options) need WordPress 6.9 or newer, so they are off on this site. Update WordPress to use them; your settings are kept."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:46
+#: build/admin-dashboard.js:47
 msgid "Boost your page speed"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:46
-msgid "Once your website is complete, we recommend turning on a set of speed optimizations — combine & inline block CSS, defer scripts, lazy-load images, and remove WordPress bloat. Apply them in one click."
+#: build/admin-dashboard.js:47
+msgid "Once your website is complete, we recommend turning on a set of speed optimizations — combine & inline block CSS, defer scripts, lazy-load images, and remove WordPress bloat. Two upload rules are switched on too: images need a meaningful filename, and alt text before they are used. Apply them in one click."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:46
+#: build/admin-dashboard.js:47
 msgid "Apply recommended settings"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:46
+#: build/admin-dashboard.js:47
 msgid "Not now"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:46
+#: build/admin-dashboard.js:47
 msgid "Could not save — try again."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:46
+#: build/admin-dashboard.js:47
 msgid "Unsaved changes"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:34
-#: build/admin-dashboard.js:46
+#: build/admin-dashboard.js:35
+#: build/admin-dashboard.js:47
 #: build/cursor/settings.js:3
 msgid "Reset"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:46
+#: build/admin-dashboard.js:47
 msgid "Save changes"
 msgstr ""
 
 #: build/index.js:1
 #: includes/SiteScanner.php:136
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Caching"
 msgstr ""
 
 #: build/index.js:1
 #: includes/blocks/document-embed/DocumentEmbedHandler.php:65
 #: includes/SiteScanner.php:137
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Images"
 msgstr ""
 
 #: build/index.js:1
 #: includes/SiteScanner.php:138
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Assets"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Fonts"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Platform"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Disable Emojis"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Remove the WordPress emoji detection script and styles from front-end pages. The admin area keeps them, so emojis still render there."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Disable Embeds (wp-embed)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Remove the oEmbed discovery links (which let other sites embed your posts) and the wp-embed script (which sizes posts from other WordPress sites embedded on your pages)."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Disable Dashicons on frontend"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Remove the Dashicons stylesheet for logged-out visitors (kept for logged-in users so the admin bar still renders)."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Remove jQuery Migrate"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Drop the legacy jquery-migrate script on the frontend. Disable if an old theme/plugin needs it."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Control Heartbeat API"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Throttle the WordPress Heartbeat API to reduce background admin-ajax requests. On post edit screens and post lists WordPress itself checks every 10 seconds, so post locks stay accurate."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Heartbeat interval (seconds)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Mobile"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Larger touch targets on mobile"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:46
 msgid "Give buttons and linked icons a minimum tap size on small screens so they are easier to tap. Text links keep their size. Slightly changes sizing on mobile."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:44
+#: build/admin-dashboard.js:45
 msgid "Platform Optimizations"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Could not load the settings."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Load Google Fonts"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "When on, a font chosen in a block's Typography settings loads from Google Fonts (fonts.googleapis.com): each visitor's browser connects to Google, which receives their IP address. With Performance → Fonts → \"Host Google Fonts locally\", this site downloads the fonts once and serves them itself. When off, nothing is requested from Google and the blocks use the theme's fonts."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Google Fonts are ON"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Google Fonts are OFF"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Chosen fonts load from Google"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Nothing is loaded from Google"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Connect the Template Library"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "When on, the editor's Template Library loads ready-made templates from templates.bplugins.com, a service run by bPlugins. It receives the plugin's name and version, the template type, category and search words. Template thumbnails load in your browser from the same server. Your site address and content are not sent. You can also connect and disconnect inside the library."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Template Library is connected"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Template Library is not connected"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Templates load from templates.bplugins.com"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Nothing is requested from templates.bplugins.com"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Form entries and their uploaded files"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Settings → Forms and every API key saved under Settings → Integration"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Your settings (Privacy & Data, Performance, Site Scanner) and the page cache and font files bBlocks saved"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "The blocks you turned off, Custom Cursor, Instagram, the other bBlocks options and the notes bBlocks kept on users and posts"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Template Library favorites and the bBlocks caches"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Integration"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:51
+#: build/admin-dashboard.js:55
 msgid "Site Scanner"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Privacy & Data"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Checks the things that most often make a WordPress site slow, invisible to search engines, or inconsistent — and explains what each one means and how to fix it."
 msgstr ""
 
 #. 1: findings to look at, 2: passing checks.
 #. translators: 1: findings to look at, 2: passing checks.
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 #, js-format
 msgid "%1$d to look at · %2$d passing"
 msgstr ""
@@ -1877,91 +2130,91 @@ msgstr ""
 #. %s: time since the last scan, e.g. "3 mins ago".
 #. translators: %s: time since the last scan, e.g. "3 mins ago".
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 #, js-format
 msgid "Last scanned %s"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Scanning…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Scan Again"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Something went wrong — try again."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Show findings"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Nothing to fix — nice work."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Nothing here yet."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Passing"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Needs attention"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Could be better"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Worth knowing"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "How to fix:"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Could not turn it on — try again."
 msgstr ""
 
 #: build/index.js:1
 #: includes/SiteScanner.php:218
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Open the setting"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:51
+#: build/admin-dashboard.js:52
 msgid "Restore"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:51
+#: build/admin-dashboard.js:52
 msgid "Ignore this"
 msgstr ""
 
 #. 1: site score out of 100, 2: letter grade.
 #. translators: 1: site score out of 100, 2: letter grade.
 #: build/index.js:1
-#: build/admin-dashboard.js:48
+#: build/admin-dashboard.js:49
 #, js-format
 msgid "Scan complete: %1$d, grade %2$s"
 msgstr ""
@@ -1969,25 +2222,25 @@ msgstr ""
 #. %s: name of the setting that was switched on, e.g. "Full-page cache".
 #. translators: %s: name of the setting that was switched on, e.g. "Full-page cache".
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 #, js-format
 msgid "%s is on."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Could not load the site scan."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 msgid "Scanning the site…"
 msgstr ""
 
 #. %d: number of findings to fix.
 #. translators: %d: number of findings to fix.
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 #, js-format
 msgid "To fix (%d)"
 msgstr ""
@@ -1995,7 +2248,7 @@ msgstr ""
 #. %d: number of passing checks.
 #. translators: %d: number of passing checks.
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 #, js-format
 msgid "Passing (%d)"
 msgstr ""
@@ -2003,7 +2256,7 @@ msgstr ""
 #. %d: number of ignored findings.
 #. translators: %d: number of ignored findings.
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 #, js-format
 msgid "Ignored (%d)"
 msgstr ""
@@ -2011,190 +2264,872 @@ msgstr ""
 #. 1: site score out of 100, 2: letter grade.
 #. translators: 1: site score out of 100, 2: letter grade.
 #: build/index.js:1
-#: build/admin-dashboard.js:50
+#: build/admin-dashboard.js:51
 #, js-format
 msgid "Site score %1$d out of 100, grade %2$s"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Article Card"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Event Card"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "File Download Card"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Document Embed"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Image Hotspot"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Stacked Cards"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Advanced Search"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Content Ticker"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "One Page Navigation"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Google Map"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Woo Product Carousel"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "These blocks are available in bBlocks Pro:"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Logo Slider"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Code Highlight"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Key Takeaways"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:60
+#: build/admin-dashboard.js:61
 msgid "Stat Cards"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Dual Color Heading"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Text Path"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Feature Boxes"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Flip Boxes"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Qr Code"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Cards"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Carousel"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
 #: build/admin-dashboard.js:33
+msgid "Slider"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Testimonials"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Toggle Content"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Expand Content"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Off-Canvas Drawer"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Process Steps"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Infographic"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Team Members"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Table Of Content"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "List"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Blockquote"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Divider"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Interactive Checklist"
+msgstr ""
+
+#: build/index.js:1
+#: build/document-library/render.php:20
+#: build/admin-dashboard.js:29
+msgid "Document Library"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Creative Blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Image Gallery"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "bBlocks Navigation"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Scroll To Top"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Video"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Image Comparison"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Gif Image"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Svg Draw"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Image Scroller"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Lottie Player"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Info Box"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Countdown Timer"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Counters"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Layout Blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Emoji Stack Separator"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Icon Box"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Skill Bar"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Shape Divider"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Audio Player"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Dynamic Blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Table"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+#: build/chart/view.js:2
+msgid "Chart"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "News Ticker"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Posts"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "HTML"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Form Blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Marketing Blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Pricing Table"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Price Lists"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Services"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Mail To"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Star Rating"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Comparison Table"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Social Blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "WhatsApp Chat"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Instagram Feed"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Facebook Embed"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+#: build/facebook-page/view.js:1
+msgid "Facebook Page"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Social Share"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "WooCommerce Blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Woo Product Grid"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Add to Cart Button"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Hero Section"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Woo Product Images"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Woo Product Price"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Woo Product Details"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Woo Product Rating"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+#: build/admin-dashboard.js:30
+#: build/admin-dashboard.js:33
+msgid "Container"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+#: build/admin-dashboard.js:30
+msgid "Row"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+#: build/admin-dashboard.js:30
+msgid "3D Viewer"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+#: build/admin-dashboard.js:30
+msgid "Advanced Image"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+#: build/admin-dashboard.js:30
+msgid "Alert"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Media & Text Section"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+#: build/admin-dashboard.js:30
+msgid "Animated Text"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+#: build/admin-dashboard.js:30
+msgid "Accordion Block"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+#: build/admin-dashboard.js:30
+msgid "Advanced Tabs"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:30
+msgid "Breadcrumb"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+#: build/admin-dashboard.js:30
+msgid "Button"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+#: build/admin-dashboard.js:30
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
+msgid "Button Group"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Content Blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:29
+msgid "Section Heading"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
 msgid "75+ Custom Blocks"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Advanced Block Customization"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Pre-Designed Layouts & Themes"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Custom Icon Library"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Google Fonts Support"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Performance-Optimized"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Ready-made Patterns"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Advanced templates from Template Library"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:15
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Free"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:15
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Pro"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "15 Premium Blocks"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Pro features of Posts Block"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Pro features of Countdown Block"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Pro features of Slider Block"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Pro features of Lottie Player Block"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Pro features of Button Block"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Pro features of Cards Block"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Pro features of Image Comparison Block"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "Premium Templates"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "bBlocks is a Gutenberg addon that powers up your Block editor. It can be used as a WordPress page-building tool, which contains a variety of beautiful blocks. It is optimized for performance and provides you with maximum options to achieve your design goals."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "Power up the block editor with 75+ lightweight, responsive Gutenberg blocks — no code required."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "Popular Blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "Accordion"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "Tabs"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "Countdown"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "Lottie"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "Image Compare"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "Open the Block Editor"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "Edit any post or page where you want to add a bBlock."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "Insert a Block"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "Click <strong>+</strong> (Add block), search for <code>bBlocks</code> or a block name, and insert it."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "Customize Inline"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "Tune options from the sidebar — every change previews live in the editor."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+#: build/template-library.js:6
+msgid "Template Library"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+msgid "In the editor toolbar, click the <strong>Template Library</strong> button to browse ready-made pages and sections. An administrator connects the library the first time."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+msgid "Preview & Import"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+msgid "Preview any page or section template, then click <strong>Import</strong> to add it to your page."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+msgid "Make It Yours"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+msgid "Swap the placeholder text and images for your own content — every block stays fully editable."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/template-library.js:4
+msgid "Patterns"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
+msgid "Open the Template Library"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+msgid "In the editor, click <strong>Template Library</strong> in the top toolbar and switch to the <strong>Patterns</strong> tab. An administrator connects the library the first time."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+msgid "Pick a Pattern"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+msgid "Browse the categories and choose a ready-made section."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+msgid "Import & Edit"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+msgid "Click <strong>Import</strong> to add the pattern, then replace the content with your own."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+msgid "Start Now"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+msgid "Buy Now ➜"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "Set Max Tokens"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "<p>Content will be generated based on the Token Limits you have set. For more information on Token Limits, you can check out this <a target='_blank' rel='noreferrer' href='https://platform.openai.com/settings/organization/limits'>link.</a></p>"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "Api Key"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "<p>Enter your Api Key. get it from <a target='_blank' rel='noreferrer' href='https://platform.openai.com/account/api-keys'>Open Ai Platform</a></p><p><strong>Note:</strong> You need to add credits to your account after getting the API key.</p>"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "App ID"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "<p>Enter your App ID. get it from <a target='_blank' rel='noreferrer' href='https://developers.facebook.com/apps'>Facebook Platform</a></p>"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "<p>Lets the GIF block search GIPHY. On the <a target='_blank' rel='noreferrer' href='https://developers.giphy.com/dashboard/'>GIPHY Developers dashboard</a> create an app, choose <strong>API</strong>, then copy its <strong>API Key</strong>.</p><p><strong>Used by:</strong> the GIF block in the editor. The editor's browser sends this key to GIPHY with each search, so anyone who can edit posts can see it. GIFs already added keep showing without a key.</p>"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "Access Token"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "<p>Enter a long-lived Instagram access token. Create one from the <a target='_blank' rel='noreferrer' href='https://developers.facebook.com/apps'>Meta for Developers</a> console, under Instagram &rsaquo; API setup.</p><p><strong>Used by:</strong> The Instagram Feed block. The token is kept on your server and every request to Instagram is made from PHP, so it is never exposed on a published page.</p><p><strong>Note:</strong> Long-lived tokens expire after 60 days unless refreshed. Saving a new token here clears the cached feed straight away.</p>"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "<p>Protects Form blocks from spam with a privacy-friendly check. In the <a target='_blank' rel='noreferrer' href='https://dash.cloudflare.com/?to=/:account/turnstile'>Cloudflare dashboard</a> add a Turnstile widget for this domain, then copy its <strong>Site Key</strong> and <strong>Secret Key</strong>.</p><p><strong>Use it:</strong> in a form, open Spam Protection and choose Cloudflare Turnstile. The secret is kept on the server and never shown again after saving.</p>"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "<p>Protects Form blocks from spam without a visible challenge. In the <a target='_blank' rel='noreferrer' href='https://www.google.com/recaptcha/admin/create'>reCAPTCHA admin console</a> create a <strong>score-based (v3)</strong> key for this domain, then copy the <strong>Site Key</strong> and <strong>Secret Key</strong>.</p><p><strong>Use it:</strong> in a form, open Spam Protection and choose reCAPTCHA v3. Submissions scoring below 0.5 are refused. Google shows its badge on pages with such a form.</p>"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "Site Key"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "Secret Key"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+msgid "<p>Protects Form blocks with Google's \"I'm not a robot\" checkbox. In the <a target='_blank' rel='noreferrer' href='https://www.google.com/recaptcha/admin/create'>reCAPTCHA admin console</a> create a <strong>Challenge (v2) → \"I'm not a robot\" Checkbox</strong> key, add this site's domain (and <code>localhost</code> for a local site), then copy the <strong>Site Key</strong> and <strong>Secret Key</strong>.</p><p><strong>Use it:</strong> in a form, open Spam Protection (or Security on Login and Register forms) and choose reCAPTCHA v2. A v3 key does not work here: the checkbox then shows \"Invalid key type\".</p>"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
+#: build/admin-dashboard.js:37
+msgid "API Key"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:37
+msgid "<p>Adds people who send a Form block to a Mailchimp audience. Create a key in Mailchimp under <a target='_blank' rel='noreferrer' href='https://us1.admin.mailchimp.com/account/api/'>Account &rsaquo; Extras &rsaquo; API keys</a>; it ends with <code>-us</code> and a number.</p><p><strong>Use it:</strong> anyone who can edit a form can open Email List in it, choose Mailchimp and pick an audience. Double opt-in is on by default. By default, a form with a consent box adds only people who tick it; the person who edits the form can turn this off.</p>"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:37
+msgid "GPT-4.1 Mini (Recommended)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add Caption..."
+msgstr ""
+
+#: build/index.js:1
 msgid "Custom Image"
+msgstr ""
+
+#: build/index.js:1
+#: build/advanced-image/render.php:8
+msgid "Featured Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Warning !!!"
+msgstr ""
+
+#: build/index.js:1
+msgid "Seems like you have not added a Featured Image for this post. Please make sure to add a Featured Image and try again."
+msgstr ""
+
+#: build/index.js:1
+msgid "Choose Your Image Source"
 msgstr ""
 
 #: build/index.js:1
@@ -2210,6 +3145,11 @@ msgstr ""
 msgid "Styles"
 msgstr ""
 
+#. %s: shape name, e.g. Circle
+#: build/index.js:1
+msgid "Please Use Equal 'Height' & 'Width' For Perfect %s Shape."
+msgstr ""
+
 #: build/index.js:1
 msgid "Size"
 msgstr ""
@@ -2220,6 +3160,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Link"
+msgstr ""
+
+#: build/index.js:1
+msgid "If you want to link the image, please enter the URL. If not want to link leave as blank"
 msgstr ""
 
 #: build/index.js:1
@@ -2316,6 +3260,123 @@ msgid "Typography"
 msgstr ""
 
 #: build/index.js:1
+msgid "Octagon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rhombus"
+msgstr ""
+
+#: build/index.js:1
+msgid "Triangle"
+msgstr ""
+
+#: build/index.js:1
+msgid "Thumbnail"
+msgstr ""
+
+#: build/index.js:1
+msgid "Medium"
+msgstr ""
+
+#: build/index.js:1
+msgid "Large"
+msgstr ""
+
+#: build/index.js:1
+msgid "Full"
+msgstr ""
+
+#: build/index.js:1
+#: build/infographic/view.js:1
+msgid "Cover"
+msgstr ""
+
+#: build/index.js:1
+#: build/infographic/view.js:1
+msgid "Contain"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fill"
+msgstr ""
+
+#: build/index.js:1
+msgid "No Effect"
+msgstr ""
+
+#: build/index.js:1
+#: build/td-viewer/view.js:2
+msgid "Zoom in"
+msgstr ""
+
+#: build/index.js:1
+#: build/td-viewer/view.js:2
+msgid "Zoom out"
+msgstr ""
+
+#: build/index.js:1
+#: build/instagram/view.js:1
+msgid "Blur"
+msgstr ""
+
+#: build/index.js:1
+#: build/infographic/view.js:1
+msgid "Justify"
+msgstr ""
+
+#: build/index.js:1
+#: build/blockquote/view.js:3
+#: build/infographic/view.js:1
+#: build/instagram/view.js:1
+#: build/process-steps/view.js:3
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
+msgid "Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/blockquote/view.js:3
+#: build/infographic/view.js:1
+#: build/instagram/view.js:1
+#: build/process-steps/view.js:3
+msgid "Center"
+msgstr ""
+
+#: build/index.js:1
+#: build/blockquote/view.js:3
+#: build/infographic/view.js:1
+#: build/instagram/view.js:1
+#: build/process-steps/view.js:3
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
+msgid "Right"
+msgstr ""
+
+#: build/index.js:1
+#: build/scroll-to-top/render.php:10
+#: build/infographic/view.js:1
+msgid "Top"
+msgstr ""
+
+#: build/index.js:1
+msgid "Middle"
+msgstr ""
+
+#: build/index.js:1
+#: build/infographic/view.js:1
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js:1
+#: build/blockquote/view.js:3
+#: build/infographic/view.js:1
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
+msgid "Rounded"
+msgstr ""
+
+#: build/index.js:1
 msgid "Bounce"
 msgstr ""
 
@@ -2349,8 +3410,16 @@ msgid "Infinite"
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:2
+#: build/process-steps/view.js:3
 msgid "Number"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tab Title"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tab SubTitle"
 msgstr ""
 
 #: build/index.js:1
@@ -2370,7 +3439,7 @@ msgid "Icon Type"
 msgstr ""
 
 #: build/index.js:1
-msgid "Icon Library"
+msgid "Library"
 msgstr ""
 
 #: build/index.js:1
@@ -2379,6 +3448,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Tab Lists"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tab"
 msgstr ""
 
 #: build/index.js:1
@@ -2414,11 +3487,33 @@ msgid "Justify "
 msgstr ""
 
 #: build/index.js:1
+#: build/infographic/view.js:1
+msgid "Start"
+msgstr ""
+
+#: build/index.js:1
+#: build/infographic/view.js:1
+msgid "End"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stretch"
+msgstr ""
+
+#: build/index.js:1
 msgid "Tab Content Alignment"
 msgstr ""
 
 #: build/index.js:1
 msgid "Wrap"
+msgstr ""
+
+#: build/index.js:1
+msgid "No Wrap"
+msgstr ""
+
+#: build/index.js:1
+msgid "Wrap Reverse"
 msgstr ""
 
 #: build/index.js:1
@@ -2450,13 +3545,21 @@ msgid "Icon Position"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:35
-#: build/cursor/settings.js:4
-msgid "Color"
+#: includes/SiteScanner.php:277
+#: build/infographic/view.js:1
+msgid "Active"
 msgstr ""
 
 #: build/index.js:1
-msgid "Tabs"
+#: build/infographic/view.js:1
+#: build/instagram/view.js:1
+msgid "Normal"
+msgstr ""
+
+#: build/index.js:1
+#: build/infographic/view.js:1
+#: build/instagram/view.js:1
+msgid "Hover"
 msgstr ""
 
 #: build/index.js:1
@@ -2497,6 +3600,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Alert Message"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hide will only work in frontend"
 msgstr ""
 
 #: build/index.js:1
@@ -2643,7 +3750,7 @@ msgid "Wobble"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Flip"
 msgstr ""
 
@@ -2855,10 +3962,6 @@ msgid "Flash"
 msgstr ""
 
 #: build/index.js:1
-msgid "Audio Player"
-msgstr ""
-
-#: build/index.js:1
 msgid "Upload an audio file or pick one from your media library."
 msgstr ""
 
@@ -2879,11 +3982,54 @@ msgid "Most browsers block autoplay with sound; the player starts muted. The vis
 msgstr ""
 
 #: build/index.js:1
+#: includes/blocks/document-embed/DocumentEmbedHandler.php:63
+msgid "Audio"
+msgstr ""
+
+#: build/index.js:1
+msgid "Audio File:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Audio file URL"
+msgstr ""
+
+#: build/index.js:1
+msgid "Track Title"
+msgstr ""
+
+#: build/index.js:1
+msgid "Episode title or leave empty"
+msgstr ""
+
+#: build/index.js:1
+msgid "Artist / Speaker"
+msgstr ""
+
+#: build/index.js:1
+msgid "Author or speaker name"
+msgstr ""
+
+#: build/index.js:1
+msgid "Album Art:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Album art image URL"
+msgstr ""
+
+#: build/index.js:1
 msgid "Tracks (playlist / coverflow)"
 msgstr ""
 
 #: build/index.js:1
 msgid "The track list is used by the Playlist and Coverflow themes. Other themes play the single Audio file above."
+msgstr ""
+
+#: build/index.js:1
+#: build/audio-player/view.js:5
+#: build/audio-player/view.js:6
+msgid "Track"
 msgstr ""
 
 #: build/index.js:1
@@ -2960,10 +4106,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Artist"
-msgstr ""
-
-#: build/index.js:1
-msgid "Album Art:"
 msgstr ""
 
 #: build/index.js:1
@@ -3079,10 +4221,6 @@ msgid "Track Size"
 msgstr ""
 
 #: build/index.js:1
-msgid "Progress Fill Size"
-msgstr ""
-
-#: build/index.js:1
 msgid "Track Color"
 msgstr ""
 
@@ -3099,31 +4237,7 @@ msgid "Stop Button"
 msgstr ""
 
 #: build/index.js:1
-#: build/blockquote/view.js:3
-#: build/infographic/view.js:1
-#: build/instagram/view.js:1
-#: build/process-steps/view.js:2
-#: build/timeline-item/view.js:2
-#: build/timeline/view.js:2
-msgid "Left"
-msgstr ""
-
-#: build/index.js:1
-#: build/blockquote/view.js:3
-#: build/infographic/view.js:1
-#: build/instagram/view.js:1
-#: build/process-steps/view.js:2
-#: build/timeline-item/view.js:2
-#: build/timeline/view.js:2
-msgid "Right"
-msgstr ""
-
-#: build/index.js:1
 msgid "Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Track Title"
 msgstr ""
 
 #: build/index.js:1
@@ -3188,28 +4302,6 @@ msgid "Audio player"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:5
-#: build/audio-player/view.js:6
-msgid "Track"
-msgstr ""
-
-#: build/index.js:1
-msgid "Coverflow (multi-track)"
-msgstr ""
-
-#: build/index.js:1
-msgid "Playlist (multi-track)"
-msgstr ""
-
-#: build/index.js:1
-#: build/blockquote/view.js:3
-#: build/infographic/view.js:1
-#: build/instagram/view.js:1
-#: build/process-steps/view.js:2
-msgid "Center"
-msgstr ""
-
-#: build/index.js:1
 msgid "Bar (compact)"
 msgstr ""
 
@@ -3223,6 +4315,14 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Vinyl (spinning record)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Coverflow (multi-track)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Playlist (multi-track)"
 msgstr ""
 
 #: build/index.js:1
@@ -3257,12 +4357,12 @@ msgstr ""
 
 #: build/index.js:1
 #: build/b-blocks-ai/content-generate-ai.js:1
-msgid "Medium (10-15 words)"
+msgid "Generate AI Content"
 msgstr ""
 
 #: build/index.js:1
 #: build/b-blocks-ai/content-generate-ai.js:1
-msgid "Generate AI Content"
+msgid "Medium (10-15 words)"
 msgstr ""
 
 #: build/index.js:1
@@ -3342,7 +4442,7 @@ msgstr ""
 
 #: build/index.js:1
 #: includes/Performance.php:1564
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 #: build/b-blocks-ai/content-generate-ai.js:2
 msgid "Cancel"
 msgstr ""
@@ -3358,13 +4458,13 @@ msgid "Generated Content Preview:"
 msgstr ""
 
 #: build/index.js:1
-#: build/b-blocks-ai/content-generate-ai.js:1
-msgid "Professional"
+#: build/b-blocks-ai/content-generate-ai.js:2
+msgid "Replace"
 msgstr ""
 
 #: build/index.js:1
-#: build/b-blocks-ai/content-generate-ai.js:2
-msgid "Replace"
+#: build/b-blocks-ai/content-generate-ai.js:1
+msgid "Professional"
 msgstr ""
 
 #: build/index.js:1
@@ -3375,11 +4475,6 @@ msgstr ""
 #: build/index.js:1
 #: build/b-blocks-ai/content-generate-ai.js:1
 msgid "Inspirational"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:6
-msgid "Template Library"
 msgstr ""
 
 #: build/index.js:1
@@ -3509,11 +4604,11 @@ msgid "Quotation — large decorative mark"
 msgstr ""
 
 #: build/index.js:1
-#: build/blockquote/view.js:3
-#: build/infographic/view.js:1
-#: build/timeline-item/view.js:2
-#: build/timeline/view.js:2
-msgid "Rounded"
+msgid "Template"
+msgstr ""
+
+#: build/index.js:1
+msgid "Current Page"
 msgstr ""
 
 #: build/index.js:1
@@ -3576,24 +4671,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Breadcrumb Styles"
-msgstr ""
-
-#: build/index.js:1
-#: build/infographic/view.js:1
-#: build/instagram/view.js:1
-msgid "Normal"
-msgstr ""
-
-#: build/index.js:1
-#: build/infographic/view.js:1
-#: build/instagram/view.js:1
-msgid "Hover"
-msgstr ""
-
-#: build/index.js:1
-#: includes/SiteScanner.php:277
-#: build/infographic/view.js:1
-msgid "Active"
 msgstr ""
 
 #: build/index.js:1
@@ -3669,11 +4746,24 @@ msgid "Container Width:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Gap:"
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
+msgid "Vertical"
 msgstr ""
 
 #: build/index.js:1
-msgid "Fill"
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
+msgid "Horizontal"
+msgstr ""
+
+#: build/index.js:1
+#: build/infographic/view.js:1
+msgid "Space Between"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gap:"
 msgstr ""
 
 #: build/index.js:1
@@ -3718,10 +4808,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Only administrators and editors can add custom CSS."
-msgstr ""
-
-#: build/index.js:1
-msgid "Button"
 msgstr ""
 
 #: build/index.js:1
@@ -3817,19 +4903,11 @@ msgid "Small"
 msgstr ""
 
 #: build/index.js:1
-msgid "Medium"
-msgstr ""
-
-#: build/index.js:1
-msgid "Large"
-msgstr ""
-
-#: build/index.js:1
 msgid "X Large"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Fade"
 msgstr ""
 
@@ -3936,35 +5014,16 @@ msgid "Insert the link if you want; otherwise, leave it blank."
 msgstr ""
 
 #: build/index.js:1
-msgid "Some options will be change when you change the layout."
-msgstr ""
-
-#: build/index.js:1
-msgid "Columns:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Column Gap:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Row Gap:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Elements Settings"
-msgstr ""
-
-#: build/index.js:1
-msgid "Image Position:"
-msgstr ""
-
-#: build/index.js:1
 msgid "Show Category"
 msgstr ""
 
 #: build/index.js:1
 msgid "Title Position:"
+msgstr ""
+
+#: build/index.js:1
+#: build/infographic/view.js:1
+msgid "Content"
 msgstr ""
 
 #: build/index.js:1
@@ -4001,11 +5060,77 @@ msgid "Add or Remove Cards"
 msgstr ""
 
 #: build/index.js:1
+msgid "Card"
+msgstr ""
+
+#: build/index.js:1
 msgid "Layout Settings"
 msgstr ""
 
 #: build/index.js:1
 msgid "Layout:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Some options will be change when you change the layout."
+msgstr ""
+
+#: build/index.js:1
+msgid "Columns:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Column Gap:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Row Gap:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Elements Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Image Position:"
+msgstr ""
+
+#: build/index.js:1
+msgid "+ Add Slide"
+msgstr ""
+
+#: build/index.js:1
+#: build/carousel/render.php:10
+#: build/testimonials/render.php:17
+#: build/instagram/view.js:2
+msgid "Previous slide"
+msgstr ""
+
+#: build/index.js:1
+#: build/carousel/render.php:11
+#: build/testimonials/render.php:18
+#: build/instagram/view.js:2
+msgid "Next slide"
+msgstr ""
+
+#: build/index.js:1
+#: build/carousel/render.php:12
+#: build/testimonials/render.php:19
+msgid "This is the first slide"
+msgstr ""
+
+#: build/index.js:1
+#: build/carousel/render.php:13
+#: build/testimonials/render.php:20
+msgid "This is the last slide"
+msgstr ""
+
+#. {{index}} is replaced by the number of the slide: keep it as it is
+#. translators: {{index}} is replaced by the number of the slide: keep it as it is
+#: build/index.js:1
+#: build/carousel/render.php:15
+#: build/testimonials/render.php:22
+msgid "Go to slide {{index}}"
 msgstr ""
 
 #: build/index.js:1
@@ -4034,6 +5159,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Enable Loop"
+msgstr ""
+
+#: build/index.js:1
+msgid "This feature will work on frontend only."
 msgstr ""
 
 #: build/index.js:1
@@ -4073,6 +5202,14 @@ msgid "Next Icon"
 msgstr ""
 
 #: build/index.js:1
+msgid "Position X"
+msgstr ""
+
+#: build/index.js:1
+msgid "Position Y"
+msgstr ""
+
+#: build/index.js:1
 msgid "Prev Position"
 msgstr ""
 
@@ -4093,19 +5230,12 @@ msgid "Enable Pagination Clickable"
 msgstr ""
 
 #: build/index.js:1
-msgid "Position X"
-msgstr ""
-
-#: build/index.js:1
-msgid "Position Y"
-msgstr ""
-
-#: build/index.js:1
+#: build/data-table/render.php:40
 msgid "Pagination"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
+#: build/admin-dashboard.js:59
 #: build/cursor/settings.js:2
 #: build/infographic/view.js:1
 msgid "Linear"
@@ -4117,21 +5247,21 @@ msgid "Ease"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
+#: build/admin-dashboard.js:59
 #: build/cursor/settings.js:2
 #: build/infographic/view.js:1
 msgid "Ease In"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
+#: build/admin-dashboard.js:59
 #: build/cursor/settings.js:2
 #: build/infographic/view.js:1
 msgid "Ease Out"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
+#: build/admin-dashboard.js:59
 #: build/cursor/settings.js:2
 #: build/infographic/view.js:1
 msgid "Ease In Out"
@@ -4220,11 +5350,11 @@ msgid "Duplicate"
 msgstr ""
 
 #: build/index.js:1
-msgid "Cross"
+msgid "Add Dataset Value"
 msgstr ""
 
 #: build/index.js:1
-msgid "Add Dataset Value"
+msgid "Cross"
 msgstr ""
 
 #: build/index.js:1
@@ -4232,19 +5362,19 @@ msgid "Chart Settings"
 msgstr ""
 
 #: build/index.js:1
-msgid "Cross Rot"
-msgstr ""
-
-#: build/index.js:1
 msgid "Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'"
 msgstr ""
 
 #: build/index.js:1
-msgid "Dash"
+msgid "Cross Rot"
 msgstr ""
 
 #: build/index.js:1
 msgid "Show X Scale"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dash"
 msgstr ""
 
 #: build/index.js:1
@@ -4260,11 +5390,11 @@ msgid "Show Y Grid Line"
 msgstr ""
 
 #: build/index.js:1
-msgid "Line"
+msgid "Grid Line Color:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Grid Line Color:"
+msgid "Line"
 msgstr ""
 
 #: build/index.js:1
@@ -4276,11 +5406,11 @@ msgid "Title:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Rect"
+msgid "Title Font Size:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Title Font Size:"
+msgid "Rect"
 msgstr ""
 
 #: build/index.js:1
@@ -4288,11 +5418,11 @@ msgid "Show Subtitle"
 msgstr ""
 
 #: build/index.js:1
-msgid "Rect Rounded"
+msgid "Subtitle:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Subtitle:"
+msgid "Rect Rounded"
 msgstr ""
 
 #: build/index.js:1
@@ -4304,15 +5434,11 @@ msgid "Subtitle Color:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Rect Rot"
-msgstr ""
-
-#: build/index.js:1
 msgid "Download Settings"
 msgstr ""
 
 #: build/index.js:1
-msgid "Star"
+msgid "Rect Rot"
 msgstr ""
 
 #: build/index.js:1
@@ -4332,7 +5458,12 @@ msgid "Chart in right"
 msgstr ""
 
 #: build/index.js:1
-msgid "Triangle"
+msgid "Star"
+msgstr ""
+
+#: build/index.js:1
+#: build/chart/view.js:2
+msgid "Download Chart"
 msgstr ""
 
 #: build/index.js:1
@@ -4360,6 +5491,10 @@ msgid "Columns (Plans)"
 msgstr ""
 
 #: build/index.js:1
+msgid "Column"
+msgstr ""
+
+#: build/index.js:1
 msgid "Visually hidden but read by screen readers. Describe what is being compared."
 msgstr ""
 
@@ -4369,11 +5504,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "e.g. Most Popular"
-msgstr ""
-
-#: build/index.js:1
-#: build/infographic/view.js:1
-msgid "Content"
 msgstr ""
 
 #: build/index.js:1
@@ -4430,16 +5560,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Header icon position"
-msgstr ""
-
-#: build/index.js:1
-#: build/infographic/view.js:1
-msgid "Top"
-msgstr ""
-
-#: build/index.js:1
-#: build/infographic/view.js:1
-msgid "Bottom"
 msgstr ""
 
 #: build/index.js:1
@@ -4535,6 +5655,7 @@ msgid "Badge text"
 msgstr ""
 
 #: build/index.js:1
+#: build/comparison-table/render.php:15
 #: build/admin-dashboard.js:11
 msgid "Most Popular"
 msgstr ""
@@ -4573,10 +5694,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Add at least one column to edit cells."
-msgstr ""
-
-#: build/index.js:1
-msgid "Column"
 msgstr ""
 
 #: build/index.js:1
@@ -4756,6 +5873,33 @@ msgid "The dotted underline is the only cue that a tooltip exists."
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:15
+#: build/comparison-table/view.js:10
+msgid "Feature"
+msgstr ""
+
+#: build/index.js:1
+#: build/comparison-table/view.js:10
+msgid "Not specified"
+msgstr ""
+
+#: build/index.js:1
+#: build/comparison-table/view.js:10
+msgid "No comparison data to display. Add columns and rows in the block sidebar."
+msgstr ""
+
+#: build/index.js:1
+#: build/comparison-table/view.js:10
+msgid "Scroll horizontally to see all columns."
+msgstr ""
+
+#: build/index.js:1
+#: build/comparison-table/render.php:12
+#: build/comparison-table/view.js:10
+msgid "Feature comparison across plans"
+msgstr ""
+
+#: build/index.js:1
 msgid "Default — classic grid"
 msgstr ""
 
@@ -4813,6 +5957,11 @@ msgstr ""
 
 #. %s: shape position, Top or Bottom
 #: build/index.js:1
+msgid "%s Upload Shape"
+msgstr ""
+
+#. %s: shape position, Top or Bottom
+#: build/index.js:1
 msgid "%s Shape Type"
 msgstr ""
 
@@ -4832,6 +5981,10 @@ msgid "%s Shape Color"
 msgstr ""
 
 #: build/index.js:1
+msgid "Bring to Front"
+msgstr ""
+
+#: build/index.js:1
 msgid "Wrapper"
 msgstr ""
 
@@ -4840,7 +5993,19 @@ msgid "Minimum Height:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Row"
+msgid "Ocean Wave"
+msgstr ""
+
+#: build/index.js:1
+msgid "Asymmetric Triangle [Left]"
+msgstr ""
+
+#: build/index.js:1
+msgid "Abstract Paintbrush"
+msgstr ""
+
+#: build/index.js:1
+msgid "Asymmetric Curve (Inverted)"
 msgstr ""
 
 #: build/index.js:1
@@ -4864,23 +6029,15 @@ msgid "Space evenly"
 msgstr ""
 
 #: build/index.js:1
-msgid "Start"
-msgstr ""
-
-#: build/index.js:1
-msgid "End"
-msgstr ""
-
-#: build/index.js:1
-msgid "Stretch"
-msgstr ""
-
-#: build/index.js:1
 msgid "Baseline"
 msgstr ""
 
 #: build/index.js:1
 msgid "No wrap"
+msgstr ""
+
+#: build/index.js:1
+msgid "Auto"
 msgstr ""
 
 #: build/index.js:1
@@ -4893,10 +6050,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Show expired content on expire, Hide box if value is 0, Hide Countdown on Mobile and Hide Countdown on Tablet are Pro options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Countdown"
 msgstr ""
 
 #: build/index.js:1
@@ -5102,10 +6255,6 @@ msgid "Show Label"
 msgstr ""
 
 #: build/index.js:1
-msgid "Counters"
-msgstr ""
-
-#: build/index.js:1
 msgid "Single Counter"
 msgstr ""
 
@@ -5115,6 +6264,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Add or Remove counters"
+msgstr ""
+
+#: build/index.js:1
+msgid "Counter"
 msgstr ""
 
 #: build/index.js:1
@@ -5138,7 +6291,7 @@ msgid "Theme 3"
 msgstr ""
 
 #: build/index.js:1
-#: build/cursor/settings.js:6
+#: build/cursor/settings.js:5
 msgid "bBlocks - Cursor and Click effect settings."
 msgstr ""
 
@@ -5148,25 +6301,13 @@ msgid "Cursor Shape"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
-#: build/cursor/settings.js:2
-msgid "Effect Type"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:58
-#: build/cursor/settings.js:2
-msgid "Effect Style"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:60
-#: build/cursor/settings.js:6
+#: build/admin-dashboard.js:61
+#: build/cursor/settings.js:5
 msgid "Customizable Shape"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:58
+#: build/admin-dashboard.js:59
 #: build/cursor/settings.js:2
 msgid "Unset"
 msgstr ""
@@ -5197,10 +6338,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Preview DataTables"
-msgstr ""
-
-#: build/index.js:1
-msgid "Table"
 msgstr ""
 
 #: build/index.js:1
@@ -5248,11 +6385,19 @@ msgid "Regex Search"
 msgstr ""
 
 #: build/index.js:1
+msgid "Simple"
+msgstr ""
+
+#: build/index.js:1
 msgid "Let visitors enter regular expressions in the search box."
 msgstr ""
 
 #: build/index.js:1
 msgid "Column Sorting"
+msgstr ""
+
+#: build/index.js:1
+msgid "Simple Numbers"
 msgstr ""
 
 #: build/index.js:1
@@ -5272,6 +6417,10 @@ msgid "Shows \"Showing X to Y of Z entries\" text."
 msgstr ""
 
 #: build/index.js:1
+msgid "Full Numbers"
+msgstr ""
+
+#: build/index.js:1
 msgid "Layout & Toolbar"
 msgstr ""
 
@@ -5281,6 +6430,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Top Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "First Last Numbers"
 msgstr ""
 
 #: build/index.js:1
@@ -5361,6 +6514,7 @@ msgid "PDF"
 msgstr ""
 
 #: build/index.js:1
+#: build/data-table/render.php:58
 msgid "Print"
 msgstr ""
 
@@ -5489,11 +6643,6 @@ msgid "Pagination Style"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:51
-msgid "Settings"
-msgstr ""
-
-#: build/index.js:1
 msgid "Enable Header"
 msgstr ""
 
@@ -5519,6 +6668,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Input Field"
+msgstr ""
+
+#: build/index.js:1
+msgid "Focus"
 msgstr ""
 
 #: build/index.js:1
@@ -5626,10 +6779,6 @@ msgid "Add documents"
 msgstr ""
 
 #: build/index.js:1
-msgid "Document Library"
-msgstr ""
-
-#: build/index.js:1
 msgid "Upload or pick the documents to list. You can also add files by URL in the block settings."
 msgstr ""
 
@@ -5700,10 +6849,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Document"
-msgstr ""
-
-#: build/index.js:1
-msgid "Template"
 msgstr ""
 
 #: build/index.js:1
@@ -5845,10 +6990,6 @@ msgid "Divider Color:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Card"
-msgstr ""
-
-#: build/index.js:1
 msgid "Texts"
 msgstr ""
 
@@ -5871,10 +7012,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Load More Button"
-msgstr ""
-
-#: build/index.js:1
-msgid "Container"
 msgstr ""
 
 #: build/index.js:1
@@ -5906,15 +7043,7 @@ msgid "How long the change to the Focus look takes. 0 is instant."
 msgstr ""
 
 #: build/index.js:1
-msgid "Focus"
-msgstr ""
-
-#: build/index.js:1
 msgid "Grid"
-msgstr ""
-
-#: build/index.js:1
-msgid "List"
 msgstr ""
 
 #: build/index.js:1
@@ -5931,10 +7060,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Ink"
-msgstr ""
-
-#: build/index.js:1
-msgid "Teal"
 msgstr ""
 
 #: build/index.js:1
@@ -6033,6 +7158,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Sub Heading"
+msgstr ""
+
+#: build/index.js:1
+msgid "Upload"
 msgstr ""
 
 #: build/index.js:1
@@ -6142,6 +7271,7 @@ msgid "Show Less Label"
 msgstr ""
 
 #: build/index.js:1
+#: build/expand-content/render.php:26
 msgid "Show Less"
 msgstr ""
 
@@ -6166,6 +7296,7 @@ msgid "Show More Label"
 msgstr ""
 
 #: build/index.js:1
+#: build/expand-content/render.php:23
 msgid "Show More"
 msgstr ""
 
@@ -6210,7 +7341,11 @@ msgid "Button Style"
 msgstr ""
 
 #: build/index.js:1
-msgid "Facebook Embed"
+msgid "Show More Button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show Less Button"
 msgstr ""
 
 #: build/index.js:1
@@ -6219,6 +7354,14 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Embed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Set your Facebook App ID in the"
+msgstr ""
+
+#: build/index.js:1
+msgid "to use this block."
 msgstr ""
 
 #: build/index.js:1
@@ -6242,7 +7385,7 @@ msgid "Auto Play"
 msgstr ""
 
 #: build/index.js:1
-msgid "Facebook Page"
+msgid "Post"
 msgstr ""
 
 #: build/index.js:1
@@ -6251,6 +7394,14 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Items"
+msgstr ""
+
+#: build/index.js:1
+msgid "Events"
+msgstr ""
+
+#: build/index.js:1
+msgid "Messages"
 msgstr ""
 
 #: build/index.js:1
@@ -6359,6 +7510,10 @@ msgid "Add or Remove Boxes"
 msgstr ""
 
 #: build/index.js:1
+msgid "Flip Box"
+msgstr ""
+
+#: build/index.js:1
 msgid "Cloudflare Turnstile check appears here"
 msgstr ""
 
@@ -6375,32 +7530,32 @@ msgid "Captcha preview"
 msgstr ""
 
 #: build/index.js:1
-#: includes/RegisterBlocks.php:270
+#: includes/RegisterBlocks.php:377
 msgid "Not registered yet?"
 msgstr ""
 
 #: build/index.js:1
-#: includes/RegisterBlocks.php:271
+#: includes/RegisterBlocks.php:378
 msgid "Create an Account"
 msgstr ""
 
 #: build/index.js:1
-#: includes/RegisterBlocks.php:276
+#: includes/RegisterBlocks.php:383
 msgid "Login completed successfully!"
 msgstr ""
 
 #: build/index.js:1
-#: includes/RegisterBlocks.php:272
+#: includes/RegisterBlocks.php:379
 msgid "Already have an account?"
 msgstr ""
 
 #: build/index.js:1
-#: includes/RegisterBlocks.php:273
+#: includes/RegisterBlocks.php:380
 msgid "Sign In"
 msgstr ""
 
 #: build/index.js:1
-#: includes/RegisterBlocks.php:277
+#: includes/RegisterBlocks.php:384
 msgid "Registration completed successfully!"
 msgstr ""
 
@@ -6413,17 +7568,17 @@ msgid "Subscribe"
 msgstr ""
 
 #: build/index.js:1
-#: includes/RegisterBlocks.php:269
+#: includes/RegisterBlocks.php:376
 msgid "Submit"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:455
+#: includes/blocks/form/ContactHandler.php:477
 msgid "Thanks for subscribing!"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:454
+#: includes/blocks/form/ContactHandler.php:476
 msgid "Thank you! Your message has been sent."
 msgstr ""
 
@@ -6449,7 +7604,7 @@ msgstr ""
 
 #: build/index.js:1
 #: includes/blocks/form/AuthOptions.php:54
-#: includes/RegisterBlocks.php:279
+#: includes/RegisterBlocks.php:386
 msgid "Forgot password?"
 msgstr ""
 
@@ -6693,10 +7848,6 @@ msgid "Email Content Type"
 msgstr ""
 
 #: build/index.js:1
-msgid "HTML"
-msgstr ""
-
-#: build/index.js:1
 msgid "Plain text"
 msgstr ""
 
@@ -6757,19 +7908,19 @@ msgid "Used in notification emails as [form_title]."
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:826
+#: includes/blocks/form/ContactHandler.php:849
 #: includes/blocks/form/Entries.php:118
 msgid "Newsletter form"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:827
+#: includes/blocks/form/ContactHandler.php:850
 #: includes/blocks/form/Entries.php:119
 msgid "Custom form"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:828
+#: includes/blocks/form/ContactHandler.php:851
 #: includes/blocks/form/Entries.php:120
 msgid "Contact form"
 msgstr ""
@@ -6867,6 +8018,10 @@ msgid "Audience"
 msgstr ""
 
 #: build/index.js:1
+msgid "Audience ID"
+msgstr ""
+
+#: build/index.js:1
 msgid "Mailchimp: add the API key first."
 msgstr ""
 
@@ -6943,6 +8098,10 @@ msgid "Enforce Terms & Conditions"
 msgstr ""
 
 #: build/index.js:1
+msgid "Spinner"
+msgstr ""
+
+#: build/index.js:1
 msgid "Show Demo spinner"
 msgstr ""
 
@@ -6959,15 +8118,23 @@ msgid "Block"
 msgstr ""
 
 #: build/index.js:1
+msgid "First Text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Second Linkable Text"
+msgstr ""
+
+#: build/index.js:1
 msgid "Form Width"
 msgstr ""
 
 #: build/index.js:1
-msgid "Field Gap"
+msgid "Full Width (100%)"
 msgstr ""
 
 #: build/index.js:1
-msgid "Messages"
+msgid "Field Gap"
 msgstr ""
 
 #: build/index.js:1
@@ -7003,53 +8170,52 @@ msgid "Custom Form"
 msgstr ""
 
 #: build/index.js:1
+#: build/infographic/view.js:1
+msgid "Space Around"
+msgstr ""
+
+#: build/index.js:1
+#: build/infographic/view.js:1
+msgid "Space Evenly"
+msgstr ""
+
+#: build/index.js:1
 msgid "Password"
 msgstr ""
 
 #: build/index.js:1
-#: includes/RegisterBlocks.php:290
+#: build/input-field/render.php:30
+#: includes/RegisterBlocks.php:397
 msgid "Very Weak"
 msgstr ""
 
 #: build/index.js:1
-#: includes/RegisterBlocks.php:291
+#: build/input-field/render.php:31
+#: includes/RegisterBlocks.php:398
 msgid "Weak Password"
 msgstr ""
 
 #: build/index.js:1
-#: includes/RegisterBlocks.php:292
+#: build/input-field/render.php:32
+#: includes/RegisterBlocks.php:399
 msgid "Medium Password"
 msgstr ""
 
 #: build/index.js:1
-#: includes/RegisterBlocks.php:293
+#: build/input-field/render.php:33
+#: includes/RegisterBlocks.php:400
 msgid "Strong Password"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/form/ContactHandler.php:475
-#: includes/RegisterBlocks.php:304
+#: build/input-field/render.php:26
+#: includes/blocks/form/ContactHandler.php:497
+#: includes/RegisterBlocks.php:411
 msgid "This field is required."
 msgstr ""
 
 #: build/index.js:1
 msgid "Username"
-msgstr ""
-
-#: build/index.js:1
-msgid "#f5222d"
-msgstr ""
-
-#: build/index.js:1
-msgid "#fa8c16"
-msgstr ""
-
-#: build/index.js:1
-msgid "#fadb14"
-msgstr ""
-
-#: build/index.js:1
-msgid "#7cb305"
 msgstr ""
 
 #: build/index.js:1
@@ -7094,6 +8260,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Insert GIF"
+msgstr ""
+
+#: build/index.js:1
+msgid "Search Gif:"
 msgstr ""
 
 #: build/index.js:1
@@ -7266,10 +8436,6 @@ msgid "Auto (fits content)"
 msgstr ""
 
 #: build/index.js:1
-msgid "Middle"
-msgstr ""
-
-#: build/index.js:1
 msgid "HTML Code"
 msgstr ""
 
@@ -7300,10 +8466,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "After Image:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Image Comparison"
 msgstr ""
 
 #: build/index.js:1
@@ -7371,40 +8533,68 @@ msgid "After Img"
 msgstr ""
 
 #: build/index.js:1
+#: build/image-gallery/render.php:12
 msgid "Filter images"
 msgstr ""
 
 #. 1: number of images shown, 2: number of images in the chosen category
+#. translators: 1: number of images shown, 2: number of images in the chosen category
 #: build/index.js:1
+#: build/image-gallery/render.php:14
+#, php-format
 msgid "Images shown: %1$d of %2$d"
 msgstr ""
 
 #: build/index.js:1
+#: build/image-gallery/render.php:15
 #: includes/blocks/document-embed/DocumentEmbedHandler.php:41
 msgid "Load more"
 msgstr ""
 
 #: build/index.js:1
+#: build/image-gallery/render.php:16
+msgid "Preview"
+msgstr ""
+
+#: build/index.js:1
+#: build/image-gallery/render.php:17
 #: includes/blocks/woo-product-images/WooProductImages.php:694
 msgid "Previous image"
 msgstr ""
 
 #: build/index.js:1
+#: build/image-gallery/render.php:18
 #: includes/blocks/woo-product-images/WooProductImages.php:695
 msgid "Next image"
 msgstr ""
 
 #. %d: number of the image (or of the carousel position)
+#. translators: %d: number of the image (or of the carousel position)
 #: build/index.js:1
+#: build/image-gallery/render.php:20
+#, php-format
 msgid "Go to image %d"
 msgstr ""
 
 #: build/index.js:1
+#: build/image-gallery/render.php:21
+msgid "Play autoplay"
+msgstr ""
+
+#: build/index.js:1
+#: build/image-gallery/render.php:22
+msgid "Pause autoplay"
+msgstr ""
+
+#: build/index.js:1
+#: build/image-gallery/render.php:23
 msgid "Image gallery"
 msgstr ""
 
 #. what screen readers call the carousel region (as in "Image gallery, carousel")
+#. translators: what screen readers call the carousel region (as in "Image gallery, carousel")
 #: build/index.js:1
+#: build/image-gallery/render.php:25
 msgid "carousel"
 msgstr ""
 
@@ -7422,14 +8612,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Add Images"
-msgstr ""
-
-#: build/index.js:1
-msgid "Slider"
-msgstr ""
-
-#: build/index.js:1
-msgid "Carousel"
 msgstr ""
 
 #: build/index.js:1
@@ -7558,7 +8740,8 @@ msgid "Download button"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/image-gallery/render.php:35
+#: build/infographic/view.js:2
 msgid "Zoom"
 msgstr ""
 
@@ -7567,10 +8750,12 @@ msgid "Slideshow"
 msgstr ""
 
 #: build/index.js:1
+#: build/image-gallery/render.php:38
 msgid "Full screen"
 msgstr ""
 
 #: build/index.js:1
+#: build/image-gallery/render.php:41
 msgid "Thumbnails"
 msgstr ""
 
@@ -7691,10 +8876,6 @@ msgid "Full (original)"
 msgstr ""
 
 #: build/index.js:1
-msgid "Thumbnail"
-msgstr ""
-
-#: build/index.js:1
 msgid "Layout: Justified and Hexagon are Pro options."
 msgstr ""
 
@@ -7775,6 +8956,10 @@ msgid "A styled lightbox shows this gallery only."
 msgstr ""
 
 #: build/index.js:1
+msgid "Upload Image"
+msgstr ""
+
+#: build/index.js:1
 msgid "Container Height"
 msgstr ""
 
@@ -7788,18 +8973,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Scroll Duration (ms)"
-msgstr ""
-
-#: build/index.js:1
-#: build/timeline-item/view.js:2
-#: build/timeline/view.js:2
-msgid "Vertical"
-msgstr ""
-
-#: build/index.js:1
-#: build/timeline-item/view.js:2
-#: build/timeline/view.js:2
-msgid "Horizontal"
 msgstr ""
 
 #: build/index.js:1
@@ -7967,6 +9140,7 @@ msgid "Item Trigger Type"
 msgstr ""
 
 #: build/index.js:1
+#: build/document-library/render.php:23
 #: includes/blocks/document-embed/DocumentEmbedHandler.php:69
 msgid "View"
 msgstr ""
@@ -8135,10 +9309,6 @@ msgid "Start Angle, Direction and Sweep only move items left on auto spacing —
 msgstr ""
 
 #: build/index.js:1
-msgid "Divider"
-msgstr ""
-
-#: build/index.js:1
 msgid "Weight"
 msgstr ""
 
@@ -8148,10 +9318,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Backdrop behind the icon when View is set to Stacked."
-msgstr ""
-
-#: build/index.js:1
-msgid "Radius"
 msgstr ""
 
 #: build/index.js:1
@@ -8263,41 +9429,43 @@ msgstr ""
 
 #: build/index.js:1
 #: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Clockwise"
 msgstr ""
 
 #: build/index.js:1
 #: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Anti-clockwise"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "From Top Both Ways"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "From Bottom Both Ways"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Random"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Slide Up"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Slide Sideways"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:1
+#: build/infographic/view.js:2
 msgid "Grow"
 msgstr ""
 
@@ -8325,16 +9493,6 @@ msgstr ""
 #: build/index.js:1
 #: build/infographic/view.js:1
 msgid "Back In Out"
-msgstr ""
-
-#: build/index.js:1
-#: build/infographic/view.js:1
-msgid "Cover"
-msgstr ""
-
-#: build/index.js:1
-#: build/infographic/view.js:1
-msgid "Contain"
 msgstr ""
 
 #: build/index.js:1
@@ -8538,10 +9696,6 @@ msgid "Show Required Icon"
 msgstr ""
 
 #: build/index.js:1
-msgid "Bubble"
-msgstr ""
-
-#: build/index.js:1
 msgid "Minimum length"
 msgstr ""
 
@@ -8574,11 +9728,11 @@ msgid "Value source"
 msgstr ""
 
 #: build/index.js:1
-msgid "Phone Options"
+msgid "Static value (Default Value)"
 msgstr ""
 
 #: build/index.js:1
-msgid "Static value (Default Value)"
+msgid "Phone Options"
 msgstr ""
 
 #: build/index.js:1
@@ -8634,7 +9788,7 @@ msgid "Placeholder option"
 msgstr ""
 
 #: build/index.js:1
-#: includes/RegisterBlocks.php:301
+#: includes/RegisterBlocks.php:408
 msgid "Select…"
 msgstr ""
 
@@ -8655,7 +9809,7 @@ msgid "\"Other\" label"
 msgstr ""
 
 #: build/index.js:1
-#: includes/RegisterBlocks.php:297
+#: includes/RegisterBlocks.php:404
 msgid "Other"
 msgstr ""
 
@@ -8804,11 +9958,11 @@ msgid "Optional. Checked against the value as typed."
 msgstr ""
 
 #: build/index.js:1
-msgid "Text Options"
+msgid "Minimum"
 msgstr ""
 
 #: build/index.js:1
-msgid "Minimum"
+msgid "Text Options"
 msgstr ""
 
 #: build/index.js:1
@@ -8837,6 +9991,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Above"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bubble"
 msgstr ""
 
 #: build/index.js:1
@@ -8950,6 +10108,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Password Styles"
+msgstr ""
+
+#: build/index.js:1
+msgid "Meter"
 msgstr ""
 
 #: build/index.js:1
@@ -9149,7 +10311,7 @@ msgid "Cache (minutes)"
 msgstr ""
 
 #: build/index.js:1
-msgid "Zero fetches on every page load, which Instagram rate-limits. Thirty minutes suits most feeds."
+msgid "How long the feed is kept before it is fetched again. Visitors get a new feed after 5 minutes at the earliest, also when you enter less. Thirty minutes suits most feeds."
 msgstr ""
 
 #: build/index.js:1
@@ -9181,7 +10343,8 @@ msgid "Off, it sits beside the profile above the grid."
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1016
+#: build/instagram/render.php:14
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1037
 #: build/instagram/view.js:3
 #: build/template-library.js:4
 msgid "Load More"
@@ -9388,6 +10551,7 @@ msgid "Name & Bio Typography"
 msgstr ""
 
 #: build/index.js:1
+#: build/instagram/render.php:11
 #: build/instagram/view.js:1
 msgid "Follow On Instagram"
 msgstr ""
@@ -9409,9 +10573,11 @@ msgid "Instagram post"
 msgstr ""
 
 #: build/index.js:1
+#: build/image-gallery/render.php:32
+#: build/off-canvas/render.php:16
 #: includes/blocks/document-embed/DocumentEmbedHandler.php:30
 #: includes/blocks/woo-product-images/WooProductImages.php:698
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:54
 #: build/instagram/view.js:2
 #: build/mailto/view.js:7
 #: build/social-share/view.js:4
@@ -9435,16 +10601,6 @@ msgid "View on Instagram"
 msgstr ""
 
 #: build/index.js:1
-#: build/instagram/view.js:2
-msgid "Previous slide"
-msgstr ""
-
-#: build/index.js:1
-#: build/instagram/view.js:2
-msgid "Next slide"
-msgstr ""
-
-#: build/index.js:1
 #: build/instagram/view.js:1
 msgid "Zoom Out"
 msgstr ""
@@ -9452,11 +10608,6 @@ msgstr ""
 #: build/index.js:1
 #: build/instagram/view.js:1
 msgid "Grayscale"
-msgstr ""
-
-#: build/index.js:1
-#: build/instagram/view.js:1
-msgid "Blur"
 msgstr ""
 
 #: build/index.js:1
@@ -9516,6 +10667,7 @@ msgid "Remove item"
 msgstr ""
 
 #: build/index.js:1
+#: build/interactive-checklist/view.js:8
 msgid "Reset progress"
 msgstr ""
 
@@ -9523,8 +10675,11 @@ msgstr ""
 msgid "Your Checklist"
 msgstr ""
 
-#. 1: done, 2: total
+#. %1$s: number of ticked items, %2$s: number of all items.
+#. translators: %1$s: number of ticked items, %2$s: number of all items.
 #: build/index.js:1
+#: build/interactive-checklist/view.js:8
+#, js-format
 msgid "%1$s of %2$s complete"
 msgstr ""
 
@@ -9605,6 +10760,16 @@ msgid "Progress Fill Background"
 msgstr ""
 
 #: build/index.js:1
+#: build/interactive-checklist/view.js:8
+msgid "Reset your checklist progress?"
+msgstr ""
+
+#: build/index.js:1
+#: build/interactive-checklist/view.js:8
+msgid "No checklist items to display."
+msgstr ""
+
+#: build/index.js:1
 msgid "H2"
 msgstr ""
 
@@ -9622,6 +10787,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "New item"
+msgstr ""
+
+#: build/index.js:1
+msgid "Write your list text"
 msgstr ""
 
 #: build/index.js:1
@@ -9653,10 +10822,6 @@ msgid "Lists Style"
 msgstr ""
 
 #: build/index.js:1
-msgid "Space Between"
-msgstr ""
-
-#: build/index.js:1
 msgid "Marker Style"
 msgstr ""
 
@@ -9666,6 +10831,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Icon/Emoji Size"
+msgstr ""
+
+#: build/index.js:1
+msgid "Disc"
 msgstr ""
 
 #: build/index.js:1
@@ -9745,6 +10914,7 @@ msgid "Animation:"
 msgstr ""
 
 #: build/index.js:1
+#: build/data-table/render.php:20
 msgid "First"
 msgstr ""
 
@@ -9820,7 +10990,20 @@ msgid "Animation position"
 msgstr ""
 
 #: build/index.js:1
+#: build/mailto/render.php:11
 msgid "Send E-mail"
+msgstr ""
+
+#: build/index.js:1
+msgid "Style 1"
+msgstr ""
+
+#: build/index.js:1
+msgid "Style 2"
+msgstr ""
+
+#: build/index.js:1
+msgid "Style 3"
 msgstr ""
 
 #: build/index.js:1
@@ -9861,7 +11044,7 @@ msgid "Gmail in browser"
 msgstr ""
 
 #: build/index.js:1
-#: build/mailto/view.js:6
+#: build/mailto/view.js:7
 msgid "Outlook in browser"
 msgstr ""
 
@@ -9937,6 +11120,10 @@ msgid "Object Fit"
 msgstr ""
 
 #: build/index.js:1
+msgid "Row Reverse"
+msgstr ""
+
+#: build/index.js:1
 msgid "Split Ratio"
 msgstr ""
 
@@ -9997,11 +11184,27 @@ msgid "Min Width (PX)"
 msgstr ""
 
 #: build/index.js:1
+msgid "Close Icon"
+msgstr ""
+
+#: build/index.js:1
 msgid "Navigation Link/Item"
 msgstr ""
 
 #: build/index.js:1
 msgid "Caret"
+msgstr ""
+
+#: build/index.js:1
+msgid "OFF"
+msgstr ""
+
+#: build/index.js:1
+msgid "MOBILE"
+msgstr ""
+
+#: build/index.js:1
+msgid "ALWAYS"
 msgstr ""
 
 #: build/index.js:1
@@ -10025,7 +11228,7 @@ msgid "Scrolling Speed"
 msgstr ""
 
 #: build/index.js:1
-msgid "Lower values are slower, higher values are faster"
+msgid "Seconds for one round: a higher value is slower"
 msgstr ""
 
 #: build/index.js:1
@@ -10109,15 +11312,15 @@ msgid "Select Posts"
 msgstr ""
 
 #: build/index.js:1
+msgid "The list shows the newest 100. Search to find older ones."
+msgstr ""
+
+#: build/index.js:1
 msgid "No pages found."
 msgstr ""
 
 #: build/index.js:1
 msgid "No posts found for this post type and category selection."
-msgstr ""
-
-#: build/index.js:1
-msgid "Preview"
 msgstr ""
 
 #: build/index.js:1
@@ -10133,10 +11336,6 @@ msgid "posts found"
 msgstr ""
 
 #: build/index.js:1
-msgid "News Ticker"
-msgstr ""
-
-#: build/index.js:1
 msgid "Select pages from the sidebar to display in the ticker."
 msgstr ""
 
@@ -10149,7 +11348,7 @@ msgid "Select posts from the sidebar to display in the ticker."
 msgstr ""
 
 #: build/index.js:1
-#: build/news-ticker/render.php:33
+#: build/news-ticker/render.php:36
 msgid "News:"
 msgstr ""
 
@@ -10190,10 +11389,6 @@ msgid "Drawer Height"
 msgstr ""
 
 #: build/index.js:1
-msgid "Full"
-msgstr ""
-
-#: build/index.js:1
 msgid "Show Overlay"
 msgstr ""
 
@@ -10214,6 +11409,7 @@ msgid "Trigger Label"
 msgstr ""
 
 #: build/index.js:1
+#: build/off-canvas/render.php:11
 msgid "Open Menu"
 msgstr ""
 
@@ -10266,6 +11462,7 @@ msgid "Page Load"
 msgstr ""
 
 #: build/index.js:1
+#: build/data-table/render.php:34
 #: build/admin-dashboard.js:15
 msgid "Loading..."
 msgstr ""
@@ -10343,6 +11540,7 @@ msgid "Show Ellipsis is a Pro option."
 msgstr ""
 
 #: build/index.js:1
+#: build/posts/render.php:16
 msgid "Read More"
 msgstr ""
 
@@ -10570,6 +11768,12 @@ msgid "Button Align:"
 msgstr ""
 
 #: build/index.js:1
+#: build/posts/view.js:7
+#, js-format
+msgid "Comments of %s"
+msgstr ""
+
+#: build/index.js:1
 msgid "Ticker"
 msgstr ""
 
@@ -10606,10 +11810,6 @@ msgid "Overlay Half Content"
 msgstr ""
 
 #: build/index.js:1
-msgid "Auto"
-msgstr ""
-
-#: build/index.js:1
 msgid "Fill Available Space"
 msgstr ""
 
@@ -10627,10 +11827,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Descending"
-msgstr ""
-
-#: build/index.js:1
-msgid "Justify"
 msgstr ""
 
 #: build/index.js:1
@@ -10712,10 +11908,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Button Label:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Pricing Table"
 msgstr ""
 
 #: build/index.js:1
@@ -10817,7 +12009,7 @@ msgid "Badge type"
 msgstr ""
 
 #: build/index.js:1
-msgid "Add a Font Awesome class on each step in the Steps panel."
+msgid "Choose an icon for each step in the Steps panel."
 msgstr ""
 
 #: build/index.js:1
@@ -10923,11 +12115,11 @@ msgid "Min Height:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Align Content"
+msgid "Column Reverse"
 msgstr ""
 
 #: build/index.js:1
-msgid "Scroll To Top"
+msgid "Align Content"
 msgstr ""
 
 #: build/index.js:1
@@ -11114,6 +12306,11 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Select Skill"
+msgstr ""
+
+#. %d: number of the skill
+#: build/index.js:1
+msgid "Skill %d"
 msgstr ""
 
 #: build/index.js:1
@@ -11500,10 +12697,6 @@ msgid "Rating"
 msgstr ""
 
 #: build/index.js:1
-msgid "Star Rating"
-msgstr ""
-
-#: build/index.js:1
 msgid "Unmarked Icon Color"
 msgstr ""
 
@@ -11532,15 +12725,25 @@ msgid "SVG Type"
 msgstr ""
 
 #: build/index.js:1
-msgid "Upload"
-msgstr ""
-
-#: build/index.js:1
-msgid "Library"
+msgid "Custom SVG"
 msgstr ""
 
 #: build/index.js:1
 msgid "Fill Duration"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duration on SVG files (in ms)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duration on SVG draws (in ms)"
+msgstr ""
+
+#: build/index.js:1
+#: build/timeline-item/view.js:2
+#: build/timeline/view.js:2
+msgid "Alternate"
 msgstr ""
 
 #: build/index.js:1
@@ -11557,6 +12760,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Open Parent Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Type / to choose a block"
 msgstr ""
 
 #: build/index.js:1
@@ -11584,6 +12791,7 @@ msgid "Collapse Icon"
 msgstr ""
 
 #: build/index.js:1
+#: build/table-of-content/render.php:10
 msgid "Table of Contents"
 msgstr ""
 
@@ -11592,7 +12800,15 @@ msgid "Anchors By Tags"
 msgstr ""
 
 #: build/index.js:1
+msgid "Headings are displayed in a hierarchical structure."
+msgstr ""
+
+#: build/index.js:1
 msgid "Enable Nesting"
+msgstr ""
+
+#: build/index.js:1
+msgid "Markup view"
 msgstr ""
 
 #: build/index.js:1
@@ -11616,31 +12832,98 @@ msgid "List Item"
 msgstr ""
 
 #: build/index.js:1
-msgid "Bar Color"
+#: build/table-of-content/view.js:3
+msgid "No headings were found on this page!"
 msgstr ""
 
 #: build/index.js:1
-msgid "Title Color"
+#: build/table-of-content/view.js:3
+msgid "Square Caret Up"
 msgstr ""
 
 #: build/index.js:1
-msgid "Space Top"
+#: build/table-of-content/view.js:2
+#: build/table-of-content/view.js:3
+msgid "Dot Circle"
 msgstr ""
 
 #: build/index.js:1
-msgid "Space Bottom"
+#: build/table-of-content/view.js:3
+msgid "Chevron Down"
 msgstr ""
 
 #: build/index.js:1
-msgid "List Space Bottom"
+#: build/table-of-content/view.js:3
+msgid "Circle Chevron Down"
 msgstr ""
 
 #: build/index.js:1
-msgid "List Font Size"
+#: build/table-of-content/view.js:3
+msgid "Angle Down"
 msgstr ""
 
 #: build/index.js:1
-msgid "Tree Color"
+#: build/table-of-content/view.js:3
+msgid "Angle Double Down"
+msgstr ""
+
+#: build/index.js:1
+#: build/table-of-content/view.js:3
+msgid "Caret Down"
+msgstr ""
+
+#: build/index.js:1
+#: build/table-of-content/view.js:3
+msgid "Square Caret Down"
+msgstr ""
+
+#: build/index.js:1
+#: build/table-of-content/view.js:3
+msgid "Chevron Up"
+msgstr ""
+
+#: build/index.js:1
+#: build/table-of-content/view.js:3
+msgid "Circle Chevron Up"
+msgstr ""
+
+#: build/index.js:1
+#: build/table-of-content/view.js:3
+msgid "Angle Up"
+msgstr ""
+
+#: build/index.js:1
+#: build/table-of-content/view.js:3
+msgid "Angle Double Up"
+msgstr ""
+
+#: build/index.js:1
+#: build/table-of-content/view.js:3
+msgid "Caret Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Numbers"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bullets"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add Row Above"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add Row Below"
+msgstr ""
+
+#: build/index.js:1
+msgid "Delete Row"
+msgstr ""
+
+#: build/index.js:1
+msgid "Row Actions"
 msgstr ""
 
 #: build/index.js:1
@@ -11942,16 +13225,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/td-viewer/view.js:2
-msgid "Zoom in"
-msgstr ""
-
-#: build/index.js:1
-#: build/td-viewer/view.js:2
-msgid "Zoom out"
-msgstr ""
-
-#: build/index.js:1
-#: build/td-viewer/view.js:2
 msgid "Save screenshot"
 msgstr ""
 
@@ -12027,6 +13300,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Add Social Link"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add new social"
 msgstr ""
 
 #: build/index.js:1
@@ -12106,6 +13383,14 @@ msgid "Add or Remove Members"
 msgstr ""
 
 #: build/index.js:1
+msgid "Team Member"
+msgstr ""
+
+#: build/index.js:1
+msgid "upload"
+msgstr ""
+
+#: build/index.js:1
 msgid "Enter your name"
 msgstr ""
 
@@ -12115,10 +13400,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Enter your review"
-msgstr ""
-
-#: build/index.js:1
-msgid "Testimonials"
 msgstr ""
 
 #: build/index.js:1
@@ -12194,10 +13475,6 @@ msgid "Theme-6"
 msgstr ""
 
 #: build/index.js:1
-msgid "Text Path"
-msgstr ""
-
-#: build/index.js:1
 msgid "Path Type"
 msgstr ""
 
@@ -12226,8 +13503,6 @@ msgid "Add a date…"
 msgstr ""
 
 #: build/index.js:1
-#: build/timeline-item/view.js:2
-#: build/timeline/view.js:2
 msgid "Auto (follow layout)"
 msgstr ""
 
@@ -12381,12 +13656,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Distance From Marker"
-msgstr ""
-
-#: build/index.js:1
-#: build/timeline-item/view.js:2
-#: build/timeline/view.js:2
-msgid "Alternate"
 msgstr ""
 
 #: build/index.js:1
@@ -12607,12 +13876,19 @@ msgid "Airplay"
 msgstr ""
 
 #: build/index.js:1
+#: build/document-library/render.php:26
+#: build/image-gallery/render.php:40
 #: includes/blocks/document-embed/DocumentEmbedHandler.php:36
 msgid "Download"
 msgstr ""
 
 #: build/index.js:1
 msgid "Round Corner:"
+msgstr ""
+
+#: build/index.js:1
+#: build/video/view.js:1
+msgid "Your browser does not support the video tag."
 msgstr ""
 
 #: build/index.js:1
@@ -12749,6 +14025,7 @@ msgid "Enter the WooCommerce product ID, or leave empty to use the product of th
 msgstr ""
 
 #: build/index.js:1
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:815
 msgid "Add to Cart"
 msgstr ""
 
@@ -12821,7 +14098,8 @@ msgid "View Cart Text"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:878
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:817
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:889
 msgid "View cart"
 msgstr ""
 
@@ -12870,7 +14148,7 @@ msgid "For a moment after adding. Left empty, the hover colours are used."
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:879
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:890
 msgid "Quantity"
 msgstr ""
 
@@ -12983,14 +14261,6 @@ msgid "View Cart link state"
 msgstr ""
 
 #: build/index.js:1
-msgid "Blue"
-msgstr ""
-
-#: build/index.js:1
-msgid "Black"
-msgstr ""
-
-#: build/index.js:1
 msgid "Choose an option"
 msgstr ""
 
@@ -13007,22 +14277,22 @@ msgid "Buy product"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:876
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:887
 msgid "Add to cart"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:880
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:891
 msgid "Decrease quantity"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:881
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:892
 msgid "Increase quantity"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:826
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:837
 msgid "This product is currently unavailable."
 msgstr ""
 
@@ -13130,10 +14400,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Enable at least one tab."
-msgstr ""
-
-#: build/index.js:1
-msgid "Tab Title"
 msgstr ""
 
 #: build/index.js:1
@@ -13614,6 +14880,26 @@ msgid "Prev-Next"
 msgstr ""
 
 #: build/index.js:1
+msgid "Catalogue"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bold"
+msgstr ""
+
+#: build/index.js:1
+msgid "Soft"
+msgstr ""
+
+#: build/index.js:1
+msgid "Storefront"
+msgstr ""
+
+#: build/index.js:1
+msgid "Editorial"
+msgstr ""
+
+#: build/index.js:1
 msgid "No product here: on this page the block shows nothing. Use it in the Single Product template or in a product loop; these are sample images."
 msgstr ""
 
@@ -13856,10 +15142,6 @@ msgid "Hide Thumbnails On"
 msgstr ""
 
 #: build/index.js:1
-msgid "Featured Image"
-msgstr ""
-
-#: build/index.js:1
 msgid "Enable Adaptive Height"
 msgstr ""
 
@@ -13973,10 +15255,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Cube"
-msgstr ""
-
-#: build/index.js:1
-msgid "Cards"
 msgstr ""
 
 #: build/index.js:1
@@ -14169,7 +15447,7 @@ msgid "Regular"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1010
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1031
 msgid "Sale"
 msgstr ""
 
@@ -14265,7 +15543,7 @@ msgstr ""
 #. %s: average rating, e.g. 4.30.
 #. translators: %s: average rating, e.g. 4.30.
 #: build/index.js:1
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1809
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1844
 #: includes/blocks/woo-product-rating/WooProductRating.php:138
 #, php-format
 msgid "Rated %s out of 5"
@@ -14322,11 +15600,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin-dashboard.js:15
 msgid "Required"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:19
-msgid "Blocks"
 msgstr ""
 
 #: build/index.js:1
@@ -14440,11 +15713,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:15
-msgid "Feature"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:15
 msgid "No features match your search."
 msgstr ""
 
@@ -14539,11 +15807,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin-dashboard.js:8
 msgid "Upgrade Pro"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:10
-msgid "Pricing"
 msgstr ""
 
 #: build/index.js:1
@@ -14743,151 +16006,151 @@ msgid "/yr"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:52
+#: build/admin-dashboard.js:53
 msgid "Danger Zone"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:52
+#: build/admin-dashboard.js:53
 msgid "Delete plugin data on uninstall"
 msgstr ""
 
 #. %s: Plugin name.
 #. translators: %s: Plugin name.
 #: build/index.js:1
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:54
 #, js-format
 msgid "When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:54
 msgid "What will be permanently deleted:"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:54
 msgid "This action cannot be undone. Deactivating the plugin alone is non-destructive — your data is only deleted when you also click \"Delete\" on the plugins screen."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:54
 msgid "Toggle data deletion on uninstall"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:54
 msgid "Deletion is ON"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:54
 msgid "Deletion is OFF"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:54
 msgid "Data will be removed on uninstall"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:54
 msgid "Data will be preserved on uninstall"
 msgstr ""
 
 #: build/index.js:1
 #: includes/Dashboard.php:108
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:54
 msgid "Dismiss"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:54
 msgid "Enable data deletion on uninstall?"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:54
 msgid "Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:53
+#: build/admin-dashboard.js:54
 msgid "There is no recovery once data is deleted. Make sure you have a recent backup."
 msgstr ""
 
 #. Keep <code>DELETE</code> untranslated, the user has to type that exact word.
 #. translators: Keep <code>DELETE</code> untranslated, the user has to type that exact word.
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Type <code>DELETE</code> to confirm"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:54
+#: build/admin-dashboard.js:55
 msgid "Enable deletion"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:51
+#: build/admin-dashboard.js:52
 msgid "Failed to save setting."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:51
+#: build/admin-dashboard.js:52
 msgid "All plugin posts and custom post types"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:51
+#: build/admin-dashboard.js:52
 msgid "Plugin settings and options"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:51
+#: build/admin-dashboard.js:52
 msgid "Layout configuration and meta data"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:51
+#: build/admin-dashboard.js:52
 msgid "Taxonomy terms and associations"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:51
+#: build/admin-dashboard.js:52
 msgid "All tracking and analytics data"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:51
+#: build/admin-dashboard.js:52
 msgid "Manage plugin preferences"
 msgstr ""
 
 #. %s: Plugin name.
 #. translators: %s: Plugin name.
 #: build/index.js:1
-#: build/admin-dashboard.js:52
+#: build/admin-dashboard.js:53
 #, js-format
 msgid "Control how %s behaves on your site. Destructive options live in their own clearly-marked zone."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:52
+#: build/admin-dashboard.js:53
 msgid "Data deletion is enabled"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:52
+#: build/admin-dashboard.js:53
 msgid "Your data is protected"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:52
+#: build/admin-dashboard.js:53
 msgid "All plugin data will be permanently removed if the plugin is uninstalled."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:52
+#: build/admin-dashboard.js:53
 msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
 msgstr ""
 
@@ -15053,10 +16316,6 @@ msgid "Upgrade to Pro"
 msgstr ""
 
 #: build/index.js:1
-msgid "Duration (s)"
-msgstr ""
-
-#: build/index.js:1
 msgid "Border & Shadow"
 msgstr ""
 
@@ -15123,10 +16382,6 @@ msgid "%s Image"
 msgstr ""
 
 #: build/index.js:1
-msgid "Upload Image"
-msgstr ""
-
-#: build/index.js:1
 msgid "X Position"
 msgstr ""
 
@@ -15184,12 +16439,6 @@ msgid "Button %d"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
-#: build/cursor/settings.js:3
-msgid "Button Group"
-msgstr ""
-
-#: build/index.js:1
 msgid "Repeat:"
 msgstr ""
 
@@ -15218,25 +16467,19 @@ msgid "Repeat Y"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:34
+#: build/admin-dashboard.js:35
 #: build/cursor/settings.js:3
 msgid "Palette"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:34
+#: build/admin-dashboard.js:35
 #: build/cursor/settings.js:3
 msgid "Global Colors"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:34
-#: build/cursor/settings.js:3
-msgid "Customize"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:34
+#: build/admin-dashboard.js:35
 #: build/cursor/settings.js:3
 msgid "Theme Colors"
 msgstr ""
@@ -15735,11 +16978,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/template-library.js:4
-msgid "Patterns"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:4
 msgid "Pages"
 msgstr ""
 
@@ -15962,12 +17200,185 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
+#: build/breadcrumb/render.php:15
+msgid "Home"
+msgstr ""
+
+#: build/breadcrumb/render.php:18
+msgid "Browse:"
+msgstr ""
+
+#: build/countdown/render.php:10
+msgid "Days"
+msgstr ""
+
+#: build/countdown/render.php:11
+msgid "Hours"
+msgstr ""
+
+#: build/countdown/render.php:12
+msgid "Minutes"
+msgstr ""
+
+#: build/countdown/render.php:13
+msgid "Seconds"
+msgstr ""
+
+#: build/data-table/render.php:13
+msgid "Search:"
+msgstr ""
+
+#. translators: _MENU_ is replaced by the list of row numbers: keep it as it is
+#: build/data-table/render.php:15
+msgid "Show _MENU_ entries"
+msgstr ""
+
+#. translators: _START_, _END_ and _TOTAL_ are replaced by numbers: keep them as they are
+#: build/data-table/render.php:17
+msgid "Showing _START_ to _END_ of _TOTAL_ entries"
+msgstr ""
+
+#: build/data-table/render.php:18
+msgid "No data available in table"
+msgstr ""
+
+#: build/data-table/render.php:19
+msgid "No matching records found"
+msgstr ""
+
+#: build/data-table/render.php:21
+msgid "Last"
+msgstr ""
+
+#: build/data-table/render.php:31
+msgid "Showing 0 to 0 of 0 entries"
+msgstr ""
+
+#. translators: _MAX_ is replaced by a number: keep it as it is
+#: build/data-table/render.php:33
+msgid "(filtered from _MAX_ total entries)"
+msgstr ""
+
+#: build/data-table/render.php:37
+msgid "Activate to sort"
+msgstr ""
+
+#: build/data-table/render.php:38
+msgid "Activate to remove sorting"
+msgstr ""
+
+#: build/data-table/render.php:39
+msgid "Activate to invert sorting"
+msgstr ""
+
+#: build/data-table/render.php:51
+msgid "1 row selected"
+msgstr ""
+
+#. translators: %d: number of selected table rows
+#: build/data-table/render.php:53
+#, php-format
+msgid "%d rows selected"
+msgstr ""
+
+#: build/data-table/render.php:59
+msgid "Column visibility"
+msgstr ""
+
+#: build/data-table/render.php:60
+msgid "Copy to clipboard"
+msgstr ""
+
+#: build/data-table/render.php:62
+msgid "Copied one row to clipboard"
+msgstr ""
+
+#. translators: %d: number of copied table rows
+#: build/data-table/render.php:64
+#, php-format
+msgid "Copied %d rows to clipboard"
+msgstr ""
+
+#: build/data-table/render.php:66
+msgid "Press Ctrl or ⌘ + C to copy the table data to your clipboard. To cancel, click this message or press Escape."
+msgstr ""
+
+#: build/data-table/render.php:67
+msgid "Unable to open print view"
+msgstr ""
+
+#: build/data-table/render.php:68
+msgid "Please allow popups in your browser for this site to be able to view the print view."
+msgstr ""
+
 #: build/form-builder/render.php:16
 msgid "You are already logged in."
 msgstr ""
 
 #: build/form-builder/render.php:19
 msgid "Logout"
+msgstr ""
+
+#: build/image-gallery/render.php:28
+msgid "Gallery"
+msgstr ""
+
+#: build/image-gallery/render.php:29
+msgid "Use the arrow keys to move between items. Press Escape to close."
+msgstr ""
+
+#. translators: {current} and {total} are replaced by numbers: keep them as they are
+#: build/image-gallery/render.php:31
+msgid "Item {current} of {total}"
+msgstr ""
+
+#: build/image-gallery/render.php:36
+msgid "Play slideshow"
+msgstr ""
+
+#: build/image-gallery/render.php:37
+msgid "Pause slideshow"
+msgstr ""
+
+#: build/image-gallery/render.php:39
+msgid "Exit full screen"
+msgstr ""
+
+#. translators: {n} is replaced by a number: keep it as it is
+#: build/image-gallery/render.php:43
+msgid "Show item {n}"
+msgstr ""
+
+#: build/image-gallery/render.php:44
+msgid "Loading"
+msgstr ""
+
+#: build/image-gallery/render.php:45
+msgid "This image could not be loaded."
+msgstr ""
+
+#: build/image-gallery/render.php:46
+msgid "This item could not be shown."
+msgstr ""
+
+#: build/off-canvas/render.php:14
+msgid "Open drawer"
+msgstr ""
+
+#: build/posts/render.php:19
+msgid "Min read"
+msgstr ""
+
+#: build/testimonials/render.php:10
+msgid "Expand"
+msgstr ""
+
+#: build/testimonials/render.php:13
+msgid "Less"
+msgstr ""
+
+#: build/whatsapp-chat/render.php:10
+msgid "Chat on WhatsApp"
 msgstr ""
 
 #: build/woo-add-to-cart/render.php:41
@@ -15980,7 +17391,7 @@ msgstr ""
 
 #. translators: %s: the error WordPress reported
 #: includes/Ai.php:75
-#: includes/Ai.php:226
+#: includes/Ai.php:223
 #, php-format
 msgid "Could not connect to OpenAI: %s"
 msgstr ""
@@ -15999,7 +17410,7 @@ msgstr ""
 
 #. translators: %d: HTTP status code
 #: includes/Ai.php:91
-#: includes/Ai.php:249
+#: includes/Ai.php:243
 #, php-format
 msgid "OpenAI API error (HTTP %d)."
 msgstr ""
@@ -16020,27 +17431,27 @@ msgstr ""
 msgid "Enter a prompt first."
 msgstr ""
 
-#: includes/Ai.php:158
+#: includes/Ai.php:157
 msgid "No OpenAI API key is set. Add one under bBlocks → Settings → Integration."
 msgstr ""
 
-#: includes/Ai.php:164
+#: includes/Ai.php:162
 msgid "The OpenAI API key is empty. Check it under bBlocks → Settings → Integration."
 msgstr ""
 
-#: includes/Ai.php:235
+#: includes/Ai.php:231
 msgid "This OpenAI API key is not valid. Check it under bBlocks → Settings → Integration."
 msgstr ""
 
-#: includes/Ai.php:240
+#: includes/Ai.php:235
 msgid "The OpenAI rate limit is reached: your quota is used up or too many requests were sent. Try again later."
 msgstr ""
 
-#: includes/Ai.php:257
+#: includes/Ai.php:250
 msgid "The AI ran out of tokens before writing anything. Increase \"Max Token\" in the dashboard settings and try again."
 msgstr ""
 
-#: includes/Ai.php:264
+#: includes/Ai.php:256
 msgid "OpenAI sent an answer in an unexpected format. Try again."
 msgstr ""
 
@@ -16090,6 +17501,24 @@ msgstr ""
 #: includes/BlockFunctions.php:136
 #, php-format
 msgid "Author: %s"
+msgstr ""
+
+#: includes/blocks/cursor.php:76
+#: includes/blocks/cursor.php:105
+msgid "invalid request"
+msgstr ""
+
+#: includes/blocks/cursor.php:80
+#: includes/blocks/woo-product-grid/WooProductGrid.php:2212
+#: includes/Dashboard.php:26
+#: includes/Performance.php:504
+#: includes/SiteScanner.php:49
+#: includes/Templates/Templates.php:36
+#: includes/Templates/Templates.php:156
+#: includes/Templates/Templates.php:210
+#: includes/Templates/Templates.php:331
+#: includes/Templates/Templates.php:426
+msgid "Unauthorized"
 msgstr ""
 
 #: includes/blocks/document-embed/DocumentEmbedHandler.php:26
@@ -16188,10 +17617,6 @@ msgstr ""
 msgid "Archives"
 msgstr ""
 
-#: includes/blocks/document-embed/DocumentEmbedHandler.php:63
-msgid "Audio"
-msgstr ""
-
 #: includes/blocks/document-embed/DocumentEmbedHandler.php:66
 msgid "Others"
 msgstr ""
@@ -16202,8 +17627,8 @@ msgstr ""
 
 #. translators: 1: a label (such as a type, a button text or a field name), 2: the text it goes with (such as a title, a product name or a value).
 #: includes/blocks/document-embed/DocumentEmbedHandler.php:71
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1816
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1818
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1851
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1853
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
@@ -16235,130 +17660,130 @@ msgid_plural "%d documents"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/form/AuthGuard.php:82
+#: includes/blocks/form/AuthGuard.php:84
 #: includes/blocks/form/FormHandler.php:17
-#: includes/blocks/form/FormHandler.php:48
-#: includes/blocks/form/FormHandler.php:66
-#: includes/RegisterBlocks.php:255
+#: includes/blocks/form/FormHandler.php:49
+#: includes/blocks/form/FormHandler.php:67
+#: includes/RegisterBlocks.php:362
 msgid "Something went wrong."
 msgstr ""
 
-#: includes/blocks/form/AuthGuard.php:126
-#: includes/blocks/form/ContactHandler.php:372
+#: includes/blocks/form/AuthGuard.php:128
+#: includes/blocks/form/ContactHandler.php:394
 #: includes/blocks/OptinRateLimit.php:56
 msgid "Too many requests. Please wait a moment and try again."
 msgstr ""
 
-#: includes/blocks/form/AuthGuard.php:142
-#: includes/blocks/form/ContactHandler.php:389
-#: includes/RegisterBlocks.php:253
+#: includes/blocks/form/AuthGuard.php:144
+#: includes/blocks/form/ContactHandler.php:411
+#: includes/RegisterBlocks.php:360
 msgid "Please complete the security check."
 msgstr ""
 
-#: includes/blocks/form/AuthGuard.php:178
-#: includes/blocks/form/ContactHandler.php:483
-#: includes/RegisterBlocks.php:312
+#: includes/blocks/form/AuthGuard.php:179
+#: includes/blocks/form/ContactHandler.php:505
+#: includes/RegisterBlocks.php:419
 msgid "This email domain is not allowed."
 msgstr ""
 
-#: includes/blocks/form/AuthGuard.php:184
+#: includes/blocks/form/AuthGuard.php:185
 msgid "Too many accounts were created from your connection. Please try again later."
 msgstr ""
 
 #. translators: %d: minutes.
-#: includes/blocks/form/AuthGuard.php:201
+#: includes/blocks/form/AuthGuard.php:202
 #, php-format
 msgid "Too many failed login attempts. Please try again in %d minute."
 msgid_plural "Too many failed login attempts. Please try again in %d minutes."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/form/ContactHandler.php:365
+#: includes/blocks/form/ContactHandler.php:387
 msgid "Your message could not be sent. Please reload the page and try again."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:382
+#: includes/blocks/form/ContactHandler.php:404
 msgid "This form is no longer available."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:416
-#: includes/RegisterBlocks.php:252
+#: includes/blocks/form/ContactHandler.php:438
+#: includes/RegisterBlocks.php:359
 msgid "Please check the highlighted fields."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:436
+#: includes/blocks/form/ContactHandler.php:458
 msgid "Your message could not be sent. Please try again later."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:476
-#: includes/RegisterBlocks.php:305
+#: includes/blocks/form/ContactHandler.php:498
+#: includes/RegisterBlocks.php:412
 msgid "Please enter a valid value."
 msgstr ""
 
 #. translators: %s: minimum number of characters.
-#: includes/blocks/form/ContactHandler.php:478
-#: includes/RegisterBlocks.php:307
+#: includes/blocks/form/ContactHandler.php:500
+#: includes/RegisterBlocks.php:414
 #, php-format
 msgid "Please enter at least %s characters."
 msgstr ""
 
 #. translators: %s: maximum number of characters.
-#: includes/blocks/form/ContactHandler.php:480
-#: includes/RegisterBlocks.php:309
+#: includes/blocks/form/ContactHandler.php:502
+#: includes/RegisterBlocks.php:416
 #, php-format
 msgid "Please enter no more than %s characters."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:481
-#: includes/RegisterBlocks.php:310
+#: includes/blocks/form/ContactHandler.php:503
+#: includes/RegisterBlocks.php:417
 msgid "Please match the requested format."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:482
-#: includes/RegisterBlocks.php:311
+#: includes/blocks/form/ContactHandler.php:504
+#: includes/RegisterBlocks.php:418
 msgid "The values do not match."
 msgstr ""
 
 #. translators: %s: the lowest value allowed.
-#: includes/blocks/form/ContactHandler.php:485
-#: includes/RegisterBlocks.php:314
+#: includes/blocks/form/ContactHandler.php:507
+#: includes/RegisterBlocks.php:421
 #, php-format
 msgid "The value must be %s or more."
 msgstr ""
 
 #. translators: %s: the highest value allowed.
-#: includes/blocks/form/ContactHandler.php:487
-#: includes/RegisterBlocks.php:316
+#: includes/blocks/form/ContactHandler.php:509
+#: includes/RegisterBlocks.php:423
 #, php-format
 msgid "The value must be %s or less."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:488
-#: includes/RegisterBlocks.php:317
+#: includes/blocks/form/ContactHandler.php:510
+#: includes/RegisterBlocks.php:424
 msgid "Please enter a valid step value."
 msgstr ""
 
 #. translators: %s: minimum number of options.
-#: includes/blocks/form/ContactHandler.php:490
-#: includes/RegisterBlocks.php:319
+#: includes/blocks/form/ContactHandler.php:512
+#: includes/RegisterBlocks.php:426
 #, php-format
 msgid "Please select at least %s options."
 msgstr ""
 
 #. translators: %s: maximum number of options.
-#: includes/blocks/form/ContactHandler.php:492
-#: includes/RegisterBlocks.php:321
+#: includes/blocks/form/ContactHandler.php:514
+#: includes/RegisterBlocks.php:428
 #, php-format
 msgid "Please select no more than %s options."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:510
-#: includes/RegisterBlocks.php:260
+#: includes/blocks/form/ContactHandler.php:532
+#: includes/RegisterBlocks.php:367
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/blocks/form/ContactHandler.php:848
-#: includes/blocks/form/ContactHandler.php:852
+#: includes/blocks/form/ContactHandler.php:871
+#: includes/blocks/form/ContactHandler.php:875
 msgid "New message from [form_title]"
 msgstr ""
 
@@ -16430,61 +17855,61 @@ msgstr ""
 msgid "Your web server does not apply the .htaccess file of %s (for example nginx). Anyone who knows or guesses a file address can open it. Ask your host to block that folder; for nginx:"
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:56
+#: includes/blocks/form/FormHandler.php:57
 msgid "User registration is turned off. Turn it on to allow user registration."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:86
-#: includes/RegisterBlocks.php:266
+#: includes/blocks/form/FormHandler.php:87
+#: includes/RegisterBlocks.php:373
 msgid "Please accept the terms and conditions."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:151
+#: includes/blocks/form/FormHandler.php:152
 msgid "User registered successfully."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:195
+#: includes/blocks/form/FormHandler.php:196
 msgid "You have logged in successfully."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:201
+#: includes/blocks/form/FormHandler.php:202
 msgid "Invalid username."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:203
+#: includes/blocks/form/FormHandler.php:204
 msgid "Username already exists."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:207
+#: includes/blocks/form/FormHandler.php:208
 msgid "Invalid email address."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:209
+#: includes/blocks/form/FormHandler.php:210
 msgid "Email already exists."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:213
+#: includes/blocks/form/FormHandler.php:214
 msgid "Password is required."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:222
+#: includes/blocks/form/FormHandler.php:223
 msgid "Password must contain at least one lowercase letter."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:227
+#: includes/blocks/form/FormHandler.php:228
 msgid "Password must contain at least one number."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:232
+#: includes/blocks/form/FormHandler.php:233
 msgid "Password must contain at least one special character."
 msgstr ""
 
-#: includes/blocks/form/FormHandler.php:237
+#: includes/blocks/form/FormHandler.php:238
 msgid "Password must contain at least one uppercase letter."
 msgstr ""
 
 #. translators: %d: minimum password length.
-#: includes/blocks/form/FormHandler.php:243
+#: includes/blocks/form/FormHandler.php:244
 #, php-format
 msgid "Password must be at least %d characters."
 msgstr ""
@@ -16580,192 +18005,201 @@ msgstr ""
 msgid "Forgot your password?"
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:877
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:816
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:888
 msgid "Added!"
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:882
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:893
 msgid "Choose a quantity first."
 msgstr ""
 
 #. translators: %s: product name.
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:884
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:895
 #, php-format
 msgid "%s added to cart."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:885
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1022
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1025
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1063
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1066
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:896
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1033
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1036
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1074
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1077
 msgid "Could not add the product to the cart."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:913
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:924
 msgid "WooCommerce is not available."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:919
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:930
 msgid "Product not found."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:931
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1012
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1059
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:942
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1023
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1070
 msgid "This product cannot be added to the cart."
 msgstr ""
 
 #. translators: %d: smallest quantity.
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:996
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1007
 #, php-format
 msgid "Please choose a quantity of at least %d."
 msgstr ""
 
 #. translators: %d: largest quantity.
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1000
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1011
 #, php-format
 msgid "You can add at most %d of this product."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1039
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1050
 msgid "Please choose product options before adding this product to your cart."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1123
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1134
 msgid "Could not add the products to the cart."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1124
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1135
 msgid "Please choose the quantity of items you wish to add to your cart."
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:969
+#: includes/blocks/woo-product-grid/WooProductGrid.php:990
 msgid "Sold"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:973
+#: includes/blocks/woo-product-grid/WooProductGrid.php:994
 msgid "Visit Product"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1002
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1023
 msgid "Buy Now"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1003
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1024
 msgid "Select options"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1004
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1025
 msgid "View products"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1005
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1026
 msgid "Buy now"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1006
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1599
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1027
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1634
 msgid "Read more"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1232
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1253
 msgid "No products found."
 msgstr ""
 
 #. translators: %s: largest amount saved, with currency.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1713
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1748
 #, php-format
 msgid "Save up to %s"
 msgstr ""
 
 #. translators: %s: the amount or discount saved, e.g. $15.00, 45% or up to 60%.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1715
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1750
 #, php-format
 msgid "Save %s"
 msgstr ""
 
 #. translators: %d: largest percentage off.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1718
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1753
 #, php-format
 msgid "Up to -%d%%"
 msgstr ""
 
 #. translators: %d: percentage off.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1720
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1755
 #, php-format
 msgid "-%d%%"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1812
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1847
 msgid "Not yet rated"
 msgstr ""
 
 #. translators: %d: percentage of stock sold.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1849
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1884
 #, php-format
 msgid "%d%% sold"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1914
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1949
 msgid "Products"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1915
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1950
 msgid "Filter products"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1916
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1951
 msgid "Product pagination"
 msgstr ""
 
 #. translators: %d: page number.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1918
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1953
 #, php-format
 msgid "Go to page %d"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1919
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1954
 msgid "Previous page"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1920
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1955
 msgid "Next page"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1921
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1956
 msgid "Prev"
 msgstr ""
 
 #. translators: %d: number of products shown.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1924
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1959
 #, php-format
 msgid "Showing %d products."
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1925
+#: includes/blocks/woo-product-grid/WooProductGrid.php:1960
 msgid "Products could not be loaded. Please refresh the page and try again."
 msgstr ""
 
 #. translators: %1$s: term name, %2$s: parent term name.
-#: includes/blocks/woo-product-grid/WooProductGrid.php:1992
+#: includes/blocks/woo-product-grid/WooProductGrid.php:2027
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:2177
-#: includes/Performance.php:504
-#: includes/SiteScanner.php:49
-msgid "Unauthorized"
+#: includes/blocks/woo-product-grid/WooProductGrid.php:2269
+msgid "Unsupported search type."
 msgstr ""
 
-#: includes/blocks/woo-product-grid/WooProductGrid.php:2234
-msgid "Unsupported search type."
+#: includes/Dashboard.php:22
+#: includes/Performance.php:501
+#: includes/Performance.php:1535
+#: includes/Performance.php:1537
+#: includes/SiteScanner.php:46
+#: includes/Templates/Templates.php:32
+#: includes/Templates/Templates.php:152
+#: includes/Templates/Templates.php:206
+#: includes/Templates/Templates.php:327
+#: includes/Templates/Templates.php:422
+#: includes/Templates/Templates.php:457
+msgid "Invalid Request"
 msgstr ""
 
 #: includes/Dashboard.php:67
 #: includes/Dashboard.php:68
-#: includes/RegisterBlocks.php:385
+#: includes/RegisterBlocks.php:497
 msgid "bBlocks"
 msgstr ""
 
@@ -16803,55 +18237,56 @@ msgstr ""
 msgid "This is optional. If you skip it, nothing is sent and every feature works the same."
 msgstr ""
 
-#: includes/Instagram.php:152
-#: includes/Instagram.php:160
-#: includes/Instagram.php:233
-#: includes/Instagram.php:472
+#: includes/Instagram.php:154
+#: includes/Instagram.php:162
+#: includes/Instagram.php:213
+#: includes/Instagram.php:458
 msgid "Invalid request."
 msgstr ""
 
-#: includes/Instagram.php:201
+#: includes/Instagram.php:181
 msgid "No access token provided"
 msgstr ""
 
 #. translators: %s: the error message of the connection.
-#: includes/Instagram.php:211
+#: includes/Instagram.php:191
 #, php-format
 msgid "Connection failed: %s"
 msgstr ""
 
-#: includes/Instagram.php:221
+#: includes/Instagram.php:201
 msgid "Instagram did not return an account for this token"
 msgstr ""
 
-#: includes/Instagram.php:226
+#: includes/Instagram.php:206
 msgid "Connected as"
 msgstr ""
 
-#: includes/Instagram.php:245
+#: includes/Instagram.php:225
 msgid "No Instagram account is connected. Add an access token under Dashboard → Settings → API Integrations."
 msgstr ""
 
-#: includes/Instagram.php:245
-#: includes/Instagram.php:283
+#: includes/Instagram.php:225
+#: includes/Instagram.php:238
+#: includes/Instagram.php:268
 msgid "The Instagram feed is not available right now."
 msgstr ""
 
-#: includes/Instagram.php:260
+#: includes/Instagram.php:244
 msgid "The Instagram feed is being refreshed. Please try again in a moment."
 msgstr ""
 
 #. translators: %s: the error message from Instagram.
-#: includes/Instagram.php:282
+#: includes/Instagram.php:267
 #, php-format
 msgid "Instagram could not load the feed: %s"
 msgstr ""
 
-#: includes/Instagram.php:324
+#: includes/Instagram.php:310
 msgid "Too many Instagram refreshes. Please wait a moment and try again."
 msgstr ""
 
-#: includes/Instagram.php:394
+#: includes/Instagram.php:380
 msgid "Instagram rejected the request."
 msgstr ""
 
@@ -16889,14 +18324,6 @@ msgstr ""
 
 #: includes/Performance.php:356
 msgid "Another page cache (advanced-cache.php)"
-msgstr ""
-
-#: includes/Performance.php:501
-#: includes/Performance.php:1535
-#: includes/Performance.php:1537
-#: includes/SiteScanner.php:46
-#: includes/Templates/Templates.php:457
-msgid "Invalid Request"
 msgstr ""
 
 #: includes/Performance.php:514
@@ -17269,89 +18696,89 @@ msgstr ""
 msgid "Add alt text first"
 msgstr ""
 
-#: includes/RegisterBlocks.php:249
+#: includes/RegisterBlocks.php:356
 msgid "Protected by reCAPTCHA"
 msgstr ""
 
-#: includes/RegisterBlocks.php:250
+#: includes/RegisterBlocks.php:357
 msgid "Privacy"
 msgstr ""
 
-#: includes/RegisterBlocks.php:251
+#: includes/RegisterBlocks.php:358
 msgid "Terms"
 msgstr ""
 
-#: includes/RegisterBlocks.php:254
+#: includes/RegisterBlocks.php:361
 msgid "The security check could not load. Please allow Google reCAPTCHA on this site (for example turn off an ad blocker), reload the page and try again."
 msgstr ""
 
-#: includes/RegisterBlocks.php:258
+#: includes/RegisterBlocks.php:365
 msgid "Something went wrong!"
 msgstr ""
 
-#: includes/RegisterBlocks.php:262
+#: includes/RegisterBlocks.php:369
 msgid "Incorrect email"
 msgstr ""
 
-#: includes/RegisterBlocks.php:263
+#: includes/RegisterBlocks.php:370
 msgid "Incorrect username"
 msgstr ""
 
-#: includes/RegisterBlocks.php:264
+#: includes/RegisterBlocks.php:371
 msgid "Incorrect password"
 msgstr ""
 
-#: includes/RegisterBlocks.php:274
+#: includes/RegisterBlocks.php:381
 msgid "I Accept"
 msgstr ""
 
-#: includes/RegisterBlocks.php:275
+#: includes/RegisterBlocks.php:382
 msgid "the Terms and Conditions."
 msgstr ""
 
 #. translators: %s: list of rules, e.g. "at least 8 characters, a number".
-#: includes/RegisterBlocks.php:282
+#: includes/RegisterBlocks.php:389
 #, php-format
 msgid "Your password needs %s."
 msgstr ""
 
 #. translators: %s: number of characters.
-#: includes/RegisterBlocks.php:284
+#: includes/RegisterBlocks.php:391
 #, php-format
 msgid "at least %s characters"
 msgstr ""
 
-#: includes/RegisterBlocks.php:285
+#: includes/RegisterBlocks.php:392
 msgid "a number"
 msgstr ""
 
-#: includes/RegisterBlocks.php:286
+#: includes/RegisterBlocks.php:393
 msgid "an uppercase letter"
 msgstr ""
 
-#: includes/RegisterBlocks.php:287
+#: includes/RegisterBlocks.php:394
 msgid "a lowercase letter"
 msgstr ""
 
-#: includes/RegisterBlocks.php:288
+#: includes/RegisterBlocks.php:395
 msgid "a special character"
 msgstr ""
 
-#: includes/RegisterBlocks.php:294
+#: includes/RegisterBlocks.php:401
 msgid "Leave this field empty"
 msgstr ""
 
 #. translators: %s: field name.
-#: includes/RegisterBlocks.php:296
+#: includes/RegisterBlocks.php:403
 #, php-format
 msgid "Hidden field: %s"
 msgstr ""
 
-#: includes/RegisterBlocks.php:299
+#: includes/RegisterBlocks.php:406
 msgid "Input Field Label"
 msgstr ""
 
-#: includes/RegisterBlocks.php:300
+#: includes/RegisterBlocks.php:407
 msgid "Placeholder..."
 msgstr ""
 
@@ -17733,38 +19160,38 @@ msgstr ""
 msgid "The Template Library is not connected."
 msgstr ""
 
-#: includes/UploadFileTypes.php:99
+#: includes/UploadFileTypes.php:106
 msgid "You are not allowed to upload SVG files."
 msgstr ""
 
-#: includes/UploadFileTypes.php:105
+#: includes/UploadFileTypes.php:112
 msgid "The uploaded SVG could not be read."
 msgstr ""
 
 #. translators: %s: largest allowed size, e.g. "2 MB".
-#: includes/UploadFileTypes.php:111
+#: includes/UploadFileTypes.php:118
 #, php-format
 msgid "SVG files must be smaller than %s."
 msgstr ""
 
-#: includes/UploadFileTypes.php:117
+#: includes/UploadFileTypes.php:124
 msgid "This SVG file is empty or could not be read."
 msgstr ""
 
-#: includes/UploadFileTypes.php:122
+#: includes/UploadFileTypes.php:129
 msgid "Compressed SVG (.svgz) files cannot be sanitized. Please upload an uncompressed .svg file."
 msgstr ""
 
-#: includes/UploadFileTypes.php:128
+#: includes/UploadFileTypes.php:135
 msgid "SVG uploads are unavailable because the sanitizer is missing."
 msgstr ""
 
-#: includes/UploadFileTypes.php:139
-#: includes/UploadFileTypes.php:144
+#: includes/UploadFileTypes.php:146
+#: includes/UploadFileTypes.php:151
 msgid "This SVG file could not be sanitized."
 msgstr ""
 
-#: includes/UploadFileTypes.php:149
+#: includes/UploadFileTypes.php:156
 msgid "The sanitized SVG could not be saved."
 msgstr ""
 
@@ -18226,6 +19653,7 @@ msgid "Column of the row."
 msgstr ""
 
 #: build/column/block.json
+#: build/table-cell/block.json
 msgctxt "block keyword"
 msgid "column"
 msgstr ""
@@ -18266,6 +19694,9 @@ msgstr ""
 #: build/data-table/block.json
 #: build/pricing-table/block.json
 #: build/table-body/block.json
+#: build/table-cell/block.json
+#: build/table-footer/block.json
+#: build/table-head/block.json
 #: build/table-of-content/block.json
 #: build/table-row/block.json
 msgctxt "block keyword"
@@ -18868,11 +20299,6 @@ msgstr ""
 #: build/image-comparison/block.json
 msgctxt "block keyword"
 msgid "before and after image"
-msgstr ""
-
-#: build/image-comparison/block.json
-msgctxt "block keyword"
-msgid "beaf"
 msgstr ""
 
 #: build/image-comparison/block.json
@@ -19719,38 +21145,8 @@ msgid "Table Cell"
 msgstr ""
 
 #: build/table-cell/block.json
-#: build/table-footer/block.json
-#: build/table-head/block.json
 msgctxt "block keyword"
-msgid "key1"
-msgstr ""
-
-#: build/table-cell/block.json
-#: build/table-footer/block.json
-#: build/table-head/block.json
-msgctxt "block keyword"
-msgid "key2"
-msgstr ""
-
-#: build/table-cell/block.json
-#: build/table-footer/block.json
-#: build/table-head/block.json
-msgctxt "block keyword"
-msgid "key3"
-msgstr ""
-
-#: build/table-cell/block.json
-#: build/table-footer/block.json
-#: build/table-head/block.json
-msgctxt "block keyword"
-msgid "key4"
-msgstr ""
-
-#: build/table-cell/block.json
-#: build/table-footer/block.json
-#: build/table-head/block.json
-msgctxt "block keyword"
-msgid "key5"
+msgid "cell"
 msgstr ""
 
 #: build/table-footer/block.json
@@ -19758,9 +21154,29 @@ msgctxt "block title"
 msgid "Table Footer"
 msgstr ""
 
+#: build/table-footer/block.json
+msgctxt "block keyword"
+msgid "footer"
+msgstr ""
+
+#: build/table-footer/block.json
+msgctxt "block keyword"
+msgid "total"
+msgstr ""
+
 #: build/table-head/block.json
 msgctxt "block title"
 msgid "Table Head"
+msgstr ""
+
+#: build/table-head/block.json
+msgctxt "block keyword"
+msgid "head"
+msgstr ""
+
+#: build/table-head/block.json
+msgctxt "block keyword"
+msgid "header"
 msgstr ""
 
 #: build/table-of-content/block.json

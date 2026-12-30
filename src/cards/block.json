@@ -135,7 +135,7 @@
 			"default": "90%"
 		},
 		"imgAlign": {
-			"type": "object",
+			"type": "string",
 			"default": "center"
 		},
 		"isCat": {
@@ -188,7 +188,11 @@
 		},
 		"descTypo": {
 			"type": "object",
-			"default": {}
+			"default": {
+				"fontSize": {
+					"desktop": "15px"
+				}
+			}
 		}
 	},
 	"supports": {
@@ -200,7 +204,6 @@
 	},
 	"example": {
 		"attributes": {
-			"preview": true,
 			"columns": {
 				"desktop": 1,
 				"tablet": 1,

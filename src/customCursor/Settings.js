@@ -3,7 +3,6 @@ import { compose } from '@wordpress/compose';
 import { withDispatch, withSelect, useSelect } from '@wordpress/data';
 import { PluginSidebar, PluginSidebarMoreMenuItem } from '@wordpress/editor';
 import { registerPlugin } from '@wordpress/plugins';
-// const { registerPlugin } = wp.plugins;
 import { Flex, PanelBody } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
@@ -14,7 +13,6 @@ import { pluginIcon } from './utils/icons';
 
 import './editor.scss';
 import { Button } from '@wordpress/components';
-// const customEvent = new CustomEvent('dataFetched2');
 const Settings = props => {
   const { postMeta, setPostMeta } = props;
 
@@ -29,7 +27,6 @@ const Settings = props => {
   useEffect(() => {
     debounce(() => {
       if (csbAvScrData) {
-        // setPostMeta({ bBlocksCursorData: JSON.stringify(csbAvScrData) });
         document.dispatchEvent(new CustomEvent('bBlocksCursorCustomEventOnCursor', {
           detail: {
             data: csbAvScrData
@@ -59,7 +56,7 @@ const Settings = props => {
         <PanelBody className='bPlPanelBody' title={__('Cursor', 'b-blocks')} initialOpen={true}>
           <OptionSettings {...{ csbAvScrData, setCsbAvScrData }} />
 
-          <Flex className='mt-5' justify='end' width='100%'><Button className='bBlocksCursorSaveButton' type='button' variant='primary' onClick={handlePublish} disabled={isSaving}>{isSaving ? 'Saving...' : 'Save'}</Button></Flex>
+          <Flex className='mt-5' justify='end' width='100%'><Button className='bBlocksCursorSaveButton' type='button' variant='primary' onClick={handlePublish} disabled={isSaving}>{isSaving ? __('Saving...', 'b-blocks') : __('Save', 'b-blocks')}</Button></Flex>
         </PanelBody>
       </PluginSidebar>
     </div>

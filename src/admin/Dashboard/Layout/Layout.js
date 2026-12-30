@@ -1,15 +1,16 @@
 import { useEffect } from 'react';
+import { __ } from '@wordpress/i18n';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 
 import Header from '../../../../../bpl-tools/Admin/Header';
 
 const navigation = [
-	{ name: 'Welcome', href: '/welcome' },
-	{ name: 'Blocks', href: '/blocks' },
-	{ name: 'Cursor and Click Effects', href: '/cursor' },
-	{ name: 'Settings', href: '/settings' },
-	{ name: 'Pricing', href: '/pricing' },
-	{ name: "Feature Comparison", href: "/feature-comparison" }
+	{ name: __('Welcome', 'b-blocks'), href: '/welcome' },
+	{ name: __('Blocks', 'b-blocks'), href: '/blocks' },
+	{ name: __('Cursor and Click Effects', 'b-blocks'), href: '/cursor' },
+	{ name: __('Settings', 'b-blocks'), href: '/settings' },
+	{ name: __('Pricing', 'b-blocks'), href: '/pricing' },
+	{ name: __('Feature Comparison', 'b-blocks'), href: "/feature-comparison" }
 ];
 
 const Layout = (props) => {
