@@ -1,4 +1,4 @@
-import { BorderBoxControl, PanelBody, RangeControl, ToggleControl } from '@wordpress/components';
+import { __experimentalBorderBoxControl as BorderBoxControl, PanelBody, RangeControl, ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import React from 'react';
 import { Background, BoxControl, Device, ShadowControl } from '../../../../../../../bpl-tools/Components';

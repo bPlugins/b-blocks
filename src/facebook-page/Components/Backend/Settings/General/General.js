@@ -14,7 +14,7 @@ const General = (props) => {
 
         <PanelBody className="bPlPanelBody" title={__("Items", "b-blocks")}>
 
-            {!window.bBlocksGlobal?.hasFacebookApp && <Notice className='bPlMB10' status='warning' isDismissible={false}>
+            {!window.bBlocksGlobal?.facebookAppId && <Notice className='bPlMB10' status='warning' isDismissible={false}>
                 {__('Set your Facebook App ID in the', 'b-blocks')}{' '}
                 <a href={`${window.bBlocksGlobal?.adminUrl || ''}admin.php?page=b-blocks#/settings/integration`} target="_blank" rel="noopener noreferrer"><em>{__('Settings', 'b-blocks')}</em></a>{' '}
                 {__('to use this block.', 'b-blocks')}

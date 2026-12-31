@@ -3,7 +3,7 @@ import { sanitizeHtml } from '../../../utils/sanitizeHtml';
 
 // One image of the gallery: its link (Link to), the file shown and its size, the caption overlay, and in the editor the
 // image's own buttons (renderControls).
-const GalleryItem = ({ image, index, place, layout, tiles, tileSpan, isSwiper, eager, files, positions, itemRefs, setLoadedRatios, captionOf, lightboxCaptions, openLightbox, isOwnLightbox, linkTo, isCap, isPreview, isBackend, renderControls, bbTexts }) => {
+const GalleryItem = ({ image, index, place, layout, tiles, tileSpan, isSwiper, eager, files, positions, itemRefs, setLoadedRatios, captionOf, lightboxCaptions, openLightbox, isOwnLightbox, linkTo, isCap, isPreview, isBackend, renderControls, bBlocksTexts }) => {
 	const { url = '', alt = '', title = '', caption = '', description = '', sizes = {} } = image;
 	const tile = 'mosaic' === layout ? tiles[place % tiles.length] : '';
 	const tileClass = { wide: ' bBlockImageGalleryTileWide', tall: ' bBlockImageGalleryTileTall', large: ' bBlockImageGalleryTileLarge' }[tile] || '';
@@ -81,7 +81,7 @@ const GalleryItem = ({ image, index, place, layout, tiles, tileSpan, isSwiper, e
 				</>}
 
 				{'' === linkTo && <button className='bBlockImageGalleryPreviewBtn' {...(isOwnLightbox ? { onClick: openLightbox(place) } : peekbox)}>
-					<i className='fa fa-eye'></i>{bbTexts.preview || 'Preview'}
+					<i className='fa fa-eye'></i>{bBlocksTexts.preview || 'Preview'}
 				</button>}
 			</div>
 		</div>}

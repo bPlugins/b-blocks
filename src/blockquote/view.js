@@ -12,14 +12,20 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	const blockquoteEls = document.querySelectorAll( '.wp-block-b-blocks-blockquote[data-attributes]' );
 
 	blockquoteEls.forEach( ( blockquoteEl ) => {
-		const attributes = JSON.parse( blockquoteEl.dataset.attributes );
+		try {
+			const attributes = JSON.parse( blockquoteEl.dataset.attributes );
 
-		createRoot( blockquoteEl ).render( <>
-			<Style attributes={ attributes } id={ blockquoteEl.id } />
+			createRoot( blockquoteEl ).render( <>
+				<Style attributes={ attributes } id={ blockquoteEl.id } />
 
-			<Blockquote attributes={ attributes } />
-		</> );
+				<Blockquote attributes={ attributes } />
+			</> );
 
-		blockquoteEl?.removeAttribute( 'data-attributes' );
+			blockquoteEl?.removeAttribute( 'data-attributes' );
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	} );
 } );

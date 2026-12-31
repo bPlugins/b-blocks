@@ -222,7 +222,7 @@ class BBlocksInstagram {
 
 		if ( '' === $token ) {
 			// Visitors get a general message; the steps are for people who can edit the page.
-			wp_send_json_error( current_user_can( 'edit_posts' ) ? __( 'No Instagram account is connected. Add an access token under Dashboard → Settings → API Integrations.', 'b-blocks' ) : __( 'The Instagram feed is not available right now.', 'b-blocks' ) );
+			wp_send_json_error( current_user_can( 'edit_posts' ) ? __( 'No Instagram account is connected. Add an access token under bBlocks → Settings → Integration.', 'b-blocks' ) : __( 'The Instagram feed is not available right now.', 'b-blocks' ) );
 		}
 
 		$privileged = current_user_can( 'edit_posts' );

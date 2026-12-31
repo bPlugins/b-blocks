@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { HashRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
@@ -94,7 +95,7 @@ const Dashboard = (props) => {
 
 				<Route
 					path="feature-comparison"
-					element={<FeatureCompare plans={["free", "pro"]} {...props} product={productInfo} />}
+					element={<FeatureCompare plans={["free", "pro"]} {...props} product={productInfo} ctaBanner={{ description: __('bBlocks Pro adds 15 blocks, more options for the free blocks and more templates.', 'b-blocks') }} />}
 				/>
 
 				<Route path='pricing' element={<Pricing {...props} pricingInfo={pricingInfo} freemius={freemius} options={{}} product={productInfo} />} />

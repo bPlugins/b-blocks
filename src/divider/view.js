@@ -12,14 +12,20 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	const dividerEls = document.querySelectorAll( '.wp-block-b-blocks-divider[data-attributes]' );
 
 	dividerEls.forEach( ( dividerEl ) => {
-		const attributes = JSON.parse( dividerEl.dataset.attributes );
+		try {
+			const attributes = JSON.parse( dividerEl.dataset.attributes );
 
-		createRoot( dividerEl ).render( <>
-			<Style attributes={ attributes } id={ CSS.escape( dividerEl.id ) } />
+			createRoot( dividerEl ).render( <>
+				<Style attributes={ attributes } id={ CSS.escape( dividerEl.id ) } />
 
-			<Divider attributes={ attributes } />
-		</> );
+				<Divider attributes={ attributes } />
+			</> );
 
-		dividerEl?.removeAttribute( 'data-attributes' );
+			dividerEl?.removeAttribute( 'data-attributes' );
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	} );
 } );

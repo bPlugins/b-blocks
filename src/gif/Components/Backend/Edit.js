@@ -138,7 +138,7 @@ const Edit = props => {
 						<div className='gifModalBody'>
 							{!giphyKey && <Notice status='warning' isDismissible={false}>
 								{__('Add your GIPHY API key in ', 'b-blocks')}
-								<a href={apiSettingsPage} target='_blank' rel='noopener noreferrer'>{__('Dashboard → Settings → API Integrations', 'b-blocks')}</a>
+								<a href={apiSettingsPage} target='_blank' rel='noopener noreferrer'>{__('bBlocks → Settings → Integration', 'b-blocks')}</a>
 								{__(' to search GIFs.', 'b-blocks')}
 							</Notice>}
 

@@ -256,7 +256,7 @@
 
     // ---------- Fields (unchanged from the card layout) ----------
     // ---- Status pill ----
-    .bbStatus {
+    .bBlocksApiStatus {
         display: inline-flex;
         align-items: center;
         gap: 5px;
@@ -337,7 +337,7 @@
             color: var(--bpl-dashboard-title-color, #070127);
         }
 
-        .bbInputWrap {
+        .bBlocksApiInputWrap {
             position: relative;
             display: flex;
             align-items: center;
@@ -358,7 +358,7 @@
                 }
             }
 
-            .bbInputIcon {
+            .bBlocksApiInputIcon {
                 display: flex;
                 align-items: center;
                 padding-left: 12px;
@@ -371,7 +371,7 @@
             }
 
             // Reset WordPress admin input chrome so the wrapper owns the look.
-            .bbInput {
+            .bBlocksApiInput {
                 flex: 1 1 auto;
                 min-width: 0;
                 margin: 0;
@@ -395,8 +395,8 @@
                 }
             }
 
-            .bbReveal,
-            .bbDelete {
+            .bBlocksApiReveal,
+            .bBlocksApiDelete {
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -425,7 +425,7 @@
                 }
             }
 
-            .bbDelete {
+            .bBlocksApiDelete {
                 padding-right: 12px;
 
                 &:hover,
@@ -445,22 +445,22 @@
         margin-top: auto;
         padding-top: 4px;
 
-        .bbStatusLine {
+        .bBlocksApiStatusLine {
             margin: 0;
             font-size: 13px;
             line-height: 1.4;
 
-            .bbOk {
+            .bBlocksApiOk {
                 color: #15803d;
                 font-weight: 600;
             }
 
-            .bbErr {
+            .bBlocksApiErr {
                 color: #b91c1c;
                 font-weight: 600;
             }
 
-            .bbMuted {
+            .bBlocksApiMuted {
                 color: rgba(var(--bpl-dashboard-content-color-rgb, 27, 46, 75), 0.5);
             }
         }

@@ -56,7 +56,7 @@ export const measureLine = ( items, options = {} ) => {
 			? ( first.left - box.left ) + ( first.width / 2 )
 			: ( first.top - box.top ) + ( first.height / 2 );
 
-		items.style.setProperty( '--bb-tl-line-cross', `${ round3( cross ) }px` );
+		items.style.setProperty( '--bBlocks-tl-line-cross', `${ round3( cross ) }px` );
 	}
 
 	// "Between markers" means exactly that: from the first marker's centre to
@@ -66,8 +66,8 @@ export const measureLine = ( items, options = {} ) => {
 	const from = spanMarkers ? markers[ 0 ] : 0;
 	const to = spanMarkers ? markers[ markers.length - 1 ] : length;
 
-	items.style.setProperty( '--bb-tl-line-start', `${ round3( from ) }px` );
-	items.style.setProperty( '--bb-tl-line-end', `${ round3( length - to ) }px` );
+	items.style.setProperty( '--bBlocks-tl-line-start', `${ round3( from ) }px` );
+	items.style.setProperty( '--bBlocks-tl-line-end', `${ round3( length - to ) }px` );
 };
 
 /**

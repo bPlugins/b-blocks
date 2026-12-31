@@ -9,15 +9,15 @@ document.addEventListener('DOMContentLoaded', () => {
 	const toggleContentEls = document.querySelectorAll('.wp-block-b-blocks-toggle-content');
 
 	toggleContentEls.forEach((toggleContentEl) => {
-		let attributes = {};
 		try {
-			attributes = JSON.parse(toggleContentEl.dataset.attributes || '{}');
-		} catch (e) {
-			attributes = {};
+			const styleEl = document.createElement('style');
+			styleEl.innerHTML = style(JSON.parse(toggleContentEl.dataset.attributes), toggleContentEl.id);
+			toggleContentEl.prepend(styleEl);
+		} catch (error) {
+			// Settings that can't be read: this block's switch still works, without its colors and sizes.
+			// eslint-disable-next-line no-console
+			console.error(error);
 		}
-		const styleEl = document.createElement('style');
-		styleEl.innerHTML = style(attributes, toggleContentEl.id);
-		toggleContentEl.prepend(styleEl);
 
 		toggleContentEl.removeAttribute('data-attributes');
 

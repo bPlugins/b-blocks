@@ -24,7 +24,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 					<PanelBody className='bPlPanelBody' title={__('Countdown Settings', 'b-blocks')}>
 						<Label className='bPlMB5'>{__('Destination Date:', 'b-blocks')}</Label>
-						<DateTimePicker currentDate={destDate} onChange={val => setAttributes({ destDate: val })} is12Hour={true} />
+						<DateTimePicker currentDate={isNaN(new Date(destDate)) ? null : destDate} onChange={val => setAttributes({ destDate: val })} is12Hour={true} />
 					</PanelBody>
 
 

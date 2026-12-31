@@ -600,7 +600,7 @@ class BBlocksFormContactHandler {
 				return $required ? $err( 'missing' ) : $out( [] );
 			}
 			// Both sides sanitized: a choice such as "< 18" still matches.
-			$allowed = array_map( fn( $c ) => sanitize_text_field( (string) ( $c['value'] ?? '' ) ), (array) ( $field['choices'] ?? [] ) );
+			$allowed = array_map( fn( $c ) => sanitize_text_field( $c['value'] ?? '' ), (array) ( $field['choices'] ?? [] ) );
 			if ( array_diff( $list, $allowed ) ) {
 				return $err( 'invalid' );
 			}
@@ -721,7 +721,7 @@ class BBlocksFormContactHandler {
 			case 'select':
 			case 'radio':
 				$value   = sanitize_text_field( $value );
-				$allowed = array_map( fn( $c ) => sanitize_text_field( (string) ( $c['value'] ?? '' ) ), (array) ( $field['choices'] ?? [] ) );
+				$allowed = array_map( fn( $c ) => sanitize_text_field( $c['value'] ?? '' ), (array) ( $field['choices'] ?? [] ) );
 				if ( 'radio' === $type && ! empty( $opts['other'] ) && '__other' === $value ) {
 					$other_raw = $input[ $name . '__other' ] ?? '';
 					$other     = trim( sanitize_text_field( is_scalar( $other_raw ) ? (string) $other_raw : '' ) );

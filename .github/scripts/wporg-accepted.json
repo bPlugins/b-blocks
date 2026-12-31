@@ -1,0 +1,29 @@
+[
+	{
+		"rule": "STD-13",
+		"file": "src/customCursor/Settings.js",
+		"why": "Loads only in the post editor (includes/blocks/cursor.php), where the core/editor store always exists."
+	},
+	{
+		"rule": "LIB-4",
+		"file": "build/gif/view.js",
+		"text": "empty file",
+		"why": "src/gif/view.js only imports the block's CSS, and the build needs a script for that."
+	},
+	{
+		"rule": "SVC-1",
+		"file": "src/admin/Dashboard/utils/data2.js",
+		"why": "Links to the pages where an administrator gets an API key. Nothing is requested."
+	},
+	{
+		"rule": "SVC-1",
+		"file": "src/mailto/Components/Frontend/Mailto.js",
+		"why": "Links to the visitor's own mail site, opened by a click. Nothing is requested."
+	},
+	{
+		"rule": "STD-4",
+		"file": "src/admin/Dashboard/utils/data2.js",
+		"text": "\"GIF\"",
+		"why": "Letters drawn inside the GIPHY icon (an aria-hidden SVG), the same in every language."
+	}
+]

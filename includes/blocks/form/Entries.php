@@ -310,7 +310,7 @@ class BBlocksFormEntries {
 			$items[] = [
 				'group_id'    => 'bblocks-form-entries',
 				'group_label' => __( 'Form Entries', 'b-blocks' ),
-				'item_id'     => 'bb-form-entry-' . $post->ID,
+				'item_id'     => 'bblocks-form-entry-' . $post->ID,
 				'data'        => $data,
 			];
 		}

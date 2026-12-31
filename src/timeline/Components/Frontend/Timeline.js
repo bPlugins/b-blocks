@@ -73,7 +73,7 @@ const Timeline = ( { attributes, templateContent } ) => {
 /**
  * The progress line style needs the one piece of runtime behaviour in the
  * block: a fill that follows the reader down the timeline. The fraction is
- * written to `--bb-tl-line-progress` and the stylesheet reveals the fill from
+ * written to `--bBlocks-tl-line-progress` and the stylesheet reveals the fill from
  * it, so nothing is laid out or measured from JavaScript.
  *
  * Reads are batched into a rAF callback and the listener is passive, so

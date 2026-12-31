@@ -13,14 +13,20 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	const els = document.querySelectorAll( '.wp-block-b-blocks-interactive-checklist[data-attributes]' );
 
 	els.forEach( ( el ) => {
-		const attributes = JSON.parse( el.dataset.attributes );
+		try {
+			const attributes = JSON.parse( el.dataset.attributes );
 
-		createRoot( el ).render( <>
-			<Style attributes={ attributes } id={ el.id } />
+			createRoot( el ).render( <>
+				<Style attributes={ attributes } id={ el.id } />
 
-			<Checklist attributes={ attributes } id={ el.id } />
-		</> );
+				<Checklist attributes={ attributes } id={ el.id } />
+			</> );
 
-		el?.removeAttribute( 'data-attributes' );
+			el?.removeAttribute( 'data-attributes' );
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	} );
 } );

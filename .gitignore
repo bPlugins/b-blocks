@@ -10,7 +10,7 @@ docs
 todo.txt
 .wpd-*.php
 verify-admin.js
-workflow/
+workflow
 bblocks-full-audit.md
 blocks-directory.txt
 .DS_Store

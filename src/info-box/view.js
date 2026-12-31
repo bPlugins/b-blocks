@@ -12,17 +12,23 @@ document.addEventListener('DOMContentLoaded', () => {
 	const infoBoxEls = document.querySelectorAll('.wp-block-b-blocks-info-box');
 
 	infoBoxEls.forEach(infoBoxEl => {
-		// A page cached before 2.2.0 has the whole block in its HTML and no settings here: it stays as it is.
-		if (!infoBoxEl.dataset.attributes) return;
+		try {
+			// A page cached before 2.2.0 has the whole block in its HTML and no settings here: it stays as it is.
+			if (!infoBoxEl.dataset.attributes) return;
 
-		const attributes = JSON.parse(infoBoxEl.dataset.attributes);
+			const attributes = JSON.parse(infoBoxEl.dataset.attributes);
 
-		createRoot(infoBoxEl).render(<>
-			<Style attributes={attributes} id={infoBoxEl.id} />
+			createRoot(infoBoxEl).render(<>
+				<Style attributes={attributes} id={infoBoxEl.id} />
 
-			<InfoBox attributes={attributes} />
-		</>);
+				<InfoBox attributes={attributes} />
+			</>);
 
-		infoBoxEl?.removeAttribute('data-attributes');
+			infoBoxEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });

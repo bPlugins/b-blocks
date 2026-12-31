@@ -108,7 +108,8 @@ You need Node.js 18 or later (the release builds use Node.js 22).
 ```bash
 # 1. Put both folders side by side
 git clone https://github.com/bPlugins/b-blocks.git
-git clone --branch v3.2.1 https://github.com/bPlugins/bpl-tools.git
+git clone https://github.com/bPlugins/bpl-tools.git
+git -C bpl-tools checkout 4742ee8   # version 3.2.1
 
 # 2. Install the shared components
 cd bpl-tools

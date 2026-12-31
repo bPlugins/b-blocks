@@ -49,7 +49,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 				${isValidCSS('padding', getBoxCSS(form[d]?.padding))}
 				${isValidCSS('border-radius', getBoxCSS(form[d]?.radius))}
 			}
-			${childFileSl}{ ${isValidCSS('gap', '' !== (form[d]?.fieldGap ?? '') ? form[d].fieldGap + 'px' : '')} ${isValidCSS('--bb-form-field-gap', '' !== (form[d]?.fieldGap ?? '') ? form[d].fieldGap + 'px' : '')} }
+			${childFileSl}{ ${isValidCSS('gap', '' !== (form[d]?.fieldGap ?? '') ? form[d].fieldGap + 'px' : '')} }
 			${buttonContainerSl}{
 				${isValidCSS('margin', getBoxCSS(c.margin))}
 				${block ? 'flex-direction:column;' : ''}
@@ -118,7 +118,6 @@ const Style = ({ attributes, id, isBackend = false }) => {
 			${childFileSl}{
 				display:grid;
 				${isValidCSS('gap', '' !== (form.desktop.fieldGap ?? '') ? form.desktop.fieldGap+'px':'')}
-				${isValidCSS('--bb-form-field-gap', '' !== (form.desktop.fieldGap ?? '') ? form.desktop.fieldGap+'px':'')}
 			}
 			
 			${buttonContainerSl}{

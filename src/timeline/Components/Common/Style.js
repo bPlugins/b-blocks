@@ -204,8 +204,8 @@ const Style = ( { attributes, id, isBackend = false } ) => {
 		// Arrow Alignment has put each marker. The value below is only the
 		// fallback used before that measurement lands.
 		const fallback = full ? '0px' : half;
-		const start = `var(--bb-tl-line-start, ${ fallback })`;
-		const end = `var(--bb-tl-line-end, ${ fallback })`;
+		const start = `var(--bBlocks-tl-line-start, ${ fallback })`;
+		const end = `var(--bBlocks-tl-line-end, ${ fallback })`;
 
 		// Both axes, always. The direction can differ per breakpoint and the
 		// wider one's rules sit outside every media query, so stating only the
@@ -213,7 +213,7 @@ const Style = ( { attributes, id, isBackend = false } ) => {
 		// keeping the height a horizontal breakpoint gave it, and so on.
 		const inset = vertical
 			? `top: ${ sanitizeCSSValue(start) }; bottom: ${ sanitizeCSSValue(end) }; left: 50%; right: auto; transform: translateX(-50%);`
-			: `left: ${ sanitizeCSSValue(start) }; right: ${ sanitizeCSSValue(end) }; top: var(--bb-tl-line-cross, 50%); bottom: auto; transform: translateY(-50%);`;
+			: `left: ${ sanitizeCSSValue(start) }; right: ${ sanitizeCSSValue(end) }; top: var(--bBlocks-tl-line-cross, 50%); bottom: auto; transform: translateY(-50%);`;
 
 		// Values that land on opposite edges depending on which side an entry
 		// sits — previously passed to the stylesheet as custom properties.

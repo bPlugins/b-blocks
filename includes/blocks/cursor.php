@@ -4,6 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class BBlocksCustomCursor{
+	/** The cursor settings printed on this page: TypedMarkup.php takes out any other element that has them. */
+	public static $printed = '';
+
 	function __construct(){
 		add_action( 'init', [ $this, 'bBlocksRegisterPostMeta' ] );
 		add_action( 'the_content', [ $this, 'bBlocksTheContent' ] );
@@ -30,6 +33,11 @@ class BBlocksCustomCursor{
 	function bBlocksSanitizeCursorData( $value ){
 		$value = sanitize_text_field( $value );
 		$data  = json_decode( $value, true );
+
+		// Only what the Cursor panel saves: a JSON object.
+		if ( ! is_array( $data ) ) {
+			return '';
+		}
 
 		if ( empty( $data['shape']['customImg'] ) || ! is_array( $data['shape']['customImg'] ) || current_user_can( 'unfiltered_html' ) ) {
 			return $value;
@@ -62,11 +70,18 @@ class BBlocksCustomCursor{
 			return $content;
 		}
 
+		// Text in it that looks like a shortcode stays text: WordPress runs shortcodes on the page after this.
+		$cursor = is_string( $postMeta ) ? json_decode( $postMeta, true ) : null;
+		if ( ! is_array( $cursor ) || ! $cursor ) {
+			return $content;
+		}
+		self::$printed = \BBlocks\Inc\Sanitize::json( $cursor, 0, false );
+
 		// This post has its own cursor: load the cursor here even when no site-wide cursor is set.
 		wp_enqueue_script( 'bBlocks-cursor' );
 		wp_enqueue_style( 'bBlocks-cursor' );
 
-		return $content . '<div id="bBlocksCursorData" data-cursor="'. esc_attr( $postMeta ) .'"></div>';
+		return $content . '<div id="bBlocksCursorData" data-cursor="'. esc_attr( self::$printed ) .'"></div>';
 	}
 
 	public function bBlocks_cursor_data_settings(){

@@ -67,7 +67,7 @@ const LeadSettings = ({ attributes, updateObj, setAttributes, clientId }) => {
 		</PanelBody>
 
 		<PanelBody className='bPlPanelBody' title={__('After Submit', 'b-blocks')} initialOpen={false}>
-			<ToggleControl label={__('Save entries', 'b-blocks')} help={__('Keep every submission in bBlocks → Entries.', 'b-blocks')} checked={false !== formActions.saveEntry} onChange={(val) => updateObj('formActions', val, 'saveEntry')} />
+			<ToggleControl label={__('Save entries', 'b-blocks')} help={__('Keep every submission in bBlocks → Submissions.', 'b-blocks')} checked={false !== formActions.saveEntry} onChange={(val) => updateObj('formActions', val, 'saveEntry')} />
 			<TextareaControl label={__('Success message', 'b-blocks')} value={formSuccess.message ?? ''} onChange={(val) => setAttributes({ formSuccess: { ...formSuccess, message: val } })} rows={3} />
 			<ToggleControl className='bPlMT10' label={__('Redirect after submit', 'b-blocks')} checked={!!redirect.enabled} onChange={(val) => updateObj('formActions', val, 'redirect', 'enabled')} />
 			{redirect.enabled && <TextControl label={__('Redirect URL', 'b-blocks')} type='url' value={redirect.url || ''} placeholder='https://' onChange={(val) => updateObj('formActions', val, 'redirect', 'url')} />}

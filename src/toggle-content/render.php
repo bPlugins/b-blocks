@@ -5,9 +5,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $id = wp_unique_id('bBlocksToggleContent-');
 
-$label_left  = $attributes['label']['left']  ?? '';
-$label_right = $attributes['label']['right'] ?? '';
-$switch_type = $attributes['toggle']['switchType'] ?? 'rounded';
+// A setting saved as something else than text gives the block's default.
+$label_left  = is_string( $attributes['label']['left'] ?? null ) ? $attributes['label']['left'] : '';
+$label_right = is_string( $attributes['label']['right'] ?? null ) ? $attributes['label']['right'] : '';
+$switch_type = is_string( $attributes['toggle']['switchType'] ?? null ) ? $attributes['toggle']['switchType'] : 'rounded';
 
 ?>
 <div

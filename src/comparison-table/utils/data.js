@@ -145,10 +145,10 @@ export const splitColumns = (columns = []) => {
 	return { feature, plans };
 };
 
-export const withFeatureColumn = (columns = [], label = 'Features') => (
+export const withFeatureColumn = (columns = [], label = '') => (
 	columns.some((column) => column?.isFeatureColumn)
 		? columns
-		: [{ _key: 'col-feature', isFeatureColumn: true, label: label || 'Features' }, ...columns]
+		: [{ _key: 'col-feature', isFeatureColumn: true, label: label || __('Features', 'b-blocks') }, ...columns]
 );
 
 export const wrapperClasses = (attributes = {}) => {

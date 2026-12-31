@@ -25,7 +25,7 @@ export const trackProgress = ( items ) => {
 		const total = rect.height || 1;
 		const fraction = Math.min( Math.max( travelled / total, 0 ), 1 );
 
-		items.style.setProperty( '--bb-tl-line-progress', fraction.toFixed( 4 ) );
+		items.style.setProperty( '--bBlocks-tl-line-progress', fraction.toFixed( 4 ) );
 	};
 
 	const request = () => {

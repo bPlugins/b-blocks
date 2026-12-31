@@ -6,8 +6,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Image {
-	private $already_imported_ids = array();
-
     private static $instance = null;
 
     public function __construct() {
@@ -183,11 +181,10 @@ class Image {
 		$url     = $post_id ? wp_get_attachment_url( $post_id ) : '';
 
 		if ( $url ) {
-			$new_attachment               = array(
+			$new_attachment = array(
 				'id'  => $post_id,
 				'url' => $url,
 			);
-			$this->already_imported_ids[] = $post_id;
 
 			return array(
 				'status'     => true,
@@ -279,8 +276,6 @@ class Image {
 			'id'  => $post_id,
 			'url' => $upload['url'],
 		);
-
-		$this->already_imported_ids[] = $post_id;
 
 		return $new_attachment;
 	}

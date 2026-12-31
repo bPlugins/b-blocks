@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { BorderBoxControl, PanelBody, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { __experimentalBorderBoxControl as BorderBoxControl, PanelBody, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
 import { BoxControl, ColorControl, Device, Label, ShadowControl } from '../../../../../../../bpl-tools/Components';
 import { emUnit, pxUnit, remUnit } from '../../../../../../../bpl-tools/utils/options';

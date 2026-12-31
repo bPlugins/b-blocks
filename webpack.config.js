@@ -19,7 +19,7 @@ class LastStep {
 		compiler.hooks.compilation.tap('LastStep', compilation => {
 			compilation.hooks.processAssets.tap({ name: 'LastStep', stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_REPORT }, assets => {
 				Object.keys(assets).forEach(name => {
-					if (unusedRTL.test(name)) {
+					if (unusedRTL.test(name) || /^gif\/view\.(js|asset\.php)$/.test(name)) {
 						compilation.deleteAsset(name);
 					} else if (name.endsWith('.css')) {
 						compilation.updateAsset(name, source => new sources.RawSource(source.source().toString().replace(/\/\*\s*rtl:(begin|end):ignore\s*\*\//g, '')));
@@ -46,7 +46,7 @@ const keepSide = new RegExp([
 	'bBlocks-blockquote-align-', 'bBlocksProcessStepsAlign', 'b-blocks-divider-align-', 'b-blocks-comparison-table-align-', 'b-blocks-off-canvas-(align|side|overlay)-',
 	'bBlocksNavigation-(vertical|horizontal)-align-', 'bBlocksSliderContent-(top|center|bottom)-', 'bBlocks-fbPage-wrapper', 'b-blocks-facebookEmbed-wrapper',
 	'bBlocksFlipBoxesItem\\[data-direction', 'b-blocks-comparison-table-tooltip', 'wp-block-b-blocks-image-comparison', 'wp-block-b-blocks-infographic', 'bBlocksInfographic',
-	'b-blocks-instagram-nav', 'skill-circular svg', 'b-blocks-b-form-checkmark:after',
+	'b-blocks-instagram-nav', 'bBlocksSkillBarCircular svg', 'b-blocks-b-form-checkmark:after',
 ].join('|'));
 
 const scopeLibraryCSS = {
@@ -157,7 +157,9 @@ const entry = {
 	advanced: '../bpl-tools/Advanced/style.js',
 	'cursor/cursor': './src/customCursor/customCursor.js',
 	'cursor/settings': './src/customCursor/Settings.js',
-	'b-blocks-ai/content-generate-ai': './src/backend/ContentGenerateApi/ContentGenerateApi.js'
+	'b-blocks-ai/content-generate-ai': './src/backend/ContentGenerateApi/ContentGenerateApi.js',
+	// Only its styles: the GIF block has no page script (LastStep removes the empty one).
+	'gif/view': './src/gif/view.js'
 };
 
 module.exports = {

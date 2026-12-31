@@ -46,8 +46,7 @@ export const registerCaptcha = (captcha) => {
 
 /**
  * Google's script, once per page, ready to use. A page with only v3 forms gets exactly the address it
- * always had (`api.js?render=<v3 key>`). (The editor shows Google's widget in its own preview frame instead:
- * see CaptchaPreview.js.)
+ * always had (`api.js?render=<v3 key>`). The editor never loads it (CaptchaPreview.js).
  */
 export const loadRecaptcha = () => {
 	let src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(recaptchaPage.v3Key || 'explicit')}`;

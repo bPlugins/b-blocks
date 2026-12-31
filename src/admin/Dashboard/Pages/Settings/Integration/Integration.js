@@ -67,6 +67,7 @@ const Integration = ({ nonce }) => {
     const [copied, setCopied] = useState('');
 
     const wasLoading = useRef(false);
+    const wasDeleting = useRef(false);
     const savedTimer = useRef(null);
     const copiedTimer = useRef(null);
 
@@ -82,7 +83,8 @@ const Integration = ({ nonce }) => {
     // Persist a single integration's key.
     // { key: <integration name>, value: <api key string>, maxToken?: <number>, model?: <string> }
     const handleApiData = (key) => {
-        if (isLoading || !apiData[key]?.key) return;
+        if (isLoading || !(apiData[key]?.key || apiData[key]?.hasKey)) return;
+        wasDeleting.current = false;
         setDataKey(key);
         saveData({ key, value: apiData[key]?.key ?? '', ...extraSettings(key) });
     };
@@ -90,9 +92,10 @@ const Integration = ({ nonce }) => {
     // Remove/delete an integration's key (keeps other settings like maxToken and model).
     const handleDelete = (key) => {
         if (isLoading) return;
-        setApiData((prev) => ({ ...prev, [key]: { ...prev[key], key: '', ...Object.fromEntries((apiKeyData.find((i) => i.name === key)?.fields || []).map((f) => [f.name, ''])) } }));
+        setApiData((prev) => ({ ...prev, [key]: { ...prev[key], key: '', hasKey: false, ...Object.fromEntries((apiKeyData.find((i) => i.name === key)?.fields || []).map((f) => [f.name, ''])) } }));
+        wasDeleting.current = true;
         setDataKey(key);
-        saveData({ key, value: '', ...extraSettings(key) });
+        saveData({ key, value: '', remove: 1, ...extraSettings(key) });
     };
 
     const toggleReveal = (name) => setRevealed((prev) => ({ ...prev, [name]: !prev[name] }));
@@ -108,13 +111,12 @@ const Integration = ({ nonce }) => {
     // Brief confirmation when a save or delete request resolves without error.
     useEffect(() => {
         if (wasLoading.current && !isLoading && dataKey && !isError) {
-            const wasDeleting = !apiData[dataKey]?.key;
-            setLastAction({ key: dataKey, type: wasDeleting ? 'deleted' : 'saved' });
+            setLastAction({ key: dataKey, type: wasDeleting.current ? 'deleted' : 'saved' });
             clearTimeout(savedTimer.current);
             savedTimer.current = setTimeout(() => setLastAction({ key: '', type: '' }), 2200);
         }
         wasLoading.current = isLoading;
-    }, [isLoading, isError, dataKey, apiData]);
+    }, [isLoading, isError, dataKey]);
     useEffect(() => () => { clearTimeout(savedTimer.current); clearTimeout(copiedTimer.current); }, []);
 
     // Each integration is a route: #/settings/integration/<name>. Settings.js redirects anything else to the first one.
@@ -122,7 +124,7 @@ const Integration = ({ nonce }) => {
     const [navOpen, setNavOpen] = useState(true);
 
     const statusLabels = { isConnected: __('Connected', 'b-blocks'), isError: __('Invalid', 'b-blocks'), isIdle: __('Not connected', 'b-blocks') };
-    const statuses = Object.fromEntries(apiKeyData.map((i) => [i.name, Boolean(data?.[i.name]?.key) && !error?.[i.name] ? 'isConnected' : error?.[i.name] ? 'isError' : 'isIdle']));
+    const statuses = Object.fromEntries(apiKeyData.map((i) => [i.name, Boolean(data?.[i.name]?.key || data?.[i.name]?.hasKey) && !error?.[i.name] ? 'isConnected' : error?.[i.name] ? 'isError' : 'isIdle']));
 
     // Skeleton: the real layout classes with placeholder bars, so nothing jumps when the keys arrive.
     if (!data && !isError) {
@@ -151,6 +153,8 @@ const Integration = ({ nonce }) => {
 
     const item = apiKeyData.find((i) => i.name === section) || apiKeyData[0];
     const value = apiData[item.name]?.key ?? '';
+    // The server keeps this key to itself: its field stays empty, and saving it empty keeps the key.
+    const hasKey = Boolean(apiData[item.name]?.hasKey);
     // A refused key comes back under its name; a refused request (expired session, no permission) as { message }.
     const hasError = Boolean(error?.[item.name]) || (isError && dataKey === item.name);
     const errorText = error?.[item.name]?.message || error?.message || __('Could not validate this key', 'b-blocks');
@@ -195,7 +199,7 @@ const Integration = ({ nonce }) => {
                         <span className='bBlocksIntegration__kind'>{item.inputLabel}</span>
                     </div>
 
-                    <span className={`bbStatus ${statusClass}`}>
+                    <span className={`bBlocksApiStatus ${statusClass}`}>
                         {isConnected ? <CheckIcon /> : hasError ? <AlertIcon /> : null}
                         {statusLabels[statusClass]}
                     </span>
@@ -219,17 +223,17 @@ const Integration = ({ nonce }) => {
                     }
 
                     <div className='bBlocksApiField'>
-                        <label htmlFor={`bb-api-${item.name}`}>{item.inputLabel}</label>
+                        <label htmlFor={`bBlocksApi-${item.name}`}>{item.inputLabel}</label>
 
-                        <div className={`bbInputWrap ${hasError ? 'hasError' : ''}`}>
-                            <span className='bbInputIcon'><KeyIcon /></span>
+                        <div className={`bBlocksApiInputWrap ${hasError ? 'hasError' : ''}`}>
+                            <span className='bBlocksApiInputIcon'><KeyIcon /></span>
 
                             <input
-                                id={`bb-api-${item.name}`}
-                                className='bbInput'
+                                id={`bBlocksApi-${item.name}`}
+                                className='bBlocksApiInput'
                                 type={isRevealed ? 'text' : 'password'}
                                 value={value}
-                                placeholder={sprintf(
+                                placeholder={hasKey ? __('Saved. Leave empty to keep it.', 'b-blocks') : sprintf(
                                     /* translators: 1: service name, e.g. "Mailchimp"; 2: what to enter, e.g. "API Key". */
                                     __('Enter your %1$s %2$s', 'b-blocks'), item.label, item.inputLabel)}
                                 autoComplete='off'
@@ -238,22 +242,22 @@ const Integration = ({ nonce }) => {
                                 onKeyDown={(e) => { if ('Enter' === e.key) handleApiData(item.name); }}
                             />
 
-                            {value && (
+                            {(value || hasKey) && (
                                 <>
-                                    <button
+                                    {value && <button
                                         type='button'
-                                        className='bbReveal'
+                                        className='bBlocksApiReveal'
                                         aria-pressed={isRevealed}
                                         aria-label={isRevealed ? __('Hide key', 'b-blocks') : __('Show key', 'b-blocks')}
                                         onClick={() => toggleReveal(item.name)}
                                         title={isRevealed ? __('Hide', 'b-blocks') : __('Show', 'b-blocks')}
                                     >
                                         {isRevealed ? <EyeOffIcon /> : <EyeIcon />}
-                                    </button>
+                                    </button>}
 
                                     <button
                                         type='button'
-                                        className='bbDelete'
+                                        className='bBlocksApiDelete'
                                         aria-label={sprintf(
                                             /* translators: 1: service name, e.g. "Mailchimp"; 2: what is removed, e.g. "API Key". */
                                             __('Remove %1$s %2$s', 'b-blocks'), item.label, item.inputLabel)}
@@ -269,14 +273,14 @@ const Integration = ({ nonce }) => {
                     </div>
 
                     {item.fields?.map((field) => <div key={field.name} className='bBlocksApiField'>
-                        <label htmlFor={`bb-api-${item.name}-${field.name}`}>{field.label}</label>
+                        <label htmlFor={`bBlocksApi-${item.name}-${field.name}`}>{field.label}</label>
 
-                        <div className='bbInputWrap'>
-                            <span className='bbInputIcon'><KeyIcon /></span>
+                        <div className='bBlocksApiInputWrap'>
+                            <span className='bBlocksApiInputIcon'><KeyIcon /></span>
 
                             <input
-                                id={`bb-api-${item.name}-${field.name}`}
-                                className='bbInput'
+                                id={`bBlocksApi-${item.name}-${field.name}`}
+                                className='bBlocksApiInput'
                                 type={field.secret ? 'password' : 'text'}
                                 value={apiData[item.name]?.[field.name] ?? ''}
                                 // A saved secret is never sent back: leaving it empty keeps it.
@@ -292,12 +296,12 @@ const Integration = ({ nonce }) => {
                     </div>)}
 
                     {item.redirect && <div className='bBlocksApiField'>
-                        <label htmlFor={`bb-api-${item.name}-redirect`}>{__('Redirect URI', 'b-blocks')}</label>
+                        <label htmlFor={`bBlocksApi-${item.name}-redirect`}>{__('Redirect URI', 'b-blocks')}</label>
 
-                        <div className='bbInputWrap'>
-                            <input id={`bb-api-${item.name}-redirect`} className='bbInput' type='text' readOnly value={new URL(item.redirect, window.location.href).href} onFocus={(e) => e.target.select()} />
+                        <div className='bBlocksApiInputWrap'>
+                            <input id={`bBlocksApi-${item.name}-redirect`} className='bBlocksApiInput' type='text' readOnly value={new URL(item.redirect, window.location.href).href} onFocus={(e) => e.target.select()} />
 
-                            <button type='button' className={`bbReveal${copied === item.name ? ' isCopied' : ''}`} title={copied === item.name ? __('Copied', 'b-blocks') : __('Copy', 'b-blocks')} aria-label={__('Copy redirect URI', 'b-blocks')} onClick={() => navigator.clipboard?.writeText(new URL(item.redirect, window.location.href).href).then(() => {
+                            <button type='button' className={`bBlocksApiReveal${copied === item.name ? ' isCopied' : ''}`} title={copied === item.name ? __('Copied', 'b-blocks') : __('Copy', 'b-blocks')} aria-label={__('Copy redirect URI', 'b-blocks')} onClick={() => navigator.clipboard?.writeText(new URL(item.redirect, window.location.href).href).then(() => {
                                 setCopied(item.name);
                                 clearTimeout(copiedTimer.current);
                                 copiedTimer.current = setTimeout(() => setCopied(''), 2000);
@@ -318,23 +322,23 @@ const Integration = ({ nonce }) => {
                 </div>
 
                 <div className='bBlocksApiFooter'>
-                    <p className='bbStatusLine' role='status'>
+                    <p className='bBlocksApiStatusLine' role='status'>
                         {hasError ? (
-                            <span className='bbErr'>{errorText}</span>
+                            <span className='bBlocksApiErr'>{errorText}</span>
                         ) : lastAction.key === item.name ? (
-                            <span className='bbOk'>{lastAction.type === 'deleted' ? __('Removed', 'b-blocks') : __('Saved', 'b-blocks')}</span>
+                            <span className='bBlocksApiOk'>{lastAction.type === 'deleted' ? __('Removed', 'b-blocks') : __('Saved', 'b-blocks')}</span>
                         ) : isConnected ? (
-                            <span className='bbOk'>{__('Valid key saved', 'b-blocks')}</span>
+                            <span className='bBlocksApiOk'>{__('Valid key saved', 'b-blocks')}</span>
                         ) : (
-                            <span className='bbMuted'>{__('No key saved yet', 'b-blocks')}</span>
+                            <span className='bBlocksApiMuted'>{__('No key saved yet', 'b-blocks')}</span>
                         )}
                     </p>
 
                     <Button
-                        className={`bBlocksApiSaveBtn ${!apiData?.[item.name]?.key ? 'isDisabled' : ''}`}
+                        className={`bBlocksApiSaveBtn ${!(value || hasKey) ? 'isDisabled' : ''}`}
                         type='button'
-                        disabled={!apiData?.[item.name]?.key || saving}
-                        onClick={() => apiData?.[item.name]?.key && handleApiData(item.name)}
+                        disabled={!(value || hasKey) || saving}
+                        onClick={() => handleApiData(item.name)}
                     >
                         {saving ? __('Saving…', 'b-blocks') : __('Save', 'b-blocks')}
                     </Button>

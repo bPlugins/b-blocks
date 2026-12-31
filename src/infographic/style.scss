@@ -138,7 +138,7 @@
 				position: absolute;
 				top: 50%;
 				left: 50%;
-				transform: translate(-50%, -50%) rotate(var(--bbInfographicMid, 0deg)) translateY(calc(var(--bbInfographicContentRadius, 0px) * -1)) rotate(var(--bbInfographicMidCounter, 0deg));
+				transform: translate(-50%, -50%) rotate(var(--bBlocksInfographicMid, 0deg)) translateY(calc(var(--bBlocksInfographicContentRadius, 0px) * -1)) rotate(var(--bBlocksInfographicMidCounter, 0deg));
 			}
 		}
 
@@ -162,7 +162,7 @@
 		/* Icon views */
 		&.b-blocks-infographic-icon-view-stacked .b-blocks-infographic-segment-icon {
 			padding: 6px;
-			background: var(--bbInfographicIconPlate, rgba(255, 255, 255, 0.22));
+			background: var(--bBlocksInfographicIconPlate, rgba(255, 255, 255, 0.22));
 		}
 
 		&.b-blocks-infographic-icon-view-framed .b-blocks-infographic-segment-icon {
@@ -191,8 +191,8 @@
 		/* The per-segment delay is inline; the duration comes from the variable. */
 		&.b-blocks-infographic-has-animation .b-blocks-infographic-segment {
 			opacity: 0;
-			animation-duration: var(--bbInfographicSpeed, 500ms);
-			animation-timing-function: var(--bbInfographicEasing, ease);
+			animation-duration: var(--bBlocksInfographicSpeed, 500ms);
+			animation-timing-function: var(--bBlocksInfographicEasing, ease);
 			animation-fill-mode: forwards;
 		}
 
@@ -252,9 +252,9 @@
 		   delay is inline on the segment, carrying both its place in the stagger
 		   queue and the moment the ring starts turning. */
 		&:not(.b-blocks-infographic-has-segments).b-blocks-infographic-has-rotation .b-blocks-infographic-segment {
-			animation-name: var(--bbInfographicEntranceName, none), bBlocksInfographicRotate;
-			animation-duration: var(--bbInfographicSpeed, 500ms), var(--bbInfographicRotateSpeed, 20s);
-			animation-timing-function: var(--bbInfographicEasing, ease), linear;
+			animation-name: var(--bBlocksInfographicEntranceName, none), bBlocksInfographicRotate;
+			animation-duration: var(--bBlocksInfographicSpeed, 500ms), var(--bBlocksInfographicRotateSpeed, 20s);
+			animation-timing-function: var(--bBlocksInfographicEasing, ease), linear;
 			animation-iteration-count: 1, infinite;
 			animation-fill-mode: forwards, none;
 		}
@@ -274,7 +274,7 @@
 		   ring. scale, translate and rotate are separate properties, so they
 		   compose with that placement rather than replacing it. */
 		.b-blocks-infographic-segment-inner {
-			transition: scale var(--bbInfographicMotionSpeed, 250ms) ease, translate var(--bbInfographicMotionSpeed, 250ms) ease, rotate var(--bbInfographicMotionSpeed, 250ms) ease;
+			transition: scale var(--bBlocksInfographicMotionSpeed, 250ms) ease, translate var(--bBlocksInfographicMotionSpeed, 250ms) ease, rotate var(--bBlocksInfographicMotionSpeed, 250ms) ease;
 		}
 
 		&.b-blocks-infographic-hover-motion-grow .b-blocks-infographic-segment:hover .b-blocks-infographic-segment-inner,
@@ -294,12 +294,12 @@
 
 		&.b-blocks-infographic-hover-motion-pulse .b-blocks-infographic-segment:hover .b-blocks-infographic-segment-inner,
 		&.b-blocks-infographic-hover-motion-pulse .b-blocks-infographic-segment:focus-visible .b-blocks-infographic-segment-inner {
-			animation: bBlocksInfographicMotionPulse var(--bbInfographicMotionSpeed, 250ms) ease-in-out infinite alternate;
+			animation: bBlocksInfographicMotionPulse var(--bBlocksInfographicMotionSpeed, 250ms) ease-in-out infinite alternate;
 		}
 
 		&.b-blocks-infographic-hover-motion-wobble .b-blocks-infographic-segment:hover .b-blocks-infographic-segment-inner,
 		&.b-blocks-infographic-hover-motion-wobble .b-blocks-infographic-segment:focus-visible .b-blocks-infographic-segment-inner {
-			animation: bBlocksInfographicMotionWobble calc(var(--bbInfographicMotionSpeed, 250ms) * 2) ease-in-out infinite;
+			animation: bBlocksInfographicMotionWobble calc(var(--bBlocksInfographicMotionSpeed, 250ms) * 2) ease-in-out infinite;
 		}
 
 		/* Anchors the eye on the segment driving the centre. */
@@ -309,23 +309,23 @@
 
 		/* Re-keyed on the active item, so this restarts on every selection. */
 		&.b-blocks-infographic-content-anim-fade .b-blocks-infographic-center-content {
-			animation: bBlocksInfographicContentFade var(--bbInfographicContentSpeed, 300ms) ease both;
+			animation: bBlocksInfographicContentFade var(--bBlocksInfographicContentSpeed, 300ms) ease both;
 		}
 
 		&.b-blocks-infographic-content-anim-slide-up .b-blocks-infographic-center-content {
-			animation: bBlocksInfographicContentSlideUp var(--bbInfographicContentSpeed, 300ms) ease both;
+			animation: bBlocksInfographicContentSlideUp var(--bBlocksInfographicContentSpeed, 300ms) ease both;
 		}
 
 		&.b-blocks-infographic-content-anim-slide-side .b-blocks-infographic-center-content {
-			animation: bBlocksInfographicContentSlideSide var(--bbInfographicContentSpeed, 300ms) ease both;
+			animation: bBlocksInfographicContentSlideSide var(--bBlocksInfographicContentSpeed, 300ms) ease both;
 		}
 
 		&.b-blocks-infographic-content-anim-zoom .b-blocks-infographic-center-content {
-			animation: bBlocksInfographicContentZoom var(--bbInfographicContentSpeed, 300ms) ease both;
+			animation: bBlocksInfographicContentZoom var(--bBlocksInfographicContentSpeed, 300ms) ease both;
 		}
 
 		&.b-blocks-infographic-content-anim-flip .b-blocks-infographic-center-content {
-			animation: bBlocksInfographicContentFlip var(--bbInfographicContentSpeed, 300ms) ease both;
+			animation: bBlocksInfographicContentFlip var(--bBlocksInfographicContentSpeed, 300ms) ease both;
 			transform-origin: center;
 		}
 	}
@@ -333,8 +333,8 @@
 
 /* Every keyframe restates the ring placement, or the segment snaps to the middle
    for the duration. $placed is where it belongs; $centred collapses the radius. */
-$placed: translate(-50%, -50%) rotate(var(--bbInfographicAngle, 0deg)) translateY(calc(var(--bbInfographicRadius, 0px) * -1)) rotate(var(--bbInfographicCounter, 0deg));
-$centred: translate(-50%, -50%) rotate(var(--bbInfographicAngle, 0deg)) translateY(0) rotate(var(--bbInfographicCounter, 0deg));
+$placed: translate(-50%, -50%) rotate(var(--bBlocksInfographicAngle, 0deg)) translateY(calc(var(--bBlocksInfographicRadius, 0px) * -1)) rotate(var(--bBlocksInfographicCounter, 0deg));
+$centred: translate(-50%, -50%) rotate(var(--bBlocksInfographicAngle, 0deg)) translateY(0) rotate(var(--bBlocksInfographicCounter, 0deg));
 
 @keyframes bBlocksInfographicSpread {
 	from {
@@ -479,7 +479,7 @@ $centred: translate(-50%, -50%) rotate(var(--bbInfographicAngle, 0deg)) translat
 @keyframes bBlocksInfographicUnfold {
 	from {
 		opacity: 0;
-		transform: translate(-50%, -50%) rotate(0deg) translateY(calc(var(--bbInfographicRadius, 0px) * -1)) rotate(var(--bbInfographicCounter, 0deg));
+		transform: translate(-50%, -50%) rotate(0deg) translateY(calc(var(--bBlocksInfographicRadius, 0px) * -1)) rotate(var(--bBlocksInfographicCounter, 0deg));
 	}
 
 	to {
@@ -589,7 +589,7 @@ $centred: translate(-50%, -50%) rotate(var(--bbInfographicAngle, 0deg)) translat
 	}
 }
 
-$rotateAngle: calc(var(--bbInfographicAngle, 0deg) + 360deg);
+$rotateAngle: calc(var(--bBlocksInfographicAngle, 0deg) + 360deg);
 
 /* One full trip around the ring, ending where it started. */
 @keyframes bBlocksInfographicRotate {
@@ -598,6 +598,6 @@ $rotateAngle: calc(var(--bbInfographicAngle, 0deg) + 360deg);
 	}
 
 	to {
-		transform: translate(-50%, -50%) rotate(#{$rotateAngle}) translateY(calc(var(--bbInfographicRadius, 0px) * -1)) rotate(var(--bbInfographicCounterEnd, -360deg));
+		transform: translate(-50%, -50%) rotate(#{$rotateAngle}) translateY(calc(var(--bBlocksInfographicRadius, 0px) * -1)) rotate(var(--bBlocksInfographicCounterEnd, -360deg));
 	}
 }

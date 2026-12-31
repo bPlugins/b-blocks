@@ -11,14 +11,20 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const scrollToTops = document.querySelectorAll('.wp-block-b-blocks-scroll-to-top[data-attributes]');
 	scrollToTops.forEach(scrollToTop => {
-		const attributes = JSON.parse(scrollToTop.dataset.attributes);
+		try {
+			const attributes = JSON.parse(scrollToTop.dataset.attributes);
 
-		createRoot(scrollToTop).render(<>
-			<Style attributes={attributes} id={scrollToTop.id} />
+			createRoot(scrollToTop).render(<>
+				<Style attributes={attributes} id={scrollToTop.id} />
 
-			<ScrollToTop attributes={attributes} />
-		</>);
+				<ScrollToTop attributes={attributes} />
+			</>);
 
-		scrollToTop?.removeAttribute('data-attributes');
+			scrollToTop?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });

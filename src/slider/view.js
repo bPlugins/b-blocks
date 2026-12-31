@@ -14,13 +14,19 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const sliderEls = document.querySelectorAll('.wp-block-b-blocks-slider[data-attributes]');
 	sliderEls.forEach(sliderEl => {
-		const attributes = JSON.parse(sliderEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(sliderEl.dataset.attributes);
 
-		createRoot(sliderEl).render(<>
-			<Style attributes={attributes} id={sliderEl.id} />
-			<Slider attributes={attributes} />
-		</>);
+			createRoot(sliderEl).render(<>
+				<Style attributes={attributes} id={sliderEl.id} />
+				<Slider attributes={attributes} />
+			</>);
 
-		sliderEl?.removeAttribute('data-attributes');
+			sliderEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });

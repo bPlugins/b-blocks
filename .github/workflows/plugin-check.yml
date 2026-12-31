@@ -1,9 +1,9 @@
 name: Plugin Check
 
-# Builds b-blocks the way release.yml does and runs WordPress Plugin Check on the result, and the WordPress security
-# rules of PHPCS on the source, on every push to main and every pull request into it. An error fails this run, but it
-# does not stop release.yml, which makes the zip of the same push: look here before you use that zip. Nothing is
-# released or uploaded here.
+# Builds b-blocks the way release.yml does and runs WordPress Plugin Check and our own checks (.github/scripts) on the
+# result, and the WordPress security rules of PHPCS and a PHP syntax check on the source, on every push to main and every
+# pull request into it. An error fails this run, but it does not stop release.yml, which makes the zip of the same push:
+# look here before you use that zip. Nothing is released or uploaded here.
 on:
   push:
     branches:
@@ -29,12 +29,13 @@ jobs:
         with:
           path: b-blocks
 
-      - name: Find the bpl-tools version named in readme.txt
+      - name: Find the bpl-tools commit named in readme.txt
         id: bpl
         working-directory: b-blocks
         run: |
-          ref=$(grep -o -m1 'bpl-tools/tree/v[0-9][0-9.]*' readme.txt | sed 's#.*/tree/##')
-          if [ -z "$ref" ]; then echo "::error::readme.txt names no bpl-tools version"; exit 1; fi
+          # The full commit, not the tag: a tag can be moved to other code.
+          ref=$(grep -oE -m1 'bpl-tools/tree/[0-9a-f]{40}' readme.txt | sed 's#.*/tree/##')
+          if [ -z "$ref" ]; then echo "::error::The Source Code section of readme.txt does not link to a bpl-tools commit (bpl-tools/tree/ and 40 characters)"; exit 1; fi
           echo "bpl-tools $ref"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
@@ -59,6 +60,7 @@ jobs:
         run: npm run build
 
       - name: Copy the files that ship
+        id: ships
         run: |
           mkdir -p dist/b-blocks
           cd b-blocks
@@ -87,6 +89,14 @@ jobs:
           build-dir: ./dist/b-blocks
           slug: b-blocks
 
+      # The rules of the bPlugins checklist that a script can check: ABSPATH, translations, versions, block.json, outside
+      # files, Pro leftovers, right-to-left styles ... Also runs when Plugin Check failed, so one push shows everything.
+      # An accepted finding goes into .github/scripts/wporg-accepted.json, with the reason.
+      - name: WordPress.org checklist
+        if: ${{ !cancelled() && steps.ships.outcome == 'success' }}
+        working-directory: b-blocks
+        run: node .github/scripts/wporg-checks.mjs --dist ../dist/b-blocks
+
   # The WordPress security rules of PHPCS (phpcs.xml.dist) on the PHP source: any finding fails the run.
   phpcs:
     runs-on: ubuntu-latest
@@ -112,3 +122,31 @@ jobs:
 
       - name: PHPCS security rules
         run: '"$RUNNER_TEMP/phpcs/vendor/bin/phpcs"'
+
+  # Every PHP file must be readable for the oldest PHP version that the plugin header allows.
+  php-syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out b-blocks
+        uses: actions/checkout@v6
+
+      - name: Find the oldest PHP version in plugin.php
+        id: php
+        run: |
+          version=$(grep -m1 -oE 'Requires PHP:[[:space:]]*[0-9]+\.[0-9]+' plugin.php | grep -oE '[0-9]+\.[0-9]+' || true)
+          if [ -z "$version" ]; then echo "::error::plugin.php names no PHP version"; exit 1; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ steps.php.outputs.version }}
+          coverage: none
+
+      - name: PHP syntax
+        run: |
+          php -v | head -1
+          # Shows only the files with an error, and fails when there is one.
+          git ls-files -z '*.php' | xargs -0 -n1 -P4 php -d display_errors=1 -l > lint.txt 2>&1 || { grep -v '^No syntax errors' lint.txt; exit 1; }
+          echo "$(grep -c '^No syntax errors' lint.txt) files are fine"

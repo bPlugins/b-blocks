@@ -8,12 +8,18 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const navigationEls = document.querySelectorAll('.wp-block-b-blocks-navigation[data-attributes]');
 	navigationEls.forEach((navigationEl) => {
-		const attributes = JSON.parse(navigationEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(navigationEl.dataset.attributes);
 
-		const styleEl = document.createElement('style');
-		styleEl.innerHTML = style(attributes, navigationEl.id);
-		navigationEl.prepend(styleEl);
+			const styleEl = document.createElement('style');
+			styleEl.innerHTML = style(attributes, navigationEl.id);
+			navigationEl.prepend(styleEl);
 
-		navigationEl?.removeAttribute('data-attributes');
+			navigationEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });

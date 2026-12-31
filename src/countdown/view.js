@@ -14,16 +14,22 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const countdownEls = document.querySelectorAll('.wp-block-b-blocks-countdown[data-attributes]');
 	countdownEls.forEach(countdownEl => {
-		const attributes = JSON.parse(countdownEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(countdownEl.dataset.attributes);
 
-		createRoot(countdownEl).render(<>
-			<Style attributes={attributes} id={countdownEl.id} />
+			createRoot(countdownEl).render(<>
+				<Style attributes={attributes} id={countdownEl.id} />
 
-			<Countdown attributes={attributes} Box={Box} />
-		</>);
+				<Countdown attributes={attributes} Box={Box} />
+			</>);
 
-		countdownEl?.removeAttribute('data-attributes');
-		countdownEl?.removeAttribute('data-nonce');
+			countdownEl?.removeAttribute('data-attributes');
+			countdownEl?.removeAttribute('data-nonce');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });
 

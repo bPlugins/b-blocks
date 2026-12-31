@@ -5,8 +5,59 @@
  *
  * Each fix has the text to `find` and what to `put` there. `never` must not be in the file afterwards: when it is,
  * bpl-tools has changed and the build stops here, so a fix is never lost without notice.
+ *
+ * The newest v3.2.1 does some of these itself (device names, brackets that are not closed): there `find` matches nothing.
+ * Such a fix stays for an older copy of v3.2.1.
  */
+
+// Buttons that show only an icon: a name for screen readers, which also shows when the mouse is over the button.
+const resetButton = { find: /<Button icon='image-rotate'/g, put: "<Button icon='image-rotate' label={__('Reset')}", never: "'image-rotate' c" };
+const editButton = { find: /<Button icon='(edit|admin-customizer)'/g, put: "<Button icon='edit' label={__('Edit')}", never: "<Button icon='edit' onClick" };
+const linkButton = isLinked => ({ find: "<button className={`bplBoxControlLinkButton", put: `<button type='button' aria-label={${isLinked} ? __('Unlink sides') : __('Link sides')} title={${isLinked} ? __('Unlink sides') : __('Link sides')} className={\`bplBoxControlLinkButton`, never: "<button className={`bplBoxControlLinkButton" });
+const boxResetButton = { find: "<button className='bplBoxControlLinkButton'", put: "<button type='button' aria-label={__('Reset')} title={__('Reset')} className='bplBoxControlLinkButton'", never: "<button className='bplBoxControlLinkButton'" };
+
 const fixes = {
+	'Components/Background/Background.js': [resetButton, editButton],
+	'Components/SeparatorControl/SeparatorControl.js': [resetButton, editButton],
+	'Components/ShadowControl/ShadowControl.js': [resetButton, editButton],
+	'Components/ColorsControl/ColorsControl.js': [editButton],
+	'Components/CustomPopover/CustomPopover.js': [{ ...resetButton, never: "'image-rotate' onClick" }],
+	'Components/Typography/Typography.js': [
+		resetButton,
+		{ find: "<Button icon='admin-customizer'", put: "<Button icon='admin-customizer' label={__('Edit')}", never: "'admin-customizer' onClick" },
+	],
+	'Components/SolidBackground/SolidBackground.js': [
+		{ find: "aria-expanded={isOpen} icon='edit' />", put: "aria-expanded={isOpen} icon='edit' label={__('Edit')} />", never: "icon='edit' />" },
+	],
+	'Components/IconLibrary/IconLibrary.js': [
+		{ find: "onClick={() => setIsOpen(true)} icon='edit' />", put: "onClick={() => setIsOpen(true)} icon='edit' label={__('Edit')} />", never: "icon='edit' />" },
+		{ find: "icon='trash' />", put: "icon='trash' label={__('Remove')} />", never: "icon='trash' />" },
+	],
+	'Components/ColorControl/ColorControl.js': [
+		{ find: 'themeColors.map(({ color })', put: 'themeColors.map(({ color, name })', never: '(({ color })' },
+		{ find: "className='bPlColorButton' aria-expanded={isOpen}", put: "className='bPlColorButton' aria-label={name || color}", never: "className='bPlColorButton' aria-expanded" },
+		{ find: /className='bPlColorButton' onClick=\{onToggle\}/g, put: "className='bPlColorButton' aria-label={label || __('Color')} onClick={onToggle}", never: "className='bPlColorButton' onClick" },
+	],
+	'Components/BoxControl/BoxControl.js': [
+		linkButton('link'),
+		boxResetButton,
+	],
+	'Components/Deprecated/BorderControl/BorderControl.js': [resetButton, editButton, linkButton('radiusLinked'), boxResetButton],
+	'Components/Deprecated/ShadowControl/ShadowControl.js': [resetButton, editButton],
+	'Components/Deprecated/SpaceControl/SpaceControl.js': [resetButton],
+	'Components/MediaControl/MediaControl.js': [
+		{ find: "icon={'upload'}></Button>", put: "icon='upload' label={__('Upload')} />", never: "icon={'upload'}" },
+		{ find: "render={({ open }) => <Button className='button button-primary' onClick={open}>", put: "render={({ open }) => <Button className='button button-primary' label={__('Upload')} onClick={open}>", never: "'button button-primary' onClick={open}>" },
+		{ find: 'type a image URL', put: 'type an image URL', never: 'a image URL' },
+	],
+	// The names of the devices, translated. The English name stays the value for the editor's preview.
+	'Components/Device/Device.js': [
+		{ find: /\{ label: '(Desktop|Tablet|Mobile)', name/g, put: (match, name) => `{ label: __('${name}'), value: '${name}', name`, never: "{ label: '" },
+		{ find: 'setDevice(targetDevice.label)', put: 'setDevice(targetDevice.value)', never: 'targetDevice.label' },
+	],
+	'Components/Deprecated/BDevice/BDevice.js': [
+		{ find: /title=\{(device|value)\[0\]\.toUpperCase\(\) \+ \1\.slice\(1\)\}/g, put: (match, name) => `title={{ desktop: __('Desktop'), tablet: __('Tablet'), mobile: __('Mobile') }[${name}]}`, never: 'toUpperCase' },
+	],
 	// A value with a bracket or quote that is not closed would take the CSS after it along: it is dropped.
 	'utils/common.js': [
 		{
@@ -33,7 +84,13 @@ const isClosed = css => {
 			never: "cssLoadsResource(clean) ? ''",
 		},
 		// Not used here: every SVG goes through sanitize().
-		{ find: /\s*\/\/ Sanitize from a File object \/ URL\s*async sanitizeFile\(file\) \{[\s\S]*?\n\t\}/, put: '', never: 'sanitizeFile' },
+		{ find: /\s*\/\/ Sanitize from a File object \/ URL\s*async sanitizeFile\(file\) \{[\s\S]*?\n\t\}/, put: '', never: 'async sanitizeFile' },
+	],
+
+	// Custom CSS (Advanced) of one block may style others on the page, as before: saved pages and templates use that. Only
+	// users allowed to post unfiltered HTML can save it (RegisterBlocks.php).
+	'Advanced/generateCSS.js': [
+		{ find: 'scopeCSS(sanitizeCustomCSS(css), id, ownScope, inCanvas)', put: 'sanitizeCustomCSS(css)', never: 'scopeCSS(sanitizeCustomCSS' },
 	],
 
 	// Template Library: this plugin lists only free templates, so it has no Free / Pro filter and no link to a pricing page.
@@ -71,11 +128,14 @@ const everyFile = [
 module.exports = function (source) {
 	const file = this.resourcePath.replace(/\\/g, '/').split('/bpl-tools/').pop();
 
-	return [...(fixes[file] || []), ...everyFile].reduce((code, { find, put, never }) => {
-		const fixed = code.replace(find, (match, part) => '$1' === put ? part : put);
+	const code = [...(fixes[file] || []), ...everyFile].reduce((code, { find, put, never }) => {
+		const fixed = code.replace(find, 'function' === typeof put ? put : (match, part) => '$1' === put ? part : put);
 		if (fixed.includes(never)) {
 			throw new Error(`src/bplToolsFixes.js: bpl-tools/${file} has changed, check the fix for: ${never}`);
 		}
 		return fixed;
 	}, source);
+
+	// Some files have no translated text of their own.
+	return /\b__\(/.test(code) && !code.includes("'@wordpress/i18n'") ? `import { __ } from '@wordpress/i18n';\n${code}` : code;
 };

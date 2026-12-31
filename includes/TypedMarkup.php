@@ -6,7 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The page scripts build a block from the settings its render.php prints in data-attributes (and data-bblocks-advanced).
+ * The page scripts build a block from the settings its render.php prints in data-attributes (and data-bblocks-advanced),
+ * and the mouse cursor from the ones cursor.php prints in data-cursor.
  * WordPress keeps data-* on any element for every author, so a Contributor could type such an element by hand and have it
  * built like a real block, with settings no render.php has cleaned. When a page is shown, those attributes are taken out
  * of the HTML saved in the post, and of what WordPress adds to it from other places: synced patterns, menus, footnotes,
@@ -15,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TypedMarkup
 {
-	const SETTINGS  = '/data-(?:attributes|bblocks-advanced)/i';
+	const SETTINGS  = '/data-(?:attributes|bblocks-advanced|cursor)/i';
 	// What else the page scripts read from the same element. A copy of a real block with one of these changed is typed markup.
 	const VALUES    = [ 'id', 'data-auth', 'data-column-gap', 'data-columns', 'data-content', 'data-crumbs', 'data-extra', 'data-facebookkey', 'data-featured_image_url', 'data-first-products', 'data-info', 'data-lead', 'data-mapkey' ];
 	const FIRST_TAG = '/^\s*(<[a-z](?:[^>"\']++|"[^"]*+"|\'[^\']*+\')*+>)/i';
@@ -139,6 +140,13 @@ class TypedMarkup
 			$classes  = $this->blockClasses( $tags );
 			$settings = $classes ? $tags->get_attribute( 'data-attributes' ) : null;
 			$advanced = $tags->get_attribute( 'data-bblocks-advanced' );
+
+			// The cursor script reads one element, by its id. Themes use data-cursor on others.
+			$id = $tags->get_attribute( 'id' );
+			if ( is_string( $id ) && 0 === strcasecmp( 'bBlocksCursorData', $id ) && \BBlocksCustomCursor::$printed !== $tags->get_attribute( 'data-cursor' ) ) {
+				$tags->remove_attribute( 'data-cursor' );
+				$tags->remove_attribute( 'id' );
+			}
 
 			if ( null === $settings && null === $advanced ) {
 				continue;

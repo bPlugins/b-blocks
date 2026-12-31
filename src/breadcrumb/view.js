@@ -11,14 +11,20 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const breadcrumbEls = document.querySelectorAll('.wp-block-b-blocks-breadcrumb[data-attributes]');
 	breadcrumbEls.forEach(breadcrumbEl => {
-		const attributes = JSON.parse(breadcrumbEl.dataset.attributes);
-		const crumbs = JSON.parse(breadcrumbEl.dataset.crumbs);
-		createRoot(breadcrumbEl).render(<>
-			<Style attributes={attributes} id={breadcrumbEl.id} />
+		try {
+			const attributes = JSON.parse(breadcrumbEl.dataset.attributes);
+			const crumbs = JSON.parse(breadcrumbEl.dataset.crumbs);
+			createRoot(breadcrumbEl).render(<>
+				<Style attributes={attributes} id={breadcrumbEl.id} />
 
-			<BreadCrumb attributes={attributes} crumbs={crumbs} />
-		</>);
+				<BreadCrumb attributes={attributes} crumbs={crumbs} />
+			</>);
 
-		breadcrumbEl?.removeAttribute('data-attributes');
+			breadcrumbEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });

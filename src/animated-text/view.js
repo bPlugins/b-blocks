@@ -14,15 +14,21 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const allAnimatedText = document.querySelectorAll('.wp-block-b-blocks-animated-text[data-attributes]');
 	allAnimatedText.forEach(animatedText => {
-		const attributes = JSON.parse(animatedText.dataset.attributes);
+		try {
+			const attributes = JSON.parse(animatedText.dataset.attributes);
 
-		createRoot(animatedText).render(<>
-			<Style attributes={attributes} id={animatedText.id} />
+			createRoot(animatedText).render(<>
+				<Style attributes={attributes} id={animatedText.id} />
 
-			<AnimatedText attributes={attributes} id={animatedText.id} />
-		</>);
+				<AnimatedText attributes={attributes} id={animatedText.id} />
+			</>);
 
-		animatedText?.removeAttribute('data-attributes');
+			animatedText?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });
 

@@ -11,14 +11,20 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const alertEls = document.querySelectorAll('.wp-block-b-blocks-alert[data-attributes]');
 	alertEls.forEach(alertEl => {
-		const attributes = JSON.parse(alertEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(alertEl.dataset.attributes);
 
-		createRoot(alertEl).render(<>
-			<Style attributes={attributes} id={alertEl.id} />
+			createRoot(alertEl).render(<>
+				<Style attributes={attributes} id={alertEl.id} />
 
-			<AlertBox attributes={attributes} alertEl={alertEl} />
-		</>);
+				<AlertBox attributes={attributes} alertEl={alertEl} />
+			</>);
 
-		alertEl?.removeAttribute('data-attributes');
+			alertEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });

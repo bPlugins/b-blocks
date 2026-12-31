@@ -89,12 +89,13 @@ jobs:
           echo "version=$header" >> "$GITHUB_OUTPUT"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - name: Find the bpl-tools version named in readme.txt
+      - name: Find the bpl-tools commit named in readme.txt
         id: bpl
         working-directory: b-blocks
         run: |
-          ref=$(grep -o -m1 'bpl-tools/tree/v[0-9][0-9.]*' readme.txt | sed 's#.*/tree/##')
-          if [ -z "$ref" ]; then echo "::error::readme.txt names no bpl-tools version"; exit 1; fi
+          # The full commit, not the tag: a tag can be moved to other code.
+          ref=$(grep -oE -m1 'bpl-tools/tree/[0-9a-f]{40}' readme.txt | sed 's#.*/tree/##')
+          if [ -z "$ref" ]; then echo "::error::The Source Code section of readme.txt does not link to a bpl-tools commit (bpl-tools/tree/ and 40 characters)"; exit 1; fi
           echo "bpl-tools $ref"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
@@ -199,7 +200,7 @@ jobs:
             fi
           fi
           if ! gh release view "$VERSION" >/dev/null 2>&1; then
-            gh release create "$VERSION" "$zip" --target "$COMMIT" --title "bBlocks $VERSION" --notes "Release zip for bBlocks $VERSION, built from tag $VERSION."
+            gh release create "$VERSION" "$zip" --target "$COMMIT" --title "b-blocks-$VERSION" --notes "Release zip for b-blocks-$VERSION, built from tag $VERSION."
             echo "::notice::Version $VERSION is new: its release was created"
           elif [ -z "$(gh release view "$VERSION" --json assets --jq ".assets[] | select(.name == \"$zip\") | .name")" ]; then
             gh release upload "$VERSION" "$zip"

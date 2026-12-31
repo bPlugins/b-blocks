@@ -156,10 +156,11 @@ class WooAddToCart {
 		$id      = absint( $product['id'] ?? 0 );
 
 		if ( ! $id && $block instanceof \WP_Block ) {
-			$contextId   = absint( $block->context['postId'] ?? 0 );
-			$contextType = (string) ( $block->context['postType'] ?? '' );
+			$contextId = absint( $block->context['postId'] ?? 0 );
 
-			if ( $contextId && 'product' === $contextType ) {
+			// The postId's own type: WooCommerce's Single Product block sets postId to
+			// its product but leaves postType as the page's around it.
+			if ( $contextId && 'product' === get_post_type( $contextId ) ) {
 				$id = $contextId;
 			}
 		}

@@ -1,4 +1,4 @@
-import { Flex, PanelBody, RangeControl, SelectControl, __experimentalUnitControl as UnitControl, __experimentalToggleGroupControl as ToggleGroupControl, __experimentalToggleGroupControlOptionIcon as ToggleGroupControlOptionIcon, BorderBoxControl } from '@wordpress/components';
+import { Flex, PanelBody, RangeControl, SelectControl, __experimentalUnitControl as UnitControl, __experimentalToggleGroupControl as ToggleGroupControl, __experimentalToggleGroupControlOptionIcon as ToggleGroupControlOptionIcon, __experimentalBorderBoxControl as BorderBoxControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { Device , Background, Label, BoxControl, ShadowControl} from '../../../../../../../bpl-tools/Components';
 import { CenterAlignIcon, LeftAlignIcon, RightAlignIcon } from '../../../../utils/icons';

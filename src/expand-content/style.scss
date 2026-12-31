@@ -56,21 +56,4 @@
 		padding: 10px 10px;
 		border-radius: 4px;
 	}
-
-	.bb-ec-editor-state-toggle {
-		font-size: 11px;
-		padding: 4px 10px;
-		border: 1px solid #c3c4c7;
-		border-radius: 4px;
-		background: #fff;
-		color: #50575e;
-		cursor: pointer;
-		line-height: 1.2;
-
-		&:hover,
-		&:focus-visible {
-			background: #f0f0f1;
-			border-color: #8c8f94;
-		}
-	}
 }

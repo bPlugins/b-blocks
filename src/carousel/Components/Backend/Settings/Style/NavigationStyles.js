@@ -1,4 +1,4 @@
-import { Flex, PanelBody, __experimentalUnitControl as UnitControl, __experimentalToggleGroupControl as ToggleGroupControl, __experimentalToggleGroupControlOption as ToggleGroupControlOption, BorderBoxControl, RangeControl } from '@wordpress/components';
+import { Flex, PanelBody, __experimentalUnitControl as UnitControl, __experimentalToggleGroupControl as ToggleGroupControl, __experimentalToggleGroupControlOption as ToggleGroupControlOption, __experimentalBorderBoxControl as BorderBoxControl, RangeControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { Background, BoxControl, ColorControl, Device, Label } from '../../../../../../../bpl-tools/Components';
 

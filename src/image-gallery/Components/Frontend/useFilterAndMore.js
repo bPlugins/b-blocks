@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 // What a filter click and the Load more button do: remember where the shown images are, change the category or the page,
 // say how many images are shown (live region), animate the change, and move the focus to the first new image after Load
 // more. The effects run in this order: the animation before the focus (focusing can scroll the page).
-const useFilterAndMore = ({ images, bbTexts, isSwiper, startCat, activeCat, visible, setChosen, isPaged, pageSize, pageCount, setPages, shown, wrapperRef, itemRefs }) => {
+const useFilterAndMore = ({ images, bBlocksTexts, isSwiper, startCat, activeCat, visible, setChosen, isPaged, pageSize, pageCount, setPages, shown, wrapperRef, itemRefs }) => {
 	// Polite live region: the number of images after a filter click or a new page (empty until then).
 	const [announce, setAnnounce] = useState('');
 	// Load more button: focus goes to the first new image (its place in `shown`).
@@ -51,14 +51,14 @@ const useFilterAndMore = ({ images, bbTexts, isSwiper, startCat, activeCat, visi
 		boxesBefore.current = Object.fromEntries(shown.map(({ index }) => [index, itemRefs.current[index]?.getBoundingClientRect()]).filter(([, rect]) => rect));
 		setChosen({ slug, start: startCat });
 		const total = images.filter(image => !slug || (Array.isArray(image?.categories) && image.categories.includes(slug))).length;
-		setAnnounce((bbTexts.shown || 'Images shown: %1$d of %2$d').replace('%1$d', isPaged ? Math.min(total, pageSize) : total).replace('%2$d', total));
+		setAnnounce((bBlocksTexts.shown || 'Images shown: %1$d of %2$d').replace('%1$d', isPaged ? Math.min(total, pageSize) : total).replace('%2$d', total));
 	};
 
 	const onMore = fromButton => {
 		boxesBefore.current = Object.fromEntries(shown.map(({ index }) => [index, itemRefs.current[index]?.getBoundingClientRect()]).filter(([, rect]) => rect));
 		focusPlace.current = fromButton ? shown.length : null;
 		setPages({ cat: activeCat, count: pageCount + 1 });
-		setAnnounce((bbTexts.shown || 'Images shown: %1$d of %2$d').replace('%1$d', Math.min(visible.length, pageSize * (pageCount + 1))).replace('%2$d', visible.length));
+		setAnnounce((bBlocksTexts.shown || 'Images shown: %1$d of %2$d').replace('%1$d', Math.min(visible.length, pageSize * (pageCount + 1))).replace('%2$d', visible.length));
 	};
 
 	return { announce, onFilter, onMore };

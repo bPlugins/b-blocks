@@ -14,15 +14,21 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const buttonEls = document.querySelectorAll('.wp-block-b-blocks-button[data-attributes]');
 	buttonEls.forEach(buttonEl => {
-		const attributes = JSON.parse(buttonEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(buttonEl.dataset.attributes);
 
-		createRoot(buttonEl).render(<>
-			<Style attributes={attributes} id={buttonEl.id} />
+			createRoot(buttonEl).render(<>
+				<Style attributes={attributes} id={buttonEl.id} />
 
-			<RenderButton attributes={attributes} />
-		</>);
+				<RenderButton attributes={attributes} />
+			</>);
 
-		buttonEl?.removeAttribute('data-attributes');
+			buttonEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });
 

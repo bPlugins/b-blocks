@@ -378,6 +378,12 @@ msgid "Steps Guide"
 msgstr ""
 
 #: build/index.js:1
+msgid ""
+"bBlocks Pro adds 15 blocks, more options for the free blocks and more "
+"templates."
+msgstr ""
+
+#: build/index.js:1
 msgid "Cursor and Click Effects"
 msgstr ""
 
@@ -4378,7 +4384,7 @@ msgid "Tooltip Text:"
 msgstr ""
 
 #: build/index.js:1
-msgid "If you want to add tooltip on button, type text rather then leave empty."
+msgid "Type a text to show a tooltip on the button. Leave it empty for no tooltip."
 msgstr ""
 
 #: build/index.js:1
@@ -5374,6 +5380,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Scroll horizontally to see all columns."
+msgstr ""
+
+#: build/index.js:1
+msgid "Features"
 msgstr ""
 
 #: build/index.js:1
@@ -6774,7 +6784,7 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
-msgid "Collapsed Preview Height (px)"
+msgid "Collapsed Preview Height"
 msgstr ""
 
 #: build/index.js:1
@@ -6979,19 +6989,15 @@ msgid "Flip Box"
 msgstr ""
 
 #: build/index.js:1
-msgid "Cloudflare Turnstile check appears here"
-msgstr ""
-
-#: build/index.js:1
 msgid "Google reCAPTCHA checkbox appears here"
 msgstr ""
 
 #: build/index.js:1
-msgid "Preview could not load"
+msgid "Cloudflare Turnstile check appears here"
 msgstr ""
 
 #: build/index.js:1
-msgid "Captcha preview"
+msgid "Preview could not load"
 msgstr ""
 
 #: build/index.js:1
@@ -7458,7 +7464,7 @@ msgid "Save entries"
 msgstr ""
 
 #: build/index.js:1
-msgid "Keep every submission in bBlocks → Entries."
+msgid "Keep every submission in bBlocks → Submissions."
 msgstr ""
 
 #: build/index.js:1
@@ -7740,7 +7746,7 @@ msgid "Add your GIPHY API key in "
 msgstr ""
 
 #: build/index.js:1
-msgid "Dashboard → Settings → API Integrations"
+msgid "bBlocks → Settings → Integration"
 msgstr ""
 
 #: build/index.js:1
@@ -11646,7 +11652,40 @@ msgid "Waves Opacity"
 msgstr ""
 
 #: build/index.js:1
+msgid "Add Skill"
+msgstr ""
+
+#: build/index.js:1
 msgid "Theme & Layout"
+msgstr ""
+
+#: build/index.js:1
+msgid "Progress Bar Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bar Progress Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bar Remaining/Background Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Individual Skill Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Select Skill"
+msgstr ""
+
+#: build/index.js:1
+#. %d: number of the skill
+msgid "Skill %d"
+msgstr ""
+
+#: build/index.js:1
+msgid "Skill Title"
 msgstr ""
 
 #: build/index.js:1
@@ -11654,7 +11693,25 @@ msgid "Gradient"
 msgstr ""
 
 #: build/index.js:1
+msgid "Percentage"
+msgstr ""
+
+#: build/index.js:1
 msgid "Customizable"
+msgstr ""
+
+#: build/index.js:1
+msgid "Progress Bar Color"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Individual skill colors are overridden by the Customizable theme settings "
+"above."
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove This Skill"
 msgstr ""
 
 #: build/index.js:1
@@ -11693,57 +11750,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Percentage Number Color"
-msgstr ""
-
-#: build/index.js:1
-msgid "Progress Bar Colors"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bar Progress Color"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bar Remaining/Background Color"
-msgstr ""
-
-#: build/index.js:1
-msgid "Individual Skill Settings"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select Skill"
-msgstr ""
-
-#: build/index.js:1
-#. %d: number of the skill
-msgid "Skill %d"
-msgstr ""
-
-#: build/index.js:1
-msgid "Skill Title"
-msgstr ""
-
-#: build/index.js:1
-msgid "Percentage"
-msgstr ""
-
-#: build/index.js:1
-msgid "Progress Bar Color"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Individual skill colors are overridden by the Customizable theme settings "
-"above."
-msgstr ""
-
-#: build/index.js:1
-msgid "Remove This Skill"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add Skill"
 msgstr ""
 
 #: build/index.js:1
@@ -15077,13 +15083,21 @@ msgid "Saving changes..."
 msgstr ""
 
 #: build/index.js:1
+msgid "Compare"
+msgstr ""
+
+#: build/index.js:1
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/index.js:1
 msgid "Want the Pro features?"
 msgstr ""
 
 #: build/index.js:1
 msgid ""
-"Upgrade to Pro and get every feature, future updates, and priority support "
-"— backed by a 14 days money-back guarantee."
+"Upgrade to Pro for the features marked Pro and priority support, backed by "
+"a 14-day money-back guarantee."
 msgstr ""
 
 #: build/index.js:1
@@ -15176,14 +15190,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "one-time"
-msgstr ""
-
-#: build/index.js:1
-msgid "Compare"
-msgstr ""
-
-#: build/index.js:1
-msgid "Free vs Pro at a glance"
 msgstr ""
 
 #: build/index.js:1
@@ -15487,10 +15493,6 @@ msgid "Taxonomy terms and associations"
 msgstr ""
 
 #: build/index.js:1
-msgid "All tracking and analytics data"
-msgstr ""
-
-#: build/index.js:1
 msgid "Manage plugin preferences"
 msgstr ""
 
@@ -15503,6 +15505,23 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/index.js:1
+#. %s: Getting started tab label.
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/index.js:1
+msgid "Read Documentation →"
 msgstr ""
 
 #: build/index.js:1
@@ -15521,23 +15540,6 @@ msgstr ""
 msgid ""
 "Pick how you'd like to start with the plugin - the steps below adapt to "
 "your workflow."
-msgstr ""
-
-#: build/index.js:1
-#. %s: Getting started tab label.
-msgid "Read the %s Documentation"
-msgstr ""
-
-#: build/index.js:1
-msgid "Read the Full Documentation"
-msgstr ""
-
-#: build/index.js:1
-msgid "Browse guides, settings reference, and examples for every feature."
-msgstr ""
-
-#: build/index.js:1
-msgid "Read Documentation →"
 msgstr ""
 
 #: build/index.js:1
@@ -15603,6 +15605,10 @@ msgid "View Demos"
 msgstr ""
 
 #: build/index.js:1
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/index.js:1
 msgid "Plugin active"
 msgstr ""
 
@@ -15618,10 +15624,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Watch the quick start video (opens in a new tab)"
-msgstr ""
-
-#: build/index.js:1
-msgid "Watch quick start · 2 min"
 msgstr ""
 
 #: build/index.js:1
@@ -15756,6 +15758,10 @@ msgid "Repeat:"
 msgstr ""
 
 #: build/index.js:1
+msgid "Edit"
+msgstr ""
+
+#: build/index.js:1
 msgid "Attachment:"
 msgstr ""
 
@@ -15780,6 +15786,30 @@ msgid "Repeat Y"
 msgstr ""
 
 #: build/index.js:1
+msgid "NEW"
+msgstr ""
+
+#: build/index.js:1
+msgid "top"
+msgstr ""
+
+#: build/index.js:1
+msgid "bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "horizontal"
+msgstr ""
+
+#: build/index.js:1
+msgid "vertical"
+msgstr ""
+
+#: build/index.js:1
+msgid "Link sides"
+msgstr ""
+
+#: build/index.js:1
 msgid "Palette"
 msgstr ""
 
@@ -15789,6 +15819,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Theme Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Unlink sides"
 msgstr ""
 
 #: build/index.js:1
@@ -16003,7 +16037,7 @@ msgid "Choose"
 msgstr ""
 
 #: build/index.js:1
-msgid "Paste or type a image URL"
+msgid "Paste or type an image URL"
 msgstr ""
 
 #: build/index.js:1
@@ -16125,6 +16159,14 @@ msgid "Ask an administrator to turn on Google Fonts."
 msgstr ""
 
 #: build/index.js:1
+msgid "Font Family:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Search Font"
+msgstr ""
+
+#: build/index.js:1
 msgid "Load Google Font"
 msgstr ""
 
@@ -16157,14 +16199,6 @@ msgid "Letter Spacing:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Font Family:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Search Font"
-msgstr ""
-
-#: build/index.js:1
 msgid "Capitalize"
 msgstr ""
 
@@ -16190,6 +16224,54 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Oblique"
+msgstr ""
+
+#: build/index.js:1
+msgid "Primary"
+msgstr ""
+
+#: build/index.js:1
+msgid "Buttons, links, active states"
+msgstr ""
+
+#: build/index.js:1
+msgid "Secondary"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover states, badges"
+msgstr ""
+
+#: build/index.js:1
+msgid "On Primary"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text on Primary and Secondary"
+msgstr ""
+
+#: build/index.js:1
+msgid "Titles and headings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Body text, excerpts"
+msgstr ""
+
+#: build/index.js:1
+msgid "Meta text, icons, captions"
+msgstr ""
+
+#: build/index.js:1
+msgid "Surface"
+msgstr ""
+
+#: build/index.js:1
+msgid "Chips, date badges, light panels"
+msgstr ""
+
+#: build/index.js:1
+msgid "Borders, lines, dividers"
 msgstr ""
 
 #: build/index.js:1
@@ -16236,7 +16318,7 @@ msgid "Shared while you browse"
 msgstr ""
 
 #: build/index.js:1
-msgid "Never shared:"
+msgid "Not shared while you browse:"
 msgstr ""
 
 #: build/index.js:1

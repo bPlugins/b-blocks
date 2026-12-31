@@ -15,15 +15,21 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const playerEls = document.querySelectorAll('.wp-block-b-blocks-lottie-player[data-attributes]');
 	playerEls.forEach(playerEl => {
-		const attributes = JSON.parse(playerEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(playerEl.dataset.attributes);
 
-		createRoot(playerEl).render(<>
-			<Style attributes={attributes} id={playerEl.id} />
+			createRoot(playerEl).render(<>
+				<Style attributes={attributes} id={playerEl.id} />
 
-			<RenderLottiePlayer attributes={attributes} />
-		</>);
+				<RenderLottiePlayer attributes={attributes} />
+			</>);
 
-		playerEl?.removeAttribute('data-attributes')
+			playerEl?.removeAttribute('data-attributes')
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });
 

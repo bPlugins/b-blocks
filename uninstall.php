@@ -66,7 +66,7 @@ $bblocks_transients = [
 	'bb_rl_bb_auth_', 'bb_lock_', 'bb_reglimit_', 'bb_captcha_last_error', 'bb_verify_resend_', 'bb_rl_bb_po_', 'bb_rl_bb_no_',
 	// Instagram, Performance, Template Library, Document Embed / Library, SVG uploads, Video Popup, activation notice
 	'b_blocks_instagram_feed_', 'bb_ig_rl_', 'bblocks_cache_stats', 'bblocks_preload_', 'bblocks_alt_', 'bblocks_font_', 'bbhf2_',
-	'bblocks_tpl_counts_', 'bb_de_ip_', 'bb_de_dl_', 'bb_de_box_', 'bb_dl_ids_', 'b_blocks_svg_', 'bb_vp_vimeo_thumb_',
+	'bblocks_tpl_', 'bb_de_ip_', 'bb_de_dl_', 'bb_de_box_', 'bb_dl_ids_', 'b_blocks_svg_', 'bb_vp_vimeo_thumb_',
 	'bblocks_show_activation_notice',
 	// The same data under the bblocks_ names used since 2.2.0 (the bb_ ones above are what 2.1.x left behind)
 	'bblocks_form_loc_', 'bblocks_rl_', 'bblocks_ai_', 'bblocks_form_lists_', 'bblocks_form_unread', 'bblocks_lock_', 'bblocks_reglimit_',

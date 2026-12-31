@@ -211,18 +211,18 @@ const Infographic = ({ attributes, isBackend = false, custom = {} }) => {
 					'data-item-id': item?.id,
 					'aria-pressed': isActive,
 					style: {
-						'--bbInfographicAngle': `${angle}deg`,
+						'--bBlocksInfographicAngle': `${angle}deg`,
 						// Upright by default; turning means skipping the
 						// counter-rotation.
-						'--bbInfographicCounter': `${counter}deg`,
+						'--bBlocksInfographicCounter': `${counter}deg`,
 						// The rotation end frame. Upright labels unwind the extra
 						// turn; turning ones must not, or they sit frozen while
 						// the ring goes round.
-						'--bbInfographicCounterEnd': `${wheel.rotateLabels ? counter : counter - 360}deg`,
-						'--bbInfographicMid': `${wedge.mid}deg`,
+						'--bBlocksInfographicCounterEnd': `${wheel.rotateLabels ? counter : counter - 360}deg`,
+						'--bBlocksInfographicMid': `${wedge.mid}deg`,
 						// Wedge labels sit on the bisector, so the same treatment
 						// measured from that angle.
-						'--bbInfographicMidCounter': `${labelCounter(wedge.mid)}deg`,
+						'--bBlocksInfographicMidCounter': `${labelCounter(wedge.mid)}deg`,
 						...(segmentDelay(position) ? { animationDelay: segmentDelay(position) } : {})
 					},
 					onMouseEnter: 'hover' === itemTriggerType ? () => activate(item, index) : undefined,

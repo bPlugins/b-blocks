@@ -7,7 +7,7 @@ $id = wp_unique_id( 'bBlocksImageGallery-' );
 $attributes = BBlocks\Inc\Sanitize::attributes( $attributes );
 
 // The texts visitors see or hear. Translated here, so the page script needs no wp-i18n.
-$attributes['bbTexts'] = [
+$attributes['bBlocksTexts'] = [
 	'all'      => __( 'All', 'b-blocks' ),
 	'filter'   => __( 'Filter images', 'b-blocks' ),
 	/* translators: 1: number of images shown, 2: number of images in the chosen category */

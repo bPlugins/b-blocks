@@ -54,6 +54,13 @@ class BBlocksApiKeys{
 
     // Saved keys for the settings page: secrets never go back to the browser (Box: saved by bBlocks Pro, which shares this option).
     private function forBrowser( $apiKeys ) {
+        // The keys the server uses itself. The others (App ID, GIPHY key, site keys) are for the browser: a page or the editor has them.
+        foreach ( [ 'openAi', 'mailchimp', 'instagram' ] as $service ) {
+            if ( ! empty( $apiKeys[ $service ]['key'] ) ) {
+                $apiKeys[ $service ]['key']    = '';
+                $apiKeys[ $service ]['hasKey'] = true;
+            }
+        }
         if ( ! empty( $apiKeys['box']['clientSecret'] ) ) {
             $apiKeys['box']['clientSecret'] = '';
             $apiKeys['box']['hasSecret']    = true;
@@ -89,6 +96,12 @@ class BBlocksApiKeys{
             wp_send_json_error( [ 'message' => __( 'Unknown service.', 'b-blocks' ) ] );
         }
         $apiKeys = get_option('bBlocksApiKeys',[]);
+        $apiKeys = is_array( $apiKeys ) ? $apiKeys : [];
+
+        // A saved key is not sent to the browser, so an empty field keeps it. Only the Remove button deletes it.
+        if ( '' === $value && '1' !== $this->field( 'remove' ) ) {
+            $value = $apiKeys[ $key ]['key'] ?? '';
+        }
 
         // Model ids are like "gpt-4.1-mini"; reject anything else.
         $model = sanitize_text_field( wp_unslash( $_POST['model'] ?? 'gpt-4.1-mini' ) );

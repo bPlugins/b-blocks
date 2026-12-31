@@ -93,16 +93,19 @@ class BBlocksDashboard{
 
 		global $wpdb;
 		$hasFont = $wpdb->get_var( $wpdb->prepare(
-			"SELECT ID FROM {$wpdb->posts} WHERE post_status IN ( 'publish', 'future', 'draft', 'pending', 'private' ) AND post_content LIKE %s AND post_content LIKE %s LIMIT 1",
+			"SELECT ID FROM {$wpdb->posts} WHERE post_status IN ( 'publish', 'future', 'draft', 'pending', 'private' ) AND ( ( post_content LIKE %s AND post_content LIKE %s ) OR post_content LIKE %s OR post_content LIKE %s ) LIMIT 1",
 			'%' . $wpdb->esc_like( '<!-- wp:b-blocks/' ) . '%',
-			'%' . $wpdb->esc_like( '"fontFamily":"' ) . '%'
+			'%' . $wpdb->esc_like( '"fontFamily":"' ) . '%',
+			// These two have a Google font as their default (Roboto, Open Sans), which is not saved in the post.
+			'%' . $wpdb->esc_like( '<!-- wp:b-blocks/posts ' ) . '%',
+			'%' . $wpdb->esc_like( '<!-- wp:b-blocks/testimonials ' ) . '%'
 		) );
 		if ( ! $hasFont ) {
 			return;
 		}
 		?>
 		<div class="notice notice-info">
-				<p><strong><?php esc_html_e( 'bBlocks loads Google Fonts only after you allow it.', 'b-blocks' ); ?></strong> <?php esc_html_e( 'Until an administrator turns on Load Google Fonts, a font chosen in a block\'s Typography settings shows only if your theme or the visitor\'s device has it.', 'b-blocks' ); ?></p>
+				<p><strong><?php esc_html_e( 'bBlocks loads Google Fonts only after you allow it.', 'b-blocks' ); ?></strong> <?php esc_html_e( 'Until an administrator turns on Load Google Fonts, a font chosen in a block\'s Typography settings, and the default font of the Posts and Testimonials blocks, shows only if your theme or the visitor\'s device has it.', 'b-blocks' ); ?></p>
 				<p>
 					<a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=b-blocks#/settings/privacy' ) ); ?>"><?php esc_html_e( 'Open the Google Fonts setting', 'b-blocks' ); ?></a>
 					<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=bblocks_dismiss_fonts_notice' ), 'bblocks_dismiss_fonts_notice' ) ); ?>"><?php esc_html_e( 'Dismiss', 'b-blocks' ); ?></a>

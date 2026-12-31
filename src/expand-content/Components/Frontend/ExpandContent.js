@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-const ExpandContent = ({ attributes, templateContent }) => {
+const ExpandContent = ({ attributes, id, templateContent }) => {
 	const { layout = {}, buttons = {} } = attributes;
 
-	const previewHeight = parseInt(layout.previewHeight, 10) || 200;
+	const previewHeight = layout.previewHeight || '200px';
 
 	const showMore = buttons.showMore || 'Show More';
 	const showLess = buttons.showLess || 'Show Less';
@@ -18,7 +18,8 @@ const ExpandContent = ({ attributes, templateContent }) => {
 
 	const [naturalHeight, setNaturalHeight] = useState(0);
 
-	const storageKey = persistState ? `bbEc:${previewHeight}:${showMore}` : null;
+	// Each block of each page remembers its own state. Sites with plain links have the page in the search part (?page_id=2).
+	const storageKey = persistState ? `bBlocksExpandContent:${window.location.pathname}${window.location.search}:${id}` : null;
 
 	useLayoutEffect(() => {
 		const inner = innerRef.current;
@@ -48,8 +49,13 @@ const ExpandContent = ({ attributes, templateContent }) => {
 		const measure = () => {
 			const natural = inner.scrollHeight;
 			setNaturalHeight(natural);
+			// The browser turns the saved height (200px, 10rem, 40vh) into pixels, on a property that draws nothing here.
+			// A height it can't use, such as 50% or -5px, hides nothing, so no button is needed.
+			inner.style.outlineOffset = previewHeight;
+			const limit = inner.style.outlineOffset ? parseFloat(window.getComputedStyle(inner).outlineOffset) : -1;
+			inner.style.outlineOffset = '';
 			// +1px tolerance for sub-pixel rounding.
-			setIsShort(natural <= previewHeight + 1);
+			setIsShort(limit < 0 || natural <= limit + 1);
 		};
 
 		// Measure after a frame so fonts / images can size first.

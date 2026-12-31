@@ -104,7 +104,7 @@ $item_class = 'bBlocksNewsTickerItem' . \BBlocks\Inc\RegisterBlocks::oldClass( '
 			<?php echo esc_html( $heading_text ); ?>
 		</div>
 		<div class="bBlocksNewsTickerContent<?php echo esc_attr( \BBlocks\Inc\RegisterBlocks::oldClass( 'news-ticker-content' ) ); ?>">
-			<div class="bBlocksNewsTickerItems<?php echo esc_attr( \BBlocks\Inc\RegisterBlocks::oldClass( 'news-ticker-items' ) ); ?>" style="--ticker-speed: <?php echo esc_attr( $speed ); ?>s;">
+			<div class="bBlocksNewsTickerItems<?php echo esc_attr( \BBlocks\Inc\RegisterBlocks::oldClass( 'news-ticker-items' ) ); ?>" style="--bBlocks-ticker-speed: <?php echo esc_attr( $speed ); ?>s;">
 				<?php
 				while ( $query->have_posts() ) {
 					$query->the_post();

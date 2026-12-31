@@ -2,7 +2,7 @@ import { PanelBody, __experimentalToggleGroupControl as ToggleGroupControl, __ex
 import { __ } from '@wordpress/i18n';
 import { useState } from 'react';
 import { Background, BoxControl, ColorControl, Device, Typography } from '../../../../../../../bpl-tools/Components';
-import { Flex, BorderBoxControl, RangeControl } from '@wordpress/components';
+import { Flex, __experimentalBorderBoxControl as BorderBoxControl, RangeControl } from '@wordpress/components';
 
 const CellsStyles = ({ attributes, updateObj, device }) => {
   const [normal, setNormal] = useState('normal');

@@ -11,13 +11,19 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const servicesEls = document.querySelectorAll('.wp-block-b-blocks-services[data-attributes]');
 	servicesEls.forEach(servicesEl => {
-		const attributes = JSON.parse(servicesEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(servicesEl.dataset.attributes);
 
-		const styleSl = servicesEl.querySelector(`:scope > .${prefix}Style`);
-		if (!styleSl) return;
+			const styleSl = servicesEl.querySelector(`:scope > .${prefix}Style`);
+			if (!styleSl) return;
 
-		createRoot(styleSl).render(<Style attributes={attributes} id={servicesEl.id} />);
+			createRoot(styleSl).render(<Style attributes={attributes} id={servicesEl.id} />);
 
-		servicesEl?.removeAttribute('data-attributes');
+			servicesEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });

@@ -35,7 +35,7 @@ const CustomCursor = ({ cursorInfo }) => {
   const cursorCssVar = {
     ...((isSet(filteredData?.shape?.customImg?.img) && filteredData?.source == "predefined") && { cursor: `url(${filteredData?.shape?.customImg?.img}), pointer` }),
     ...(filteredData?.source == "shape" && { cursor: enableCursor || !['follow', 'blob', 'dot', 'elastic'].includes(filteredData?.shape?.type) ? "auto" : "none" }),
-    ...(filteredData?.source == "customUrl" && { cursor: `url(${filteredData?.shape?.customImg?.url}), pointer` }),
+    ...((isSet(filteredData?.shape?.customImg?.url) && filteredData?.source == "customUrl") && { cursor: `url(${filteredData?.shape?.customImg?.url}), pointer` }),
   }
 
   useEffect(() => {
@@ -61,10 +61,15 @@ export default CustomCursor;
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  const cursorEl = document.getElementById('bBlocksCursorData');
+  const cursorEl = document.querySelector('#bBlocksCursorData[data-cursor]');
+  let cursorData = null;
+  try {
+    cursorData = JSON.parse(cursorEl?.dataset.cursor || 'null');
+  } catch {
+    // Settings that cannot be read: the site-wide cursor shows.
+  }
 
-  if (cursorEl) {
-    const cursorData = JSON.parse(cursorEl.dataset.cursor);
+  if (cursorData) {
     const root = createRoot(cursorEl);
     root.render(<CustomCursor cursorInfo={cursorData} />);
     cursorEl.removeAttribute('data-cursor')

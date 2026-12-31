@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { BorderBoxControl, Flex, TabPanel, TextControl, TextareaControl, ToggleControl, __experimentalToggleGroupControl as ToggleGroupControl, __experimentalToggleGroupControlOption as ToggleGroupControlOption, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { __experimentalBorderBoxControl as BorderBoxControl, Flex, TabPanel, TextControl, TextareaControl, ToggleControl, __experimentalToggleGroupControl as ToggleGroupControl, __experimentalToggleGroupControlOption as ToggleGroupControlOption, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
 import { Background, ColorControl, IconLibrary, Label, MediaArea } from '../../../../../../../bpl-tools/Components';
 

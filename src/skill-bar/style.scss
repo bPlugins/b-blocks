@@ -7,7 +7,7 @@
 		grid-template-columns: repeat(1, 1fr);
 	}
 
-	&.columns-2 .b-blocks-skill-bar-skills-grid {
+	.bBlocksSkillBarColumns-2 .b-blocks-skill-bar-skills-grid {
 		grid-template-columns: repeat(2, 1fr);
 
 		@media (max-width: 768px) {
@@ -15,7 +15,7 @@
 		}
 	}
 
-	&.columns-3 .b-blocks-skill-bar-skills-grid {
+	.bBlocksSkillBarColumns-3 .b-blocks-skill-bar-skills-grid {
 		grid-template-columns: repeat(3, 1fr);
 
 		@media (max-width: 1024px) {
@@ -27,7 +27,7 @@
 		}
 	}
 
-	&.columns-4 .b-blocks-skill-bar-skills-grid {
+	.bBlocksSkillBarColumns-4 .b-blocks-skill-bar-skills-grid {
 		grid-template-columns: repeat(4, 1fr);
 
 		@media (max-width: 1200px) {
@@ -52,30 +52,30 @@
 		}
 	}
 
-	.skill-header {
+	.bBlocksSkillBarHeader {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		margin-bottom: 1rem;
 	}
 
-	.skill-title {
+	.bBlocksSkillBarTitle {
 		font-size: 1.1rem;
 		font-weight: 600;
 		color: #333;
 	}
 
-	.skill-percentage {
+	.bBlocksSkillBarPercentage {
 		font-size: 1rem;
 		font-weight: 700;
 		color: #666;
 	}
 
-	.skill-bar-wrapper {
+	.bBlocksSkillBarWrapper {
 		position: relative;
 	}
 
-	.skill-bar-bg {
+	.bBlocksSkillBarBg {
 		height: 20px;
 		background: #f0f0f0;
 		border-radius: 10px;
@@ -92,7 +92,7 @@
 		overflow: hidden;
 	}
 
-	.skill-circular {
+	.bBlocksSkillBarCircular {
 		position: relative;
 		width: 120px;
 		height: 120px;
@@ -120,15 +120,16 @@
 	}
 
 	// Modern theme
-	&.theme-modern {
+	.bBlocksSkillBarTheme-modern {
 		.b-blocks-skill-bar-skill-item {
 			background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
 			border: 1px solid #e9ecef;
 		}
 
 		.b-blocks-skill-bar-skill-bar-fill {
-			background: linear-gradient(90deg, currentColor 0%, currentColor 100%);
-			
+			// The skill's own colour comes from Components/Common/Style.js.
+			background-color: currentColor;
+
 			&::after {
 				content: '';
 				position: absolute;
@@ -145,13 +146,13 @@
 	}
 
 	// Classic theme
-	&.theme-classic {
+	.bBlocksSkillBarTheme-classic {
 		.b-blocks-skill-bar-skill-item {
 			background: #fff;
 			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 		}
 
-		.skill-bar-bg {
+		.bBlocksSkillBarBg {
 			height: 16px;
 			background: #e0e0e0;
 			border-radius: 0;
@@ -163,67 +164,33 @@
 	}
 
 	// Gradient theme
-	&.theme-gradient {
+	.bBlocksSkillBarTheme-gradient {
 		.b-blocks-skill-bar-skill-item {
 			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 			color: #fff;
 		}
 
-		.skill-title,
-		.skill-percentage,
+		.bBlocksSkillBarTitle,
+		.bBlocksSkillBarPercentage,
 		.b-blocks-skill-bar-skill-circular-text {
 			color: #fff;
 		}
 
-		.skill-bar-bg {
+		.bBlocksSkillBarBg {
 			background: rgba(255, 255, 255, 0.2);
 		}
 
 		.b-blocks-skill-bar-skill-bar-fill {
-			background: linear-gradient(90deg, 
-				rgba(255, 255, 255, 0.8) 0%, 
-				rgba(255, 255, 255, 1) 100%);
+			background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 100%);
 		}
 
-		.skill-circular-bg {
+		.bBlocksSkillBarCircularBg {
 			stroke: rgba(255, 255, 255, 0.3);
 		}
 	}
 
-	// Customizable theme - uses inline styles from attributes
-	&.theme-customizable {
-		.b-blocks-skill-bar-skill-item {
-			// Background color applied via inline style
-		}
-
-		.skill-title {
-			// Color applied via inline style
-		}
-
-		.skill-percentage,
-		.b-blocks-skill-bar-skill-circular-text {
-			// Color applied via inline style
-		}
-
-		.skill-bar-bg {
-			// Background color applied via inline style
-		}
-
-		.b-blocks-skill-bar-skill-bar-fill {
-			// Background color applied via inline style and data attribute
-		}
-
-		.skill-circular-bg {
-			// Stroke color applied via inline style
-		}
-
-		.b-blocks-skill-bar-skill-circular-progress {
-			// Stroke color applied via inline style
-		}
-	}
-
 	// Striped template
-	&.template-striped {
+	.bBlocksSkillBarTemplate-striped {
 		.b-blocks-skill-bar-skill-bar-fill {
 			background-image: linear-gradient(
 				45deg,
@@ -247,15 +214,5 @@
 	}
 	100% {
 		background-position: 20px 0;
-	}
-}
-
-:where(.wp-block-b-blocks-skill-bar).skill-bar-block.is-visible {
-	.b-blocks-skill-bar-skill-bar-fill {
-		width: var(--b-blocks-skill-bar-skill-percentage, 0%);
-	}
-
-	.b-blocks-skill-bar-skill-circular-progress {
-		stroke-dashoffset: calc(282.6 * (1 - var(--b-blocks-skill-bar-skill-percentage, 0) / 100));
 	}
 }

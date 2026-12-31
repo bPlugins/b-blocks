@@ -311,12 +311,13 @@ class WooProductPrice {
 	/**
 	 * A CSS length: a number with px, em, rem, %, vw or vh, or nothing.
 	 *
-	 * @param mixed $value Raw value.
+	 * @param mixed $value         Raw value.
+	 * @param bool  $canBeNegative Letter spacing and a sticky offset may be below 0; a size or a padding may not.
 	 * @return string
 	 */
-	public static function sanitizeLength( $value ) {
+	public static function sanitizeLength( $value, $canBeNegative = false ) {
 		$value = is_scalar( $value ) ? trim( (string) $value ) : '';
-		return preg_match( '/^\d+(\.\d+)?(px|em|rem|%|vw|vh)?$/', $value ) ? $value : '';
+		return preg_match( $canBeNegative ? '/^-?\d+(\.\d+)?(px|em|rem|%|vw|vh)?$/' : '/^\d+(\.\d+)?(px|em|rem|%|vw|vh)?$/', $value ) ? $value : '';
 	}
 
 	/**
@@ -438,7 +439,7 @@ class WooProductPrice {
 				'textTransform'  => $pick( $typo['textTransform'] ?? '', [ 'none', 'capitalize', 'uppercase', 'lowercase' ] ),
 				'textDecoration' => $pick( $typo['textDecoration'] ?? '', [ 'auto', 'underline', 'overline', 'line-through', 'none' ] ),
 				'lineHeight'     => is_numeric( $line ) ? (float) $line : ( self::sanitizeLength( $line ) ?: null ),
-				'letterSpace'    => self::sanitizeLength( $typo['letterSpace'] ?? '' ) ?: null,
+				'letterSpace'    => self::sanitizeLength( $typo['letterSpace'] ?? '', true ) ?: null,
 			],
 			static function ( $v ) {
 				return null !== $v;

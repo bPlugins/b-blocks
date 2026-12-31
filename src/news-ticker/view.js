@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
 		const items = ticker.querySelector('.bBlocksNewsTickerItems');
 		
 		if (items) {
-			items.style.setProperty('--ticker-speed', speed + 's');
+			items.style.setProperty('--bBlocks-ticker-speed', speed + 's');
 			
 			const clone = items.cloneNode(true);
 			items.parentNode.appendChild(clone);

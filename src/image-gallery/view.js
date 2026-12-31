@@ -14,18 +14,29 @@ document.addEventListener('DOMContentLoaded', () => {
 	const galleryEls = document.querySelectorAll('.wp-block-b-blocks-image-gallery[data-attributes]');
 
 	// One lightbox for the page. Its texts are the same in every gallery, so they come from the first one.
-	const labels = JSON.parse(galleryEls[0]?.dataset?.attributes || '{}').bbTexts?.lightbox;
+	let labels;
+	try {
+		labels = JSON.parse(galleryEls[0]?.dataset?.attributes || '{}').bBlocksTexts?.lightbox;
+	} catch {
+		// Settings that can't be read: the lightbox shows its own English texts.
+	}
 	window.Peekbox?.bind('[data-peekbox="bBlockImageGalleryPreviewBtn"]', { sanitize: true, labels, toolbar: { start: ['counter'], center: [], end: ['zoom', 'slideshow', 'fullscreen', 'thumbnails', 'close'] } });
 
 	galleryEls.forEach(galleryEl => {
-		const attributes = JSON.parse(galleryEl?.dataset?.attributes);
+		try {
+			const attributes = JSON.parse(galleryEl?.dataset?.attributes);
 
-		createRoot(galleryEl).render(<>
-			<Style attributes={attributes} id={galleryEl?.id} />
+			createRoot(galleryEl).render(<>
+				<Style attributes={attributes} id={galleryEl?.id} />
 
-			<ImageGalleryFrontend attributes={attributes} id={galleryEl?.id} />
-		</>);
+				<ImageGalleryFrontend attributes={attributes} id={galleryEl?.id} />
+			</>);
 
-		galleryEl?.removeAttribute('data-attributes');
+			galleryEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });

@@ -10,15 +10,21 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const videoEls = document.querySelectorAll('.wp-block-b-blocks-whatsapp-chat[data-attributes]');
 	videoEls.forEach(videoEl => {
-		const attributes = JSON.parse(videoEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(videoEl.dataset.attributes);
 
-		createRoot(videoEl).render(<>
-			<Style attributes={attributes} id={videoEl.id} />
+			createRoot(videoEl).render(<>
+				<Style attributes={attributes} id={videoEl.id} />
 
-			<Frontend attributes={attributes} />
-		</>);
+				<Frontend attributes={attributes} />
+			</>);
 
-		videoEl?.removeAttribute('data-attributes');
+			videoEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });
 

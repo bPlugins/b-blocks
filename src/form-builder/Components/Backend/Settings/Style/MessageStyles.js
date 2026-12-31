@@ -1,4 +1,4 @@
-import {  BorderBoxControl, PanelBody, TabPanel } from "@wordpress/components";
+import {  __experimentalBorderBoxControl as BorderBoxControl, PanelBody, TabPanel } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 
 import { Background, BoxControl, ColorControl, Typography } from "../../../../../../../bpl-tools/Components";

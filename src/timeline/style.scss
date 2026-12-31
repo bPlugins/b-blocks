@@ -470,7 +470,7 @@
 // block.json; Components/Common/Style.js re-states each of them at `#id`
 // weight from the block's actual settings.
 // Progress is an overlay rather than a style of its own: a second bar over
-// the track, revealed to `--bb-tl-line-progress` (0 to 1), which view.js
+// the track, revealed to `--bBlocks-tl-line-progress` (0 to 1), which view.js
 // drives from the scroll position.
 //
 // It is clipped rather than scaled. A transform would scale the mask along
@@ -495,7 +495,7 @@
 	width: 2px;
 	background-color: #1e1e1e;
 	transform: translateX(-50%);
-	clip-path: inset(0 0 calc((1 - var(--bb-tl-line-progress, 0)) * 100%) 0);
+	clip-path: inset(0 0 calc((1 - var(--bBlocks-tl-line-progress, 0)) * 100%) 0);
 	pointer-events: none;
 }
 
@@ -512,8 +512,8 @@
 	// own — instead of replacing it.
 	-webkit-mask-image: linear-gradient(to bottom, transparent, #000);
 	mask-image: linear-gradient(to bottom, transparent, #000);
-	-webkit-mask-size: 100% calc(var(--bb-tl-line-progress, 0) * 100%);
-	mask-size: 100% calc(var(--bb-tl-line-progress, 0) * 100%);
+	-webkit-mask-size: 100% calc(var(--bBlocks-tl-line-progress, 0) * 100%);
+	mask-size: 100% calc(var(--bBlocks-tl-line-progress, 0) * 100%);
 	-webkit-mask-repeat: no-repeat;
 	mask-repeat: no-repeat;
 	-webkit-mask-position: left top;
@@ -595,8 +595,8 @@
 			&::before {
 				left: 50%;
 				right: auto;
-				top: var(--bb-tl-line-start, 17px);
-				bottom: var(--bb-tl-line-end, 17px);
+				top: var(--bBlocks-tl-line-start, 17px);
+				bottom: var(--bBlocks-tl-line-end, 17px);
 				transform: translateX(-50%);
 				width: 2px;
 				height: auto;
@@ -621,14 +621,14 @@
 
 		// Same reason: the fill is clipped along the axis it runs on.
 		&.b-blocks-timeline-progress .b-blocks-timeline-items::after {
-			clip-path: inset(0 0 calc((1 - var(--bb-tl-line-progress, 0)) * 100%) 0);
+			clip-path: inset(0 0 calc((1 - var(--bBlocks-tl-line-progress, 0)) * 100%) 0);
 		}
 
 		&.b-blocks-timeline-progress-fade .b-blocks-timeline-items::after {
 			-webkit-mask-image: linear-gradient(to bottom, transparent, #000);
 			mask-image: linear-gradient(to bottom, transparent, #000);
-			-webkit-mask-size: 100% calc(var(--bb-tl-line-progress, 0) * 100%);
-			mask-size: 100% calc(var(--bb-tl-line-progress, 0) * 100%);
+			-webkit-mask-size: 100% calc(var(--bBlocks-tl-line-progress, 0) * 100%);
+			mask-size: 100% calc(var(--bBlocks-tl-line-progress, 0) * 100%);
 		}
 
 		&.b-blocks-timeline-line-full .b-blocks-timeline-items::before,
@@ -651,7 +651,7 @@
 			&::before {
 				left: 17px;
 				right: 17px;
-				top: var(--bb-tl-line-cross, 50%);
+				top: var(--bBlocks-tl-line-cross, 50%);
 				bottom: auto;
 				transform: translateY(-50%);
 				width: auto;
@@ -810,7 +810,7 @@
 	}
 
 	.b-blocks-timeline-#{ $at }-horizontal.b-blocks-timeline-line-full .b-blocks-timeline-items::before {
-		top: var(--bb-tl-line-cross, 50%);
+		top: var(--bBlocks-tl-line-cross, 50%);
 		bottom: auto;
 		left: 0;
 		right: 0;
@@ -820,18 +820,18 @@
 	.b-blocks-timeline-#{ $at }-horizontal.b-blocks-timeline-progress .b-blocks-timeline-items::after {
 		left: 17px;
 		right: 17px;
-		top: var(--bb-tl-line-cross, 50%);
+		top: var(--bBlocks-tl-line-cross, 50%);
 		bottom: auto;
 		width: auto;
 		height: 2px;
 		transform: translateY(-50%);
-		clip-path: inset(0 calc((1 - var(--bb-tl-line-progress, 0)) * 100%) 0 0);
+		clip-path: inset(0 calc((1 - var(--bBlocks-tl-line-progress, 0)) * 100%) 0 0);
 	}
 
 	// `inset()` is physical too: the fill is clipped from the right so it grows
 	// left to right, which has to be turned around when the run itself does.
 	[dir='rtl'] .b-blocks-timeline-#{ $at }-horizontal.b-blocks-timeline-progress .b-blocks-timeline-items::after {
-		clip-path: inset(0 0 0 calc((1 - var(--bb-tl-line-progress, 0)) * 100%));
+		clip-path: inset(0 0 0 calc((1 - var(--bBlocks-tl-line-progress, 0)) * 100%));
 	}
 
 	[dir='rtl'] .b-blocks-timeline-#{ $at }-horizontal.b-blocks-timeline-progress-fade .b-blocks-timeline-items::after {
@@ -849,8 +849,8 @@
 	.b-blocks-timeline-#{ $at }-horizontal.b-blocks-timeline-progress-fade .b-blocks-timeline-items::after {
 		-webkit-mask-image: linear-gradient(to right, transparent, #000);
 		mask-image: linear-gradient(to right, transparent, #000);
-		-webkit-mask-size: calc(var(--bb-tl-line-progress, 0) * 100%) 100%;
-		mask-size: calc(var(--bb-tl-line-progress, 0) * 100%) 100%;
+		-webkit-mask-size: calc(var(--bBlocks-tl-line-progress, 0) * 100%) 100%;
+		mask-size: calc(var(--bBlocks-tl-line-progress, 0) * 100%) 100%;
 	}
 
 	.b-blocks-timeline-#{ $at }-horizontal .b-blocks-timeline-item.b-blocks-timeline-side-left {

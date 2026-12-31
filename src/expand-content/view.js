@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		createRoot(expandContentEl).render(<>
 			<Style attributes={attributes} id={expandContentEl.id} />
 
-			<ExpandContent attributes={attributes} templateContent={templateContent} />
+			<ExpandContent attributes={attributes} id={expandContentEl.id} templateContent={templateContent} />
 		</>);
 
 		expandContentEl?.removeAttribute('data-attributes');

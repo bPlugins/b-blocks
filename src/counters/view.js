@@ -17,14 +17,20 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const countersEls = document.querySelectorAll('.wp-block-b-blocks-counters[data-attributes]');
 	countersEls.forEach(countersEl => {
-		const attributes = JSON.parse(countersEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(countersEl.dataset.attributes);
 
-		// The items' ids (#counter-0…): a page can hold several of these blocks, so the short ids are only for the first one, on a site that had them before 2.2.1.
-		const itemId = true === window.bBlocksOldClassNames && countersEl === countersEls[0] ? 'counter' : `${countersEl.id}-counter`;
+			// The items' ids (#counter-0…): a page can hold several of these blocks, so the short ids are only for the first one, on a site that had them before 2.2.1.
+			const itemId = true === window.bBlocksOldClassNames && countersEl === countersEls[0] ? 'counter' : `${countersEl.id}-counter`;
 
-		createRoot(countersEl).render(<Counters attributes={attributes} countersEl={countersEl} itemId={itemId} />);
+			createRoot(countersEl).render(<Counters attributes={attributes} countersEl={countersEl} itemId={itemId} />);
 
-		countersEl?.removeAttribute('data-attributes');
+			countersEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });
 

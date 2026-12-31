@@ -9,12 +9,14 @@ import 'ace-builds/src-noconflict/theme-monokai';
  * props: webpack.config.js also gives it to bpl-tools' CustomCodeEditor, which imports react-ace.
  * Import the mode in the file that uses it: import 'ace-builds/src-noconflict/mode-css';
  */
-const AceEditor = ({ mode, value, onChange, height = '300px', width = '100%', fontSize = 14, wrapEnabled = false, setOptions = {} }) => {
+const AceEditor = ({ mode, value, onChange, onBlur, height = '300px', width = '100%', fontSize = 14, wrapEnabled = false, setOptions = {} }) => {
 	const elRef = useRef(null);
 	const editorRef = useRef(null);
 	const isSettingRef = useRef(false);
 	const onChangeRef = useRef(onChange);
 	onChangeRef.current = onChange;
+	const onBlurRef = useRef(onBlur);
+	onBlurRef.current = onBlur;
 
 	useEffect(() => {
 		const editor = ace.edit(elRef.current);
@@ -29,6 +31,7 @@ const AceEditor = ({ mode, value, onChange, height = '300px', width = '100%', fo
 		editor.session.setValue(value || '');
 		editor.navigateFileEnd();
 		editor.on('change', () => isSettingRef.current || onChangeRef.current?.(editor.getValue()));
+		editor.on('blur', () => onBlurRef.current?.());
 		editor.resize();
 
 		return () => {

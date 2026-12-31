@@ -81,7 +81,7 @@ class Templates {
 		$guard = 0;
 
 		do {
-			$response = wp_remote_get( self::api_base() . '/wp-json/gutenberg-templates/v1/blocks?' . http_build_query( [
+			$response = self::request( self::api_base() . '/wp-json/gutenberg-templates/v1/blocks?' . http_build_query( [
 				'type'     => $type,
 				'start'    => $page,
 				'end'      => $page + 1,
@@ -160,7 +160,7 @@ class Templates {
 
 		$typeName   = 'patterns' === $type ? 'patterns' : 'pages';
 		$typeFilter = $typeName . '-category';
-		$response   = wp_remote_get( self::api_base() . "/wp-json/gutenberg-templates/v1/taxonomy/taxonomies/plugin,type,{$typeFilter}?" . http_build_query( [
+		$response   = self::request( self::api_base() . "/wp-json/gutenberg-templates/v1/taxonomy/taxonomies/plugin,type,{$typeFilter}?" . http_build_query( [
 			'plugin' => 'b-blocks',
 		] ), [ 'timeout' => 15, 'user-agent' => 'bBlocks/' . B_BLOCKS_VERSION ] );
 
@@ -244,7 +244,7 @@ class Templates {
 				$matches = [];
 				$apiPage = 0;
 				do {
-					$response = wp_remote_get( self::api_base() . '/wp-json/gutenberg-templates/v1/blocks?' . http_build_query( $query + [
+					$response = self::request( self::api_base() . '/wp-json/gutenberg-templates/v1/blocks?' . http_build_query( $query + [
 						'start'  => $apiPage,
 						'end'    => $apiPage + 1,
 						'limit'  => 100,
@@ -287,7 +287,7 @@ class Templates {
 
 				$items = [];
 				for ( $apiPage = intdiv( $first, $limit ); $apiPage <= intdiv( $last, $limit ); $apiPage++ ) {
-					$response = wp_remote_get( self::api_base() . '/wp-json/gutenberg-templates/v1/blocks?' . http_build_query( $query + [
+					$response = self::request( self::api_base() . '/wp-json/gutenberg-templates/v1/blocks?' . http_build_query( $query + [
 						'start'  => $apiPage,
 						'end'    => $apiPage + 1,
 						'limit'  => $limit,
@@ -352,7 +352,7 @@ class Templates {
 				$matches = [];
 				$apiPage = 0;
 				do {
-					$response = wp_remote_get( self::api_base() . '/wp-json/gutenberg-templates/v1/blocks?' . http_build_query( $query + [
+					$response = self::request( self::api_base() . '/wp-json/gutenberg-templates/v1/blocks?' . http_build_query( $query + [
 						'start'  => $apiPage,
 						'end'    => $apiPage + 1,
 						'limit'  => 100,
@@ -381,7 +381,7 @@ class Templates {
 			$position = $id ? array_search( $id, $matches, true ) : false;
 			$content  = '';
 			if ( false !== $position ) {
-				$response = wp_remote_get( self::api_base() . '/wp-json/gutenberg-templates/v1/blocks?' . http_build_query( $query + [
+				$response = self::request( self::api_base() . '/wp-json/gutenberg-templates/v1/blocks?' . http_build_query( $query + [
 					'start'  => $position,
 					'end'    => $position + 1,
 					'limit'  => 1,
@@ -491,6 +491,24 @@ class Templates {
 		if ( ! \BBlocksSettings::templateConsent() ) {
 			wp_send_json_error( __( 'The Template Library is not connected.', 'b-blocks' ) );
 		}
+	}
+
+	/**
+	 * A request to the pattern library. When it cannot be reached, the next ones fail at once for 30 seconds, so the
+	 * window does not wait up to 20 seconds for each of them.
+	 */
+	private static function request( $url, $args ) {
+		$error = get_transient( 'bblocks_tpl_down' );
+		if ( $error ) {
+			return new \WP_Error( 'bblocks_tpl_down', $error );
+		}
+
+		$response = wp_remote_get( $url, $args );
+		if ( is_wp_error( $response ) ) {
+			set_transient( 'bblocks_tpl_down', $response->get_error_message(), 30 );
+		}
+
+		return $response;
 	}
 
 	/**

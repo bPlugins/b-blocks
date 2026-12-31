@@ -11,14 +11,20 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const listsEls = document.querySelectorAll('.wp-block-b-blocks-list[data-attributes]');
 	listsEls.forEach(listEl => {
-		const attributes = JSON.parse(listEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(listEl.dataset.attributes);
 
-		createRoot(listEl).render(<>
-			<Style attributes={attributes} id={listEl.id} />
+			createRoot(listEl).render(<>
+				<Style attributes={attributes} id={listEl.id} />
 
-			<Frontend attributes={attributes} />
-		</>);
+				<Frontend attributes={attributes} />
+			</>);
 
-		listEl?.removeAttribute('data-attributes');
+			listEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });

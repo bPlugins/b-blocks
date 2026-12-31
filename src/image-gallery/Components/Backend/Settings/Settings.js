@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { withSelect } from '@wordpress/data';
 import { BlockControls, InspectorControls } from '@wordpress/block-editor';
-import { BorderBoxControl, Flex, PanelBody, RangeControl, PanelRow, SelectControl, TabPanel, ToggleControl, __experimentalUnitControl as UnitControl, Notice } from '@wordpress/components';
+import { __experimentalBorderBoxControl as BorderBoxControl, Flex, PanelBody, RangeControl, PanelRow, SelectControl, TabPanel, ToggleControl, __experimentalUnitControl as UnitControl, Notice } from '@wordpress/components';
 
 import { Label, ColorControl, Device, BtnGroup, Typography, MediaEditControl, HelpPanel, Background, BoxControl, ShadowControl as BoxShadowControl } from '../../../../../../bpl-tools/Components';
 import { BorderControl, SpaceControl, ShadowControl } from '../../../../../../bpl-tools/Components/Deprecated';

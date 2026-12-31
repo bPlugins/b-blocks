@@ -8,7 +8,7 @@ import { clearFeedCache } from '../../../../utils/fetch';
 import { Flex } from '@wordpress/components';
 
 /**
- * The access token is configured globally in Dashboard → Settings → API Integrations.
+ * The access token is configured globally in bBlocks → Settings → Integration.
  * It is never stored in the block attributes or exposed on a published page.
  */
 

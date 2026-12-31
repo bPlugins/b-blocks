@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { BorderBoxControl, Flex, PanelBody } from '@wordpress/components';
+import { __experimentalBorderBoxControl as BorderBoxControl, Flex, PanelBody } from '@wordpress/components';
 
 import { Background, BoxControl, ColorControl, Device, Typography } from '../../../../../../../bpl-tools/Components';
 

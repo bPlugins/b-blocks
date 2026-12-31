@@ -2,7 +2,7 @@ import { PanelBody, Flex, __experimentalToggleGroupControl as ToggleGroupControl
 import { BoxControl, ColorControl, Device, ShadowControl, Typography, Background } from '../../../../../../bpl-tools/Components';
 import { __ } from '@wordpress/i18n';
 import { useState } from 'react';
-import { BorderBoxControl } from '@wordpress/components';
+import { __experimentalBorderBoxControl as BorderBoxControl } from '@wordpress/components';
 import { RangeControl } from '@wordpress/components';
 
 const Style = (props) => {

@@ -53,7 +53,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
             }
 
             ${innerBlockSl}.is-clamped{
-                ${isValidCSS('max-height', layout.previewHeight)}
+                ${isValidCSS('max-height', layout.previewHeight || '200px')}
             }
 
             ${innerBlockSl}.is-clamped::after{

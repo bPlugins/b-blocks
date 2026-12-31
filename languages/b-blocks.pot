@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T08:26:16+00:00\n"
+"POT-Creation-Date: 2026-12-31T08:33:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: b-blocks\n"
@@ -18,7 +18,7 @@ msgstr ""
 #: build/admin-dashboard.js:59
 #: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 #: build/instagram/view.js:1
 msgid "None"
 msgstr ""
@@ -229,13 +229,13 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:60
-#: build/cursor/settings.js:5
+#: build/cursor/settings.js:4
 msgid "Border Color"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:60
-#: build/cursor/settings.js:5
+#: build/cursor/settings.js:4
 msgid "Border Width"
 msgstr ""
 
@@ -369,6 +369,11 @@ msgid "Steps Guide"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:67
+msgid "bBlocks Pro adds 15 blocks, more options for the free blocks and more templates."
+msgstr ""
+
+#: build/index.js:1
 #: build/admin-dashboard.js:8
 msgid "Cursor and Click Effects"
 msgstr ""
@@ -463,7 +468,7 @@ msgstr ""
 #: build/admin-dashboard.js:59
 #: build/admin-dashboard.js:60
 #: build/cursor/settings.js:2
-#: build/cursor/settings.js:6
+#: build/cursor/settings.js:5
 msgid "Effect Type"
 msgstr ""
 
@@ -495,13 +500,12 @@ msgstr ""
 #: build/admin-dashboard.js:59
 #: build/admin-dashboard.js:60
 #: build/cursor/settings.js:5
-#: build/cursor/settings.js:6
 msgid "Easing"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:60
-#: build/cursor/settings.js:6
+#: build/cursor/settings.js:5
 msgid "Starburst Size"
 msgstr ""
 
@@ -509,9 +513,9 @@ msgstr ""
 #: build/admin-dashboard.js:35
 #: build/admin-dashboard.js:59
 #: build/admin-dashboard.js:60
+#: build/cursor/settings.js:3
 #: build/cursor/settings.js:4
 #: build/cursor/settings.js:5
-#: build/cursor/settings.js:6
 msgid "Color"
 msgstr ""
 
@@ -519,7 +523,6 @@ msgstr ""
 #: build/admin-dashboard.js:59
 #: build/admin-dashboard.js:60
 #: build/cursor/settings.js:5
-#: build/cursor/settings.js:6
 msgid "Duration (s)"
 msgstr ""
 
@@ -531,7 +534,7 @@ msgid "Effect Style"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:61
+#: build/admin-dashboard.js:60
 #: build/cursor/settings.js:5
 msgid "Enable Default Cursor"
 msgstr ""
@@ -552,9 +555,9 @@ msgstr ""
 #: build/blockquote/view.js:3
 #: build/cursor/settings.js:5
 #: build/infographic/view.js:1
-#: build/table-of-content/view.js:3
+#: build/table-of-content/view.js:2
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Circle"
 msgstr ""
 
@@ -564,9 +567,9 @@ msgstr ""
 #: build/cursor/settings.js:5
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
-#: build/table-of-content/view.js:3
+#: build/table-of-content/view.js:2
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Square"
 msgstr ""
 
@@ -584,7 +587,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:61
-#: build/cursor/settings.js:6
+#: build/cursor/settings.js:5
 msgid "Select Cursor Source"
 msgstr ""
 
@@ -603,37 +606,37 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:60
-#: build/cursor/settings.js:5
+#: build/cursor/settings.js:4
 msgid "Follow Cursor"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:60
-#: build/cursor/settings.js:5
+#: build/cursor/settings.js:4
 msgid "Inner Cursor"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:60
-#: build/cursor/settings.js:5
+#: build/cursor/settings.js:4
 msgid "Blob Size"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:60
-#: build/cursor/settings.js:5
+#: build/cursor/settings.js:4
 msgid "Blob Color"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:60
-#: build/cursor/settings.js:5
+#: build/cursor/settings.js:4
 msgid "Cursor Size"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:60
-#: build/cursor/settings.js:5
+#: build/cursor/settings.js:4
 msgid "Cursor Color"
 msgstr ""
 
@@ -649,9 +652,9 @@ msgstr ""
 #: build/admin-dashboard.js:60
 #: build/admin-dashboard.js:61
 #: build/cursor/settings.js:2
-#: build/cursor/settings.js:6
+#: build/cursor/settings.js:5
 #: build/infographic/view.js:1
-#: build/td-viewer/view.js:2
+#: build/td-viewer/view.js:1
 msgid "Default"
 msgstr ""
 
@@ -815,7 +818,7 @@ msgstr ""
 #: build/data-table/render.php:23
 #: build/image-gallery/render.php:33
 #: build/admin-dashboard.js:66
-#: build/audio-player/view.js:4
+#: build/audio-player/view.js:3
 msgid "Previous"
 msgstr ""
 
@@ -832,7 +835,7 @@ msgstr ""
 #: build/image-gallery/render.php:34
 #: includes/blocks/woo-product-grid/WooProductGrid.php:1957
 #: build/admin-dashboard.js:67
-#: build/audio-player/view.js:4
+#: build/audio-player/view.js:3
 msgid "Next"
 msgstr ""
 
@@ -863,7 +866,7 @@ msgstr ""
 
 #: build/index.js:1
 #: includes/blocks/form/Entries.php:250
-#: build/admin-dashboard.js:62
+#: build/admin-dashboard.js:61
 msgid "Form Submissions"
 msgstr ""
 
@@ -895,7 +898,7 @@ msgstr ""
 #: build/image-gallery/render.php:11
 #: includes/blocks/woo-product-grid/WooProductGrid.php:1046
 #: build/admin-dashboard.js:63
-#: build/template-library.js:3
+#: build/template-library.js:2
 msgid "All"
 msgstr ""
 
@@ -1094,7 +1097,7 @@ msgid "Loading integrations…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:37
+#: build/admin-dashboard.js:38
 msgid "Could not validate this key"
 msgstr ""
 
@@ -1162,6 +1165,7 @@ msgid "Remove"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:38
 #: build/admin-dashboard.js:40
 msgid "Saved. Leave empty to keep it."
 msgstr ""
@@ -1194,13 +1198,13 @@ msgstr ""
 #: build/index.js:1
 #: build/data-table/render.php:57
 #: build/admin-dashboard.js:41
-#: build/mailto/view.js:7
+#: build/mailto/view.js:6
 msgid "Copy"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:41
-#: build/mailto/view.js:7
+#: build/mailto/view.js:6
 msgid "Copied!"
 msgstr ""
 
@@ -1378,7 +1382,7 @@ msgid "Skip the stylesheet of every block that is not on the current page, inste
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:45
+#: build/admin-dashboard.js:44
 msgid "Inactive: your theme is a classic theme. There the page content is printed after the <head>, so block stylesheets would arrive late and the page would flash unstyled. WordPress 6.9 and newer already load only the block CSS a page uses in classic themes, so nothing is lost."
 msgstr ""
 
@@ -1954,7 +1958,7 @@ msgid "Remove the oEmbed discovery links (which let other sites embed your posts
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:46
+#: build/admin-dashboard.js:45
 msgid "Disable Dashicons on frontend"
 msgstr ""
 
@@ -2482,7 +2486,7 @@ msgid "Video"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:30
+#: build/admin-dashboard.js:29
 msgid "Image Comparison"
 msgstr ""
 
@@ -2563,7 +2567,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:30
-#: build/chart/view.js:2
+#: build/chart/view.js:1
 msgid "Chart"
 msgstr ""
 
@@ -2950,7 +2954,7 @@ msgid "Template Library"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:33
+#: build/admin-dashboard.js:34
 msgid "In the editor toolbar, click the <strong>Template Library</strong> button to browse ready-made pages and sections. An administrator connects the library the first time."
 msgstr ""
 
@@ -3135,7 +3139,7 @@ msgid "Choose Your Image Source"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Image"
 msgstr ""
 
@@ -3201,7 +3205,7 @@ msgid "Margin"
 msgstr ""
 
 #: build/index.js:1
-#: build/td-viewer/view.js:2
+#: build/td-viewer/view.js:1
 msgid "Animation"
 msgstr ""
 
@@ -3331,9 +3335,9 @@ msgstr ""
 #: build/blockquote/view.js:3
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Left"
 msgstr ""
 
@@ -3341,7 +3345,7 @@ msgstr ""
 #: build/blockquote/view.js:3
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 msgid "Center"
 msgstr ""
 
@@ -3349,9 +3353,9 @@ msgstr ""
 #: build/blockquote/view.js:3
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Right"
 msgstr ""
 
@@ -3374,7 +3378,7 @@ msgstr ""
 #: build/blockquote/view.js:3
 #: build/infographic/view.js:1
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Rounded"
 msgstr ""
 
@@ -3383,7 +3387,7 @@ msgid "Bounce"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Pulse"
 msgstr ""
 
@@ -3412,7 +3416,7 @@ msgid "Infinite"
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 msgid "Number"
 msgstr ""
 
@@ -3535,6 +3539,8 @@ msgid "Background"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
 msgid "Border"
 msgstr ""
 
@@ -3581,23 +3587,22 @@ msgid "Tabs Title"
 msgstr ""
 
 #: build/index.js:1
-#: build/blockquote/view.js:3
+#: build/blockquote/view.js:2
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "General"
 msgstr ""
 
 #: build/index.js:1
 #: build/blockquote/view.js:3
 #: build/infographic/view.js:1
-#: build/infographic/view.js:2
 #: build/instagram/view.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Style"
 msgstr ""
 
@@ -3614,7 +3619,7 @@ msgid "Alert Settings"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:35
+#: build/admin-dashboard.js:36
 #: build/cursor/settings.js:4
 msgid "Type:"
 msgstr ""
@@ -3696,7 +3701,7 @@ msgid "Animate text:"
 msgstr ""
 
 #: build/index.js:1
-#: build/lottie-player/view.js:30
+#: build/lottie-player/view.js:29
 msgid "Loop"
 msgstr ""
 
@@ -3736,7 +3741,7 @@ msgstr ""
 #: build/admin-dashboard.js:35
 #: build/admin-dashboard.js:36
 #: build/cursor/settings.js:3
-#: build/cursor/settings.js:5
+#: build/cursor/settings.js:4
 msgid "Color:"
 msgstr ""
 
@@ -3749,17 +3754,17 @@ msgid "Swing"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Wobble"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Flip"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Fade In"
 msgstr ""
 
@@ -3804,7 +3809,7 @@ msgid "Fade In Right Big"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Bounce In"
 msgstr ""
 
@@ -3849,7 +3854,7 @@ msgid "Rotate In Down Right"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Roll In"
 msgstr ""
 
@@ -4031,7 +4036,7 @@ msgid "The track list is used by the Playlist and Coverflow themes. Other themes
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:6
+#: build/audio-player/view.js:5
 msgid "Track"
 msgstr ""
 
@@ -4060,18 +4065,18 @@ msgid "Skip seconds"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:4
+#: build/audio-player/view.js:3
 msgid "Restart"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:4
+#: build/audio-player/view.js:3
 #: build/lottie-player/view.js:29
 msgid "Stop"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:4
+#: build/audio-player/view.js:3
 msgid "Repeat"
 msgstr ""
 
@@ -4267,13 +4272,13 @@ msgid "Download audio"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:4
+#: build/audio-player/view.js:3
 #: build/lottie-player/view.js:29
 msgid "Pause"
 msgstr ""
 
 #: build/index.js:1
-#: build/audio-player/view.js:4
+#: build/audio-player/view.js:3
 #: build/lottie-player/view.js:29
 msgid "Play"
 msgstr ""
@@ -4300,7 +4305,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/audio-player/view.js:5
-#: build/audio-player/view.js:6
 msgid "Audio player"
 msgstr ""
 
@@ -4332,9 +4336,9 @@ msgstr ""
 #: build/blockquote/view.js:3
 #: build/infographic/view.js:1
 #: build/instagram/view.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Advanced"
 msgstr ""
 
@@ -4643,12 +4647,14 @@ msgid "Prefix Type"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
 msgid "Text"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
-#: build/process-steps/view.js:3
+#: build/infographic/view.js:1
+#: build/process-steps/view.js:2
 msgid "Icon"
 msgstr ""
 
@@ -4750,13 +4756,13 @@ msgstr ""
 
 #: build/index.js:1
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Vertical"
 msgstr ""
 
 #: build/index.js:1
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Horizontal"
 msgstr ""
 
@@ -4874,7 +4880,7 @@ msgid "Tooltip Text:"
 msgstr ""
 
 #: build/index.js:1
-msgid "If you want to add tooltip on button, type text rather then leave empty."
+msgid "Type a text to show a tooltip on the button. Leave it empty for no tooltip."
 msgstr ""
 
 #: build/index.js:1
@@ -4910,7 +4916,7 @@ msgid "X Large"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Fade"
 msgstr ""
 
@@ -4947,7 +4953,7 @@ msgid "Flip Right"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 #: build/instagram/view.js:1
 msgid "Zoom In"
 msgstr ""
@@ -5025,7 +5031,7 @@ msgid "Title Position:"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Content"
 msgstr ""
 
@@ -5465,7 +5471,7 @@ msgid "Star"
 msgstr ""
 
 #: build/index.js:1
-#: build/chart/view.js:2
+#: build/chart/view.js:1
 msgid "Download Chart"
 msgstr ""
 
@@ -5897,6 +5903,11 @@ msgid "Scroll horizontally to see all columns."
 msgstr ""
 
 #: build/index.js:1
+#: build/comparison-table/view.js:3
+msgid "Features"
+msgstr ""
+
+#: build/index.js:1
 #: build/comparison-table/render.php:12
 #: build/comparison-table/view.js:10
 msgid "Feature comparison across plans"
@@ -6169,27 +6180,27 @@ msgstr ""
 
 #: build/index.js:1
 #: build/infographic/view.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Dotted"
 msgstr ""
 
 #: build/index.js:1
 #: build/infographic/view.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Dashed"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:35
+#: build/admin-dashboard.js:36
 #: build/cursor/settings.js:4
 #: build/infographic/view.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Solid"
 msgstr ""
 
@@ -6305,7 +6316,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:61
-#: build/cursor/settings.js:6
+#: build/cursor/settings.js:5
 msgid "Customizable Shape"
 msgstr ""
 
@@ -6773,7 +6784,7 @@ msgstr ""
 #: build/index.js:1
 #: build/infographic/view.js:1
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Double"
 msgstr ""
 
@@ -7144,6 +7155,8 @@ msgid "Sort Elements:"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
 msgid "Heading"
 msgstr ""
 
@@ -7236,7 +7249,7 @@ msgid "Hover Animation"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 #: build/instagram/view.js:1
 msgid "Rotate"
 msgstr ""
@@ -7312,7 +7325,7 @@ msgid "Set to 0 to snap instantly. The animation is also disabled automatically 
 msgstr ""
 
 #: build/index.js:1
-msgid "Collapsed Preview Height (px)"
+msgid "Collapsed Preview Height"
 msgstr ""
 
 #: build/index.js:1
@@ -7517,19 +7530,15 @@ msgid "Flip Box"
 msgstr ""
 
 #: build/index.js:1
-msgid "Cloudflare Turnstile check appears here"
-msgstr ""
-
-#: build/index.js:1
 msgid "Google reCAPTCHA checkbox appears here"
 msgstr ""
 
 #: build/index.js:1
-msgid "Preview could not load"
+msgid "Cloudflare Turnstile check appears here"
 msgstr ""
 
 #: build/index.js:1
-msgid "Captcha preview"
+msgid "Preview could not load"
 msgstr ""
 
 #: build/index.js:1
@@ -7989,7 +7998,7 @@ msgid "Save entries"
 msgstr ""
 
 #: build/index.js:1
-msgid "Keep every submission in bBlocks → Entries."
+msgid "Keep every submission in bBlocks → Submissions."
 msgstr ""
 
 #: build/index.js:1
@@ -8278,7 +8287,7 @@ msgid "Add your GIPHY API key in "
 msgstr ""
 
 #: build/index.js:1
-msgid "Dashboard → Settings → API Integrations"
+msgid "bBlocks → Settings → Integration"
 msgstr ""
 
 #: build/index.js:1
@@ -8561,13 +8570,13 @@ msgstr ""
 
 #: build/index.js:1
 #: build/image-gallery/render.php:17
-#: includes/blocks/woo-product-images/WooProductImages.php:694
+#: includes/blocks/woo-product-images/WooProductImages.php:697
 msgid "Previous image"
 msgstr ""
 
 #: build/index.js:1
 #: build/image-gallery/render.php:18
-#: includes/blocks/woo-product-images/WooProductImages.php:695
+#: includes/blocks/woo-product-images/WooProductImages.php:698
 msgid "Next image"
 msgstr ""
 
@@ -8744,7 +8753,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/image-gallery/render.php:35
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Zoom"
 msgstr ""
 
@@ -9376,37 +9385,37 @@ msgid "Heading Tag"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Spread"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Spin In"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Drop In"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Flip In"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Blur In"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Swing In"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Unfold"
 msgstr ""
 
@@ -9416,64 +9425,62 @@ msgid "Click"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "On page load"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "When scrolled into view"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Every time it scrolls into view"
 msgstr ""
 
 #: build/index.js:1
 #: build/infographic/view.js:1
-#: build/infographic/view.js:2
 msgid "Clockwise"
 msgstr ""
 
 #: build/index.js:1
 #: build/infographic/view.js:1
-#: build/infographic/view.js:2
 msgid "Anti-clockwise"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "From Top Both Ways"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "From Bottom Both Ways"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Random"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Slide Up"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Slide Sideways"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 msgid "Grow"
 msgstr ""
 
 #: build/index.js:1
-#: build/infographic/view.js:2
+#: build/infographic/view.js:1
 #: build/instagram/view.js:1
 msgid "Lift"
 msgstr ""
@@ -10348,7 +10355,7 @@ msgstr ""
 #: build/index.js:1
 #: build/instagram/render.php:14
 #: includes/blocks/woo-product-grid/WooProductGrid.php:1037
-#: build/instagram/view.js:3
+#: build/instagram/view.js:2
 #: build/template-library.js:5
 msgid "Load More"
 msgstr ""
@@ -10560,13 +10567,13 @@ msgid "Follow On Instagram"
 msgstr ""
 
 #: build/index.js:1
-#: build/instagram/view.js:3
+#: build/instagram/view.js:2
 msgid "No posts to show yet."
 msgstr ""
 
 #: build/index.js:1
 #: build/instagram/view.js:1
-#: build/instagram/view.js:3
+#: build/instagram/view.js:2
 msgid "Instagram caption preview text with #hashtags"
 msgstr ""
 
@@ -10579,27 +10586,27 @@ msgstr ""
 #: build/image-gallery/render.php:32
 #: build/off-canvas/render.php:16
 #: includes/blocks/document-embed/DocumentEmbedHandler.php:30
-#: includes/blocks/woo-product-images/WooProductImages.php:698
+#: includes/blocks/woo-product-images/WooProductImages.php:701
 #: build/admin-dashboard.js:54
 #: build/instagram/view.js:2
-#: build/mailto/view.js:7
+#: build/mailto/view.js:6
 #: build/social-share/view.js:4
-#: build/template-library.js:4
+#: build/template-library.js:5
 msgid "Close"
 msgstr ""
 
 #: build/index.js:1
-#: build/instagram/view.js:3
+#: build/instagram/view.js:2
 msgid "Previous post"
 msgstr ""
 
 #: build/index.js:1
-#: build/instagram/view.js:3
+#: build/instagram/view.js:2
 msgid "Next post"
 msgstr ""
 
 #: build/index.js:1
-#: build/instagram/view.js:3
+#: build/instagram/view.js:2
 msgid "View on Instagram"
 msgstr ""
 
@@ -10988,7 +10995,7 @@ msgid "Animation controls"
 msgstr ""
 
 #: build/index.js:1
-#: build/lottie-player/view.js:30
+#: build/lottie-player/view.js:29
 msgid "Animation position"
 msgstr ""
 
@@ -11047,22 +11054,22 @@ msgid "Gmail in browser"
 msgstr ""
 
 #: build/index.js:1
-#: build/mailto/view.js:7
+#: build/mailto/view.js:6
 msgid "Outlook in browser"
 msgstr ""
 
 #: build/index.js:1
-#: build/mailto/view.js:7
+#: build/mailto/view.js:6
 msgid "Yahoo in browser"
 msgstr ""
 
 #: build/index.js:1
-#: build/mailto/view.js:7
+#: build/mailto/view.js:6
 msgid "Default email app"
 msgstr ""
 
 #: build/index.js:1
-#: build/mailto/view.js:7
+#: build/mailto/view.js:6
 msgid "Compose new email with"
 msgstr ""
 
@@ -11095,6 +11102,8 @@ msgid "Video Poster"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
 msgid "Muted"
 msgstr ""
 
@@ -11771,7 +11780,7 @@ msgid "Button Align:"
 msgstr ""
 
 #: build/index.js:1
-#: build/posts/view.js:8
+#: build/posts/view.js:7
 #, js-format
 msgid "Comments of %s"
 msgstr ""
@@ -11947,7 +11956,7 @@ msgid "No steps yet. Add the first one from the sidebar."
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:9
+#: build/process-steps/view.js:8
 msgid "Process steps"
 msgstr ""
 
@@ -12048,32 +12057,32 @@ msgid "Description Color"
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:9
+#: build/process-steps/view.js:8
 msgid "No steps to display."
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 msgid "Paragraph"
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 msgid "Classic — clean cards, blue accent"
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 msgid "Modern — gradient badges, soft shadow"
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 msgid "Minimal — borderless, dotted connectors"
 msgstr ""
 
 #: build/index.js:1
-#: build/process-steps/view.js:3
+#: build/process-steps/view.js:2
 msgid "Bold — high-contrast dark badges"
 msgstr ""
 
@@ -12242,17 +12251,66 @@ msgid "Waves Opacity"
 msgstr ""
 
 #: build/index.js:1
+msgid "Add Skill"
+msgstr ""
+
+#: build/index.js:1
 msgid "Theme & Layout"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:35
+msgid "Progress Bar Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bar Progress Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bar Remaining/Background Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Individual Skill Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Select Skill"
+msgstr ""
+
+#. %d: number of the skill
+#: build/index.js:1
+msgid "Skill %d"
+msgstr ""
+
+#: build/index.js:1
+msgid "Skill Title"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:36
 #: build/cursor/settings.js:4
 msgid "Gradient"
 msgstr ""
 
 #: build/index.js:1
+msgid "Percentage"
+msgstr ""
+
+#: build/index.js:1
 msgid "Customizable"
+msgstr ""
+
+#: build/index.js:1
+msgid "Progress Bar Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Individual skill colors are overridden by the Customizable theme settings above."
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove This Skill"
 msgstr ""
 
 #: build/index.js:1
@@ -12289,55 +12347,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Percentage Number Color"
-msgstr ""
-
-#: build/index.js:1
-msgid "Progress Bar Colors"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bar Progress Color"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bar Remaining/Background Color"
-msgstr ""
-
-#: build/index.js:1
-msgid "Individual Skill Settings"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select Skill"
-msgstr ""
-
-#. %d: number of the skill
-#: build/index.js:1
-msgid "Skill %d"
-msgstr ""
-
-#: build/index.js:1
-msgid "Skill Title"
-msgstr ""
-
-#: build/index.js:1
-msgid "Percentage"
-msgstr ""
-
-#: build/index.js:1
-msgid "Progress Bar Color"
-msgstr ""
-
-#: build/index.js:1
-msgid "Individual skill colors are overridden by the Customizable theme settings above."
-msgstr ""
-
-#: build/index.js:1
-msgid "Remove This Skill"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add Skill"
 msgstr ""
 
 #: build/index.js:1
@@ -12745,7 +12754,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Alternate"
 msgstr ""
 
@@ -12845,57 +12854,57 @@ msgid "Square Caret Up"
 msgstr ""
 
 #: build/index.js:1
-#: build/table-of-content/view.js:3
+#: build/table-of-content/view.js:2
 msgid "Dot Circle"
 msgstr ""
 
 #: build/index.js:1
-#: build/table-of-content/view.js:3
+#: build/table-of-content/view.js:2
 msgid "Chevron Down"
 msgstr ""
 
 #: build/index.js:1
-#: build/table-of-content/view.js:3
+#: build/table-of-content/view.js:2
 msgid "Circle Chevron Down"
 msgstr ""
 
 #: build/index.js:1
-#: build/table-of-content/view.js:3
+#: build/table-of-content/view.js:2
 msgid "Angle Down"
 msgstr ""
 
 #: build/index.js:1
-#: build/table-of-content/view.js:3
+#: build/table-of-content/view.js:2
 msgid "Angle Double Down"
 msgstr ""
 
 #: build/index.js:1
-#: build/table-of-content/view.js:3
+#: build/table-of-content/view.js:2
 msgid "Caret Down"
 msgstr ""
 
 #: build/index.js:1
-#: build/table-of-content/view.js:3
+#: build/table-of-content/view.js:2
 msgid "Square Caret Down"
 msgstr ""
 
 #: build/index.js:1
-#: build/table-of-content/view.js:3
+#: build/table-of-content/view.js:2
 msgid "Chevron Up"
 msgstr ""
 
 #: build/index.js:1
-#: build/table-of-content/view.js:3
+#: build/table-of-content/view.js:2
 msgid "Circle Chevron Up"
 msgstr ""
 
 #: build/index.js:1
-#: build/table-of-content/view.js:3
+#: build/table-of-content/view.js:2
 msgid "Angle Up"
 msgstr ""
 
 #: build/index.js:1
-#: build/table-of-content/view.js:3
+#: build/table-of-content/view.js:2
 msgid "Angle Double Up"
 msgstr ""
 
@@ -13221,7 +13230,7 @@ msgid "Poster Background:"
 msgstr ""
 
 #: build/index.js:1
-#: build/td-viewer/view.js:2
+#: build/td-viewer/view.js:1
 msgid "Fullscreen"
 msgstr ""
 
@@ -13236,7 +13245,7 @@ msgid "Download 3D model"
 msgstr ""
 
 #: build/index.js:1
-#: build/td-viewer/view.js:2
+#: build/td-viewer/view.js:1
 msgid "Variant"
 msgstr ""
 
@@ -13734,54 +13743,54 @@ msgstr ""
 
 #: build/index.js:1
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Describe what happened at this point on the timeline."
 msgstr ""
 
 #: build/index.js:1
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "First milestone"
 msgstr ""
 
 #: build/index.js:1
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Second milestone"
 msgstr ""
 
 #: build/index.js:1
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Third milestone"
 msgstr ""
 
 #: build/index.js:1
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Between markers"
 msgstr ""
 
 #: build/index.js:1
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Full length"
 msgstr ""
 
 #: build/index.js:1
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Diamond"
 msgstr ""
 
 #: build/index.js:1
 #: build/timeline-item/view.js:2
-#: build/timeline/view.js:3
+#: build/timeline/view.js:2
 msgid "Hexagon"
 msgstr ""
 
 #: build/index.js:1
-#: build/toggle-content/render.php:30
+#: build/toggle-content/render.php:31
 msgid "Toggle content"
 msgstr ""
 
@@ -14027,7 +14036,7 @@ msgid "Enter the WooCommerce product ID, or leave empty to use the product of th
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:815
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:816
 msgid "Add to Cart"
 msgstr ""
 
@@ -14100,8 +14109,8 @@ msgid "View Cart Text"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:817
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:889
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:818
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:890
 msgid "View cart"
 msgstr ""
 
@@ -14150,7 +14159,7 @@ msgid "For a moment after adding. Left empty, the hover colours are used."
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:890
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:891
 msgid "Quantity"
 msgstr ""
 
@@ -14279,22 +14288,22 @@ msgid "Buy product"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:887
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:888
 msgid "Add to cart"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:891
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:892
 msgid "Decrease quantity"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:892
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:893
 msgid "Increase quantity"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:837
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:838
 msgid "This product is currently unavailable."
 msgstr ""
 
@@ -14906,40 +14915,40 @@ msgid "No product here: on this page the block shows nothing. Use it in the Sing
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-images/WooProductImages.php:689
+#: includes/blocks/woo-product-images/WooProductImages.php:692
 msgid "Product images"
 msgstr ""
 
 #. 1: image number, 2: number of images.
 #. translators: 1: image number, 2: number of images.
 #: build/index.js:1
-#: includes/blocks/woo-product-images/WooProductImages.php:691
+#: includes/blocks/woo-product-images/WooProductImages.php:694
 #, php-format
 msgid "View image %1$s of %2$s"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-images/WooProductImages.php:692
+#: includes/blocks/woo-product-images/WooProductImages.php:695
 msgid "Previous images"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-images/WooProductImages.php:693
+#: includes/blocks/woo-product-images/WooProductImages.php:696
 msgid "Next images"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-images/WooProductImages.php:696
+#: includes/blocks/woo-product-images/WooProductImages.php:699
 msgid "View full size"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-images/WooProductImages.php:697
+#: includes/blocks/woo-product-images/WooProductImages.php:700
 msgid "Product image viewer"
 msgstr ""
 
 #: build/index.js:1
-#: includes/blocks/woo-product-images/WooProductImages.php:699
+#: includes/blocks/woo-product-images/WooProductImages.php:702
 msgid "Sale!"
 msgstr ""
 
@@ -15651,12 +15660,22 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:13
+msgid "Compare"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:13
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:13
 msgid "Want the Pro features?"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:13
-msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgid "Upgrade to Pro for the features marked Pro and priority support, backed by a 14-day money-back guarantee."
 msgstr ""
 
 #: build/index.js:1
@@ -15779,16 +15798,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin-dashboard.js:13
 msgid "one-time"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:13
-msgid "Compare"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:13
-msgid "Free vs Pro at a glance"
 msgstr ""
 
 #: build/index.js:1
@@ -16087,7 +16096,7 @@ msgid "Data will be preserved on uninstall"
 msgstr ""
 
 #: build/index.js:1
-#: includes/Dashboard.php:108
+#: includes/Dashboard.php:111
 #: build/admin-dashboard.js:54
 msgid "Dismiss"
 msgstr ""
@@ -16146,11 +16155,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:52
-msgid "All tracking and analytics data"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:52
 msgid "Manage plugin preferences"
 msgstr ""
 
@@ -16165,26 +16169,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin-dashboard.js:19
 msgid "Release Notes(Changelog)..."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:19
-msgid "Watch Tutorial (opens in a new tab)"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:19
-msgid "Watch Tutorial"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:18
-msgid "Getting Started"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:18
-msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
 msgstr ""
 
 #. %s: Getting started tab label.
@@ -16208,6 +16192,26 @@ msgstr ""
 #: build/index.js:1
 #: build/admin-dashboard.js:19
 msgid "Read Documentation →"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:19
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:19
+msgid "Watch Tutorial"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:18
+msgid "Getting Started"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:18
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
 msgstr ""
 
 #: build/index.js:1
@@ -16282,6 +16286,11 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:16
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:16
 msgid "Plugin active"
 msgstr ""
 
@@ -16306,11 +16315,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin-dashboard.js:18
 msgid "Watch the quick start video (opens in a new tab)"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:18
-msgid "Watch quick start · 2 min"
 msgstr ""
 
 #: build/index.js:1
@@ -16451,6 +16455,12 @@ msgid "Repeat:"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:36
+#: build/cursor/settings.js:4
+msgid "Edit"
+msgstr ""
+
+#: build/index.js:1
 msgid "Attachment:"
 msgstr ""
 
@@ -16475,6 +16485,30 @@ msgid "Repeat Y"
 msgstr ""
 
 #: build/index.js:1
+msgid "NEW"
+msgstr ""
+
+#: build/index.js:1
+msgid "top"
+msgstr ""
+
+#: build/index.js:1
+msgid "bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "horizontal"
+msgstr ""
+
+#: build/index.js:1
+msgid "vertical"
+msgstr ""
+
+#: build/index.js:1
+msgid "Link sides"
+msgstr ""
+
+#: build/index.js:1
 #: build/admin-dashboard.js:35
 #: build/cursor/settings.js:3
 msgid "Palette"
@@ -16490,6 +16524,10 @@ msgstr ""
 #: build/admin-dashboard.js:35
 #: build/cursor/settings.js:3
 msgid "Theme Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Unlink sides"
 msgstr ""
 
 #: build/index.js:1
@@ -16704,7 +16742,7 @@ msgid "Choose"
 msgstr ""
 
 #: build/index.js:1
-msgid "Paste or type a image URL"
+msgid "Paste or type an image URL"
 msgstr ""
 
 #. %s: Media type name, e.g. image.
@@ -16826,6 +16864,14 @@ msgid "Ask an administrator to turn on Google Fonts."
 msgstr ""
 
 #: build/index.js:1
+msgid "Font Family:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Search Font"
+msgstr ""
+
+#: build/index.js:1
 msgid "Load Google Font"
 msgstr ""
 
@@ -16858,14 +16904,6 @@ msgid "Letter Spacing:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Font Family:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Search Font"
-msgstr ""
-
-#: build/index.js:1
 msgid "Capitalize"
 msgstr ""
 
@@ -16891,6 +16929,78 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Oblique"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
+msgid "Primary"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
+msgid "Buttons, links, active states"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
+msgid "Secondary"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
+msgid "Hover states, badges"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
+msgid "On Primary"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
+msgid "Text on Primary and Secondary"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
+msgid "Titles and headings"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
+msgid "Body text, excerpts"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
+msgid "Meta text, icons, captions"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
+msgid "Surface"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
+msgid "Chips, date badges, light panels"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:34
+#: build/cursor/settings.js:3
+msgid "Borders, lines, dividers"
 msgstr ""
 
 #: build/index.js:1
@@ -16948,7 +17058,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/template-library.js:2
-msgid "Never shared:"
+msgid "Not shared while you browse:"
 msgstr ""
 
 #: build/index.js:1
@@ -16988,13 +17098,14 @@ msgid "Privacy policy"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:4
+#: build/template-library.js:5
 msgid "Filters & Categories"
 msgstr ""
 
 #: build/index.js:1
 #: build/template-library.js:3
 #: build/template-library.js:4
+#: build/template-library.js:5
 msgid "Try again"
 msgstr ""
 
@@ -17004,7 +17115,7 @@ msgid "Pages"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:4
+#: build/template-library.js:5
 msgid "Favorites"
 msgstr ""
 
@@ -17087,7 +17198,7 @@ msgid "Your favorites could not be loaded. Please try again."
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:5
+#: build/template-library.js:6
 msgid "Could not save your choice. Please try again."
 msgstr ""
 
@@ -17508,15 +17619,15 @@ msgstr ""
 msgid "This does not look like a secret key."
 msgstr ""
 
-#: includes/ApiKeys.php:77
+#: includes/ApiKeys.php:84
 msgid "Your session has expired. Reload the page and try again."
 msgstr ""
 
-#: includes/ApiKeys.php:81
+#: includes/ApiKeys.php:88
 msgid "You are not allowed to change these settings."
 msgstr ""
 
-#: includes/ApiKeys.php:89
+#: includes/ApiKeys.php:96
 msgid "Unknown service."
 msgstr ""
 
@@ -17540,12 +17651,12 @@ msgstr ""
 msgid "Author: %s"
 msgstr ""
 
-#: includes/blocks/cursor.php:76
-#: includes/blocks/cursor.php:105
+#: includes/blocks/cursor.php:91
+#: includes/blocks/cursor.php:120
 msgid "invalid request"
 msgstr ""
 
-#: includes/blocks/cursor.php:80
+#: includes/blocks/cursor.php:95
 #: includes/blocks/woo-product-grid/WooProductGrid.php:2212
 #: includes/Dashboard.php:26
 #: includes/Performance.php:504
@@ -17869,7 +17980,7 @@ msgid "bBlocks form uploads are private"
 msgstr ""
 
 #: includes/blocks/form/Files.php:132
-msgid "Files sent with bBlocks forms cannot be opened by their address; only administrators can download them from bBlocks → Entries."
+msgid "Files sent with bBlocks forms cannot be opened by their address; only administrators can download them from bBlocks → Submissions."
 msgstr ""
 
 #: includes/blocks/form/Files.php:149
@@ -17952,47 +18063,47 @@ msgid "Password must be at least %d characters."
 msgstr ""
 
 #. translators: %s: email service name.
-#: includes/blocks/form/Integrations.php:246
+#: includes/blocks/form/Integrations.php:195
 #, php-format
 msgid "%s is not set up: add the API key in bBlocks → Settings → Integration."
 msgstr ""
 
 #. translators: %s: email service name.
-#: includes/blocks/form/Integrations.php:270
+#: includes/blocks/form/Integrations.php:219
 msgid "This does not look like a Mailchimp API key (it ends with -us followed by a number)."
 msgstr ""
 
 #. translators: %s: email service name.
-#: includes/blocks/form/Integrations.php:270
+#: includes/blocks/form/Integrations.php:219
 #, php-format
 msgid "This does not look like a %s API key."
 msgstr ""
 
 #. translators: %s: email service name.
-#: includes/blocks/form/Integrations.php:275
+#: includes/blocks/form/Integrations.php:224
 #, php-format
 msgid "%s did not accept this API key."
 msgstr ""
 
 #. translators: 1: email service name, 2: error text.
-#: includes/blocks/form/Integrations.php:280
+#: includes/blocks/form/Integrations.php:229
 #, php-format
 msgid "The key could not be checked: %1$s did not answer (%2$s). Please try again in a minute."
 msgstr ""
 
-#: includes/blocks/form/Integrations.php:310
+#: includes/blocks/form/Integrations.php:259
 msgid "no audience chosen"
 msgstr ""
 
-#: includes/blocks/form/Integrations.php:341
+#: includes/blocks/form/Integrations.php:290
 msgid "no email address"
 msgstr ""
 
-#: includes/blocks/form/Integrations.php:346
+#: includes/blocks/form/Integrations.php:295
 msgid "consent not given"
 msgstr ""
 
-#: includes/blocks/form/Integrations.php:421
+#: includes/blocks/form/Integrations.php:364
 msgid "Unknown email service."
 msgstr ""
 
@@ -18042,64 +18153,64 @@ msgstr ""
 msgid "Forgot your password?"
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:816
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:888
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:817
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:889
 msgid "Added!"
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:893
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:894
 msgid "Choose a quantity first."
 msgstr ""
 
 #. translators: %s: product name.
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:895
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:896
 #, php-format
 msgid "%s added to cart."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:896
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1033
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1036
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1074
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1077
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:897
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1034
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1037
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1075
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1078
 msgid "Could not add the product to the cart."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:924
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:925
 msgid "WooCommerce is not available."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:930
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:931
 msgid "Product not found."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:942
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1023
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1070
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:943
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1024
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1071
 msgid "This product cannot be added to the cart."
 msgstr ""
 
 #. translators: %d: smallest quantity.
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1007
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1008
 #, php-format
 msgid "Please choose a quantity of at least %d."
 msgstr ""
 
 #. translators: %d: largest quantity.
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1011
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1012
 #, php-format
 msgid "You can add at most %d of this product."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1050
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1051
 msgid "Please choose product options before adding this product to your cart."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1134
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1135
 msgid "Could not add the products to the cart."
 msgstr ""
 
-#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1135
+#: includes/blocks/woo-add-to-cart/WooAddToCart.php:1136
 msgid "Please choose the quantity of items you wish to add to your cart."
 msgstr ""
 
@@ -18241,19 +18352,19 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
-#: includes/Dashboard.php:105
+#: includes/Dashboard.php:108
 msgid "bBlocks loads Google Fonts only after you allow it."
 msgstr ""
 
-#: includes/Dashboard.php:105
-msgid "Until an administrator turns on Load Google Fonts, a font chosen in a block's Typography settings shows only if your theme or the visitor's device has it."
+#: includes/Dashboard.php:108
+msgid "Until an administrator turns on Load Google Fonts, a font chosen in a block's Typography settings, and the default font of the Posts and Testimonials blocks, shows only if your theme or the visitor's device has it."
 msgstr ""
 
-#: includes/Dashboard.php:107
+#: includes/Dashboard.php:110
 msgid "Open the Google Fonts setting"
 msgstr ""
 
-#: includes/Dashboard.php:117
+#: includes/Dashboard.php:120
 #: plugin.php:51
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
@@ -18296,7 +18407,7 @@ msgid "Connected as"
 msgstr ""
 
 #: includes/Instagram.php:225
-msgid "No Instagram account is connected. Add an access token under Dashboard → Settings → API Integrations."
+msgid "No Instagram account is connected. Add an access token under bBlocks → Settings → Integration."
 msgstr ""
 
 #: includes/Instagram.php:225
@@ -21044,6 +21155,21 @@ msgstr ""
 #: build/skill-bar/block.json
 msgctxt "block description"
 msgid "Display skills with customizable progress bars, multiple themes and templates."
+msgstr ""
+
+#: build/skill-bar/block.json
+msgctxt "block keyword"
+msgid "skill bar"
+msgstr ""
+
+#: build/skill-bar/block.json
+msgctxt "block keyword"
+msgid "skills"
+msgstr ""
+
+#: build/skill-bar/block.json
+msgctxt "block keyword"
+msgid "progress bar"
 msgstr ""
 
 #: build/slider/block.json

@@ -129,7 +129,7 @@ class BBlocksFormFiles {
 			'label'       => __( 'bBlocks form uploads are private', 'b-blocks' ),
 			'status'      => 'good',
 			'badge'       => [ 'label' => __( 'Security', 'b-blocks' ), 'color' => 'blue' ],
-			'description' => '<p>' . esc_html__( 'Files sent with bBlocks forms cannot be opened by their address; only administrators can download them from bBlocks → Entries.', 'b-blocks' ) . '</p>',
+			'description' => '<p>' . esc_html__( 'Files sent with bBlocks forms cannot be opened by their address; only administrators can download them from bBlocks → Submissions.', 'b-blocks' ) . '</p>',
 			'test'        => 'bblocks_form_uploads',
 		];
 		$base = self::ensure_base();

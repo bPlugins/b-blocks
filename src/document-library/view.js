@@ -16,17 +16,23 @@ const mount = () => {
 
 	// Each library on the page keeps its list state in the address under its own key: dl1-…, dl2-…
 	libraryEls.forEach((libraryEl, index) => {
-		if (!libraryEl.dataset.attributes) return;
+		try {
+			if (!libraryEl.dataset.attributes) return;
 
-		const attributes = JSON.parse(libraryEl.dataset.attributes);
+			const attributes = JSON.parse(libraryEl.dataset.attributes);
 
-		createRoot(libraryEl).render(<>
-			<Style attributes={attributes} id={libraryEl.id} />
+			createRoot(libraryEl).render(<>
+				<Style attributes={attributes} id={libraryEl.id} />
 
-			<DocumentLibrary attributes={attributes} assetsUrl={attributes.assetsUrl} urlKey={`dl${index + 1}`} />
-		</>);
+				<DocumentLibrary attributes={attributes} assetsUrl={attributes.assetsUrl} urlKey={`dl${index + 1}`} />
+			</>);
 
-		libraryEl?.removeAttribute('data-attributes');
+			libraryEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 };
 

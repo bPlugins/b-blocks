@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import {
-	BorderBoxControl, BorderControl, Flex, PanelBody, __experimentalToggleGroupControl as ToggleGroupControl,
+	__experimentalBorderBoxControl as BorderBoxControl, __experimentalBorderControl as BorderControl, Flex, PanelBody, __experimentalToggleGroupControl as ToggleGroupControl,
 	__experimentalToggleGroupControlOption as ToggleGroupControlOption, __experimentalUnitControl as UnitControl
 } from '@wordpress/components';
 

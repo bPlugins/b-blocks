@@ -5,8 +5,8 @@ export function FaFacebook(props) {
 }
 export function InstagramIcon(props) {
 	return <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' height='1em' width='1em' fill='none' {...props}>
-		<defs><linearGradient id='bbIgGrad' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stopColor='#f09433' /><stop offset='0.5' stopColor='#dc2743' /><stop offset='1' stopColor='#833ab4' /></linearGradient></defs>
-		<rect x='2' y='2' width='20' height='20' rx='5.5' fill='url(#bbIgGrad)' />
+		<defs><linearGradient id='bBlocksInstagramGradient' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stopColor='#f09433' /><stop offset='0.5' stopColor='#dc2743' /><stop offset='1' stopColor='#833ab4' /></linearGradient></defs>
+		<rect x='2' y='2' width='20' height='20' rx='5.5' fill='url(#bBlocksInstagramGradient)' />
 		<circle cx='12' cy='12' r='4.2' fill='none' stroke='#ffffff' strokeWidth='1.8' />
 		<circle cx='17.4' cy='6.6' r='1.2' fill='#ffffff' />
 	</svg>

@@ -10,14 +10,20 @@ setGoogleFonts(true === window.bBlocksGoogleFonts);
 document.addEventListener('DOMContentLoaded', () => {
 	const dualColorHeadingEls = document.querySelectorAll('.wp-block-b-blocks-dual-color-heading[data-attributes]');
 	dualColorHeadingEls.forEach(dualColorHeadingEl => {
-		const attributes = JSON.parse(dualColorHeadingEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(dualColorHeadingEl.dataset.attributes);
 
-		createRoot(dualColorHeadingEl).render(<>
-			<Style attributes={attributes} id={dualColorHeadingEl.id} />
+			createRoot(dualColorHeadingEl).render(<>
+				<Style attributes={attributes} id={dualColorHeadingEl.id} />
 
-			<DualColorHeading attributes={attributes} />
-		</>);
+				<DualColorHeading attributes={attributes} />
+			</>);
 
-		dualColorHeadingEl?.removeAttribute('data-attributes');
+			dualColorHeadingEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });

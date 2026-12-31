@@ -47,8 +47,10 @@ class WooProductImages {
 		}
 
 		$id = 0;
-		if ( $block instanceof \WP_Block && 'product' === ( $block->context['postType'] ?? '' ) ) {
-			$id = absint( $block->context['postId'] ?? 0 );
+		// The postId's own type: WooCommerce's Single Product block sets postId to
+		// its product but leaves postType as the page's around it.
+		if ( $block instanceof \WP_Block && ! empty( $block->context['postId'] ) && 'product' === get_post_type( absint( $block->context['postId'] ) ) ) {
+			$id = absint( $block->context['postId'] );
 		}
 		if ( ! $id && isset( $GLOBALS['product'] ) && is_a( $GLOBALS['product'], 'WC_Product' ) ) {
 			$id = $GLOBALS['product']->get_id();
@@ -193,12 +195,13 @@ class WooProductImages {
 	/**
 	 * A CSS length: a number with px, em, rem, %, vw or vh, or nothing.
 	 *
-	 * @param mixed $value Raw value.
+	 * @param mixed $value         Raw value.
+	 * @param bool  $canBeNegative Letter spacing and a sticky offset may be below 0; a size or a padding may not.
 	 * @return string
 	 */
-	public static function sanitizeLength( $value ) {
+	public static function sanitizeLength( $value, $canBeNegative = false ) {
 		$value = is_scalar( $value ) ? trim( (string) $value ) : '';
-		return preg_match( '/^\d+(\.\d+)?(px|em|rem|%|vw|vh)?$/', $value ) ? $value : '';
+		return preg_match( $canBeNegative ? '/^-?\d+(\.\d+)?(px|em|rem|%|vw|vh)?$/' : '/^\d+(\.\d+)?(px|em|rem|%|vw|vh)?$/', $value ) ? $value : '';
 	}
 
 	/**
@@ -359,7 +362,7 @@ class WooProductImages {
 				'textTransform'  => $pick( $typo['textTransform'] ?? '', [ 'none', 'capitalize', 'uppercase', 'lowercase' ] ),
 				'textDecoration' => $pick( $typo['textDecoration'] ?? '', [ 'auto', 'underline', 'overline', 'line-through', 'none' ] ),
 				'lineHeight'     => is_numeric( $line ) ? (float) $line : ( self::sanitizeLength( $line ) ?: null ),
-				'letterSpace'    => self::sanitizeLength( $typo['letterSpace'] ?? '' ) ?: null,
+				'letterSpace'    => self::sanitizeLength( $typo['letterSpace'] ?? '', true ) ?: null,
 			],
 			static function ( $v ) {
 				return null !== $v;
@@ -655,7 +658,7 @@ class WooProductImages {
 			];
 			$view['pagination'][ $device ] = [ 'size' => self::sanitizeLength( self::arr( $dots[ $device ] ?? null )['size'] ?? '' ) ];
 			$b                             = self::arr( $badge[ $device ] ?? null );
-			$view['sticky'][ $device ]     = [ 'top' => self::sanitizeLength( self::arr( $sticky[ $device ] ?? null )['top'] ?? '' ) ];
+			$view['sticky'][ $device ]     = [ 'top' => self::sanitizeLength( self::arr( $sticky[ $device ] ?? null )['top'] ?? '', true ) ];
 			$view['badge'][ $device ]      = [
 				'padding' => self::box( $b['padding'] ?? null ),
 				'radius'  => self::box( $b['radius'] ?? null ),

@@ -12,16 +12,22 @@ import oldClass from '../utils/oldClass';
 document.addEventListener('DOMContentLoaded', () => {
 	const videoEls = document.querySelectorAll('.wp-block-b-blocks-video[data-attributes]');
 	videoEls.forEach(videoEl => {
-		const attributes = JSON.parse(videoEl.dataset.attributes);
-		if (!attributes.source) return; // No video chosen yet: no empty player.
+		try {
+			const attributes = JSON.parse(videoEl.dataset.attributes);
+			if (!attributes.source) return; // No video chosen yet: no empty player.
 
-		createRoot(videoEl).render(<>
-			<Style attributes={attributes} id={videoEl.id} />
+			createRoot(videoEl).render(<>
+				<Style attributes={attributes} id={videoEl.id} />
 
-			<RenderVideo attributes={attributes} />
-		</>);
+				<RenderVideo attributes={attributes} />
+			</>);
 
-		videoEl?.removeAttribute('data-attributes');
+			videoEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });
 

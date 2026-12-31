@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { BorderBoxControl, Flex, PanelBody, PanelRow, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { __experimentalBorderBoxControl as BorderBoxControl, Flex, PanelBody, PanelRow, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
 import { Background, BoxControl, ColorControl, Label, Typography } from '../../../../../../../bpl-tools/Components';
 import { CHECKBOX_STYLE_OPTIONS, UNITS } from '../../../../utils/options';

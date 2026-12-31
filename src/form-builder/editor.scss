@@ -3,6 +3,8 @@ $primaryColor: #4527a4;
 .wp-block-b-blocks-form-builder {
   .b-blocks-b-form-preselectFormSkeleton-wrapper {
     background-color: #ffffff;
+    // The box is white on every theme, so its texts can't take a light color from a dark theme.
+    color: #1e1e1e;
     width: 100%;
     margin-top:18px;
     margin-bottom:18px;

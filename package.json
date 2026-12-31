@@ -52,8 +52,7 @@
     "react-inlinesvg": "^4.6.0",
     "react-responsive-masonry": "^2.9.1",
     "react-router-dom": "^7.18.8",
-    "select-pure": "^0.6.3",
-    "swiper": "^14.5.0"
+    "swiper": "^14.6.0"
   },
   "devDependencies": {
     "@wordpress/babel-plugin-makepot": "^7.3.0",

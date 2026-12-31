@@ -146,7 +146,7 @@ OpenAI Terms of Use: https://openai.com/policies/terms-of-use/
 OpenAI Privacy Policy: https://openai.com/policies/privacy-policy/
 
 **Google reCAPTCHA** (`https://www.google.com/recaptcha`) **and Cloudflare Turnstile** (`https://challenges.cloudflare.com`)
-Spam checks for the Form block, only after an administrator adds their own keys and turns one on for a form. The service's script loads on that form's page, and in the editor preview for users who can edit posts. On submit, your server sends the check token and the visitor's IP address.
+Spam checks for the Form block, only after an administrator adds their own keys and turns one on for a form. The service's script loads on that form's page. Turnstile's also loads in the editor preview, for users who can edit posts. On submit, your server sends the check token and the visitor's IP address.
 Google Terms of Service: https://policies.google.com/terms
 Google Privacy Policy: https://policies.google.com/privacy
 Cloudflare Terms of Use: https://www.cloudflare.com/website-terms/
@@ -240,7 +240,7 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 
 * lottie-web 5.13.0 (MIT), without its expressions, so code in an animation file never runs. It includes BezierEasing and transformation-matrix (MIT): https://github.com/airbnb/lottie-web
 * fflate 0.8.4 (MIT), opens .lottie files: https://github.com/101arrowz/fflate
-* Swiper 14.5.0 (MIT): https://github.com/nolimits4web/swiper
+* Swiper 14.6.0 (MIT): https://github.com/nolimits4web/swiper
 * DataTables 3.1.8 with Buttons 4.1.4, FixedHeader 5.1.2, Responsive 4.1.1 and Select 4.1.1 (MIT): https://github.com/DataTables/DataTables
 * pdfmake 0.3.16 (MIT), with PDFKit 0.21.0, linebreak 2.2.0, xmldoc 2.0.3, svg-to-pdfkit 0.2.0, fflate 0.8.4 (all MIT) and Roboto (SIL OFL 1.1): https://github.com/bpampuch/pdfmake
 * JSZip 3.10.2 (MIT or GPL-3.0-or-later), with pako 1.0.11 (MIT and Zlib), lie 3.3.0, readable-stream 2.3.8 and setimmediate 1.0.5 (MIT): https://github.com/Stuk/jszip
@@ -263,12 +263,12 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 The `build` folder is compiled. Its full source is public on GitHub: the `src` folder and the build files (`package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js`, `composer.json`, `composer.lock`). Each release from 2.2.0 on has its own tag there; older versions are only in the WordPress.org repository.
 
 * **Plugin source:** [github.com/bPlugins/b-blocks](https://github.com/bPlugins/b-blocks), tag [2.2.1](https://github.com/bPlugins/b-blocks/tree/2.2.1)
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), tag [v3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version 3.2.1, commit [4742ee8](https://github.com/bPlugins/bpl-tools/tree/4742ee8757f27c5a2034c34fb5beee128b517792)
 
 To build it yourself, with Node.js 20 or later and npm 10 or later:
 
 1. Clone `b-blocks` and `bpl-tools` side by side in the same parent folder.
-2. In `bpl-tools`, run `git checkout v3.2.1`. It is used as it is: it needs no `npm install` of its own.
+2. In `bpl-tools`, run `git checkout 4742ee8`. It is used as it is: it needs no `npm install` of its own.
 3. In `b-blocks`, run `npm ci`, then `npm run build`.
 4. The compiled files are written to `build`.
 
@@ -340,17 +340,18 @@ To build it yourself, with Node.js 20 or later and npm 10 or later:
 
 == Changelog ==
 
-= 2.2.1 - 30 December 2026 =
+= 2.2.1 - 31 December 2026 =
 * Security: The HTML block no longer runs scripts, on… attributes or javascript: links for anyone. CSS, forms and iframes still work for users allowed to post unfiltered HTML.
 * Security: SVG files, block settings, Table data from a server address and Template Library content are checked before they go on the page. Block settings typed by hand into a footnote, a caption, a synced pattern or a menu are removed.
-* Security: The Woo Product Grid no longer shows password-protected products or private taxonomies, excerpts go through WordPress' own excerpt filters, and only an administrator's Login form can set the login lockout of the whole site.
-* Fixed: In WordPress 7, some blocks no longer disappear from the page when their HTML anchor starts with a number, and bBlocks blocks work on the Appearance → Widgets screen.
+* Security: The Woo Product Grid no longer shows password-protected products or private taxonomies, the Breadcrumb no longer shows titles of draft or private pages, excerpts go through WordPress' own excerpt filters, saved API keys are not sent to the browser, and only an administrator's Login form can set the login lockout of the whole site.
+* Fixed: In WordPress 7, some blocks no longer disappear from the page when their HTML anchor starts with a number, bBlocks blocks work on the Appearance → Widgets screen, and the settings of 29 blocks open again on WordPress 6.7.
 * Fixed: The tablet and phone settings of the Button Group, Table, Table Cell, Scroll To Top, Breadcrumb, Advanced Tabs, Carousel and Media & Text blocks now work. Values saved earlier start to apply, so check these blocks on small screens after the update.
-* Fixed: Several settings of the Cards, Table, Table of Contents, Navigation, Services, Button and Audio Player blocks that did nothing now work, and several blocks of one kind on a page keep their own colors.
-* Fixed: Forms in a widget area can be sent, Form Submissions lists every saved entry, and product grids in random order show each product once.
+* Fixed: Several settings of the Cards, Table, Table of Contents, Navigation, Services, Button and Audio Player blocks that did nothing now work, several blocks of one kind on a page keep their own colors, forms in a widget area can be sent, Form Submissions lists every saved entry, and product grids in random order show each product once.
+* Fixed: The height of an Image Comparison block works in em and vw too. It was read as pixels before, so check that block after the update.
 * Changed: The blocks' class names and page ids have a bBlocks prefix. Sites that already used bBlocks keep the old names too; new sites get only the new ones (filter: b_blocks_old_class_names).
+* Changed: Since 2.2.0, Google Fonts are off until an administrator turns them on in bBlocks → Settings → Privacy & Data, sample content from other sites is gone (Facebook, Lottie Player, 3D Viewer), and Slider links open in the same tab unless the block says otherwise.
 * Changed: QR codes are drawn in the browser, the Facebook Page block no longer loads Facebook's script, and an imported template loads nothing from another site.
-* Changed: Updated Chart.js 4.6.4, Font Awesome 7.3.1, anime.js 5.1.0, Easy Ticker 3.5.0 and lottie-web 5.13. Right-to-left languages get their own block styles, and more texts can be translated.
+* Changed: Updated Swiper 14.6.0, Chart.js 4.6.4, Font Awesome 7.3.1, anime.js 5.1.0, Easy Ticker 3.5.0 and lottie-web 5.13. Right-to-left languages get their own block styles, and more texts can be translated.
 
 Every change is listed in [changelog.txt](https://github.com/bPlugins/b-blocks/blob/2.2.1/changelog.txt).
 
@@ -381,4 +382,4 @@ The changes in 2.1.18 and earlier are in [changelog.txt](https://github.com/bPlu
 == Upgrade Notice ==
 
 = 2.2.1 =
-Security release. After updating, clear your page cache once (cache plugin, host or CDN) so visitors get the new styles and scripts.
+Security release. After updating, clear your page cache once (cache plugin, host or CDN) so visitors get the new styles and scripts. Google Fonts are off until you turn them on in bBlocks → Settings → Privacy & Data.

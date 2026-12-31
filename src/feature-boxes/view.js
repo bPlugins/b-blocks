@@ -12,20 +12,26 @@ document.addEventListener('DOMContentLoaded', () => {
 	const featureBoxesEls = document.querySelectorAll('.wp-block-b-blocks-feature-boxes');
 
 	featureBoxesEls.forEach(featureBoxesEl => {
-		// A page cached before 2.2.0 has the whole block in its HTML and no settings here: it stays as it is.
-		if (!featureBoxesEl.dataset.attributes) return;
+		try {
+			// A page cached before 2.2.0 has the whole block in its HTML and no settings here: it stays as it is.
+			if (!featureBoxesEl.dataset.attributes) return;
 
-		const attributes = JSON.parse(featureBoxesEl.dataset.attributes);
+			const attributes = JSON.parse(featureBoxesEl.dataset.attributes);
 
-		// The items' ids (#feature-0…): a page can hold several of these blocks, so the short ids are only for the first one, on a site that had them before 2.2.1.
-		const itemId = true === window.bBlocksOldClassNames && featureBoxesEl === featureBoxesEls[0] ? 'feature' : `${featureBoxesEl.id}-feature`;
+			// The items' ids (#feature-0…): a page can hold several of these blocks, so the short ids are only for the first one, on a site that had them before 2.2.1.
+			const itemId = true === window.bBlocksOldClassNames && featureBoxesEl === featureBoxesEls[0] ? 'feature' : `${featureBoxesEl.id}-feature`;
 
-		createRoot(featureBoxesEl).render(<>
-			<Style attributes={attributes} id={featureBoxesEl.id} itemId={itemId} />
+			createRoot(featureBoxesEl).render(<>
+				<Style attributes={attributes} id={featureBoxesEl.id} itemId={itemId} />
 
-			<FeatureBoxes attributes={attributes} itemId={itemId} />
-		</>);
+				<FeatureBoxes attributes={attributes} itemId={itemId} />
+			</>);
 
-		featureBoxesEl?.removeAttribute('data-attributes');
+			featureBoxesEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });

@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 // Inserter entries, one per field type. Each starts with a sensible label, placeholder and name;
 // Edit.js gives a just-inserted field a unique name when its name is already taken in the form.
 const field = (type, title, label, name, placeholder = '', extra = {}) => ({
-	name: `bb-${type}`,
+	name: `b-blocks-${type}`,
 	title,
 	scope: ['inserter', 'transform'],
 	keywords: [type, __('field', 'b-blocks'), __('form', 'b-blocks')],

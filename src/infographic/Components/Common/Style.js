@@ -148,13 +148,13 @@ const Style = ({ attributes, id, isBackend = false }) => {
 			height: ${circle}px;
 			${anchor}
 			transform: translate(-50%, -50%);
-			--bbInfographicContentRadius: ${(disc / 2 + circle / 2) / 2}px;
+			--bBlocksInfographicContentRadius: ${(disc / 2 + circle / 2) / 2}px;
 		}` : `${dotSl}{
 			width: ${segmentSize}px;
 			height: ${segmentSize}px;
 			${anchor}
-			--bbInfographicRadius: ${radius};
-			transform: translate(-50%, -50%) rotate(var(--bbInfographicAngle, 0deg)) translateY(calc(var(--bbInfographicRadius, 0px) * -1)) rotate(var(--bbInfographicCounter, 0deg));
+			--bBlocksInfographicRadius: ${radius};
+			transform: translate(-50%, -50%) rotate(var(--bBlocksInfographicAngle, 0deg)) translateY(calc(var(--bBlocksInfographicRadius, 0px) * -1)) rotate(var(--bBlocksInfographicCounter, 0deg));
 		}`}
 		${segmentSl} .b-blocks-infographic-segment-icon>svg,
 		${segmentSl} .b-blocks-infographic-segment-icon>img{
@@ -246,12 +246,12 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		const type = getActiveAnimation(animation, wheel);
 
 		return [
-			`--bbInfographicSpeed: ${toMs(animation.speed)}ms;`,
-			`--bbInfographicEasing: ${easingCSS(animation.easing)};`,
-			isValidCSS('--bbInfographicContentSpeed', withUnit(animation.contentSpeed, '')),
+			`--bBlocksInfographicSpeed: ${toMs(animation.speed)}ms;`,
+			`--bBlocksInfographicEasing: ${easingCSS(animation.easing)};`,
+			isValidCSS('--bBlocksInfographicContentSpeed', withUnit(animation.contentSpeed, '')),
 			// Rotation layers behind the entrance, so it needs that keyframe by name.
-			animation.rotate ? `--bbInfographicEntranceName: ${ENTRANCE_KEYFRAMES[type] || 'none'};` : '',
-			animation.rotate ? `--bbInfographicRotateSpeed: ${withUnit(animation.rotateSpeed, '')};` : ''
+			animation.rotate ? `--bBlocksInfographicEntranceName: ${ENTRANCE_KEYFRAMES[type] || 'none'};` : '',
+			animation.rotate ? `--bBlocksInfographicRotateSpeed: ${withUnit(animation.rotateSpeed, '')};` : ''
 		];
 	};
 
@@ -307,7 +307,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		isValidCSS('gap', withUnit(segment.spacing, '')),
 		isValidCSS('margin', getBoxCSS(segment.margin))
 	)}
-		${rule(blockSl, isValidCSS('--bbInfographicIconPlate', icon.plateColor))}
+		${rule(blockSl, isValidCSS('--bBlocksInfographicIconPlate', icon.plateColor))}
 		${rule(iconSl,
 		transitionCSS(icon.transition, ['background', 'color', 'border-color']),
 		isValidCSS('color', icon.color),

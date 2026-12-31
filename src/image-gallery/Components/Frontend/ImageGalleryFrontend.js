@@ -12,7 +12,7 @@ import Carousel from './Carousel';
 import LoadMore from './LoadMore';
 
 const ImageGalleryFrontend = ({ attributes, id = '', isBackend = false, renderControls }) => {
-	const { columns = {}, isCap = true, isPreview = true, imageSize = '', isFilter = false, galleryCategories = [], filterOptions = {}, lightbox = {}, captionSource = '', hoverEffect = '', carousel = {}, mosaic = {}, lightboxStyle = {}, bbTexts = {} } = attributes;
+	const { columns = {}, isCap = true, isPreview = true, imageSize = '', isFilter = false, galleryCategories = [], filterOptions = {}, lightbox = {}, captionSource = '', hoverEffect = '', carousel = {}, mosaic = {}, lightboxStyle = {}, bBlocksTexts = {} } = attributes;
 
 	const layout =  ({ hexagon: '', justified: 'masonry' }[attributes.layout] ?? attributes.layout ?? '');
 	const linkTo = 'custom' === attributes.linkTo ? 'lightbox' : (attributes.linkTo ?? '');
@@ -49,25 +49,25 @@ const ImageGalleryFrontend = ({ attributes, id = '', isBackend = false, renderCo
 	const { categories, isAll, startCat, activeCat, visible, setChosen } = useFilter({ images, isFilter, galleryCategories, filterOptions });
 	const { pageType, btnText, isPaged, pageSize, pageCount, setPages, shown, hasMore } = usePagination({ pagination, isSwiper, visible, activeCat });
 	const { files, positions, wrapperHeight, setLoadedRatios, box } = useLayoutBox({ layout, isSwiper, images, imageSize, shown, rootRef, wrapperRef, swiper, thumbs });
-	const { announce, onFilter, onMore } = useFilterAndMore({ images, bbTexts, isSwiper, startCat, activeCat, visible, setChosen, isPaged, pageSize, pageCount, setPages, shown, wrapperRef, itemRefs });
+	const { announce, onFilter, onMore } = useFilterAndMore({ images, bBlocksTexts, isSwiper, startCat, activeCat, visible, setChosen, isPaged, pageSize, pageCount, setPages, shown, wrapperRef, itemRefs });
 	const { isArrows, isDots, swiperEl, thumbsEl, slideKey, canLoop, nav, playing, rtl, autoplayStopped, goTo, onCarouselKey, onSlideFocus, onCarouselFocus } = useSwiper({ carousel, layout, isSwiper, isBackend, shown, box, swiper, thumbs });
-	const { captionOf, lightboxCaptions, isOwnLightbox, openLightbox } = useLightbox({ shown, captionSource, linkTo, lightbox, lightboxStyle, bbTexts, id });
+	const { captionOf, lightboxCaptions, isOwnLightbox, openLightbox } = useLightbox({ shown, captionSource, linkTo, lightbox, lightboxStyle, bBlocksTexts, id });
 
 	const firstView = isSwiper ? ('slider' === layout ? 1 : Math.max(1, parseInt(columns?.desktop, 10) || 1)) : (isPaged ? pageSize : images.length);
 	const eager = new Set(images.map((image, index) => ({ image, index })).filter(({ image }) => !startCat || (Array.isArray(image?.categories) && image.categories.includes(startCat))).slice(0, firstView).map(({ index }) => index));
 
-	const gallery = <GalleryGrid wrapperRef={wrapperRef} eager={eager} columns={columns} layout={layout} hoverEffect={hoverEffect} mosaic={mosaic} isSwiper={isSwiper} wrapperHeight={wrapperHeight} shown={shown} files={files} positions={positions} itemRefs={itemRefs} setLoadedRatios={setLoadedRatios} captionOf={captionOf} lightboxCaptions={lightboxCaptions} openLightbox={openLightbox} isOwnLightbox={isOwnLightbox} linkTo={linkTo} isCap={isCap} isPreview={isPreview} isBackend={isBackend} renderControls={renderControls} bbTexts={bbTexts} />;
+	const gallery = <GalleryGrid wrapperRef={wrapperRef} eager={eager} columns={columns} layout={layout} hoverEffect={hoverEffect} mosaic={mosaic} isSwiper={isSwiper} wrapperHeight={wrapperHeight} shown={shown} files={files} positions={positions} itemRefs={itemRefs} setLoadedRatios={setLoadedRatios} captionOf={captionOf} lightboxCaptions={lightboxCaptions} openLightbox={openLightbox} isOwnLightbox={isOwnLightbox} linkTo={linkTo} isCap={isCap} isPreview={isPreview} isBackend={isBackend} renderControls={renderControls} bBlocksTexts={bBlocksTexts} />;
 
 	return <div ref={rootRef} className='bBlockImageGalleryNew'>
-		{0 < categories.length && <FilterBar categories={categories} isAll={isAll} activeCat={activeCat} allLabel={filterOptions?.allLabel} bbTexts={bbTexts} onFilter={onFilter} />}
+		{0 < categories.length && <FilterBar categories={categories} isAll={isAll} activeCat={activeCat} allLabel={filterOptions?.allLabel} bBlocksTexts={bBlocksTexts} onFilter={onFilter} />}
 
 		{(0 < categories.length || isPaged) && <div className='bBlockImageGallerySrOnly' aria-live='polite'>{announce}</div>}
 
-		{isSwiper ? <Carousel layout={layout} slideKey={slideKey} swiperEl={swiperEl} thumbsEl={thumbsEl} swiper={swiper} thumbs={thumbs} rtl={rtl} bbTexts={bbTexts} isArrows={isArrows} isDots={isDots} nav={nav} canLoop={canLoop} playing={playing} autoplayStopped={autoplayStopped} goTo={goTo} onCarouselKey={onCarouselKey} onSlideFocus={onSlideFocus} onCarouselFocus={onCarouselFocus} shown={shown} isBackend={isBackend}>
+		{isSwiper ? <Carousel layout={layout} slideKey={slideKey} swiperEl={swiperEl} thumbsEl={thumbsEl} swiper={swiper} thumbs={thumbs} rtl={rtl} bBlocksTexts={bBlocksTexts} isArrows={isArrows} isDots={isDots} nav={nav} canLoop={canLoop} playing={playing} autoplayStopped={autoplayStopped} goTo={goTo} onCarouselKey={onCarouselKey} onSlideFocus={onSlideFocus} onCarouselFocus={onCarouselFocus} shown={shown} isBackend={isBackend}>
 			{gallery}
 		</Carousel> : gallery}
 
-		<LoadMore hasMore={hasMore} pageType={pageType} btnText={btnText} bbTexts={bbTexts} onMore={onMore} />
+		<LoadMore hasMore={hasMore} pageType={pageType} btnText={btnText} bBlocksTexts={bBlocksTexts} onMore={onMore} />
 	</div>;
 };
 export default ImageGalleryFrontend;

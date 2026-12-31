@@ -5,9 +5,13 @@
 	"version": "2.2.1",
 	"title": "Skill Bar",
 	"category": "bBlocks",
-	"icon": "chart-bar",
-	"textdomain": "b-blocks",
 	"description": "Display skills with customizable progress bars, multiple themes and templates.",
+	"keywords": [
+		"skill bar",
+		"skills",
+		"progress bar"
+	],
+	"textdomain": "b-blocks",
 	"attributes": {
 		"skills": {
 			"type": "array",
@@ -53,10 +57,6 @@
 			"type": "string",
 			"default": ""
 		},
-		"customBarBackgroundColor": {
-			"type": "string",
-			"default": ""
-		},
 		"customBarProgressColor": {
 			"type": "string",
 			"default": ""
@@ -77,7 +77,13 @@
 			"padding": true
 		}
 	},
-	"editorScript": "file:../index.js",
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": [
+		"file:../index.js"
+	],
 	"style": "file:./view.css",
+	"render": "file:./render.php",
 	"viewScript": "file:./view.js"
 }

@@ -25,7 +25,8 @@ const ImageCompareTwo = ({ beforeLabelEl, height, afterLabelEl, beforeImg, after
 		let finalHeight;
 
 		if (hasFixedHeight) {
-			finalHeight = parsedHeight;
+			// Numbers and px as before; any other unit (30em, 40vw) as it was saved.
+			finalHeight = /^[\d.]+(em|rem|vw|vh)$/.test(height) ? height : `${parsedHeight}px`;
 		} else {
 			const heights = images
 				.map(img => img.getBoundingClientRect().height)
@@ -33,12 +34,12 @@ const ImageCompareTwo = ({ beforeLabelEl, height, afterLabelEl, beforeImg, after
 
 			if (!heights.length) return;
 
-			finalHeight = Math.max(...heights);
+			finalHeight = `${Math.max(...heights)}px`;
 		}
 
-		container.style.height = `${finalHeight}px`;
+		container.style.height = finalHeight;
 		images.forEach(img => {
-			img.style.height = `${finalHeight}px`;
+			img.style.height = finalHeight;
 		});
 	};
 

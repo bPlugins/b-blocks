@@ -34,57 +34,6 @@ class BBlocksFormIntegrations {
 		// Email list calls can take seconds: they run after the visitor got the answer.
 		add_action( 'b_blocks_form_submitted', fn( $values, $attrs, $context ) => self::later( fn() => $this->subscribe( $values, $attrs, $context ) ), 10, 3 );
 		add_action( 'rest_api_init', [ $this, 'routes' ] );
-		add_action( 'admin_post_bblocks_captcha_preview', [ $this, 'captcha_preview' ] );
-	}
-
-	/**
-	 * Editor only: a tiny page that shows the real Google reCAPTCHA widget (v2 checkbox or v3 badge), embedded
-	 * by the Form block's editor preview (CaptchaPreview.js). Google cannot run inside the editor canvas: it is a
-	 * blob: document, so every key shows "Invalid domain for site key"; and Google's script in the editor page
-	 * cannot keep a widget drawn into the canvas alive (after ~30 seconds it switches to its fallback page).
-	 * This page has the site's own address, like the front end. Logged-in editors only (admin-post.php runs
-	 * this action for logged-in users only); the key is the site's public site key, read here.
-	 */
-	public function captcha_preview() {
-		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_die( '', '', [ 'response' => 403 ] );
-		}
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only preview, no state change.
-		$type  = sanitize_key( wp_unslash( $_GET['type'] ?? '' ) );
-		$theme = 'dark' === sanitize_key( wp_unslash( $_GET['theme'] ?? '' ) ) ? 'dark' : 'light';
-		$size  = 'compact' === sanitize_key( wp_unslash( $_GET['size'] ?? '' ) ) ? 'compact' : 'normal';
-		// phpcs:enable
-		$key = in_array( $type, [ 'recaptcha', 'recaptcha_v2' ], true ) ? self::site_key( $type ) : '';
-		if ( '' === $key ) {
-			wp_die( '', '', [ 'response' => 404 ] );
-		}
-		$widget = 'recaptcha' === $type
-			? [ 'sitekey' => $key, 'size' => 'invisible', 'badge' => 'inline' ] // v3 has no checkbox: its badge
-			: [ 'sitekey' => $key, 'theme' => $theme, 'size' => $size ];
-		$src = add_query_arg( [ 'onload' => 'bBlocksCaptchaPreview', 'render' => 'explicit', 'hl' => self::v2_widget( [] )['hl'] ], 'https://www.google.com/recaptcha/api.js' );
-
-		wp_register_style( 'bblocks-captcha-preview', false, [], B_BLOCKS_VERSION );
-		wp_add_inline_style( 'bblocks-captcha-preview', 'html,body{margin:0;padding:0;background:transparent;overflow:hidden}' );
-		// Google's script: the reCAPTCHA service itself, loaded only in this editor preview.
-		wp_register_script( 'bblocks-captcha-preview', $src, [], null, [ 'strategy' => 'async' ] ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google's own URL.
-		// The editor learns whether the widget appeared ("ok") or Google's script could not load ("failed").
-		wp_add_inline_script( 'bblocks-captcha-preview', 'function bBlocksCaptchaTell(s){try{parent.postMessage({bbCaptchaPreview:s},"*")}catch(e){}}'
-			. 'window.bBlocksCaptchaPreview=function(){try{grecaptcha.render("bb-captcha",' . wp_json_encode( $widget ) . ');bBlocksCaptchaTell("ok")}catch(e){bBlocksCaptchaTell("failed")}};', 'before' );
-		add_filter( 'wp_script_attributes', function ( $attributes ) {
-			if ( 'bblocks-captcha-preview-js' === ( $attributes['id'] ?? '' ) ) {
-				$attributes['onerror'] = "bBlocksCaptchaTell('failed')";
-			}
-			return $attributes;
-		} );
-
-		nocache_headers();
-		header( 'Content-Type: text/html; charset=utf-8' );
-		echo '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">';
-		wp_print_styles( 'bblocks-captcha-preview' );
-		echo '</head><body><div id="bb-captcha"></div>';
-		wp_print_scripts( 'bblocks-captcha-preview' );
-		echo '</body></html>';
-		exit;
 	}
 
 	/** Jobs run at the end of the request, after the response was sent. */
@@ -389,15 +338,9 @@ class BBlocksFormIntegrations {
 				'turnstile' => '' !== self::site_key( 'turnstile' ),
 				'recaptcha' => '' !== self::site_key( 'recaptcha' ),
 				'recaptcha_v2' => '' !== self::site_key( 'recaptcha_v2' ),
-				// Public site keys (never secrets; the front end prints them too) and the v2 language, so the
-				// editor can show the real captcha widgets. '' when a captcha is not fully set up.
-				'siteKeys'      => [
-					'turnstile'    => self::site_key( 'turnstile' ),
-					'recaptcha'    => self::site_key( 'recaptcha' ),
-					'recaptcha_v2' => self::site_key( 'recaptcha_v2' ),
-				],
-				// Editor preview page for Google's widgets (see captcha_preview()).
-				'captchaPreviewUrl' => admin_url( 'admin-post.php?action=bblocks_captcha_preview' ),
+				// Public site key (never a secret; the front end prints it too), so the editor can show the real
+				// Turnstile widget. '' when Turnstile is not fully set up.
+				'siteKeys'      => [ 'turnstile' => self::site_key( 'turnstile' ) ],
 				'mailchimp'  => (bool) self::endpoint( 'mailchimp', self::keys( 'mailchimp' )['key'] ?? '' ),
 				'canManage'  => current_user_can( 'manage_options' ),
 				// The last refused captcha check (for the site owner only).

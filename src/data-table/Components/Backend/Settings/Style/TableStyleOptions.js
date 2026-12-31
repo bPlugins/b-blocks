@@ -5,7 +5,7 @@ import { BoxControl, Device, Label } from '../../../../../../../bpl-tools/Compon
 
 import { Flex } from '@wordpress/components';
 import { AlignCenterIcon, AlignEndIcon, AlignStartIcon } from '../../../../utils/icons';
-import { BorderBoxControl } from '@wordpress/components';
+import { __experimentalBorderBoxControl as BorderBoxControl } from '@wordpress/components';
 
 const TableStyleOptions = (props) => {
 

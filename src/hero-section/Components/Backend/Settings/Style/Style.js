@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { PanelBody, RangeControl, BorderControl, Flex, __experimentalToggleGroupControl as ToggleGroupControl, __experimentalToggleGroupControlOption as ToggleGroupControlOption } from '@wordpress/components';
+import { PanelBody, RangeControl, __experimentalBorderControl as BorderControl, Flex, __experimentalToggleGroupControl as ToggleGroupControl, __experimentalToggleGroupControlOption as ToggleGroupControlOption } from '@wordpress/components';
 
 import { ColorControl, Background, Typography, BoxControl, Device } from '../../../../../../../bpl-tools/Components';
 import { UNITS, EMPTY_BOX } from '../../../../utils/options';

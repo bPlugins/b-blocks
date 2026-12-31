@@ -1,4 +1,4 @@
-import { BorderBoxControl, PanelBody, __experimentalUnitControl as UnitControl } from '@wordpress/components'
+import { __experimentalBorderBoxControl as BorderBoxControl, PanelBody, __experimentalUnitControl as UnitControl } from '@wordpress/components'
 import { __ } from '@wordpress/i18n'
 
 import { Background, BoxControl } from '../../../../../../../bpl-tools/Components';

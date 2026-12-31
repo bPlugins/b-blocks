@@ -39,7 +39,7 @@
 	display: flex;
 	align-items: center;
 	white-space: nowrap;
-	animation: bBlocksTickerScroll var(--ticker-speed, 50s) linear infinite;
+	animation: bBlocksTickerScroll var(--bBlocks-ticker-speed, 50s) linear infinite;
 	padding-left: 100%;
 }
 

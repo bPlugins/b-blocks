@@ -6,50 +6,42 @@ import apiFetch from '@wordpress/api-fetch';
 import { loadScript, TURNSTILE_SRC } from '../../utils/captchaLoader';
 import { RecaptchaNote } from '../Frontend/AuthFields';
 
-// The site's public captcha keys (Settings → Integration), fetched once per editor session for every form.
+// The site's public Turnstile key (Settings → Integration), fetched once per editor session for every form.
 let keysRequest = null;
 
 /**
- * Editor only: the real captcha widget the visitors will see (Turnstile, reCAPTCHA v2 checkbox, reCAPTCHA v3
- * badge), as a preview that cannot be ticked or focused, loaded when the form comes into view. The dashed
- * placeholder stays in block previews (inserter, patterns), without keys, or when the widget cannot load.
+ * Editor only: Cloudflare Turnstile as the visitors will see it, as a preview that cannot be ticked or focused,
+ * loaded when the form comes into view. Its script runs inside the editor canvas, which holds the widget. A dashed
+ * box stays in block previews (inserter, patterns), without a key, or when the widget cannot load.
  *
- * Cloudflare's script runs inside the editor canvas, which holds the widget. Google's cannot: the canvas is a
- * blob: document, so Google answers "Invalid domain for site key", and a widget drawn into the canvas by
- * Google's script in the editor page falls back to an error after ~30 seconds. Google's widget is therefore
- * shown in a small frame with the site's own address (Integrations.php captcha_preview()), as on the page.
+ * Google reCAPTCHA cannot run in the editor canvas, so its v2 checkbox is always a box, in the size and theme chosen
+ * in the settings. Nothing is loaded from Google in the editor.
  */
 const CaptchaPreview = ({ formSpam = {} }) => {
 	const type = formSpam.captcha || 'none';
-	const theme = 'dark' === formSpam.theme ? 'dark' : 'light';
-	const size = 'compact' === formSpam.size ? 'compact' : 'normal';
 	const isPreviewMode = useSelect((select) => !!select('core/block-editor').getSettings().isPreviewMode, []);
-	const [keys, setKeys] = useState(null);
+	const [siteKey, setSiteKey] = useState('');
 	const [failed, setFailed] = useState(false);
 	const [inView, setInView] = useState(false);
-	const [narrow, setNarrow] = useState(false);
 	const boxRef = useRef(null);
-	const frameRef = useRef(null);
 
 	useEffect(() => {
+		if ('turnstile' !== type) return;
 		if (!keysRequest) keysRequest = apiFetch({ path: '/b-blocks/v1/form-integrations' }).catch(() => { keysRequest = null; return {}; });
 		let gone = false;
-		keysRequest.then((k) => { if (!gone) setKeys(k || {}); });
+		keysRequest.then((k) => { if (!gone) setSiteKey(k?.siteKeys?.turnstile || ''); });
 		return () => { gone = true; };
-	}, []);
+	}, [type]);
 
 	useEffect(() => { setFailed(false); }, [type]);
 
-	const siteKey = keys?.siteKeys?.[type] || '';
-	const live = 'none' !== type && !isPreviewMode && '' !== siteKey && !failed;
-	const google = 'recaptcha' === type || 'recaptcha_v2' === type;
+	const live = 'turnstile' === type && !isPreviewMode && '' !== siteKey && !failed;
 
-	// Load only when the form comes into view; note whether the form is narrower than the 304px checkbox.
+	// Load only when the form comes into view.
 	useEffect(() => {
 		const box = boxRef.current;
 		if (!live || !box) return;
 		const win = box.ownerDocument.defaultView;
-		setNarrow(box.offsetWidth > 0 && box.offsetWidth < 304);
 		if (!('IntersectionObserver' in win)) {
 			setInView(true);
 			return;
@@ -61,12 +53,12 @@ const CaptchaPreview = ({ formSpam = {} }) => {
 		}, { rootMargin: '200px' });
 		observer.observe(box);
 		return () => observer.disconnect();
-	}, [live, type]);
+	}, [live]);
 
-	// Turnstile: Cloudflare's script in the canvas, a fresh element for every render.
+	// Cloudflare's script in the canvas, a fresh element for every render.
 	useEffect(() => {
 		const box = boxRef.current;
-		if (!live || !inView || 'turnstile' !== type || !box) return;
+		if (!live || !inView || !box) return;
 		const doc = box.ownerDocument;
 		const win = doc.defaultView;
 		const holder = doc.createElement('div');
@@ -83,55 +75,23 @@ const CaptchaPreview = ({ formSpam = {} }) => {
 			if (null !== id && win.turnstile) win.turnstile.remove(id);
 			holder.remove();
 		};
-	}, [live, inView, type, siteKey]);
+	}, [live, inView, siteKey]);
 
-	// Google: the preview frame says "ok" once the widget is drawn, or "failed" when Google's script is blocked.
-	useEffect(() => {
-		const box = boxRef.current;
-		if (!live || !inView || !google || !box) return;
-		const win = box.ownerDocument.defaultView;
-		let answered = false;
-		const onMessage = (e) => {
-			if (!frameRef.current || e.source !== frameRef.current.contentWindow || !e.data?.bbCaptchaPreview) return;
-			answered = true;
-			if ('failed' === e.data.bbCaptchaPreview) setFailed(true);
-		};
-		win.addEventListener('message', onMessage);
-		const timer = win.setTimeout(() => { if (!answered) setFailed(true); }, 10000);
-		return () => {
-			win.removeEventListener('message', onMessage);
-			win.clearTimeout(timer);
-		};
-	}, [live, inView, google, theme, size, narrow]);
+	// v3 has no checkbox: the "Protected by reCAPTCHA" note is shown by the form.
+	if ('none' === type || 'recaptcha' === type) return null;
 
-	if ('none' === type) return null;
-
-	if (!live) {
-		if ('recaptcha' === type) return null; // v3: the "Protected by reCAPTCHA" note is shown by the form
-		return <div className={`b-blocks-b-form-captcha is-placeholder${'recaptcha_v2' === type ? ` is-${size}` : ''}`}>
-			<span>
-				{'turnstile' === type ? __('Cloudflare Turnstile check appears here', 'b-blocks') : __('Google reCAPTCHA checkbox appears here', 'b-blocks')}
-				{failed && <small className='b-blocks-b-form-captcha-failed'>{__('Preview could not load', 'b-blocks')}</small>}
-			</span>
-		</div>;
-	}
-
-	const widgetSize = 'compact' === size || narrow ? 'compact' : 'normal';
-	const frameSize = 'recaptcha' === type ? [256, 60] : ('compact' === widgetSize ? [164, 144] : [304, 78]);
-	const frameUrl = google && keys.captchaPreviewUrl ? `${keys.captchaPreviewUrl}&type=${type}&theme=${theme}&size=${widgetSize}` : '';
-
-	return <div ref={boxRef} className={`b-blocks-b-form-captcha b-blocks-b-form-captcha-preview is-${type.replace('_', '-')}`} inert='' aria-hidden='true'>
-		{google && inView && frameUrl && <iframe
-			key={frameUrl}
-			ref={frameRef}
-			src={frameUrl}
-			title={__('Captcha preview', 'b-blocks')}
-			width={frameSize[0]}
-			height={frameSize[1]}
-			tabIndex={-1}
-			style={{ border: 0, display: 'block', maxWidth: '100%' }}
-		/>}
+	if ('recaptcha_v2' === type) return <div className={`b-blocks-b-form-captcha is-placeholder is-recaptcha-v2 is-${'compact' === formSpam.size ? 'compact' : 'normal'}${'dark' === formSpam.theme ? ' is-dark' : ''}`}>
+		<span>{__('Google reCAPTCHA checkbox appears here', 'b-blocks')}</span>
 	</div>;
+
+	if (!live) return <div className='b-blocks-b-form-captcha is-placeholder'>
+		<span>
+			{__('Cloudflare Turnstile check appears here', 'b-blocks')}
+			{failed && <small className='b-blocks-b-form-captcha-failed'>{__('Preview could not load', 'b-blocks')}</small>}
+		</span>
+	</div>;
+
+	return <div ref={boxRef} className='b-blocks-b-form-captcha b-blocks-b-form-captcha-preview is-turnstile' inert='' aria-hidden='true' />;
 };
 export default CaptchaPreview;
 

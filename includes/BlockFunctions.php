@@ -249,6 +249,10 @@ function bBlocks_breadcrumb_build_crumbs( $show_home, $home_label ) {
 			$ancestors = get_ancestors( $post->ID, 'page' );
 			$ancestors = array_reverse( $ancestors );
 			foreach ( $ancestors as $ancestor_id ) {
+				// The title of a draft or private page only for a visitor who may read that page.
+				if ( ! is_post_publicly_viewable( $ancestor_id ) && ! current_user_can( 'read_post', $ancestor_id ) ) {
+					continue;
+				}
 				$crumbs[] = array(
 					'label' => get_the_title( $ancestor_id ),
 					'url'   => get_permalink( $ancestor_id ),

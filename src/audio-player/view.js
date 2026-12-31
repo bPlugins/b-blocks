@@ -12,17 +12,23 @@ const initAudioPlayers = () => {
 	const els = document.querySelectorAll('.wp-block-b-blocks-audio-player');
 
 	els.forEach((el) => {
-		if (!el.dataset.attributes) return;
+		try {
+			if (!el.dataset.attributes) return;
 
-		const attributes = JSON.parse(el.dataset.attributes);
+			const attributes = JSON.parse(el.dataset.attributes);
 
-		createRoot(el).render(<>
-			<Style attributes={attributes} id={el.id} />
+			createRoot(el).render(<>
+				<Style attributes={attributes} id={el.id} />
 
-			<AudioPlayer attributes={attributes} />
-		</>);
+				<AudioPlayer attributes={attributes} />
+			</>);
 
-		el?.removeAttribute('data-attributes');
+			el?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 };
 

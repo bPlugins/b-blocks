@@ -18,15 +18,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	const btestimonialsEls = document.querySelectorAll('.wp-block-b-blocks-testimonials[data-attributes]');
 	btestimonialsEls.forEach(testimonialsEl => {
-		const attributes = JSON.parse(testimonialsEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(testimonialsEl.dataset.attributes);
 
-		createRoot(testimonialsEl).render(<>
-			<Style attributes={attributes} id={testimonialsEl.id} />
+			createRoot(testimonialsEl).render(<>
+				<Style attributes={attributes} id={testimonialsEl.id} />
 
-			<TestimonialsDir attributes={attributes} />
-		</>);
+				<TestimonialsDir attributes={attributes} />
+			</>);
 
-		testimonialsEl?.removeAttribute('data-attributes');
+			testimonialsEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });
 

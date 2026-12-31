@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import {
-	BorderBoxControl, Flex, PanelBody, SelectControl, TabPanel, ToggleControl,
+	__experimentalBorderBoxControl as BorderBoxControl, Flex, PanelBody, SelectControl, TabPanel, ToggleControl,
 	__experimentalToggleGroupControl as ToggleGroupControl,
 	__experimentalToggleGroupControlOptionIcon as ToggleGroupControlOptionIcon,
 	__experimentalUnitControl as UnitControl

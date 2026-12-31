@@ -106,17 +106,17 @@ class Posts{
 	static function loadingPlaceholder( $attributes, $prefix ){
 		// The attributes read here, each by its name.
 		$columns = $attributes['columns'] ?? null;
-		$sliderHeight = $attributes['sliderHeight'] ?? null;
+		$sliderHeight = is_scalar( $attributes['sliderHeight'] ?? null ) ? $attributes['sliderHeight'] : '';
 		$layout = $attributes['layout'] ?? null;
 		$sliderIsPage = $attributes['sliderIsPage'] ?? null;
 		$sliderIsPrevNext = $attributes['sliderIsPrevNext'] ?? null;
 		$tickerVisible = min( max( 1, absint( $attributes['tickerVisible'] ?? 3 ) ), 50 ); // range() below: 1 to 50 rows
 		$posts = self::getPosts( $attributes );
 
-		// A key missing from a block saved by an older version gets the block's default (block.json).
-		$colD = $columns['desktop'] ?? 3;
-		$colT = $columns['tablet'] ?? 2;
-		$colM = $columns['mobile'] ?? 1;
+		// A key missing from a block saved by an older version, or no number, gets the block's default (block.json).
+		$colD = is_numeric( $columns['desktop'] ?? null ) ? $columns['desktop'] : 3;
+		$colT = is_numeric( $columns['tablet'] ?? null ) ? $columns['tablet'] : 2;
+		$colM = is_numeric( $columns['mobile'] ?? null ) ? $columns['mobile'] : 1;
 		$gridClass = $prefix ."LayoutGrid bBlocksColumns-$colD bBlocksColumnsTablet-$colT bBlocksColumnsMobile-$colM" . \BBlocks\Inc\RegisterBlocks::oldClass( "columns-$colD columns-tablet-$colT columns-mobile-$colM" );
 
 		$placeholderId = wp_unique_id( $prefix .'LoadingPlaceholder-' );
@@ -141,7 +141,7 @@ class Posts{
 					case 'slider':
 						// The skeleton's height goes to the page through WordPress (wp_add_inline_style). Only a number with a
 						// unit reaches the CSS (anything else was ignored by the browser anyway).
-						if ( is_scalar( $sliderHeight ) && preg_match( '/^(\d*\.?\d+(%|[a-z]{1,5})?|auto)$/i', (string) $sliderHeight ) ) {
+						if ( preg_match( '/^(\d*\.?\d+(%|[a-z]{1,5})?|auto)$/i', (string) $sliderHeight ) ) {
 							wp_register_style( 'b-blocks-posts-inline', false, wp_style_is( 'b-blocks-posts-style', 'registered' ) ? [ 'b-blocks-posts-style' ] : [], B_BLOCKS_VERSION );
 							wp_enqueue_style( 'b-blocks-posts-inline' );
 							wp_add_inline_style( 'b-blocks-posts-inline', wp_strip_all_tags( $sliderStyles ) );

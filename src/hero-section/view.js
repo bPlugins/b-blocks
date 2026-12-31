@@ -12,14 +12,20 @@ document.addEventListener('DOMContentLoaded', () => {
 	const heroEls = document.querySelectorAll('.wp-block-b-blocks-hero-section[data-attributes]');
 
 	heroEls.forEach((heroEl) => {
-		const attributes = JSON.parse(heroEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(heroEl.dataset.attributes);
 
-		createRoot(heroEl).render(<>
-			<Style attributes={attributes} id={heroEl.id} />
+			createRoot(heroEl).render(<>
+				<Style attributes={attributes} id={heroEl.id} />
 
-			<HeroSection attributes={attributes} id={heroEl.id} />
-		</>);
+				<HeroSection attributes={attributes} id={heroEl.id} />
+			</>);
 
-		heroEl?.removeAttribute('data-attributes');
+			heroEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });

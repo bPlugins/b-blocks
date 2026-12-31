@@ -14,7 +14,7 @@ const Edit = props => {
 	// the page. The page gets the same texts from render.php.
 	const viewAttributes = {
 		...attributes,
-		bbTexts: {
+		bBlocksTexts: {
 			all: __('All', 'b-blocks'),
 			filter: __('Filter images', 'b-blocks'),
 			// translators: 1: number of images shown, 2: number of images in the chosen category

@@ -12,14 +12,20 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	const priceEls = document.querySelectorAll( '.wp-block-b-blocks-woo-product-price[data-attributes]' );
 
 	priceEls.forEach( ( priceEl ) => {
-		const attributes = JSON.parse( priceEl.dataset.attributes );
+		try {
+			const attributes = JSON.parse( priceEl.dataset.attributes );
 
-		createRoot( priceEl ).render( <>
-			<Style attributes={ attributes } id={ priceEl.id } />
+			createRoot( priceEl ).render( <>
+				<Style attributes={ attributes } id={ priceEl.id } />
 
-			<Price attributes={ attributes } />
-		</> );
+				<Price attributes={ attributes } />
+			</> );
 
-		priceEl?.removeAttribute( 'data-attributes' );
+			priceEl?.removeAttribute( 'data-attributes' );
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	} );
 } );

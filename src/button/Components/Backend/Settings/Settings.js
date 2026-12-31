@@ -53,7 +53,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 						<Label>{__('Tooltip Text:', 'b-blocks')}</Label>
 						<TextControl value={tooltip} onChange={val => setAttributes({ tooltip: val })} />
-						<small>{__('If you want to add tooltip on button, type text rather then leave empty.', 'b-blocks')}</small>
+						<small>{__('Type a text to show a tooltip on the button. Leave it empty for no tooltip.', 'b-blocks')}</small>
 
 
 						<Notice className='bPlMT20' status='info' isDismissible={false}>

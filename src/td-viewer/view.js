@@ -9,15 +9,21 @@ import TDViewer from './Components/Common/TDViewer';
 document.addEventListener('DOMContentLoaded', () => {
 	const tdViewerEls = document.querySelectorAll('.wp-block-b-blocks-td-viewer[data-attributes]');
 	tdViewerEls.forEach(tDViewerEl => {
-		const attributes = JSON.parse(tDViewerEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(tDViewerEl.dataset.attributes);
 
-		createRoot(tDViewerEl).render(<>
-			<Style attributes={attributes} id={tDViewerEl.id} />
+			createRoot(tDViewerEl).render(<>
+				<Style attributes={attributes} id={tDViewerEl.id} />
 
-			<RenderTDViewer attributes={attributes} />
-		</>);
+				<RenderTDViewer attributes={attributes} />
+			</>);
 
-		tDViewerEl?.removeAttribute('data-attributes');
+			tDViewerEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });
 

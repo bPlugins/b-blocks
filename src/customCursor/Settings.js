@@ -22,7 +22,13 @@ const Settings = props => {
   const isPublishingPost = useSelect((select) => select('core/editor').isPublishingPost(), []);
 
 
-  const [csbAvScrData, setCsbAvScrData] = useState(JSON.parse(postMeta?.bBlocksCursorData || '{}'));
+  const [csbAvScrData, setCsbAvScrData] = useState(() => {
+    try {
+      return JSON.parse(postMeta?.bBlocksCursorData || '{}') || {};
+    } catch {
+      return {};
+    }
+  });
 
   useEffect(() => {
     debounce(() => {

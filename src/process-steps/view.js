@@ -12,14 +12,20 @@ document.addEventListener('DOMContentLoaded', () => {
 	const processStepsEls = document.querySelectorAll('.wp-block-b-blocks-process-steps[data-attributes]');
 
 	processStepsEls.forEach((processStepsEl) => {
-		const attributes = JSON.parse(processStepsEl.dataset.attributes);
+		try {
+			const attributes = JSON.parse(processStepsEl.dataset.attributes);
 
-		createRoot(processStepsEl).render(<>
-			<Style attributes={attributes} id={processStepsEl.id} />
+			createRoot(processStepsEl).render(<>
+				<Style attributes={attributes} id={processStepsEl.id} />
 
-			<ProcessSteps attributes={attributes} />
-		</>);
+				<ProcessSteps attributes={attributes} />
+			</>);
 
-		processStepsEl?.removeAttribute('data-attributes');
+			processStepsEl?.removeAttribute('data-attributes');
+		} catch (error) {
+			// Settings that can't be read stop only this block, not the ones after it.
+			// eslint-disable-next-line no-console
+			console.error(error);
+		}
 	});
 });

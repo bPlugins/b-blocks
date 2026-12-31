@@ -36,12 +36,12 @@ const EmailOptionSettings = ({ attributes, updateObj }) => {
                         : __("The WordPress new user notification with the username and email of the new user.", "b-blocks")}</small></p>}
 
                     {"admin" === tab.name && <>
-                        <TextControl className="bPlMT10" label={__("Send to", "b-blocks")} value={emailOptions?.admin?.email || ""} placeholder={siteEmail || __("Site admin email", "b-blocks")} list={`bb-admins-${formId}`} onChange={(value) => updateObj('emailOptions', value, 'admin', 'email')} help={siteEmail
+                        <TextControl className="bPlMT10" label={__("Send to", "b-blocks")} value={emailOptions?.admin?.email || ""} placeholder={siteEmail || __("Site admin email", "b-blocks")} list={`bBlocksAdmins-${formId}`} onChange={(value) => updateObj('emailOptions', value, 'admin', 'email')} help={siteEmail
                             ? sprintf(
                                 /* translators: %s: the site admin email address. */
                                 __("Separate several addresses with commas. Empty sends to the site admin email (%s).", "b-blocks"), siteEmail)
                             : __("Separate several addresses with commas. Empty sends to the site admin email.", "b-blocks")} />
-                        <datalist id={`bb-admins-${formId}`}>{admins.map((user) => <option key={user.id} value={user.email}>{user.name}</option>)}</datalist>
+                        <datalist id={`bBlocksAdmins-${formId}`}>{admins.map((user) => <option key={user.id} value={user.email}>{user.name}</option>)}</datalist>
                     </>}
 
                     {isCustom && <>
