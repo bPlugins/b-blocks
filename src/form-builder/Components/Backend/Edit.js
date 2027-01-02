@@ -50,7 +50,7 @@ const Edit = (props) => {
         const buttonText = leadButtonTexts.includes(button?.button?.text) ? __('Submit', 'b-blocks') : button?.button?.text;
         // A new Login/Register form (chosen in the picker) starts with the basic spam protection on.
         // Existing forms switching type keep their settings.
-        const newAuthSecurity = !form.formType ? { authSecurity: { ...attributes.authSecurity, honeypot: true, timeCheck: true, rateLimit: true } } : {};
+        const newAuthSecurity = !form.formType ? { authSecurity: { ...attributes.authSecurity, honeypot: true, timeCheck: true, rateLimit: true, registerLimit: { perHour: 3, ...attributes.authSecurity?.registerLimit, enabled: true } } } : {};
         const login = {
             ...newAuthSecurity,
             form: { ...form, formType: 'login' },

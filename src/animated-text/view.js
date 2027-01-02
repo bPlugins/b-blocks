@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import 'animate.css/animate.compat.css'; // Only this block gets it: scopeLibraryCSS in webpack.config.js
 import './style.scss';
 import Style from './Components/Common/Style';
 import { animateText } from './utils/animateText';

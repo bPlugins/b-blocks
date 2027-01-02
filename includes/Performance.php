@@ -48,6 +48,9 @@ class BBlocksPerformance {
 	/** Local Google Fonts stylesheets used on this page (for font preloads). */
 	private $localFontCss = [];
 
+	/** Google Fonts stylesheets the bBlocks blocks on this page asked for. */
+	private $blockFonts = [];
+
 	/** Result of the alt-text check for the post being saved. */
 	private $altMissing = null;
 
@@ -131,8 +134,9 @@ class BBlocksPerformance {
 			add_action( self::REBUILD_HOOK, [ $this, 'rebuild' ] );
 		}
 		// The server downloads from Google only while Settings → Privacy → Load Google Fonts is on (BBlocksSettings).
-		if ( $fonts['hostLocal'] && ! $fonts['disableGoogle'] && \BBlocksSettings::googleFonts() ) {
+		if ( 'local' === self::block_fonts() ) {
 			add_action( self::FONTS_HOOK, [ $this, 'download_google_font' ] );
+			add_filter( 'render_block', [ $this, 'add_block_fonts' ], 10, 3 );
 		}
 
 		// Purging only matters when something is cached.
@@ -3689,6 +3693,71 @@ class BBlocksPerformance {
 	 * Fonts
 	 * ===================================================================== */
 
+	/**
+	 * Where a font chosen in a bBlocks block comes from on the page: 'google' (the page scripts load it), 'local' (this
+	 * site's own copy, see add_block_fonts()) or 'off' (nowhere: the theme's font shows).
+	 */
+	public static function block_fonts() {
+		$fonts = self::settings()['fonts'];
+		if ( $fonts['disableGoogle'] || ! \BBlocksSettings::googleFonts() ) {
+			return 'off';
+		}
+		return $fonts['hostLocal'] ? 'local' : 'google';
+	}
+
+	/**
+	 * "Host Google Fonts locally" for bBlocks blocks. Their page scripts are not told that they may ask Google
+	 * (RegisterBlocks.php), so the stylesheet of this site's copy is added here. Until there is a copy the theme's font
+	 * shows: no visitor's browser contacts Google in the meantime.
+	 */
+	public function add_block_fonts( $content, $block, $instance = null ) {
+		if ( '' === $content || 0 !== strpos( (string) ( $block['blockName'] ?? '' ), 'b-blocks/' ) ) {
+			return $content;
+		}
+
+		// With the defaults of block.json: the Posts and Testimonials blocks have a Google font of their own.
+		foreach ( $this->block_font_urls( $instance instanceof \WP_Block ? $instance->attributes : ( $block['attrs'] ?? [] ) ) as $url ) {
+			if ( isset( $this->blockFonts[ $url ] ) ) {
+				continue;
+			}
+			$this->blockFonts[ $url ] = true;
+
+			$file = $this->local_font_css( $url );
+			if ( $file ) {
+				wp_enqueue_style( 'b-blocks-font-' . md5( $url ), $file, [], B_BLOCKS_VERSION );
+			} elseif ( time() - (int) get_transient( 'bblocks_font_' . md5( $url ) ) < 5 * MINUTE_IN_SECONDS && ! defined( 'DONOTCACHEPAGE' ) ) {
+				// The download runs now: another plugin's page cache must not keep this page without its font.
+				define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- the name page cache plugins read.
+			}
+		}
+
+		return $content;
+	}
+
+	/** The Google Fonts stylesheets of all typography settings in a block: the addresses getTypoCSS() (bpl-tools) builds in the browser. */
+	private function block_font_urls( $settings ) {
+		$urls = [];
+		foreach ( $settings as $setting ) {
+			if ( ! is_array( $setting ) ) {
+				continue;
+			}
+			$family = $setting['fontFamily'] ?? '';
+			if ( is_string( $family ) && 'Default' !== $family && preg_match( '/^[A-Za-z0-9 ]{1,60}$/', $family ) && ( $setting['isUploadFont'] ?? true ) ) {
+				// A variant is a weight, with an "i" for italic: 400, "700", "400i".
+				$variant = is_scalar( $setting['fontVariant'] ?? '' ) ? (string) ( $setting['fontVariant'] ?? '' ) : '';
+				$weight  = preg_match( '/^[1-9]00(?=i?$)/', $variant, $found ) ? $found[0] : '400';
+				if ( 'i' === substr( $variant, -1 ) ) {
+					$style = '400' === $weight ? ':ital@1' : ':ital,wght@1,' . $weight;
+				} else {
+					$style = '400' === $weight ? '' : ':wght@' . $weight;
+				}
+				$urls[] = 'https://fonts.googleapis.com/css2?family=' . str_replace( ' ', '+', $family ) . $style . '&display=swap';
+			}
+			$urls = array_merge( $urls, $this->block_font_urls( $setting ) );
+		}
+		return array_unique( $urls );
+	}
+
 	private function google_fonts_pattern() {
 		return '#(?:https?:)?//fonts\.googleapis\.com/css2?\?[^"\'\s)<>]+#i';
 	}
@@ -3824,7 +3893,7 @@ class BBlocksPerformance {
 		}
 		$state = get_transient( 'bblocks_font_' . $key );
 		if ( ! $state ) {
-			set_transient( 'bblocks_font_' . $key, 1, HOUR_IN_SECONDS );
+			set_transient( 'bblocks_font_' . $key, time(), HOUR_IN_SECONDS );
 			wp_schedule_single_event( time(), self::FONTS_HOOK, [ $url ] );
 		}
 		// Do not cache a page that still points at Google while the local copy is on its way. After a failed download

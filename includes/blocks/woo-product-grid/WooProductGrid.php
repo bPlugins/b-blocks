@@ -412,35 +412,16 @@ class WooProductGrid {
 	 * ------------------------------------------------------------------- */
 
 	/**
-	 * Sanitize a CSS color value (hex, rgb/hsl, var(), or a CSS keyword).
+	 * Sanitize a CSS color value.
 	 *
 	 * @param mixed  $color    Raw color.
 	 * @param string $fallback Fallback when invalid.
 	 * @return string
 	 */
 	public static function sanitizeColor( $color, $fallback = '' ) {
-		// Scalars only: a malformed post, or a crafted request to the public
-		// query endpoint, can put an array here, and casting one to a string
-		// raises a PHP warning on every render.
-		$color = is_scalar( $color ) ? trim( (string) $color ) : '';
+		$color = \BBlocks\Inc\Sanitize::color( $color );
 
-		if ( '' === $color ) {
-			return $fallback;
-		}
-		if ( preg_match( '/^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/', $color ) ) {
-			return $color;
-		}
-		if ( preg_match( '/^(rgb|rgba|hsl|hsla)\s*\([0-9\s,%.\/]+\)$/i', $color ) ) {
-			return $color;
-		}
-		if ( preg_match( '/^var\(\s*--[a-zA-Z0-9\-_]+\s*(,\s*[a-zA-Z0-9 #%.,\-_\/]+)?\s*\)$/', $color ) ) {
-			return $color;
-		}
-		if ( preg_match( '/^[a-zA-Z]{1,30}$/', $color ) ) {
-			return $color;
-		}
-
-		return $fallback;
+		return '' !== $color ? $color : $fallback;
 	}
 
 	/**
@@ -843,13 +824,7 @@ class WooProductGrid {
 		];
 
 		if ( 'gradient' === $type ) {
-			$gradient = is_string( $bg['gradient'] ?? null ) ? trim( $bg['gradient'] ) : '';
-
-			// Only the gradient functions, and only the characters they need —
-			// this lands in a CSS declaration.
-			$clean['gradient'] = preg_match( '/^(linear|radial|conic)-gradient\([a-zA-Z0-9\s,%.#()\-]+\)$/', $gradient )
-				? $gradient
-				: '';
+			$clean['gradient'] = \BBlocks\Inc\Sanitize::gradient( $bg['gradient'] ?? '' );
 		}
 
 		if ( 'image' === $type ) {
@@ -1425,10 +1400,10 @@ class WooProductGrid {
 		}
 
 		if ( ! empty( $include ) ) {
-			$args['post__in'] = $include;
-		}
-
-		if ( ! empty( $a['excludeProducts'] ) ) {
+			// WP_Query ignores post__not_in next to post__in, so excluded products leave the list here. 0 again keeps it empty.
+			$include          = array_values( array_diff( $include, $a['excludeProducts'] ) );
+			$args['post__in'] = ! empty( $include ) ? $include : [ 0 ];
+		} elseif ( ! empty( $a['excludeProducts'] ) ) {
 			$args['post__not_in'] = $a['excludeProducts'];
 		}
 

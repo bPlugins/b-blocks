@@ -36,11 +36,11 @@ const Style = ({ attributes, id, isBackend= false }) => {
 				${isValidCSS('filter', isExist(icon?.hover?.shadow) ? `drop-shadow(${getShadowCSS(icon?.hover?.shadow, 'text')})` : '')}
 			}
 
-			${mainSl}.${String(type).replace(/[^\w-]/g, '')} {
+			${mainSl} {
 				animation: ${animationFunc('n', type, duration, delay, iteration === 'number' ? iterationCount : iteration)}
 			}
 				
-			${mainSl}.${String(hover?.type).replace(/[^\w-]/g, '')}:hover{
+			${mainSl}:hover{
 				animation: ${animationFunc('h', hover?.type, hover?.duration, hover?.delay, hover?.iteration === 'number' ? hover?.iterationCount : hover?.iteration)}
 			}
 

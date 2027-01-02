@@ -15,14 +15,10 @@ $select_all_categories = isset( $attributes['selectAllCategories'] ) ? $attribut
 $enable_click = isset( $attributes['enableClick'] ) ? $attributes['enableClick'] : true;
 
 // The style values go into style attributes, so each one must be a value of its own kind: a value that is not is
-// left out, as the browser already ignored it. A color: hex, a color name, or a color function / var() without
-// brackets inside (as in table-cell/render.php).
-$color_pattern = '/^(#[0-9a-f]{3,8}|[a-z]+|(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|var)\([a-z0-9_#.,%\s\/+-]*\))$/i';
+// left out, as the browser already ignored it.
 $speed = isset( $attributes['speed'] ) && is_numeric( $attributes['speed'] ) ? (float) $attributes['speed'] : 50;
-$text_color = (string) ( $attributes['textColor'] ?? '#ffffff' );
-$text_color = preg_match( $color_pattern, $text_color ) ? $text_color : '';
-$background_color = (string) ( $attributes['backgroundColor'] ?? '#667eea' );
-$background_color = preg_match( $color_pattern, $background_color ) ? $background_color : '';
+$text_color = \BBlocks\Inc\Sanitize::color( $attributes['textColor'] ?? '#ffffff' );
+$background_color = \BBlocks\Inc\Sanitize::color( $attributes['backgroundColor'] ?? '#667eea' );
 // A number of pixels (the Font Size control saves a number).
 $font_size = isset( $attributes['fontSize'] ) && is_numeric( $attributes['fontSize'] ) ? (float) $attributes['fontSize'] : ( isset( $attributes['fontSize'] ) ? '' : 15 );
 $font_weight = (string) ( $attributes['fontWeight'] ?? '400' );

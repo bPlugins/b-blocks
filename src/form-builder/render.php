@@ -45,7 +45,9 @@ if (is_user_logged_in() && ! $b_form_is_lead){
   // The page the form is shown on: Login / Register send it, so the server finds the form wherever it sits
   // (synced pattern, template part, a page without a saved postId).
   $b_form_attrs['pageId'] = is_singular() ? get_queried_object_id() : 0;
-  if ( in_array( $b_form_type, [ 'login', 'register' ], true ) ) {
+  // Addresses are never taken from the saved block. A form of an unknown type runs the Login / Register script too.
+  unset( $b_form_attrs['ajaxUrl'], $b_form_attrs['nonceUrl'], $b_form_attrs['homeUrl'], $b_form_attrs['navUrl'] );
+  if ( ! $b_form_is_lead ) {
     // Login / Register (BForm.js): where to send, where a fresh nonce comes from (never cached), and home for
     // the redirect after success.
     $b_form_attrs['ajaxUrl']  = admin_url( 'admin-ajax.php' );
@@ -54,9 +56,8 @@ if (is_user_logged_in() && ! $b_form_is_lead){
     // The navigation link when its URL is empty: Login links to registration, Register to the login page.
     $b_form_attrs['navUrl']   = 'login' === $b_form_type ? wp_registration_url() : wp_login_url();
   }
-  if ( $b_form_is_lead ) {
-    unset( $b_form_attrs['formActions'] );
-  }
+  // Login and Register too: a form that was a Contact form before still has its recipient saved.
+  unset( $b_form_attrs['formActions'] );
   // Login & Register Security panel (AuthGuard.php): its settings stay on the server. The page gets only
   // what the browser needs (data-auth), and only when the honeypot, the time check or a captcha is on.
   // Register email settings (recipients, templates) are read on the server only.

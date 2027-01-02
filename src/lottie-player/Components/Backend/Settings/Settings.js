@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, AlignmentToolbar, BlockControls } from '@wordpress/block-editor';
-import { TabPanel, PanelBody, TextControl, ToggleControl, SelectControl, RangeControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { TabPanel, PanelBody, TextControl, ToggleControl, SelectControl, RangeControl, __experimentalUnitControl as UnitControl, Notice } from '@wordpress/components';
 
 import { Label, ColorControl, HelpPanel, InlineMediaUpload } from '../../../../../../bpl-tools/Components';
 
@@ -30,6 +30,7 @@ const Settings = ({ attributes, setAttributes, animationIds = [] }) => {
 
 						<InlineMediaUpload value={file} types={['application/json']} onChange={val => setAttributes({ file: val, activeAnimationId: '' })} placeholder={__('Enter lottie file url', 'b-blocks')} />
 						<small>{__('Support only .json or .lottie file!', 'b-blocks')}</small>
+						{!window.bBlocksGlobal?.canUnfilteredHtml && <Notice className='bPlMT10' status='info' isDismissible={false}>{__('Your role can use files of this site only. The address of a file on another site is removed when you save, and expressions (code) are removed from an animation when you upload it.', 'b-blocks')}</Notice>}
 
 						<ToggleControl className='bPlMT20' label={__('Show Controls', 'b-blocks')} checked={isControls} onChange={val => setAttributes({ isControls: val })} />
 

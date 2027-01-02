@@ -72,30 +72,16 @@ class WooAddToCart {
 	}
 
 	/**
-	 * Sanitize a CSS color value (hex, rgb/hsl, var(), or a CSS keyword).
+	 * Sanitize a CSS color value.
 	 *
 	 * @param mixed  $color    Raw color.
 	 * @param string $fallback Fallback when invalid.
 	 * @return string
 	 */
 	public static function sanitizeColor( $color, $fallback = '' ) {
-		$color = is_scalar( $color ) ? trim( (string) $color ) : '';
-		if ( '' === $color ) {
-			return $fallback;
-		}
-		if ( preg_match( '/^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/', $color ) ) {
-			return $color;
-		}
-		if ( preg_match( '/^(rgb|rgba|hsl|hsla)\s*\([0-9\s,%.\/]+\)$/i', $color ) ) {
-			return $color;
-		}
-		if ( preg_match( '/^var\(\s*--[a-zA-Z0-9\-_]+\s*(,\s*[a-zA-Z0-9 #%.,\-_\/]+)?\s*\)$/', $color ) ) {
-			return $color;
-		}
-		if ( preg_match( '/^[a-zA-Z]{1,30}$/', $color ) ) {
-			return $color;
-		}
-		return $fallback;
+		$color = \BBlocks\Inc\Sanitize::color( $color );
+
+		return '' !== $color ? $color : $fallback;
 	}
 
 	/**
@@ -435,9 +421,7 @@ class WooAddToCart {
 		$set( 'color', self::sanitizeColor( $bg['color'] ?? '', '' ) );
 
 		if ( 'gradient' === $type ) {
-			$gradient = is_string( $bg['gradient'] ?? null ) ? trim( $bg['gradient'] ) : '';
-			// A CSS gradient and nothing else: no quote, semicolon, brace or tag.
-			$set( 'gradient', preg_match( '/^(repeating-)?(linear|radial|conic)-gradient\([a-z0-9#%.,()\s-]*\)$/i', $gradient ) ? $gradient : '' );
+			$set( 'gradient', \BBlocks\Inc\Sanitize::gradient( $bg['gradient'] ?? '' ) );
 		}
 
 		if ( 'image' === $type ) {

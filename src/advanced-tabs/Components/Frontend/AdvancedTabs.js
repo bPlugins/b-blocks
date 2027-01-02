@@ -44,11 +44,12 @@ const AdvancedTabs = ({ attributes, templateContent }) => {
 		const contentTabs = tabContent.querySelectorAll(`.b-blocks-advanced-tabs-panel`);
 		if (!ready) return;
 		if (!activeTabId) {
-			const defaultItem = (tabLists || []).find((t) => t.isDefault);
-			setActiveTabId(tabs.isCloseAllTab ? '' : (defaultItem || { id: 1 })?.id);
+			// No tab chosen as default (saved before that setting, or the chosen one was deleted): the first one.
+			const defaultItem = (tabLists || []).find((t) => t.isDefault) || tabLists?.[0];
+			setActiveTabId(tabs.isCloseAllTab ? '' : defaultItem?.id);
 			if (tabs.isCloseAllTab) return;
 			(Array.from(contentTabs) || []).forEach((tab) => {
-				if (tab.classList.contains(`b-blocks-advanced-tabs-panel-${defaultItem.id}`)) {
+				if (tab.classList.contains(`b-blocks-advanced-tabs-panel-${defaultItem?.id}`)) {
 					tab.style.display = "block";
 				} else {
 					tab.style.display = "none";

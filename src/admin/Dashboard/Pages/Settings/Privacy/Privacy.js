@@ -38,10 +38,10 @@ const Privacy = ({ info = {} }) => {
 		{
 			key: 'google_fonts',
 			title: __('Load Google Fonts', 'b-blocks'),
-			text: __('When on, a font chosen in a block\'s Typography settings loads from Google Fonts (fonts.googleapis.com): each visitor\'s browser connects to Google, which receives their IP address. With Performance → Fonts → "Host Google Fonts locally", this site downloads the fonts once and serves them itself. When off, nothing is requested from Google and the blocks use the theme\'s fonts.', 'b-blocks'),
+			text: __('When on, a font chosen in a block\'s Typography settings loads from Google Fonts (fonts.googleapis.com): each visitor\'s browser connects to Google, which receives their IP address. With Performance → Fonts → "Host Google Fonts locally", your server downloads the fonts once and this site serves them itself: then only the block editor loads fonts from Google, not your visitors. When off, nothing is requested from Google and the blocks use the theme\'s fonts.', 'b-blocks'),
 			on: __('Google Fonts are ON', 'b-blocks'),
 			off: __('Google Fonts are OFF', 'b-blocks'),
-			onNote: __('Chosen fonts load from Google', 'b-blocks'),
+			onNote: __('Fonts chosen in blocks are loaded', 'b-blocks'),
 			offNote: __('Nothing is loaded from Google', 'b-blocks')
 		},
 		{

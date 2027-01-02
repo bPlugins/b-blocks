@@ -85,7 +85,7 @@ const Simple = ( { attributes, id, limits } ) => {
 					return;
 				}
 
-				const added = ( i18n.addedToCart || '%s' ).replace( /%(?:1\$)?s/, json.data.productName || product.name || '' );
+				const added = ( i18n.addedToCart || '%s' ).replace( /%(?:1\$)?s/, () => json.data.productName || product.name || '' );
 
 				settle( 'added', json.data.message ? `${ added } ${ json.data.message }` : added );
 				if ( json.data.message ) setError( json.data.message );

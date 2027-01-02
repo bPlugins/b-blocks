@@ -249,47 +249,152 @@ class Sanitize
 		return self::markup( $html, self::authorCanUnfilteredHtml( $authorId ) ? self::HTML_BLOCK_TAGS : [] );
 	}
 
+	// A block comment as WordPress reads it (WP_Block_Parser): its JSON may hold a --> of its own.
+	const BLOCK_COMMENT = '#(<!--\s+/?wp:(?:[a-z][a-z0-9_-]*/)?[a-z][a-z0-9_-]*\s+(?:{(?:(?:[^}]+|}+(?=})|(?!}\s+/?-->).)*+)?}\s+)?/?-->)#s';
+
+	// The beginning of one, with every space a browser takes for a space.
+	const COMMENT_START = '#<!--[\s\x0b\x{85}\x{a0}\x{1680}\x{2000}-\x{200a}\x{2028}\x{2029}\x{202f}\x{205f}\x{3000}\x{feff}]*/?wp:#u';
+
+	// What the Template Library window does with the markup before it inserts the blocks (bpl-tools, TemplateLibrary).
+	const LIBRARY_STEP = [
+		'\\\\u003cbr\\\\u003e'      => '<br/>',
+		'\\\\u003cstrong\\\\u003e'  => '<strong>',
+		'\\\\u003c/strong\\\\u003e' => '</strong>',
+		'\\\\u003cem\\\\u003e'      => '<em>',
+		'\\\\u003c/em\\\\u003e'     => '</em>',
+	];
+
+	// Settings WordPress gives a block next to the ones it registers.
+	const COMMON_SETTINGS = [ 'lock', 'metadata', 'className', 'anchor', 'ariaLabel', 'align', 'style', 'layout', 'fontSize', 'fontFamily', 'textColor', 'backgroundColor', 'gradient', 'borderColor', 'allowedBlocks', 'templateLock' ];
+
+	// Blocks with an older version in their index.js ("deprecated"): the editor needs the settings of that version.
+	const OLD_VERSIONS = [ 'b-blocks/skill-bar', 'b-blocks/advanced-tabs' ];
+
 	/**
-	 * Block content from the Template Library, cleaned before it reaches the editor: scripts, on… attributes,
-	 * javascript: links, <link>, <object> and <embed> are taken out of the saved HTML and out of the block settings.
-	 * Everything else stays as it is, so the blocks still match their saved HTML.
+	 * Block content from the Template Library, checked before it reaches the editor: scripts, on… attributes, script
+	 * addresses, <link>, <object> and <embed> are taken out of the saved HTML and out of the block settings, and so are
+	 * settings a bBlocks block does not have. Everything else stays as it is, so the blocks still match their saved HTML.
+	 *
+	 * @return string The markup exactly as the editor inserts it. Empty when it holds something that cannot be checked.
 	 */
 	public static function blocks( $content )
 	{
-		$parts = preg_split( '#(<!--\s+/?wp:.*?-->)#s', (string) $content, -1, PREG_SPLIT_DELIM_CAPTURE );
-		if ( ! $parts ) {
+		$content = (string) $content;
+
+		// Taking a part out can join the text around it into something new, so this goes on until nothing changes.
+		for ( $round = 0; $round < 10; $round++ ) {
+			$before = $content;
+			$parts  = preg_split( self::BLOCK_COMMENT, str_replace( array_keys( self::LIBRARY_STEP ), array_values( self::LIBRARY_STEP ), $content ), -1, PREG_SPLIT_DELIM_CAPTURE );
+			if ( ! $parts ) {
+				return '';
+			}
+
+			// HTML, block comment, HTML, block comment…
+			foreach ( $parts as $i => $part ) {
+				// The library window turns \" into " too.
+				$parts[ $i ] = $i % 2 ? self::blockComment( $part ) : self::savedHtml( str_replace( '\"', '"', $part ) );
+				// WordPress versions do not agree on a comment that is almost a block's.
+				if ( ! ( $i % 2 ) && 0 !== preg_match( self::COMMENT_START, $parts[ $i ] ) ) {
+					return '';
+				}
+			}
+			$content = implode( '', $parts );
+
+			if ( $before === $content ) {
+				return self::isChecked( parse_blocks( $content ) ) ? $content : '';
+			}
+		}
+
+		return '';
+	}
+
+	/** Whether the blocks, as this WordPress reads them, hold nothing the checks take out: HTML around an inner block is one piece here. */
+	private static function isChecked( $blocks )
+	{
+		foreach ( $blocks as $block ) {
+			$settings = (array) ( $block['attrs'] ?? [] );
+			if ( 'b-blocks/html' === $block['blockName'] ) {
+				unset( $settings['htmlCode'] );
+			}
+			$html = (string) ( $block['innerHTML'] ?? '' );
+			if ( self::templateSettings( $settings ) !== $settings || self::savedHtml( $html ) !== $html || ! self::isChecked( $block['innerBlocks'] ?? [] ) ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	// The comment is written again the way WordPress writes it, without a --, < or > in its JSON: every version reads that alike.
+	private static function blockComment( $comment )
+	{
+		if ( ! preg_match( '#^<!--\s+(/?)wp:(\S+)\s+(?:(\{.*\})\s+)?(/?)-->$#s', $comment, $match ) ) {
+			return '';
+		}
+		list( , $closer, $name, $json, $void ) = $match;
+
+		// Decoded as objects: as arrays, an empty {} would come back as []. Some templates have \" for every quote.
+		$attributes = json_decode( $json );
+		$attributes = is_object( $attributes ) ? $attributes : json_decode( str_replace( '\"', '"', $json ) );
+		$json       = '';
+		if ( is_object( $attributes ) && '' === $closer ) {
+			$html  = 'b-blocks/html' === $name ? self::userHtml( $attributes->htmlCode ?? '', get_current_user_id() ) : '';
+			$clean = self::templateSettings( self::knownSettings( $name, $attributes ) );
+			if ( isset( $clean->htmlCode ) && 'b-blocks/html' === $name ) {
+				$clean->htmlCode = $html;
+			}
+			$json = serialize_block_attributes( $clean ) . ' ';
+		}
+
+		return "<!-- {$closer}wp:{$name} {$json}{$void}-->";
+	}
+
+	// The editor leaves out a setting the block does not register, or one of another type.
+	private static function knownSettings( $name, $attributes )
+	{
+		$type = 0 === strpos( $name, 'b-blocks/' ) && ! in_array( $name, self::OLD_VERSIONS, true ) ? \WP_Block_Type_Registry::get_instance()->get_registered( $name ) : null;
+		if ( ! $type || ! is_array( $type->attributes ) ) {
+			return $attributes;
+		}
+
+		foreach ( get_object_vars( $attributes ) as $key => $value ) {
+			$schema = $type->attributes[ $key ] ?? null;
+			$known  = null === $schema
+				? in_array( $key, self::COMMON_SETTINGS, true )
+				: empty( $schema['type'] ) || ! is_wp_error( rest_validate_value_from_schema( json_decode( (string) wp_json_encode( $value ), true ), [ 'type' => $schema['type'] ], $key ) );
+			if ( ! $known ) {
+				unset( $attributes->{$key} );
+			}
+		}
+
+		return $attributes;
+	}
+
+	/** Settings from outside: text without unsafe markup, no address a script runs from, no color or size that ends its CSS rule. */
+	private static function templateSettings( $value, $key = '' )
+	{
+		if ( is_array( $value ) || $value instanceof \stdClass ) {
+			$clean = [];
+			foreach ( (array) $value as $name => $item ) {
+				// A list has no names of its own: its values are what the list is.
+				if ( ! preg_match( '/[<>"\'&]/', (string) $name ) ) {
+					$clean[ $name ] = self::templateSettings( $item, is_string( $name ) ? $name : $key );
+				}
+			}
+
+			return is_array( $value ) ? $clean : (object) $clean;
+		}
+
+		if ( ! is_string( $value ) ) {
+			return $value;
+		}
+
+		$value = self::markup( $value );
+		if ( self::isScriptAddress( $value, $key ) || ( preg_match( '/(?:colou?r|gradient|width|height|radius)$/i', (string) $key ) && preg_match( '#[{}<>\\\\]|;(?!\s*$)|/\*|(?:expression|url)\s*\(#i', $value ) ) ) {
 			return '';
 		}
 
-		// HTML, block comment, HTML, block comment…
-		foreach ( $parts as $i => $part ) {
-			$parts[ $i ] = $i % 2 ? self::blockComment( $part ) : self::savedHtml( $part );
-		}
-
-		return implode( '', $parts );
-	}
-
-	private static function blockComment( $comment )
-	{
-		if ( ! preg_match( '#^(<!--\s+wp:(\S+)\s+)(\{.*\})(\s+/?-->)$#s', $comment, $match ) ) {
-			return $comment;
-		}
-
-		// Decoded as objects: as arrays, an empty {} would come back as [].
-		$attributes = json_decode( $match[3] );
-		if ( ! is_object( $attributes ) ) {
-			return $match[1] . trim( $match[4] );
-		}
-
-		$saved = serialize_block_attributes( $attributes );
-		$html  = 'b-blocks/html' === $match[2] ? self::userHtml( $attributes->htmlCode ?? '', get_current_user_id() ) : '';
-		$clean = self::attributes( $attributes );
-		if ( isset( $clean->htmlCode ) && 'b-blocks/html' === $match[2] ) {
-			$clean->htmlCode = $html;
-		}
-		$clean = serialize_block_attributes( $clean );
-
-		return $saved === $clean ? $comment : $match[1] . $clean . $match[4];
+		return $value;
 	}
 
 	private static function savedHtml( $html )
@@ -298,20 +403,29 @@ class Sanitize
 			return $html;
 		}
 
-		$html = (string) preg_replace( '#<(script|object|applet)\b[^>]*>.*?(?:</\1\b[^>]*>|$)|<(?:embed|base|meta|link)\b[^>]*>#is', '', $html );
+		// <noscript> and CDATA: a browser does not end them where the HTML API does.
+		$html = (string) preg_replace( '#<(script|object|applet|noscript)\b[^>]*>.*?(?:</\1\b[^>]*>|$)|<(?:embed|base|meta|link)\b[^>]*>|<!\[CDATA\[|\]\]>#is', '', $html );
 		$tags = new \WP_HTML_Tag_Processor( $html );
 		while ( $tags->next_tag() ) {
-			if ( in_array( $tags->get_tag(), [ 'SCRIPT', 'OBJECT', 'APPLET', 'EMBED', 'BASE', 'META', 'LINK' ], true ) ) {
+			$tag = $tags->get_tag();
+			if ( in_array( $tag, [ 'SCRIPT', 'OBJECT', 'APPLET', 'NOSCRIPT', 'EMBED', 'BASE', 'META', 'LINK' ], true ) ) {
+				return '';
+			}
+			// Text here, but tags in an <svg>.
+			if ( in_array( $tag, [ 'STYLE', 'TITLE', 'TEXTAREA', 'IFRAME', 'XMP', 'NOEMBED', 'NOFRAMES' ], true ) && preg_match( '#<[a-z!/?]#i', $tags->get_modifiable_text() ) ) {
 				return '';
 			}
 			foreach ( (array) $tags->get_attribute_names_with_prefix( '' ) as $name ) {
-				if ( 0 === strpos( $name, 'on' ) || 'srcdoc' === $name || ( in_array( $name, self::URL_ATTRIBUTES, true ) && ! self::isSafeUrl( $tags->get_attribute( $name ), $tags->get_tag(), $name ) ) ) {
+				if ( 0 === strpos( $name, 'on' ) || 'srcdoc' === $name || ( in_array( $name, self::URL_ATTRIBUTES, true ) && ! self::isSafeUrl( $tags->get_attribute( $name ), $tag, $name ) )
+					// An SVG animation can set a link's address.
+					|| ( in_array( $name, [ 'to', 'from', 'by', 'values' ], true ) && preg_match( '#(?:^|;)(?:javascript|vbscript|data):#i', (string) preg_replace( '/[\x00-\x20]+/', '', (string) $tags->get_attribute( $name ) ) ) ) ) {
 					$tags->remove_attribute( $name );
 				}
 			}
 		}
 
-		return $tags->get_updated_html();
+		// It ends inside a tag or a comment: what follows would become a part of that.
+		return $tags->paused_at_incomplete_token() ? '' : $tags->get_updated_html();
 	}
 
 	// An allowed scheme, or an image written into <img src> as data.
@@ -411,17 +525,44 @@ class Sanitize
 		return $attributes;
 	}
 
+	// A color function and what stands in its brackets, other color functions too. No url(), no quotes, no CSS comment.
+	const COLOR_FUNCTION = '((?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|var|calc)\s*\((?:[a-z0-9_#.,%\s\/+-]|(?1))*\))';
+	const COLOR          = '/^(?:#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|[a-z]{1,30}|' . self::COLOR_FUNCTION . ')$/iD';
+	const GRADIENT       = '/^(?:repeating-)?(?:linear|radial|conic)-gradient\((?:[a-z0-9_#.,%\s\/+-]|' . self::COLOR_FUNCTION . ')*\)$/iD';
+
+	/** A color as the color picker saves it: #hex, a name, rgb(), oklch(), color-mix(), light-dark(), var()... Anything else is empty. */
+	public static function color( $color )
+	{
+		$color = is_scalar( $color ) ? trim( (string) $color ) : '';
+
+		return preg_match( self::COLOR, $color ) ? $color : '';
+	}
+
+	/** A linear, radial or conic gradient of such colors. Anything else is empty. */
+	public static function gradient( $gradient )
+	{
+		$gradient = is_scalar( $gradient ) ? trim( (string) $gradient ) : '';
+
+		return preg_match( self::GRADIENT, $gradient ) ? $gradient : '';
+	}
+
 	/** Block settings with script addresses (javascript:, vbscript:, an HTML page as data:) emptied. Text settings stay as they are. */
 	public static function addresses( $attributes )
 	{
 		array_walk_recursive( $attributes, static function ( &$value, $key ) {
-			if ( is_string( $value ) && preg_match( '/(?:url|src|link|source|poster|image|img|photo|avatar|art|file|icon|upload|href)$/i', (string) $key )
-				&& preg_match( '#^(?:javascript|vbscript|data:(?:text|application)/x?html)#i', (string) preg_replace( '/[\x00-\x20]+/', '', $value ) ) ) {
+			if ( self::isScriptAddress( $value, $key ) ) {
 				$value = '';
 			}
 		} );
 
 		return $attributes;
+	}
+
+	private static function isScriptAddress( $value, $key )
+	{
+		// Decoded: the settings go to the page script in an HTML attribute, where the browser turns &#58; into a colon.
+		return is_string( $value ) && preg_match( '/(?:url|src|link|source|poster|image|img|photo|avatar|art|file|icon|upload|href)$/i', (string) $key )
+			&& preg_match( '#^(?:javascript|vbscript|data:(?:text|application)/x?html)#i', (string) preg_replace( '/[\x00-\x20]+/', '', html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
 	}
 
 	/**
@@ -444,22 +585,49 @@ class Sanitize
 			return [ $url, false ];
 		}
 
+		return [ $url, self::isSiteFile( $url, $id ) ];
+	}
+
+	/**
+	 * The file of a Lottie Player for people who may not post unfiltered HTML: a file of this site, or one on a host that
+	 * the site's owner allows with the bblocks_lottie_hosts filter (a list such as [ 'lottie.host' ]).
+	 *
+	 * @return string The address, empty when it is not allowed.
+	 */
+	public static function lottieFile( $url )
+	{
+		$url = is_string( $url ) ? esc_url_raw( trim( $url ), [ 'http', 'https' ] ) : '';
+		if ( '' === $url ) {
+			return '';
+		}
+
+		$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+		if ( '' !== $host && in_array( $host, (array) apply_filters( 'bblocks_lottie_hosts', [] ), true ) ) {
+			return $url;
+		}
+
+		return self::isSiteFile( $url ) || self::isSiteFile( $url, attachment_url_to_postid( $url ) ) ? $url : '';
+	}
+
+	/** Whether a cleaned address is in the uploads or another content folder, or is the Media Library file with that ID. */
+	private static function isSiteFile( $url, $id = 0 )
+	{
 		// Without the scheme: a site that moved to https still has http addresses in old posts.
 		$bare = static function ( $address ) {
 			return (string) preg_replace( '#^(?:https?:)?//#i', '', $address );
 		};
 		$file = $bare( '/' === $url[0] && '//' !== substr( $url, 0, 2 ) ? home_url( $url ) : $url );
 		if ( preg_match( '#(?:^|/|%2f)(?:\.|%2e){2}(?:/|%2f|$)#i', $file ) ) {
-			return [ $url, false ];
+			return false;
 		}
 
-		foreach ( [ wp_get_upload_dir()['baseurl'], content_url() ] as $folder ) {
+		foreach ( [ wp_get_upload_dir()['baseurl'], content_url(), B_BLOCKS_ASSETS ] as $folder ) {
 			if ( 0 === strpos( $file, trailingslashit( $bare( $folder ) ) ) ) {
-				return [ $url, true ];
+				return true;
 			}
 		}
 
-		return [ $url, $id && is_numeric( $id ) && $bare( (string) wp_get_attachment_url( (int) $id ) ) === $file ];
+		return $id && is_numeric( $id ) && $bare( (string) wp_get_attachment_url( (int) $id ) ) === $file;
 	}
 
 	public static function sanitizer()

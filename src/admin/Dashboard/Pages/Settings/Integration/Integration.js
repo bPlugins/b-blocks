@@ -4,6 +4,7 @@ import { SelectControl, __experimentalNumberControl as NumberControl } from '@wo
 import { __, sprintf } from '@wordpress/i18n';
 import { useWPAjax } from '../../../../../../../bpl-tools/hooks';
 import { Button } from '../../../../../../../bpl-tools/Components';
+import { sanitizeHtml } from '../../../../../utils/sanitizeHtml';
 import { apiKeyData, openAiModel } from '../../../utils/data2';
 
 import './style.scss';
@@ -207,7 +208,7 @@ const Integration = ({ nonce }) => {
 
                 <div className='bBlocksIntegration__guide'>
                     <h3 className='bBlocksIntegration__guideTitle'>{__('How to connect', 'b-blocks')}</h3>
-                    <div className='bBlocksApiInfo' dangerouslySetInnerHTML={{ __html: item.infoEl }} />
+                    <div className='bBlocksApiInfo' dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.infoEl) }} />
                 </div>
 
                 <div className='bBlocksIntegration__fields'>
@@ -314,7 +315,7 @@ const Integration = ({ nonce }) => {
                         item.name === 'openAi' && <div className='bBlocksApiField settingsTokenWrapper'>
 
                             <label>{item?.tokenLabel}</label>
-                            <p dangerouslySetInnerHTML={{ __html: item?.tokenDes }}></p>
+                            <p dangerouslySetInnerHTML={{ __html: sanitizeHtml(item?.tokenDes) }}></p>
                             <NumberControl value={apiData?.[item.name]?.maxToken ?? 1500} onChange={(val) => setApiData({ ...apiData, openAi: { ...apiData?.openAi, maxToken: val } })} onKeyDown={(e) => { if ('Enter' === e.key) handleApiData(item.name); }} />
 
                         </div>

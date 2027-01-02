@@ -379,7 +379,7 @@ class Templates {
 
 			// A Pro template is stored as 0, so it is never found here.
 			$position = $id ? array_search( $id, $matches, true ) : false;
-			$content  = '';
+			$source   = '';
 			if ( false !== $position ) {
 				$response = self::request( self::api_base() . '/wp-json/gutenberg-templates/v1/blocks?' . http_build_query( $query + [
 					'start'  => $position,
@@ -390,20 +390,27 @@ class Templates {
 				$page     = is_wp_error( $response ) ? [] : json_decode( wp_remote_retrieve_body( $response ), true );
 				$template = $page['patterns'][0] ?? [];
 				if ( $id === absint( $template['ID'] ?? 0 ) && is_string( $template['original_content'] ?? null ) ) {
-					$content = self::without_unknown_blocks( Image::without_outside_files( Sanitize::blocks( $template['original_content'] ) ) );
+					$source = $template['original_content'];
 				}
 			}
 
-			if ( '' === $content ) {
+			if ( '' === $source ) {
 				// The library may have changed since the list was cached: the next try reads it again.
 				delete_transient( $listKey );
 				wp_send_json_error( __( 'This template could not be loaded from the Template Library. Close the library, open it again and import the template once more.', 'b-blocks' ) );
 			}
 
+			$content = self::without_unknown_blocks( Image::without_outside_files( Sanitize::blocks( $source ) ) );
+
 			// Sideloading copies the template's images into the media library, so it is limited to users who may
 			// upload. What is not copied is replaced: an imported template loads nothing from the template server.
 			$data = current_user_can( 'upload_files' ) ? Image::instance()->maybe_import_images( $content ) : $content;
-			wp_send_json_success( Image::without_template_server( $data ) );
+			// Checked again, for the steps above changed it. Without markup the window would insert its own copy.
+			$data = Sanitize::blocks( Image::without_template_server( $data ) );
+			if ( '' === $data ) {
+				wp_send_json_error( __( 'This template was not imported, because it holds code that bBlocks cannot check.', 'b-blocks' ) );
+			}
+			wp_send_json_success( $data );
 		} catch ( \Throwable $th ) {
 			wp_send_json_error( __( 'The template could not be imported. Please try again.', 'b-blocks' ) );
 		}

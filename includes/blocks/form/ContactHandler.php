@@ -114,15 +114,22 @@ class BBlocksFormContactHandler {
 	 * ================================================================= */
 
 	/**
-	 * Addresses set by an author who may not post unfiltered HTML (Author, Contributor; on a network, everyone
-	 * but super admins and site administrators) can only be this site's own, so such a form cannot make the
-	 * site mail anyone else. The post's author counts: only they and users who can edit others' posts can
-	 * change it. Templates need edit_theme_options. Filter: 'bblocks_form_any_recipient'.
+	 * Whether the form in this post may mail any address. Not one by an author who may not post unfiltered HTML (Author,
+	 * Contributor; on a network, everyone but super admins and site administrators). The post's author counts: only they
+	 * and users who can edit others' posts can change it. Templates need edit_theme_options.
+	 * Filter: 'bblocks_form_any_recipient'.
+	 */
+	public static function any_recipient( $source ) {
+		$author = $source ? (int) get_post_field( 'post_author', $source ) : 0;
+		return (bool) apply_filters( 'bblocks_form_any_recipient', ! $source || user_can( $author, 'unfiltered_html' ) || user_can( $author, 'manage_options' ), $source );
+	}
+
+	/**
+	 * Other addresses than this site's own are taken out of a form that may not mail everyone.
 	 * Used by Contact & Lead forms (to, cc, bcc) and Register forms (the admin email, FormHandler.php).
 	 */
 	public static function limit_recipients( $email, $keys, $source ) {
-		$author = $source ? (int) get_post_field( 'post_author', $source ) : 0;
-		if ( apply_filters( 'bblocks_form_any_recipient', ! $source || user_can( $author, 'unfiltered_html' ) || user_can( $author, 'manage_options' ), $source ) ) {
+		if ( self::any_recipient( $source ) ) {
 			return $email;
 		}
 

@@ -3,11 +3,29 @@
 Every release, newest first. readme.txt lists only the latest ones.
 
 = 2.2.1 - 31 December 2026 =
+* Security: The Lottie Player no longer plays a file from another site in content of people who may not post unfiltered HTML (Contributors, Authors, and site administrators of a multisite network). The address is removed when they save, and old content of theirs shows no animation. Files of the site itself still play, and the filter bblocks_lottie_hosts allows other hosts.
+* Security: An animation file can no longer put its own styles on the page through its font names, and expressions (code) are taken out of an animation when someone who may not post unfiltered HTML uploads it. The Lottie Player itself never runs them, and it plays files from http and https addresses only.
+* Security: The Print button of the Table block prints the table's title and caption as plain text, and the table's header cells can no longer bring their own table settings.
+* Security: Block settings typed by hand are also removed when they come out of a shortcode of any plugin. Real bBlocks blocks inside a shortcode work as before.
+* Security: The Emoji Stack Separator and Accordion blocks read their settings only from a real block, so a hand-typed copy can no longer change the styles of the page.
+* Security: Template Library content is checked until nothing in it changes any more, every setting by itself. A template that bBlocks cannot check is not imported, and the library says so.
+* Security: A form always sends to your own site, its saved email recipient no longer appears in the page source, and a Register form made by someone who may not post unfiltered HTML sends new users only the standard welcome email. New Login and Register forms start with the limit of 3 registrations per hour turned on; existing forms keep their setting.
 * Security: SVG files in the Container (shapes), SVG Draw and Dual Color Heading blocks are cleaned before they are drawn on the page, and Infographic colors and sizes are checked before they go into the page CSS. An SVG address on another site shows as a normal picture.
+* Fixed: Host Google Fonts locally (Settings → Performance → Fonts) now also works for the fonts chosen in bBlocks blocks, which visitors still loaded from Google: your server downloads them once, and until then the text shows the theme's font. Google Fonts named inside a Lottie file are not loaded while it is on. Clear the cache of your cache plugin or host once if you use it.
+* Fixed: Disable Google Fonts entirely (Settings → Performance → Fonts) now also stops the fonts of bBlocks blocks, on the site and in the editor. A site with it on shows the theme's font in those blocks after the update.
+* Fixed: Icon Box animations and hover effects play again on sites that started with version 2.2.1.
+* Fixed: Colors in the newer formats (oklch, oklab, lab, lch, hwb, color, color-mix, light-dark) and gradients that use them now work in the News Ticker and in the Woo Product Price, Woo Product Images, Woo Add to Cart and Woo Product Grid blocks.
+* Fixed: The Advanced Tabs block opens its first tab when no tab is set as the default, instead of showing no content.
+* Fixed: The Woo Product Grid leaves out an excluded product also when it is in the list of chosen products.
+* Fixed: Names with a $ sign followed by &, a quote or a number show correctly in the Document Library and in the texts of the Woo Add to Cart block.
+* Fixed: With "Delete plugin data on uninstall" on, the data stays while another copy of bBlocks is installed, also when several plugins are deleted at once.
 * Fixed: bBlocks blocks no longer stop with an error on the Appearance → Widgets screen, and an empty Video block can be selected and deleted like any other block.
 * Fixed: Form Submissions also lists entries saved while a site was back on version 2.1.x, and pages that a cache saved before 2.2.0 show their contact forms, Lottie animations, container shapes and Social Share colors again, without script errors.
+* Changed: When a second copy of bBlocks is active, the Plugins screen says that one of them is paused.
+* Changed: The number in "All Blocks" on the Blocks screen can be translated together with its text, and unused editor styles are gone.
 * Changed: The code editors (HTML block, Custom CSS) use Ace directly. react-ace and prop-types are no longer included.
 * Changed: Entrance animation styles apply only to bBlocks blocks, so they no longer touch a theme's own data-aos elements.
+* Changed: The effects of the Animated Text block (Animate.css) apply only inside the block, so they no longer touch the same class names of a theme or another plugin. Your own HTML that used them, such as class="animated fadeIn", no longer moves.
 * Changed: The Template Library code has no purchase button: every template it lists can be imported.
 * Changed: The Upgrade links on the Account page open bBlocks' own Pricing page. Freemius' pricing page, which loads Google Analytics, can no longer be opened.
 * Security: The HTML block no longer runs scripts, on* attributes or javascript: links for anyone; CSS, forms and iframes still work for users allowed to post unfiltered HTML. Template Library content is cleaned on import, page scripts accept settings only from real blocks, javascript: addresses in block settings are removed, and the Woo Product Grid no longer shows password-protected products or private taxonomies.
@@ -64,7 +82,7 @@ Every release, newest first. readme.txt lists only the latest ones.
 * Fixed: Letter spacing below 0 in the Woo Product Price and Woo Product Images blocks, and a sticky Top Offset below 0, also work on the page.
 * Fixed: The Woo Product Images and Woo Add to Cart blocks show their product on the page when they are inside WooCommerce's Single Product block. Only the editor showed it before.
 * Fixed: In all blocks, settings that cannot be read stop only that block, not the ones after it.
-* Changed: Updated Swiper 14.6.0. The Form block's type picker can be read on dark themes, and the notices of the Instagram and GIF blocks name the right settings page.
+* Changed: Updated Swiper 14.6.0, pdfmake 0.3.17 and DOMPurify 3.5.3. The Form block's type picker can be read on dark themes, and the notices of the Instagram and GIF blocks name the right settings page.
 * Fixed: On WordPress 6.7, opening the settings of 29 blocks, such as Image Gallery, Audio Player, Form and Comparison Table, no longer stops the block with an error.
 
 = 2.2.0 - 20 December 2026 =

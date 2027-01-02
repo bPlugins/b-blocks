@@ -73,6 +73,11 @@ class BBlocksFormHandler{
 		if ( BBlocksFormContactHandler::$instance && isset( $block_data['attributes']['emailOptions']['admin'] ) ) {
 			$block_data['attributes']['emailOptions']['admin'] = BBlocksFormContactHandler::limit_recipients( (array) $block_data['attributes']['emailOptions']['admin'], [ 'email' ], BBlocksFormContactHandler::$instance->form_source );
 		}
+		// The user email goes to any address a visitor types, so from such a form it is the built-in welcome, not the
+		// author's own text.
+		if ( BBlocksFormContactHandler::$instance && isset( $block_data['attributes']['emailOptions']['user'] ) && ! BBlocksFormContactHandler::any_recipient( BBlocksFormContactHandler::$instance->form_source ) ) {
+			$block_data['attributes']['emailOptions']['user'] = [ 'type' => 'default' ];
+		}
 
 		$error = $this->validate_registration_data($payload, BBlocksFormHelper::get_password_requirements($block_data['innerBlocks']));
 		if($error){

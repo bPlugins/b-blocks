@@ -136,7 +136,7 @@ Terms of Service: https://bplugins.com/terms-of-service/
 Privacy Policy: https://bplugins.com/privacy-policy/
 
 **Google Fonts** (`https://fonts.googleapis.com`, `https://fonts.gstatic.com`)
-Off by default. After an administrator turns on **Load Google Fonts** in **bBlocks → Settings → Privacy & Data**, a block's chosen Google font loads from Google, which receives the visitor's IP address. With **Host Google Fonts locally** (**bBlocks → Settings → Performance**) also on, your server downloads the fonts once and visitors never contact Google.
+Off by default. After an administrator turns on **Load Google Fonts** in **bBlocks → Settings → Privacy & Data**, a block's chosen Google font loads from Google, which receives the visitor's IP address. With **Host Google Fonts locally** (**bBlocks → Settings → Performance → Fonts**) also on, your server downloads each chosen font once (Google receives your server's IP address and the font's name) and your site serves it itself: a visitor's browser never contacts Google for a block's font, and the text shows your theme's font until the download is done. Only the block editor still loads fonts from Google. **Disable Google Fonts entirely** on the same screen stops them in blocks everywhere, the editor included.
 Google Fonts API Terms: https://developers.google.com/fonts/terms
 Google Privacy Policy: https://policies.google.com/privacy
 
@@ -228,7 +228,6 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 * model-viewer 4.4.0 (Apache-2.0), with three.js (MIT): https://github.com/google/model-viewer
 * Draco and Basis Universal decoders from three.js 0.188.0 (Apache-2.0): https://github.com/mrdoob/three.js/tree/r188/examples/jsm/libs
 * PDF.js 6.5.438 legacy viewer (Apache-2.0), with OpenJPEG (BSD-2-Clause), PDFium JBIG2 (BSD-3-Clause) and qcms (MIT): https://github.com/mozilla/pdf.js
-* Animate.css 4.1.1 (MIT): https://github.com/animate-css/animate.css
 * jQuery Easy Ticker 3.5.0 (MIT, modified: adds the gap option the Posts ticker uses): https://github.com/vaakash/jquery-easy-ticker
 * goodshare.js 6.3.0 (MIT). Changed for bBlocks: the share-count requests are removed, so a share button contacts no network until it is clicked, and so is its WeChat button, because bBlocks draws that QR code itself. https://github.com/koddr/goodshare.js
 * Font Awesome Free 7.3.1 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT). Its CSS is modified for icons saved with version 6: they keep their width, the version 6 font names still work, and the vector-square icon of 6.7.2 is kept: https://github.com/FortAwesome/Font-Awesome
@@ -238,13 +237,14 @@ All libraries are bundled in the plugin (no CDN). The list below gives the versi
 
 **Compiled into `build`** (npm packages)
 
+* Animate.css 4.1.1 (MIT), changed by the build so that it styles only the Animated Text block: https://github.com/animate-css/animate.css/tree/v4.1.1
 * lottie-web 5.13.0 (MIT), without its expressions, so code in an animation file never runs. It includes BezierEasing and transformation-matrix (MIT): https://github.com/airbnb/lottie-web
 * fflate 0.8.4 (MIT), opens .lottie files: https://github.com/101arrowz/fflate
 * Swiper 14.6.0 (MIT): https://github.com/nolimits4web/swiper
 * DataTables 3.1.8 with Buttons 4.1.4, FixedHeader 5.1.2, Responsive 4.1.1 and Select 4.1.1 (MIT): https://github.com/DataTables/DataTables
-* pdfmake 0.3.16 (MIT), with PDFKit 0.21.0, linebreak 2.2.0, xmldoc 2.0.3, svg-to-pdfkit 0.2.0, fflate 0.8.4 (all MIT) and Roboto (SIL OFL 1.1): https://github.com/bpampuch/pdfmake
+* pdfmake 0.3.17 (MIT), with PDFKit 0.21.0, linebreak 2.2.0, svg-to-pdfkit 0.3.0, fflate 0.8.4 (all MIT) and Roboto (SIL OFL 1.1): https://github.com/bpampuch/pdfmake
 * JSZip 3.10.2 (MIT or GPL-3.0-or-later), with pako 1.0.11 (MIT and Zlib), lie 3.3.0, readable-stream 2.3.8 and setimmediate 1.0.5 (MIT): https://github.com/Stuk/jszip
-* DOMPurify 3.5.2 (MPL-2.0 or Apache-2.0): https://github.com/cure53/DOMPurify
+* DOMPurify 3.5.3 (MPL-2.0 or Apache-2.0): https://github.com/cure53/DOMPurify
 * Ace 1.45.2 (BSD-3-Clause): https://github.com/ajaxorg/ace-builds
 * anime.js 5.1.0 (MIT): https://github.com/juliangarnier/anime
 * Immer 11.2.26 (MIT): https://github.com/immerjs/immer
@@ -341,17 +341,20 @@ To build it yourself, with Node.js 20 or later and npm 10 or later:
 == Changelog ==
 
 = 2.2.1 - 31 December 2026 =
+* Security: The Lottie Player no longer plays files from other sites in content of Contributors and Authors (filter: bblocks_lottie_hosts), an animation file cannot add its own styles to the page, and code is taken out of animations that they upload.
 * Security: The HTML block no longer runs scripts, on… attributes or javascript: links for anyone. CSS, forms and iframes still work for users allowed to post unfiltered HTML.
-* Security: SVG files, block settings, Table data from a server address and Template Library content are checked before they go on the page. Block settings typed by hand into a footnote, a caption, a synced pattern or a menu are removed.
-* Security: The Woo Product Grid no longer shows password-protected products or private taxonomies, the Breadcrumb no longer shows titles of draft or private pages, excerpts go through WordPress' own excerpt filters, saved API keys are not sent to the browser, and only an administrator's Login form can set the login lockout of the whole site.
+* Security: SVG files, block settings, Table data from a server address, printed tables and Template Library content are checked before they go on the page. Block settings typed by hand into a footnote, a caption, a shortcode, a synced pattern or a menu are removed.
+* Security: The Woo Product Grid no longer shows password-protected products or private taxonomies, the Breadcrumb no longer shows titles of draft or private pages, excerpts go through WordPress' own excerpt filters, saved API keys are not sent to the browser, only an administrator's Login form can set the login lockout of the whole site, and a Register form of an Author sends new users only the standard welcome email.
+* Fixed: Host Google Fonts locally and Disable Google Fonts entirely (Settings → Performance → Fonts) now also work for the fonts chosen in bBlocks blocks, which still loaded from Google. Clear your page cache once if you use them.
 * Fixed: In WordPress 7, some blocks no longer disappear from the page when their HTML anchor starts with a number, bBlocks blocks work on the Appearance → Widgets screen, and the settings of 29 blocks open again on WordPress 6.7.
 * Fixed: The tablet and phone settings of the Button Group, Table, Table Cell, Scroll To Top, Breadcrumb, Advanced Tabs, Carousel and Media & Text blocks now work. Values saved earlier start to apply, so check these blocks on small screens after the update.
 * Fixed: Several settings of the Cards, Table, Table of Contents, Navigation, Services, Button and Audio Player blocks that did nothing now work, several blocks of one kind on a page keep their own colors, forms in a widget area can be sent, Form Submissions lists every saved entry, and product grids in random order show each product once.
+* Fixed: Icon Box animations play on new sites, the Advanced Tabs block opens its first tab when none is the default, the Woo Product Grid leaves out excluded products from a chosen list, and newer color formats (oklch, color-mix) work in the Woo blocks and the News Ticker.
 * Fixed: The height of an Image Comparison block works in em and vw too. It was read as pixels before, so check that block after the update.
 * Changed: The blocks' class names and page ids have a bBlocks prefix. Sites that already used bBlocks keep the old names too; new sites get only the new ones (filter: b_blocks_old_class_names).
 * Changed: Since 2.2.0, Google Fonts are off until an administrator turns them on in bBlocks → Settings → Privacy & Data, sample content from other sites is gone (Facebook, Lottie Player, 3D Viewer), and Slider links open in the same tab unless the block says otherwise.
-* Changed: QR codes are drawn in the browser, the Facebook Page block no longer loads Facebook's script, and an imported template loads nothing from another site.
-* Changed: Updated Swiper 14.6.0, Chart.js 4.6.4, Font Awesome 7.3.1, anime.js 5.1.0, Easy Ticker 3.5.0 and lottie-web 5.13. Right-to-left languages get their own block styles, and more texts can be translated.
+* Changed: QR codes are drawn in the browser, the Facebook Page block no longer loads Facebook's script, an imported template loads nothing from another site, and the Animated Text effects (Animate.css) no longer style the rest of the page.
+* Changed: Updated Swiper 14.6.0, Chart.js 4.6.4, Font Awesome 7.3.1, anime.js 5.1.0, Easy Ticker 3.5.0, lottie-web 5.13, pdfmake 0.3.17 and DOMPurify 3.5.3. Right-to-left languages get their own block styles, and more texts can be translated.
 
 Every change is listed in [changelog.txt](https://github.com/bPlugins/b-blocks/blob/2.2.1/changelog.txt).
 
@@ -382,4 +385,4 @@ The changes in 2.1.18 and earlier are in [changelog.txt](https://github.com/bPlu
 == Upgrade Notice ==
 
 = 2.2.1 =
-Security release. After updating, clear your page cache once (cache plugin, host or CDN) so visitors get the new styles and scripts. Google Fonts are off until you turn them on in bBlocks → Settings → Privacy & Data.
+Security release. Clear your page cache once after updating (cache plugin, host or CDN) to get the new styles and scripts. Google Fonts are off until you turn them on in bBlocks → Settings → Privacy & Data. Own CSS on old bBlocks class names? See the filter b_blocks_old_class_names.

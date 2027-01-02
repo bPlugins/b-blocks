@@ -378,6 +378,11 @@ msgid "Steps Guide"
 msgstr ""
 
 #: build/index.js:1
+#. %d: number of blocks
+msgid "All Blocks (%d)"
+msgstr ""
+
+#: build/index.js:1
 msgid ""
 "bBlocks Pro adds 15 blocks, more options for the free blocks and more "
 "templates."
@@ -1458,9 +1463,11 @@ msgstr ""
 
 #: build/index.js:1
 msgid ""
-"Download the Google Fonts your blocks use and serve them from this site — "
-"faster, and no visitor data is sent to Google. Works while Settings → "
-"Privacy & Data → Load Google Fonts is on."
+"Your server downloads the Google Fonts your blocks use once and serves them "
+"from this site — faster, and no visitor data is sent to Google. Until a "
+"font is downloaded, its text shows the theme font. The block editor still "
+"loads fonts from Google. Works while Settings → Privacy & Data → Load "
+"Google Fonts is on."
 msgstr ""
 
 #: build/index.js:1
@@ -1469,8 +1476,8 @@ msgstr ""
 
 #: build/index.js:1
 msgid ""
-"Do not load any Google Fonts from bBlocks blocks; text falls back to the "
-"theme font."
+"Do not load any Google Fonts from bBlocks blocks, on the site or in the "
+"editor; text falls back to the theme font."
 msgstr ""
 
 #: build/index.js:1
@@ -1815,9 +1822,10 @@ msgid ""
 "When on, a font chosen in a block's Typography settings loads from Google "
 "Fonts (fonts.googleapis.com): each visitor's browser connects to Google, "
 "which receives their IP address. With Performance → Fonts → \"Host Google "
-"Fonts locally\", this site downloads the fonts once and serves them itself. "
-"When off, nothing is requested from Google and the blocks use the theme's "
-"fonts."
+"Fonts locally\", your server downloads the fonts once and this site serves "
+"them itself: then only the block editor loads fonts from Google, not your "
+"visitors. When off, nothing is requested from Google and the blocks use the "
+"theme's fonts."
 msgstr ""
 
 #: build/index.js:1
@@ -1829,7 +1837,7 @@ msgid "Google Fonts are OFF"
 msgstr ""
 
 #: build/index.js:1
-msgid "Chosen fonts load from Google"
+msgid "Fonts chosen in blocks are loaded"
 msgstr ""
 
 #: build/index.js:1
@@ -10274,6 +10282,13 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Support only .json or .lottie file!"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Your role can use files of this site only. The address of a file on another "
+"site is removed when you save, and expressions (code) are removed from an "
+"animation when you upload it."
 msgstr ""
 
 #: build/index.js:1

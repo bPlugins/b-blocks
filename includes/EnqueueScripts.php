@@ -29,12 +29,14 @@ class BBlocksEnqueueScripts{
 		wp_set_script_translations( 'b-blocks-index-script', 'b-blocks', B_BLOCKS_DIR_PATH . 'languages' );
 
 		// Settings → Privacy → Load Google Fonts, for the blocks' Typography controls (setGoogleFonts() in src/index.js).
-		// While it is off, administrators get a link to the setting in place of the "Load Google Font" toggle.
-		$googleFonts = BBlocksSettings::googleFonts();
+		// While it is off, administrators get a link to the setting in place of the "Load Google Font" toggle. Performance →
+		// Fonts → Disable Google Fonts entirely turns them off here too; with Host Google Fonts locally the editor still
+		// shows a chosen font from Google, only the visitors' pages use this site's copy.
+		$googleFonts = 'off' !== \BBlocks\Inc\BBlocksPerformance::block_fonts();
 		wp_add_inline_script( 'b-blocks-index-script', sprintf(
 			'window.bBlocksGoogleFonts = %s; window.bBlocksGoogleFontsUrl = %s;',
 			wp_json_encode( $googleFonts ),
-			wp_json_encode( ! $googleFonts && current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=b-blocks#/settings/privacy' ) : '' )
+			wp_json_encode( ! $googleFonts && current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=b-blocks#/settings/' . ( BBlocksSettings::googleFonts() ? 'performance/fonts' : 'privacy' ) ) : '' )
 		), 'before' );
 		
 		$disabledBlocks = get_option( 'bBlocksDisabledBlocks', [] );
@@ -86,10 +88,6 @@ class BBlocksEnqueueScripts{
 		//Accordion
 
 		wp_register_style( 'bblocks-font-awesome', B_BLOCKS_ASSETS . 'css/font-awesome.min.css', [], '7.3.1' ); // Icon
-		wp_register_style( 'bblocks-animate', B_BLOCKS_ASSETS . 'css/animate.min.css', [], '4.1.1' ); // Animated Text (animate.compat.css: class names without animate__)
-		// Names Animate.css 4 changed (shake → shakeX / shakeY, lightSpeedIn/Out → …Right): text saved with the old
-		// names keeps the same movement.
-		wp_add_inline_style( 'bblocks-animate', '.animated.shake{animation-name:shakeX}.animated.lightSpeedIn{animation-name:lightSpeedInRight;animation-timing-function:ease-out}.animated.lightSpeedOut{animation-name:lightSpeedOutRight;animation-timing-function:ease-in}' );
 		wp_register_style( 'bblocks-plyr', B_BLOCKS_ASSETS . 'css/plyr.css', [], '3.8.5' ); // Video
 		wp_register_style( 'bblocks-reveal', B_BLOCKS_ASSETS . 'css/bblocks-reveal.css', [], B_BLOCKS_VERSION ); // Button + Advanced → Animation
 		wp_register_style( 'bblocks-peekbox', B_BLOCKS_ASSETS . 'css/peekbox.css', [], '1.1.1' ); // Image Gallery (lightbox)

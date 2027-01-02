@@ -15,6 +15,8 @@ class RegisterBlocks
 		add_filter( 'block_type_metadata', [$this, 'demoFiles'] );
 		add_filter( 'wp_insert_post_data', [$this, 'customCSS'], PHP_INT_MAX, 2 );
 		add_filter( 'wp_insert_attachment_data', [$this, 'customCSS'], PHP_INT_MAX, 2 );
+		add_filter( 'wp_insert_post_data', [$this, 'lottieFiles'], PHP_INT_MAX, 2 );
+		add_filter( 'wp_insert_attachment_data', [$this, 'lottieFiles'], PHP_INT_MAX, 2 );
 		// do_blocks() runs on the_content at priority 9: note whose post content is rendering around it.
 		add_filter( 'the_content', [$this, 'contentStart'], 8 );
 		add_filter( 'the_content', [$this, 'contentEnd'], 10 );
@@ -135,6 +137,44 @@ class RegisterBlocks
 		return $data;
 	}
 
+	/**
+	 * A Lottie Player file from another server: like Custom CSS, only users who may post unfiltered HTML can add one. When
+	 * anyone else saves the post, such an address is emptied, unless the post had it and its author may use it. The block's
+	 * render.php checks content that was saved before this rule.
+	 */
+	function lottieFiles( $data, $postarr )
+	{
+		if ( false === strpos( $data['post_content'], 'wp:b-blocks/lottie-player' ) || current_user_can( 'unfiltered_html' ) ) {
+			return $data;
+		}
+
+		$postId = 'revision' === $data['post_type'] ? $data['post_parent'] : ( $postarr['ID'] ?? 0 );
+		$post   = $postId ? get_post( $postId ) : null;
+		$saved  = [];
+		if ( $post && Sanitize::authorCanUnfilteredHtml( $post->post_author ) ) {
+			traverse_and_serialize_blocks( parse_blocks( $post->post_content ), function( &$block ) use ( &$saved ) {
+				if ( 'b-blocks/lottie-player' === $block['blockName'] ) {
+					$saved[] = $block['attrs']['file'] ?? '';
+				}
+			} );
+		}
+
+		$changed = false;
+		$content = traverse_and_serialize_blocks( parse_blocks( wp_unslash( $data['post_content'] ) ), function( &$block ) use ( $saved, &$changed ) {
+			if ( 'b-blocks/lottie-player' === $block['blockName'] && ! empty( $block['attrs']['file'] ) && ! in_array( $block['attrs']['file'], $saved, true ) && '' === Sanitize::lottieFile( $block['attrs']['file'] ) ) {
+				// Empty, not left out: without a value the block plays its demo file.
+				$block['attrs']['file'] = '';
+				$changed                = true;
+			}
+		} );
+
+		if ( $changed ) {
+			$data['post_content'] = wp_slash( $content );
+		}
+
+		return $data;
+	}
+
 	/** Runs $callback( $css, $field ) on each Custom CSS in the content and puts what it returns in its place (null: none). */
 	private function eachCustomCSS( $content, $callback )
 	{
@@ -226,7 +266,9 @@ class RegisterBlocks
 		// turned on Settings → Privacy → Load Google Fonts. Then a script handle without a file prints
 		// window.bBlocksGoogleFonts once, before the page scripts (each depends on it, below), and they pass it
 		// to bpl-tools' setGoogleFonts(). While it is off nothing is printed and no page asks Google for a font.
-		$googleFonts = \BBlocksSettings::googleFonts();
+		// Nor with Performance → Fonts → Disable Google Fonts entirely, or Host Google Fonts locally: then
+		// BBlocksPerformance::add_block_fonts() adds this site's own copy.
+		$googleFonts = 'google' === BBlocksPerformance::block_fonts();
 		if ( $googleFonts ) {
 			wp_register_script( 'b-blocks-google-fonts', false, [], B_BLOCKS_VERSION, true );
 			wp_add_inline_script( 'b-blocks-google-fonts', 'window.bBlocksGoogleFonts = true;' );

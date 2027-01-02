@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { HashRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
@@ -84,7 +84,7 @@ const Dashboard = (props) => {
 				<Route path='blocks' element={<>
 					<ProBlocksNotice />
 
-					<Blocks {...props} pageTitle={`All Blocks (${totalBlocksCount})`} allBlocks={blocks} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
+					<Blocks {...props} pageTitle={sprintf(/* translators: %d: number of blocks */ __('All Blocks (%d)', 'b-blocks'), totalBlocksCount)} allBlocks={blocks} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
 				</>} />
 
 				<Route path='cursor' element={<CursorEffect info={info} />} />

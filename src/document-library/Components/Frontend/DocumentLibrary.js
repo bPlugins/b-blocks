@@ -167,7 +167,7 @@ const DocumentLibrary = ({ attributes, assetsUrl = '', isBackend = false, urlKey
 	// Why the list is empty: the search, the filter, every document hidden (said in the editor only), or no documents.
 	let emptyText = labels.noDocuments;
 	if (0 < docs.length) {
-		emptyText = '' !== term ? (labels.noMatch || '').replace('%s', search.trim()) : labels.noDocumentsFound;
+		emptyText = '' !== term ? (labels.noMatch || '').replace('%s', () => search.trim()) : labels.noDocumentsFound;
 	} else if (isBackend && items.some((item) => item?.hidden)) {
 		emptyText = labels.allHidden;
 	}

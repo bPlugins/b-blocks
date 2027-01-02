@@ -42,10 +42,14 @@ global $wpdb;
 // Every bBlocks copy shares this data: the other edition (free ⇄ Pro), and any second copy in another folder, such as
 // the b-blocks-<random>/ that WordPress makes from a zip without a b-blocks folder inside. While one is installed,
 // everything stays.
+// This copy is known by its own file: WP_UNINSTALL_PLUGIN keeps the name of the first plugin deleted in a request. A copy
+// deleted just before this one can still be in the list, but its file is gone.
+$bblocks_this   = realpath( __DIR__ . '/plugin.php' );
 $bblocks_others = array_filter(
 	get_plugins(),
-	function ( $data, $plugin ) {
-		return WP_UNINSTALL_PLUGIN !== $plugin && 'b-blocks' === $data['TextDomain'];
+	function ( $data, $plugin ) use ( $bblocks_this ) {
+		$file = WP_PLUGIN_DIR . '/' . $plugin;
+		return 'b-blocks' === $data['TextDomain'] && file_exists( $file ) && realpath( $file ) !== $bblocks_this;
 	},
 	ARRAY_FILTER_USE_BOTH
 );

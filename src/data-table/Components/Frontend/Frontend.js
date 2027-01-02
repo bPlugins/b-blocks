@@ -21,7 +21,9 @@ DataTable.Buttons.jszip( JSZip );
 pdfMake.vfs = pdfFonts.pdfMake ? pdfFonts.pdfMake.vfs : pdfFonts;
 DataTable.Buttons.pdfMake( pdfMake );
 
-import { buildDtConfig } from '../../utils/datatables';
+import { buildDtConfig, escapeCellSettings } from '../../utils/datatables';
+
+escapeCellSettings( DataTable );
 
 /**
  * Renders the table shell, moves PHP-rendered content into it, then

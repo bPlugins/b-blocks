@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
 /*
  * bBlocks Pro contains everything this plugin does. While Pro is active this plugin stays idle, so
  * the blocks and their settings are never loaded twice. It never deactivates Pro, or itself: the
- * administrator decides which plugin to keep.
+ * administrator decides which plugin to keep. A second copy of this plugin, in another folder, stays idle too.
  */
 $bblocks_pro_is_active = require __DIR__ . '/includes/pro-active.php';
 
@@ -29,9 +29,19 @@ if ( function_exists( 'b_blocks_fs' ) || $bblocks_pro_is_active() ) {
 	// deletes the user meta).
 	add_action(
 		'admin_notices',
-		static function () {
+		static function () use ( $bblocks_pro_is_active ) {
 			global $pagenow;
-			if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) || get_user_meta( get_current_user_id(), 'bblocks_pro_paused_dismissed', true ) ) {
+			if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) ) {
+				return;
+			}
+			if ( ! $bblocks_pro_is_active() ) {
+				printf(
+					'<div class="notice notice-info is-dismissible"><p>%s</p></div>',
+					esc_html__( 'Another copy of bBlocks is active, so this copy is paused. You can deactivate one of the two: your blocks and settings stay.', 'b-blocks' )
+				);
+				return;
+			}
+			if ( get_user_meta( get_current_user_id(), 'bblocks_pro_paused_dismissed', true ) ) {
 				return;
 			}
 			$dismiss = wp_nonce_url( admin_url( 'admin-post.php?action=bblocks_dismiss_pro_paused' ), 'bblocks_dismiss_pro_paused' );

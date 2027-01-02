@@ -30,17 +30,16 @@ function b_blocks_table_cell_getBackgroundCSS( $bg, $isSolid = true, $isGradient
 	$size = $bg['size'] ?? '';
 	$overlayColor = $bg['overlayColor'] ?? '';
 
-	// A color: hex, a color name, a color function or var() without brackets inside, or color-mix() of those.
-	$colorPattern = '/^(#[0-9a-f]{3,8}|[a-z]+|(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|var)\([a-z0-9_#.,%\s\/+-]*\)|color-mix\((?:[a-z0-9_#.,%\s\/+-]|(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|var)\([a-z0-9_#.,%\s\/+-]*\))*\))$/i';
+	$colorPattern = \BBlocks\Inc\Sanitize::COLOR;
 	// Up to four keywords or numbers with a unit: "center center", "left 20px", "cover", "50% auto".
 	$keywordsPattern = '/^([a-z-]+|-?[0-9.]+(px|%|em|rem|vw|vh)?)(\s+([a-z-]+|-?[0-9.]+(px|%|em|rem|vw|vh)?)){0,3}$/i';
 
 	if ( 'gradient' === $type && $isGradient ) {
-		// Letters, numbers, # % . , / + - and spaces in balanced brackets, and no function but gradients, colors, color-mix() and var().
+		// Letters, numbers, # % . , / + - and spaces in balanced brackets, and no function but gradients, colors and var().
 		$gradient = is_string( $gradient ) ? trim( $gradient ) : '';
 		preg_match_all( '/([a-z-]+)\s*\(/i', $gradient, $functions );
 		$isGradientValid = preg_match( '/^(?:[a-z0-9#%.,\s\/+-]|(\((?:[a-z0-9#%.,\s\/+-]|(?1))*\)))+$/i', $gradient )
-			&& ! array_diff( array_map( 'strtolower', $functions[1] ), [ 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'var' ] );
+			&& ! array_diff( array_map( 'strtolower', $functions[1] ), [ 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'light-dark', 'calc', 'var' ] );
 		$styles = $isGradientValid ? "background: $gradient;" : '';
 	} elseif ( 'image' === $type && $isImage ) {
 		// A web address only, without quotes, brackets or backslashes, so it stays inside url('').

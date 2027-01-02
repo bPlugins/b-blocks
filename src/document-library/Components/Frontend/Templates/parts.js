@@ -28,7 +28,7 @@ export const Actions = ({ doc, attributes, isBackend = false, onView }) => {
 	}
 
 	// "View: Annual report": the button text (or its default) and the document, for screen readers.
-	const label = (text, fallback) => (labels.buttonFor || '').replace('%1$s', text || fallback).replace('%2$s', doc.title);
+	const label = (text, fallback) => (labels.buttonFor || '').replace('%1$s', () => text || fallback).replace('%2$s', () => doc.title);
 
 	// Links never navigate the editor away.
 	const stay = (e) => isBackend && e.preventDefault();

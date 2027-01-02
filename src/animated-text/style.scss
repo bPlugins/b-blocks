@@ -8,4 +8,18 @@
 			margin: 0 !important;
 		}
 	}
+
+	// Names Animate.css 4 changed (shake → shakeX / shakeY, lightSpeedIn/Out → …Right): text saved with the old names
+	// keeps the same movement. The build puts b-blocks- before the library's keyframes.
+	.animated.shake {
+		animation-name: b-blocks-shakeX;
+	}
+	.animated.lightSpeedIn {
+		animation-name: b-blocks-lightSpeedInRight;
+		animation-timing-function: ease-out;
+	}
+	.animated.lightSpeedOut {
+		animation-name: b-blocks-lightSpeedOutRight;
+		animation-timing-function: ease-in;
+	}
 }

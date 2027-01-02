@@ -11,7 +11,7 @@ import Style from '../Common/Style';
 import { updateAttributes } from '../../../../../bpl-tools/utils/functions';
 import { TableActionIcon } from '../../utils/icons';
 import { Button } from '../../../../../bpl-tools/Components';
-import { buildDtConfig } from '../../utils/datatables';
+import { buildDtConfig, escapeCellSettings } from '../../utils/datatables';
 
 import { tableIcon } from '../../../utils/blocksIcon';
 import useInnerTemplate from '../../../utils/useInnerTemplate';
@@ -107,6 +107,7 @@ const Edit = props => {
 			const results = await Promise.all(loads)
 			if (cancelled) return
 			const [{ default: DataTable }] = results
+			escapeCellSettings(DataTable)
 
 			if (jsZipIdx >= 0) DataTable.Buttons.jszip(results[jsZipIdx].default)
 			if (pdfMakeIdx >= 0) {

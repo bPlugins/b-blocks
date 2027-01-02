@@ -16,6 +16,11 @@ class UploadFileTypes
 		add_filter( 'wp_handle_upload_prefilter', [$this, 'sanitizeSvgUpload'] );
 		// The REST API (POST /wp/v2/media with the file as the request body) and media_handle_sideload() use this one.
 		add_filter( 'wp_handle_sideload_prefilter', [$this, 'sanitizeSvgUpload'] );
+		add_filter( 'wp_handle_upload_prefilter', [$this, 'cleanLottieUpload'] );
+		add_filter( 'wp_handle_sideload_prefilter', [$this, 'cleanLottieUpload'] );
+		if ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) {
+			add_filter( 'wp_upload_bits', [$this, 'checkLottieBits'] );
+		}
 	}
 
 	/** True when another plugin already allows .json uploads: then its rules decide about JSON that is not Lottie. */
@@ -85,6 +90,137 @@ class UploadFileTypes
 		}
 
 		return [ 'ext' => false, 'type' => false, 'proper_filename' => false ];
+	}
+
+	/**
+	 * An animation can carry After Effects expressions, which are JavaScript as text. The Lottie Player never runs them,
+	 * but another player on the site may: they are taken out of the file, unless the user may post unfiltered HTML.
+	 */
+	public function cleanLottieUpload( $file ) {
+		$name = isset( $file['name'] ) && is_string( $file['name'] ) ? $file['name'] : '';
+		$ext  = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
+		$tmp  = $file['tmp_name'] ?? '';
+		if ( ! empty( $file['error'] ) || ! in_array( $ext, [ 'json', 'lottie' ], true ) || current_user_can( 'unfiltered_html' ) || ! is_string( $tmp ) || ! is_file( $tmp ) ) {
+			return $file;
+		}
+
+		$isClean = false;
+		if ( 'json' === $ext ) {
+			$json    = $this->withoutExpressions( (string) file_get_contents( $tmp ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- the uploaded file in the temp folder.
+			$isClean = '' === $json || ( null !== $json && $this->isSafeTempPath( $tmp ) && false !== file_put_contents( $tmp, $json ) );
+		} elseif ( class_exists( 'ZipArchive' ) ) {
+			$zip = new \ZipArchive();
+			if ( true === $zip->open( $tmp ) ) {
+				$isClean = $this->cleanLottieArchive( $zip, $this->isSafeTempPath( $tmp ) );
+				$isClean = $zip->close() && $isClean;
+			}
+		}
+
+		if ( ! $isClean ) {
+			$file['error'] = __( 'This animation file could not be read.', 'b-blocks' );
+			return $file;
+		}
+
+		clearstatcache( true, $tmp );
+		$file['size'] = filesize( $tmp );
+
+		return $file;
+	}
+
+	/** Takes the expressions out of every animation in an open .lottie archive. False when one can not be read or changed. */
+	private function cleanLottieArchive( $zip, $isWritable ) {
+		$size  = 0;
+		$files = [];
+		for ( $i = 0; $i < $zip->numFiles; $i++ ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- PHP's own name.
+			$entry = $zip->statIndex( $i );
+			if ( ! $entry ) {
+				return false;
+			}
+			if ( 'json' !== strtolower( pathinfo( $entry['name'], PATHINFO_EXTENSION ) ) ) {
+				continue;
+			}
+
+			// A small archive can unpack to gigabytes, and of two files with one name only one would be changed.
+			$size += $entry['size'];
+			if ( $size > 20 * MB_IN_BYTES || isset( $files[ $entry['name'] ] ) ) {
+				return false;
+			}
+
+			$files[ $entry['name'] ] = $this->withoutExpressions( (string) $zip->getFromIndex( $i ) );
+			if ( null === $files[ $entry['name'] ] ) {
+				return false;
+			}
+		}
+
+		foreach ( array_filter( $files ) as $name => $json ) {
+			if ( ! $isWritable || ! $zip->addFromString( (string) $name, $json ) ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/** The JSON of an animation without its expressions: '' when there is nothing to take out, null when it is no JSON. */
+	private function withoutExpressions( $json ) {
+		$data = json_decode( (string) preg_replace( '/^\xEF\xBB\xBF/', '', $json ), false, 512, JSON_INVALID_UTF8_SUBSTITUTE );
+		if ( null === $data ) {
+			return null;
+		}
+
+		// JSON that is no animation is left to wpCheckFiletypeAndExt().
+		if ( ! is_object( $data ) || ! isset( $data->layers ) || ! $this->dropExpressions( $data ) ) {
+			return '';
+		}
+
+		return wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION ) ?: null;
+	}
+
+	private function dropExpressions( $node ) {
+		$isDropped = false;
+		foreach ( $node as $key => $value ) {
+			// Only an expression has a text as "x", or a list with a text, which a player reads as one text. In all other
+			// places "x" is a number, a list of numbers or an object.
+			$text = '';
+			if ( 'x' === $key && is_object( $node ) ) {
+				$items = [ $value ];
+				array_walk_recursive( $items, function( $item ) use ( &$text ) {
+					$text .= is_string( $item ) ? trim( $item ) : '';
+				} );
+			}
+
+			if ( '' !== $text ) {
+				unset( $node->x );
+				$isDropped = true;
+			} elseif ( is_object( $value ) || is_array( $value ) ) {
+				$isDropped = $this->dropExpressions( $value ) || $isDropped;
+			}
+		}
+
+		return $isDropped;
+	}
+
+	/** XML-RPC hands WordPress the content of the file. It can only be refused here: WordPress ignores a changed content. */
+	public function checkLottieBits( $upload ) {
+		$ext = is_array( $upload ) ? strtolower( pathinfo( (string) $upload['name'], PATHINFO_EXTENSION ) ) : '';
+		if ( ! in_array( $ext, [ 'json', 'lottie' ], true ) || current_user_can( 'unfiltered_html' ) ) {
+			return $upload;
+		}
+
+		$tmp = tempnam( get_temp_dir(), 'bBlocks' );
+		if ( ! $tmp || false === file_put_contents( $tmp, $upload['bits'] ) ) {
+			return __( 'This animation file could not be read.', 'b-blocks' );
+		}
+
+		$file      = $this->cleanLottieUpload( [ 'name' => $upload['name'], 'tmp_name' => $tmp ] );
+		$isChanged = file_get_contents( $tmp ) !== $upload['bits']; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- the uploaded file in the temp folder.
+		wp_delete_file( $tmp );
+
+		if ( ! empty( $file['error'] ) ) {
+			return $file['error'];
+		}
+
+		return $isChanged ? __( 'This animation contains expressions (code). Upload it in the Media Library, where they are removed.', 'b-blocks' ) : $upload;
 	}
 
 	public function sanitizeSvgUpload( $file ) {

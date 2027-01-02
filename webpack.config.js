@@ -32,13 +32,19 @@ class LastStep {
 	}
 }
 
-// Swiper and DataTables style plain class names and :root, so their CSS would also reach the sliders and tables of
-// other plugins and of the theme. This PostCSS plugin keeps it inside our blocks. :where() adds no specificity.
+// Swiper, DataTables and Animate.css style plain class names and :root, so their CSS would also reach the sliders, tables
+// and animations of other plugins and of the theme. This PostCSS plugin keeps it inside our blocks. :where() adds no specificity.
 const blockSl = `:where([class*='wp-block-b-blocks-'])`;
 // DataTables adds the floating header, the "Copied" message and the menu background to <body>.
 const tableSl = `:where([class*='wp-block-b-blocks-'], body > .dtfh-floatingparent, body > .dt-button-info, body > .dt-button-background)`;
-// Swiper's :root variables become the fallback where they are used: a site can still set them itself.
-const swiperVars = { '--swiper-theme-color': '#007aff', '--swiper-navigation-size': '44px' };
+// Animate.css moves only the text of the Animated Text block (.animated, .pulse, .fadeIn ... are also Elementor's names).
+// Keep it at 4.1.1 in package.json: its newer code has the Hippocratic License, which does not go with the GPL.
+const animateSl = ':where(.wp-block-b-blocks-animated-text)';
+// The :root variables of Swiper and Animate.css become the fallback where they are used: a site can still set them itself.
+const rootVars = {
+	'--swiper-theme-color': '#007aff', '--swiper-navigation-size': '44px',
+	'--animate-duration': '1s', '--animate-delay': '1s', '--animate-repeat': '1',
+};
 
 // The build turns left and right around for right-to-left languages (view-rtl.css). These rules keep their side: the user
 // chose it, the block's script sets the position too, or the drawing has no other side (a circle, a check mark).
@@ -66,7 +72,7 @@ const scopeLibraryCSS = {
 			// Styles of bPlugins' Pro plugins (Pro filter, Get Access button, premium notice, license switch) and helpers
 			// that no part of this plugin uses.
 			if ('rule' === node.type && /[\\/]bpl-tools[\\/]/.test(file)) {
-				const selectors = node.selectors.filter(sl => !/\.(toPricing|is-pro|sidebarAccess|pricingLicense(Switcher|Btn)|DayPicker[\w-]*|bPlGap(0|3|5|10|15|20|35)|bPlMB(3|30|35)|bplAdvRangeColor)\b|\.bPlNotice\.premium\b/.test(sl));
+				const selectors = node.selectors.filter(sl => !/\.(toPricing|is-pro|sidebarAccess|pricingLicense(Switcher|Btn)|DayPicker[\w-]*|bPlGap(0|3|5|10|15|20|35)|bPlMB(3|30|35)|bplAdvRangeColor|rateUs|panelCustomTab|customSingleTab|helpTooltip)\b|\.bPlNotice\.premium\b/.test(sl));
 				if (!selectors.length) {
 					node.remove();
 					return;
@@ -75,7 +81,8 @@ const scopeLibraryCSS = {
 			}
 
 			const isSwiper = /[\\/]node_modules[\\/]swiper[\\/]/.test(file);
-			if (!isSwiper && !/[\\/]node_modules[\\/]datatables\.net/.test(file)) return;
+			const isAnimate = /[\\/]node_modules[\\/]animate\.css[\\/]/.test(file);
+			if (!isSwiper && !isAnimate && !/[\\/]node_modules[\\/]datatables\.net/.test(file)) return;
 
 			if ('atrule' === node.type && /keyframes$/.test(node.name)) {
 				keyframes[node.params] = `b-blocks-${node.params}`;
@@ -84,16 +91,16 @@ const scopeLibraryCSS = {
 			}
 			if ('rule' !== node.type || /keyframes$/.test(node.parent.name || '')) return;
 
-			if (isSwiper) {
+			if (isSwiper || isAnimate) {
 				if (':root' === node.selector) {
 					node.walkDecls(({ prop, value }) => {
-						if (swiperVars[prop] !== value) throw node.error(`Update swiperVars in webpack.config.js: ${prop}: ${value}`);
+						if (rootVars[prop] !== value) throw node.error(`Update rootVars in webpack.config.js: ${prop}: ${value}`);
 					});
 					node.remove();
 					return;
 				}
 				node.walkDecls(decl => {
-					decl.value = decl.value.replace(/var\((--[\w-]+)\)/g, (all, name) => swiperVars[name] ? `var(${name}, ${swiperVars[name]})` : all);
+					decl.value = decl.value.replace(/var\((--[\w-]+)\)/g, (all, name) => rootVars[name] ? `var(${name}, ${rootVars[name]})` : all);
 				});
 			}
 
@@ -110,7 +117,7 @@ const scopeLibraryCSS = {
 
 				// Dark mode and text direction are set on <html>, outside the block.
 				const outside = sl.match(/^(?::root|html|\*?\[dir=rtl\])(?:\.[\w-]+|\[[^\]]+\])*(?=\s|$)/)?.[0] || '';
-				return [outside, isSwiper ? blockSl : tableSl, sl.slice(outside.length).trim()].filter(Boolean).join(' ');
+				return [outside, isAnimate ? animateSl : isSwiper ? blockSl : tableSl, sl.slice(outside.length).trim()].filter(Boolean).join(' ');
 			});
 		});
 
@@ -126,13 +133,13 @@ const scopeLibraryCSS = {
 			});
 		});
 
-		// Swiper and DataTables have their own right-to-left rules.
+		// Swiper and DataTables have their own right-to-left rules, and the user chose the side an Animate.css effect comes from.
 		root.walk(node => {
 			if ('rule' !== node.type && !/keyframes$/.test(node.name || '')) return;
 			for (let up = node.parent; up; up = up.parent) {
 				if ('rule' === up.type || /keyframes$/.test(up.name || '')) return;
 			}
-			if (!/[\\/]node_modules[\\/](swiper|datatables\.net)/.test(node.source?.input?.file || '') && !keepSide.test(node.selector || node.params)) return;
+			if (!/[\\/]node_modules[\\/](swiper|animate\.css|datatables\.net)/.test(node.source?.input?.file || '') && !keepSide.test(node.selector || node.params)) return;
 			node.before(new Comment({ text: 'rtl:begin:ignore' }));
 			node.after(new Comment({ text: 'rtl:end:ignore' }));
 		});

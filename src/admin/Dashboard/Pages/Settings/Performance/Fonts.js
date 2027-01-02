@@ -35,7 +35,7 @@ const Fonts = ({ fonts, set }) => {
 				className={fonts.disableGoogle && !fonts.hostLocal ? 'isDisabled' : ''}
 				disabled={fonts.disableGoogle && !fonts.hostLocal}
 				label={__('Host Google Fonts locally', 'b-blocks')}
-				help={__('Download the Google Fonts your blocks use and serve them from this site — faster, and no visitor data is sent to Google. Works while Settings → Privacy & Data → Load Google Fonts is on.', 'b-blocks')}
+				help={__('Your server downloads the Google Fonts your blocks use once and serves them from this site — faster, and no visitor data is sent to Google. Until a font is downloaded, its text shows the theme font. The block editor still loads fonts from Google. Works while Settings → Privacy & Data → Load Google Fonts is on.', 'b-blocks')}
 				checked={fonts.hostLocal}
 				onChange={(v) => set('fonts', 'hostLocal', v)}
 			/>
@@ -45,7 +45,7 @@ const Fonts = ({ fonts, set }) => {
 				className={fonts.hostLocal && !fonts.disableGoogle ? 'isDisabled' : ''}
 				disabled={fonts.hostLocal && !fonts.disableGoogle}
 				label={__('Disable Google Fonts entirely', 'b-blocks')}
-				help={__('Do not load any Google Fonts from bBlocks blocks; text falls back to the theme font.', 'b-blocks')}
+				help={__('Do not load any Google Fonts from bBlocks blocks, on the site or in the editor; text falls back to the theme font.', 'b-blocks')}
 				checked={fonts.disableGoogle}
 				onChange={(v) => set('fonts', 'disableGoogle', v)}
 			/>

@@ -55,6 +55,31 @@ export const buildButtonList = ( buttons ) => {
 	return order.filter( ( key ) => buttons[ key ] );
 };
 
+// The Print button writes the page title and the table caption into its window as HTML, so they go in as text here. The *
+// too: DataTables puts the page title in its place.
+const asText = ( text ) => String( text ?? '' ).replace( /[&<>"'*]/g, ( char ) => `&#${ char.charCodeAt( 0 ) };` );
+const captionAt = ( position ) => ( config, table ) => {
+	const caption = table.table().container().querySelector( 'caption' );
+
+	return caption && position === window.getComputedStyle( caption ).captionSide ? asText( caption.textContent ) : null;
+};
+const PRINT = {
+	extend: 'print',
+	title: () => asText( document.title ),
+	messageTop: captionAt( 'top' ),
+	messageBottom: captionAt( 'bottom' ),
+	// The window's own title is text already.
+	customize: ( view ) => { view.document.title = document.title; },
+};
+
+/**
+ * DataTables reads the data-* settings of a header cell (data-title, data-footer, ...) and writes them into the page as
+ * HTML. An author may type any data-* on a cell, so its own switch turns them into text. For both bundles.
+ *
+ * @param {Object} DataTable The DataTables library.
+ */
+export const escapeCellSettings = ( DataTable ) => { DataTable.ext.escape.attributes = true; };
+
 /**
  * Converts the block's `datatables` attribute into a DataTables 2.x init config.
  * Returns null when `enabled` is false so callers can short-circuit cleanly.
@@ -118,7 +143,7 @@ export const buildDtConfig = ( dt, editorMode = false ) => {
 	// Buttons land in an extra layout row so they don't displace other controls
 	if ( dt.buttons?.enabled ) {
 		const btns = buildButtonList( dt.buttons );
-		if ( btns.length ) layoutSlots.top2Start = { buttons: btns };
+		if ( btns.length ) layoutSlots.top2Start = { buttons: btns.map( ( key ) => 'print' === key ? { ...PRINT } : key ) };
 	}
 
 	cfg.layout = layoutSlots;

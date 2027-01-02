@@ -321,20 +321,13 @@ class WooProductPrice {
 	}
 
 	/**
-	 * A CSS colour: hex, rgb/hsl, var() or a keyword, or nothing.
+	 * A CSS colour, or nothing.
 	 *
 	 * @param mixed $color Raw colour.
 	 * @return string
 	 */
 	public static function sanitizeColor( $color ) {
-		$color = is_scalar( $color ) ? trim( (string) $color ) : '';
-		if ( preg_match( '/^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/', $color )
-			|| preg_match( '/^(rgb|rgba|hsl|hsla)\s*\([0-9\s,%.\/]+\)$/i', $color )
-			|| preg_match( '/^var\(\s*--[a-zA-Z0-9\-_]+\s*(,\s*[a-zA-Z0-9 #%.,\-_\/]+)?\s*\)$/', $color )
-			|| preg_match( '/^[a-zA-Z]{1,30}$/', $color ) ) {
-			return $color;
-		}
-		return '';
+		return \BBlocks\Inc\Sanitize::color( $color );
 	}
 
 	/**
@@ -352,9 +345,8 @@ class WooProductPrice {
 		$bg = self::arr( $bg );
 
 		if ( 'gradient' === ( $bg['type'] ?? 'solid' ) ) {
-			$gradient = is_string( $bg['gradient'] ?? null ) ? trim( $bg['gradient'] ) : '';
-			$safe     = preg_match( '/^(repeating-)?(linear|radial|conic)-gradient\([a-zA-Z0-9#%.,()\s\-]*\)$/', $gradient ) && ! preg_match( '/url\s*\(|expression/i', $gradient );
-			return $safe ? [ 'type' => 'gradient', 'gradient' => $gradient ] : [];
+			$gradient = \BBlocks\Inc\Sanitize::gradient( $bg['gradient'] ?? '' );
+			return '' !== $gradient ? [ 'type' => 'gradient', 'gradient' => $gradient ] : [];
 		}
 
 		$color = self::sanitizeColor( $bg['color'] ?? '' );

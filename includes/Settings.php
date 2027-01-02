@@ -6,7 +6,7 @@
  *
  * - google_fonts: a font chosen in a block's Typography settings loads from Google Fonts
  *   (RegisterBlocks.php and EnqueueScripts.php pass it to the scripts), and Performance → Fonts →
- *   "Host Google Fonts locally" may download those fonts (Performance.php).
+ *   "Host Google Fonts locally" may download those fonts instead. BBlocksPerformance::block_fonts() puts both together.
  * - template_consent: the Template Library may load templates from templates.bplugins.com.
  * - delete_data: deleting the plugin from the Plugins screen also deletes its data (the Danger Zone on
  *   the same page; uninstall.php does the deleting). Off: everything is kept.

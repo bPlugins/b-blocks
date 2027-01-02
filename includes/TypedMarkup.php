@@ -30,7 +30,7 @@ class TypedMarkup
 		add_filter( 'render_block', [ $this, 'remember' ], 10, 2 );
 		add_filter( 'get_the_excerpt', [ $this, 'clean' ] );
 		add_filter( 'wp_get_attachment_caption', [ $this, 'clean' ] );
-		add_filter( 'do_shortcode_tag', [ $this, 'gallery' ], 10, 2 );
+		add_filter( 'do_shortcode_tag', [ $this, 'shortcode' ], 10, 4 );
 	}
 
 	/**
@@ -122,10 +122,56 @@ class TypedMarkup
 		return 'core/latest-posts' === $name && ! function_exists( '_wp_apply_block_content_filters' );
 	}
 
-	/** [gallery] prints the captions saved with the images. */
-	function gallery( $html, $tag )
+	/**
+	 * WordPress runs shortcodes after the blocks, and [caption caption="…"] can hold a whole element in its own settings.
+	 * What a shortcode made of the text typed in it is cleaned; the real blocks between its two tags stay as they are.
+	 * [gallery] prints the captions saved with the images.
+	 */
+	function shortcode( $html, $tag, $settings = [], $typed = [] )
 	{
-		return 'gallery' === $tag ? $this->clean( $html ) : $html;
+		if ( 'gallery' === $tag ) {
+			return $this->clean( $html );
+		}
+
+		$inside = (string) ( $typed[5] ?? '' );
+		if ( ! is_string( $html ) || ! preg_match( self::SETTINGS, html_entity_decode( stripcslashes( ( $typed[3] ?? '' ) . $inside ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) ) {
+			return $html;
+		}
+
+		$rendered = $this->rendered;
+		$this->trust( $inside );
+		$html           = $this->clean( $html );
+		$this->rendered = $rendered;
+
+		return $html;
+	}
+
+	// The elements in HTML that is cleaned already.
+	private function trust( $html )
+	{
+		$tags = new \WP_HTML_Tag_Processor( $html );
+		while ( $tags->next_tag() ) {
+			$values = [];
+			foreach ( self::VALUES as $name ) {
+				$values[ $name ] = $tags->get_attribute( $name );
+			}
+			foreach ( [ 'data-attributes', 'data-bblocks-advanced' ] as $name ) {
+				$value = $tags->get_attribute( $name );
+				if ( null !== $value ) {
+					$this->rendered[ $this->key( $tags, $name, $value, $values ) ] = true;
+				}
+			}
+		}
+	}
+
+	// WordPress runs shortcodes inside an attribute too: class="[caption]wp-block-…[/caption]" is a block's class only on the
+	// finished page. Nobody can tell here which class that will be, so typed settings next to one go.
+	private function hasShortcode( $value )
+	{
+		global $shortcode_tags;
+
+		return is_string( $value ) && false !== strpos( $value, '[' ) && preg_match_all( '@\[/?([^<>&/\[\]\x00-\x20=]++)@', $value, $found )
+			&& array_intersect( $found[1], array_map( 'strval', array_keys( (array) $shortcode_tags ) ) );
 	}
 
 	function clean( $html )
@@ -138,12 +184,13 @@ class TypedMarkup
 		while ( $tags->next_tag() ) {
 			// data-bblocks-advanced works on any element, data-attributes on one with a bBlocks block class.
 			$classes  = $this->blockClasses( $tags );
-			$settings = $classes ? $tags->get_attribute( 'data-attributes' ) : null;
+			$settings = $classes || $this->hasShortcode( $tags->get_attribute( 'class' ) ) ? $tags->get_attribute( 'data-attributes' ) : null;
 			$advanced = $tags->get_attribute( 'data-bblocks-advanced' );
 
 			// The cursor script reads one element, by its id. Themes use data-cursor on others.
 			$id = $tags->get_attribute( 'id' );
-			if ( is_string( $id ) && 0 === strcasecmp( 'bBlocksCursorData', $id ) && \BBlocksCustomCursor::$printed !== $tags->get_attribute( 'data-cursor' ) ) {
+			$cursor = $tags->get_attribute( 'data-cursor' );
+			if ( is_string( $id ) && ( 0 === strcasecmp( 'bBlocksCursorData', $id ) || ( null !== $cursor && $this->hasShortcode( $id ) ) ) && \BBlocksCustomCursor::$printed !== $cursor ) {
 				$tags->remove_attribute( 'data-cursor' );
 				$tags->remove_attribute( 'id' );
 			}
@@ -185,7 +232,8 @@ class TypedMarkup
 
 	private function key( $tags, $name, $value, $values )
 	{
-		$key = implode( ' ', $this->blockClasses( $tags ) ) . "|$name|$value";
+		$class = $tags->get_attribute( 'class' );
+		$key   = implode( ' ', $this->blockClasses( $tags ) ) . ( $this->hasShortcode( $class ) ? "|$class" : '' ) . "|$name|$value";
 		foreach ( self::VALUES as $other ) {
 			$key .= "|$other=" . ( $values[ $other ] ?? '' );
 		}

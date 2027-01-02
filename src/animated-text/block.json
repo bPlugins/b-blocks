@@ -92,10 +92,7 @@
 	},
 	"example": {},
 	"editorScript": "file:../index.js",
-	"style": [
-		"file:./view.css",
-		"bblocks-animate"
-	],
+	"style": "file:./view.css",
 	"render": "file:./render.php",
 	"viewScript": "file:./view.js"
 }

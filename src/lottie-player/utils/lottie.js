@@ -57,7 +57,9 @@ const imageTypes = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gi
  * Gives { data, ids }: the animation and the ids of all animations in the file.
  */
 export const loadFile = async (file, activeId = '') => {
-	const response = await fetch(new URL(file, window.location.href));
+	const url = new URL(file, window.location.href);
+	if (!/^https?:$/.test(url.protocol)) throw new Error('Lottie file: only http and https addresses can be played.');
+	const response = await fetch(url);
 	if (!response.ok) throw new Error(`Lottie file: ${response.status}`);
 	const bytes = new Uint8Array(await response.arrayBuffer());
 
@@ -88,9 +90,18 @@ export const loadFile = async (file, activeId = '') => {
 
 	// A file can name font files and stylesheets on any server. Only Google Fonts may load, and only when an
 	// administrator allows them (Settings → Privacy & Data); other text uses the fonts of the page.
+	const cleanName = name => String(name ?? '').replace(/[{}<>;:()\\]/g, '');
 	data.fonts?.list?.forEach(font => {
-		const isGoogle = ('g' === font.fOrigin || 1 === font.origin) && /^https:\/\/fonts\.googleapis\.com\//.test(font.fPath || '');
+		const isGoogle = ('g' === font.fOrigin || 1 === font.origin) && 'string' === typeof font.fPath && /^https:\/\/fonts\.googleapis\.com\/[^'"()\\<>]+$/.test(font.fPath);
 		if (!isGoogle || true !== window.bBlocksGoogleFonts) font.fPath = '';
+		// Any other kind of font lottie-web writes into a <style> of the page, name and address as they are in the file.
+		font.fOrigin = 'g';
+		font.origin = 1;
+		font.fFamily = cleanName(font.fFamily);
+	});
+	// The letters that come with a file are found by the name of their font, so both names change alike.
+	data.chars?.forEach(char => {
+		char.fFamily = cleanName(char.fFamily);
 	});
 
 	return { data, ids };

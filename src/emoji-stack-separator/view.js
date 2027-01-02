@@ -4,7 +4,7 @@ import EmojiStackSeparator from './Components/Common/EmojiStackSeparator';
 import './style.scss';
 import Style from './Components/Common/Style';
 document.addEventListener('DOMContentLoaded', () => {
-	const emojiStackSeparatorEls = document.querySelectorAll('.wp-block-b-blocks-emoji-stack-separator');
+	const emojiStackSeparatorEls = document.querySelectorAll('.wp-block-b-blocks-emoji-stack-separator[data-attributes]');
 	emojiStackSeparatorEls.forEach(emojiStackSeparatorEl => {
 		let attributes = {};
 
@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		}
 
 		createRoot(emojiStackSeparatorEl).render(<>
-			<Style attributes={attributes} id={emojiStackSeparatorEl.id}/>
+			<Style attributes={attributes} id={CSS.escape(emojiStackSeparatorEl.id)}/>
 			<EmojiStackSeparator attributes={attributes} />
 		</>);
 
